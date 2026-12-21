@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyArc Airways in ArchiMate</title>
+<meta name="claude:search" content="An interactive ArchiMate 3.2 enterprise architecture model of a fictional airline, with eight diagrams from motivation and capability maps to application, technology and migration roadmap views. Click any element to see its type, description and relationships, search the element catalogue, and follow a traceability chain mapped to TOGAF ADM phases. Looks like an engineering datasheet with a cobalt title strip and classic ArchiMate layer colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#a3abc2);--pale:light-dark(#eef2ff,#131a2e);--rule:light-dark(#d5dbec,#26304a);--cobalt:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--line:light-dark(#3b3f4a,#b7bfd6);--sheet:light-dark(#ffffff,#0e1322);
+--str:light-dark(#f5deaa,#4d3f1f);--bus:light-dark(#ffffb5,#46461c);--app:light-dark(#b5ffff,#1a4447);--tec:light-dark(#c9e7b7,#25402a);--mot:light-dark(#ccccff,#302f5c);--imp:light-dark(#ffe0e0,#4d2a2e);--mig:light-dark(#e0ffe0,#1f3d27);
+--h-t:light-dark(#f0a868,#8a4a17);--h-i:light-dark(#f5d08a,#6b5220);--h-s:light-dark(#faebcb,#3a3222);--h-p:light-dark(#fff7e6,#1c1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--cobalt);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:28px 24px}
+header p{color:#dbe3ff;margin:12px 0 0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font:600 32px/1 "Space Grotesk",sans-serif}
+.figs span{display:block;font:500 13px/1.3 Inter,sans-serif;color:#dbe3ff;margin-top:6px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hbtns button,.hbtns a{background:#fff;color:#0b1a66;border:0;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hbtns a{background:transparent;color:#fff;border:1px solid #9fb3ff}
+nav.tabs{background:var(--pale);border-bottom:1px solid var(--rule);position:relative}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=true]{background:var(--cobalt);color:#fff}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;padding-block:20px}
+.vhead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.vhead .meta{font-size:14px;color:var(--mute)}
+.vhead .meta b{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:auto;max-height:78vh}
+.sheet svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.nd{cursor:pointer}
+.nd .sh{stroke:var(--line);stroke-width:1}
+.nd:hover .sh,.nd.sel .sh{stroke:var(--acc);stroke-width:2.5}
+.nd .ic{fill:none;stroke:var(--ink);stroke-width:1.2}
+.nd .icf{fill:var(--ink);stroke:none}
+.cn{fill:none;stroke:var(--line);stroke-width:1.2}
+.cn.hl{stroke:var(--acc);stroke-width:2.4}
+.cl{font-size:10.5px;fill:var(--mute);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dim{opacity:.25}
+.L-Strategy{fill:var(--str)}.L-Business{fill:var(--bus)}.L-Application{fill:var(--app)}.L-Technology,.L-Physical{fill:var(--tec)}.L-Motivation{fill:var(--mot)}.L-Implementation{fill:var(--imp)}.L-Migration{fill:var(--mig)}.L-Other{fill:none}
+.H-Transform{fill:var(--h-t)}.H-Improve{fill:var(--h-i)}.H-Sustain{fill:var(--h-s)}.H-Parent{fill:var(--h-p)}
+aside{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--pale);align-self:start;position:sticky;top:12px;max-height:78vh;overflow:auto}
+aside .ty{font-size:13px;color:var(--mute)}
+aside h3{margin:4px 0 8px;font-size:20px}
+aside ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+aside li{padding:6px 0;border-top:1px solid var(--rule)}
+aside li button,.chip{background:none;border:0;padding:0;color:var(--acc);text-align:left;min-height:0;text-decoration:underline;text-underline-offset:2px}
+aside .rt{color:var(--mute);font-size:12.5px;display:block}
+.pv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pv button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;min-height:36px;font-size:13px}
+.props{font-size:14px;margin:8px 0}
+section{padding-block:40px;border-top:1px solid var(--rule)}
+section.band{background:var(--pale)}
+.adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.adm div{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.adm b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;color:var(--acc)}
+.adm small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.adm a{display:block;font-size:14px;padding:3px 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:16px}
+.chain button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:left;font-size:14px;color:var(--ink);max-width:220px;background:var(--bus)}
+.chain button small{display:block;font-size:12px;color:var(--mute)}
+.chain .ar{align-self:center;color:var(--mute);font-size:13px}
+.start{padding:34px 0 8px}.start h2{margin-bottom:16px}.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.sgrid>div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--sheet)}.sgrid small{display:block;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.sgrid p{margin:0;font-size:15px;line-height:1.5}.snote{color:var(--mute);font-size:13px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{height:18px;border:1px solid var(--line);border-radius:3px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.find input,.find select{font-size:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);min-height:44px}
+.find input{flex:1 1 260px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--pale)}
+td i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);margin-right:6px}
+.tbl{max-height:520px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:12px}
+.notes div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.notes svg{width:90px;height:24px}
+ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars div{grid-template-columns:110px minmax(0,1fr) 34px}}
+#adrtab td:nth-child(5) .chip,#adrtab td:nth-child(6) .chip{display:block;margin:0 0 4px}.filt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.filt button[aria-pressed=true]{background:var(--acc);color:var(--sheet);border-color:var(--acc)}.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;border:1px solid currentColor}.st.ok{color:light-dark(#2e7d4f,#86d6a3)}.st.pr{color:light-dark(#8a5a00,#e8b866)}.filt button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;min-height:36px;font-size:14px}
+.v6{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 16px}.v6 div{border:1px solid var(--rule);border-radius:8px;padding:8px 14px;background:var(--sheet);min-width:110px}.v6 b{display:block;font-size:22px;font-family:"Space Grotesk",sans-serif}.v6 small{color:var(--mute)}.v6l{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:3px 0}.v6l>span:first-child{color:var(--mute);font-size:14px}.v6t{display:inline-block;margin-top:6px;font-size:12px;padding:1px 7px;border-radius:10px}.v6t.new{background:var(--acc);color:var(--sheet)}.v6t.am{border:1px dashed currentColor;color:var(--mute)}.v6t.nc{color:var(--mute)}.st.sx{color:var(--mute);text-decoration:line-through}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>An airline, modelled end to end in ArchiMate 3.2</h1>
+      <p>SkyArc Airways is a fictional Class 1 North American and transatlantic network carrier moving from tickets to retail-style offers and orders, under Canadian, US and EU rules. It is spinning off its loyalty programme and acquiring another airline. Its architecture is traced from boardroom drivers to the aircraft on the stand, view by view, along the TOGAF ADM.</p>
+      <div class="hbtns"><button id="copyxml" type="button">Copy model XML</button><a href="skyarc-airways-archimate.xml" target="_blank" rel="noopener">Open model file</a><a href="skyarc-adr-pack-v6.pdf" target="_blank" rel="noopener">ADR pack v6 (PDF)</a></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+  <section class="start" aria-labelledby="starth">
+    <div class="wrap">
+      <h2 id="starth">Start here: the case in two minutes</h2>
+      <div class="sgrid">
+        <div><small>The problem</small><p>A network airline must move from tickets and PNRs to retail-style offers and orders, recover from disruption automatically, use data and AI lawfully, spin off its loyalty business and absorb an acquired carrier, all under Canadian, US and EU rules.</p></div>
+        <div><small>The approach</small><p>One ArchiMate 3.2 model, partitioned into twelve domain segments and built as code. Every view answers a TOGAF ADM phase, and twenty binding decisions (ADRs) tie the design to the work packages that fund it.</p></div>
+        <div><small>Three views to open first</small><p><a href="#outcome-vs">Outcome value stream</a>: what the airline commits to and how.<br><a href="#data-platform">Data &amp; analytics platform</a>: from source to certified metric and model.<br><a href="#acquisition">Acquisition</a>: Day 1 to one order platform.</p></div>
+        <div><small>The outcome</small><p>A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and an investment case of EUR 89m for EUR 92m a year in sample benefits. The model validates against the Open Group schema.</p></div>
+      </div>
+      <p class="snote">SkyArc Airways, ArcPoints and Tamarack Air are fictional. Figures are sample values.</p>
+    </div>
+  </section>
+  <div class="wrap viewer">
+    <div class="vhead">
+      <div>
+        <h2 id="vname">Views</h2>
+        <p id="vblurb"></p>
+        <div class="vhead meta"><span><b id="vvp"></b> · TOGAF ADM <span id="vadm"></span></span></div>
+      </div>
+      <div class="legend" id="vlegend"></div>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <aside id="info" aria-live="polite">
+      <div class="ty">Select an element</div>
+      <h3>Click any box in the diagram</h3>
+      <p>You will see its ArchiMate type, what it means at SkyArc, and every relationship it has across the whole model, including the other views it appears on.</p>
+    </aside>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Every view answers a TOGAF ADM phase</h2>
+      <p>ArchiMate is the modelling language; the ADM is the method. Each phase produces the views a stakeholder needs, and the same model elements are reused across them, so a change in one phase is visible in every other.</p>
+      <div class="adm" id="adm"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>One thread from a market driver to a container image</h2>
+      <p>The point of a single connected model: you can walk from why the airline is changing to exactly what gets built, where it runs and which work package delivers it. Click a step to open it in the diagram.</p>
+      <div class="chain" id="chain"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Data and AI solution architecture, covered view by view</h2>
+      <p>The eighteen responsibilities of a senior data and AI solution architect role, and where this model shows each one. Select an element to open it in its diagram.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Responsibility or skill</th><th>Where it is shown</th><th>Key elements</th></tr></thead><tbody id="cover"></tbody></table></div>
+      <p style="margin-top:10px;color:var(--mute);font-size:14px">Programming languages (Python, Scala, Java), Hadoop and UML are skills rather than architecture content, so they are not modelled as elements.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What changed in version 6</h2>
+      <p>Two scenarios test the architecture: the frequent-flyer programme becomes ArcPoints, a separate company, and SkyArc acquires Tamarack Air, a regional and leisure carrier (both fictional). Every layer is affected, from new drivers and constraints down to a second tenant and a second PSS. Each existing decision was re-read against both scenarios.</p>
+      <div class="v6" id="v6sum"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:34%">Scenario</th><th>Impact by layer</th></tr></thead><tbody id="v6tab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>What changed in version 7</h2>
+      <p>A full ArchiMate and TOGAF review led to version 7. The content is partitioned into twelve domain segments, modelled on how a Class 1 network carrier organises its business units, and each segment is a separate source module and a folder in the model file. Figures stay in EUR as the group reporting currency, and every identifier from version 6 is kept, so earlier exports still line up.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:26%">Domain segment</th><th>What it holds</th><th style="width:10%">Elements</th><th style="width:12%">Relationships</th></tr></thead><tbody id="segtab"></tbody></table></div>
+      <h3 style="margin-top:26px">Gap analysis between plateaus</h3>
+      <p>Derived from what each plateau contains: kept, added and retired building blocks for every transition, and the gaps that the target plateau closes.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:22%">Transition</th><th>Kept</th><th>Added</th><th>Retired</th><th style="width:16%">Gaps closed</th></tr></thead><tbody id="gaptab"></tbody></table></div>
+      <h3 style="margin-top:26px">Change requests (Phase H)</h3>
+      <p>Each version change that reopened the ADM is logged as a change request against the decisions and work packages it changed. Every work package now also runs under an architecture contract; see the <a href="#change-governance">contracts and change view</a>.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:34%">Change request</th><th>Decisions raised or changed</th><th style="width:20%">Funded by</th></tr></thead><tbody id="crtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Architecture decision register</h2>
+      <p>Twenty binding decisions govern the programmes: fifteen from the baseline pack and five new in version 6. Each one is an object in the model, linked to the elements it decides about and the work packages that fund it, so a reviewer can go from a decision to the architecture and back. Select an element to open it in its diagram.</p>
+      <div class="filt" id="adrf" role="group" aria-label="Filter decisions by status"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Decision</th><th style="width:11%">Status</th><th style="width:15%">Owner and review</th><th style="width:15%">Selected option</th><th style="width:7%">Work packages</th><th>Decides about</th></tr></thead><tbody id="adrtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Investment recommendation for the programmes</h2>
+      <p>Each work package, including the two corporate development packages added in version 6, carries its investment, expected annual benefit and recommendation as model properties, so the executive view and the architecture can't drift apart. Figures are sample values.</p>
+            <div class="scroll"><table class="stack"><thead><tr><th>Work package</th><th>Investment (EUR m)</th><th>Annual benefit (EUR m)</th><th>Payback</th><th>Recommendation</th></tr></thead><tbody id="invtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <h2>Elements by layer</h2>
+        <div class="bars" id="layers"></div>
+      </div>
+      <div>
+        <h2>Relationships by type</h2>
+        <div class="bars" id="reltypes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Element catalogue</h2>
+      <p>Every element in the model with its type, layer and the views it appears on. Select a row to open it.</p>
+      <div class="find">
+        <label class="sr" for="q" hidden>Search elements</label>
+        <input id="q" type="search" placeholder="Search names and descriptions" aria-label="Search elements">
+        <select id="lf" aria-label="Filter by layer"><option value="">All layers</option></select>
+      </div>
+      <div class="tbl"><table class="stack"><thead><tr><th>Name</th><th>Type</th><th>Layer</th><th>Views</th></tr></thead><tbody id="cat"></tbody></table></div>
+      <p id="catn" style="margin-top:8px;color:var(--mute);font-size:14px"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Reading the notation</h2>
+      <p>Colours mark the layer: strategy in tan, business yellow, application turquoise, technology and physical green, motivation lilac, implementation pink and migration pale green. Shapes mark the aspect: rounded boxes for behaviour, square boxes for structure, pills for services. Lines carry meaning too:</p>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Open the model in Archi</h2>
+      <p>The file is in the Open Group ArchiMate Model Exchange File Format 3.1. It validates against the official XSD, and every relationship passes the ArchiMate 3.2 relationship table, so any compliant tool can import it with diagrams, colours and properties intact.</p>
+      <ol class="steps">
+        <li>Open the model file with the button at the top and save it as <code>skyarc-airways-archimate.xml</code>, or use Copy model XML and paste it into a new file.</li>
+        <li>In Archi choose File, Import, Open Exchange XML Model, and pick the file.</li>
+        <li>Open any of the twenty-six views; the model tree is organised by layer and then by the twelve domain segments, with views and relationships filed the same way. Each view declares its standard viewpoint and carries its purpose, ADM phase, stakeholders and concerns as properties. Requirements and constraints carry a priority and a source, and components and platform services are marked as architecture or solution building blocks. ADRs carry their status, owner, review cycle, work packages and v6 impact as properties. Capabilities carry three properties (current maturity, target maturity, investment focus) that drive the heat map, and data objects carry their classification, data owner and retention period.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">SkyArc Airways and every figure in this model are fictional sample content, written to illustrate ArchiMate in the airline domain. ArchiMate and TOGAF are standards of The Open Group.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="model" type="application/json">/*MODEL_JSON*/</script>
+<script>
+{
+const M = JSON.parse(document.getElementById('model').textContent);
+const E = M.elements, R = M.rels, V = M.views, RL = R.filter(r => !r.retired);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAYERS = ['Motivation','Strategy','Business','Application','Technology','Physical','Implementation & Migration','Other'];
+const LVAR = {Motivation:'--mot',Strategy:'--str',Business:'--bus',Application:'--app',Technology:'--tec',Physical:'--tec','Implementation & Migration':'--imp',Other:'--pale'};
+const split = t => t.replace(/([a-z])([A-Z])/g, '$1 $2');
+const viewsOf = k => V.filter(v => v.nodes.some(n => n.el === k));
+let cur = V[0], sel = null;
+
+/* ---------- header figures ---------- */
+
+$('figs').innerHTML = [[Object.keys(E).length,'elements'],[RL.length,'relationships'],[V.length,'views'],[new Set(Object.values(E).map(e=>e.l)).size - 1,'layers']]
+  .map(([n,l]) => `<div>${n}<span>${l}</span></div>`).join('');
+
+/* ---------- shapes and icons ---------- */
+const SERVICE = /Service$/, BEHAV = /(Process|Function|Interaction)$/, EVENT = /Event$/;
+const MOTIV = ['Stakeholder','Driver','Assessment','Goal','Outcome','Principle','Requirement','Constraint','Meaning'];
+function fillClass(k) {
+  const e = E[k];
+  if (e.t === 'Plateau' || e.t === 'Gap') return 'L-Migration';
+  if (e.p['Investment focus']) return 'H-' + e.p['Investment focus'];
+  if (e.t === 'Capability') return 'H-Parent';
+  return 'L-' + e.l.split(' ')[0];
+}
+function shape(t, x, y, w, h) {
+  const r = (rx) => `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+  if (SERVICE.test(t)) return r(Math.min(h / 2, 28));
+  if (EVENT.test(t)) return `<path class="sh" d="M${x},${y}H${x+w-h/2}A${h/2},${h/2} 0 0 1 ${x+w-h/2},${y+h}H${x}L${x+12},${y+h/2}Z"/>`;
+  if (BEHAV.test(t) || ['Capability','WorkPackage','CourseOfAction'].includes(t)) return r(10);
+  if (t === 'ValueStream') return `<path class="sh" d="M${x},${y}H${x+w-16}L${x+w},${y+h/2}L${x+w-16},${y+h}H${x}L${x+16},${y+h/2}Z"/>`;
+  if (t === 'Value') return `<ellipse class="sh" cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`;
+  if (MOTIV.includes(t)) { const c = 8; return `<path class="sh" d="M${x+c},${y}H${x+w-c}L${x+w},${y+c}V${y+h-c}L${x+w-c},${y+h}H${x+c}L${x},${y+h-c}V${y+c}Z"/>`; }
+  if (t === 'Node') { const d = 10; return `<path class="sh" d="M${x},${y+d}L${x+d},${y}H${x+w}V${y+h-d}L${x+w-d},${y+h}H${x}Z M${x},${y+d}H${x+w-d}V${y+h} M${x+w-d},${y+d}L${x+w},${y}"/>`; }
+  if (['BusinessObject','DataObject','Contract','Product'].includes(t)) {
+    let s = r(0) + `<path class="sh" d="M${x},${y+16}H${x+w}"/>`;
+    if (t === 'Contract') s += `<path class="sh" d="M${x},${y+h-14}H${x+w}"/>`;
+    return s;
+  }
+  if (t === 'Representation' || t === 'Deliverable') return `<path class="sh" d="M${x},${y}H${x+w}V${y+h-8}C${x+w*0.75},${y+h-20} ${x+w*0.25},${y+h+6} ${x},${y+h-6}Z"/>`;
+  if (t === 'Artifact') return `<path class="sh" d="M${x},${y}H${x+w-14}L${x+w},${y+14}V${y+h}H${x}Z M${x+w-14},${y}V${y+14}H${x+w}"/>`;
+  if (t === 'Grouping') return `<path class="sh" d="M${x},${y+20}V${y+h}H${x+w}V${y+20}H${x+Math.min(200,w*0.5)}V${y}H${x}V${y+20}" fill="none" stroke-dasharray="6 4"/>`;
+  return r(2);
+}
+function icon(t, x, y) { // 18x14 box with top-left at x,y
+  const I = (d, f) => `<path class="${f ? 'icf' : 'ic'}" d="${d}"/>`;
+  const c = (cx, cy, rr, f) => `<circle class="${f ? 'icf' : 'ic'}" cx="${x+cx}" cy="${y+cy}" r="${rr}"/>`;
+  const P = (pts) => 'M' + pts.map(([a, b]) => `${x+a},${y+b}`).join('L');
+  if (/Actor$/.test(t)) return c(9,3,2.5) + I(P([[9,5.5],[9,10]]) + P([[4,7],[14,7]]) + P([[5,15],[9,10],[13,15]]));
+  if (/Role$/.test(t) || t === 'Stakeholder') return I(`M${x+5},${y+2}H${x+14}A3,6 0 0 1 ${x+14},${y+14}H${x+5}A3,6 0 0 1 ${x+5},${y+2}Z`) + `<ellipse class="ic" cx="${x+14}" cy="${y+8}" rx="3" ry="6"/>`;
+  if (/Interface$/.test(t)) return c(13,8,4) + I(P([[1,8],[9,8]]));
+  if (/Process$/.test(t)) return I(P([[1,6],[11,6],[11,3],[17,8],[11,13],[11,10],[1,10]]) + 'Z');
+  if (/Function$/.test(t)) return I(P([[3,14],[3,5],[9,1],[15,5],[15,14],[9,10]]) + 'Z');
+  if (t === 'ApplicationComponent') return I(`M${x+5},${y+1}h12v13h-12z`) + I(`M${x+2},${y+3}h6v3h-6z M${x+2},${y+9}h6v3h-6z`);
+  if (t === 'Device') return I(`M${x+2},${y+1}h14v9h-14z M${x},${y+14}l2,-4h14l2,4z`);
+  if (t === 'SystemSoftware') return c(10,7,6) + I(`M${x+4},${y+12}A6,6 0 0 1 ${x+6},${y+3}`);
+  if (t === 'CommunicationNetwork') return c(3,10,2,1) + c(15,10,2,1) + c(6,3,2,1) + c(12,3,2,1) + I(P([[3,10],[6,3],[12,3],[15,10],[3,10]]));
+  if (t === 'Equipment') return c(7,9,4) + c(13,5,3) + I(P([[7,3],[7,5]]) + P([[7,13],[7,15]]) + P([[1,9],[3,9]]) + P([[11,9],[13,9]]));
+  if (t === 'Facility') return I(P([[1,14],[1,1],[4,1],[4,8],[9,4],[9,8],[14,4],[14,8],[17,6],[17,14]]) + 'Z');
+  if (t === 'DistributionNetwork') return I(P([[1,5],[17,5]]) + P([[1,10],[17,10]]) + P([[4,2],[1,5],[4,8]]) + P([[14,7],[17,10],[14,13]]));
+  if (t === 'Material') return I(P([[5,1],[13,1],[17,8],[13,15],[5,15],[1,8]]) + 'Z');
+  if (t === 'Driver') return c(9,8,6) + c(9,8,1.5,1) + I(P([[9,0],[9,16]]) + P([[1,8],[17,8]]) + P([[3,2],[15,14]]) + P([[15,2],[3,14]]));
+  if (t === 'Assessment') return c(7,6,5) + I(P([[11,10],[17,16]]));
+  if (t === 'Goal') return c(9,8,7) + c(9,8,4) + c(9,8,1.5,1);
+  if (t === 'Outcome' || t === 'CourseOfAction') return c(8,9,6) + c(8,9,3) + I(P([[8,9],[17,1]]) + P([[13,1],[17,1],[17,5]]));
+  if (t === 'Principle') return I(`M${x+3},${y+1}h12v14h-12z`) + I(P([[9,3],[9,10]])) + c(9,12.5,1,1);
+  if (t === 'Requirement' || t === 'Constraint') return I(P([[5,2],[18,2],[13,14],[0,14]]) + 'Z' + (t === 'Constraint' ? P([[8,2],[3,14]]) : ''));
+  if (t === 'Capability') return I(`M${x+1},${y+11}h5v4h-5z M${x+6},${y+7}h5v8h-5z M${x+11},${y+3}h5v12h-5z`);
+  if (t === 'Resource') return I(`M${x+1},${y+3}h14v10h-14z M${x+15},${y+6}h2v4h-2z M${x+5},${y+5}v6 M${x+9},${y+5}v6`);
+  if (t === 'WorkPackage') return I(`M${x+15},${y+8}A6,6 0 1 1 ${x+9},${y+2}`) + I(P([[6,0],[9,2],[6,5]]));
+  if (t === 'Plateau') return I(P([[6,3],[17,3]]) + P([[3,8],[14,8]]) + P([[0,13],[11,13]]));
+  if (t === 'Gap') return c(9,8,5.5) + I(P([[1,6],[17,6]]) + P([[1,10],[17,10]]));
+  return '';
+}
+function wrap(txt, maxw, size) {
+  const cw = size * 0.6, words = txt.split(' '), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (t.length * cw > maxw && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* ---------- connection routing ---------- */
+function anchor(b, tx, ty) { // point on rectangle b border towards (tx,ty)
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return [cx, cy];
+  const s = Math.min(Math.abs(dx) > 0 ? (b.w / 2) / Math.abs(dx) : Infinity, Math.abs(dy) > 0 ? (b.h / 2) / Math.abs(dy) : Infinity);
+  return [cx + dx * s, cy + dy * s];
+}
+function segHits(p, q, r) { // Liang-Barsky: does segment p-q cross rectangle r (shrunk by 3px)?
+  const x0 = r.x + 3, x1 = r.x + r.w - 3, y0 = r.y + 3, y1 = r.y + r.h - 3;
+  let t0 = 0, t1 = 1; const dx = q[0] - p[0], dy = q[1] - p[1];
+  for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]]) {
+    if (pp === 0) { if (qq < 0) return false; continue; }
+    const t = qq / pp;
+    if (pp < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+  }
+  return t0 < t1;
+}
+const inside = (p, q) => q.x >= p.x && q.y >= p.y && q.x + q.w <= p.x + p.w && q.y + q.h <= p.y + p.h;
+function route(a, b, obst) {
+  if (inside(a, b) || inside(b, a)) { const [o, i] = inside(a, b) ? [a, b] : [b, a]; const p = [i.x + i.w / 2, i.y]; const q = [i.x + i.w / 2, o.y + 22]; return o === a ? [q, p] : [p, q]; }
+  const acx = a.x + a.w / 2, acy = a.y + a.h / 2, bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+  const ox0 = Math.max(a.x, b.x), ox1 = Math.min(a.x + a.w, b.x + b.w), oy0 = Math.max(a.y, b.y), oy1 = Math.min(a.y + a.h, b.y + b.h);
+  const cands = [];
+  if (ox1 - ox0 > 24) { const x = (ox0 + ox1) / 2; cands.push(a.y < b.y ? [[x, a.y + a.h], [x, b.y]] : [[x, a.y], [x, b.y + b.h]]); }
+  else if (oy1 - oy0 > 16) { const y = (oy0 + oy1) / 2; cands.push(a.x < b.x ? [[a.x + a.w, y], [b.x, y]] : [[a.x, y], [b.x + b.w, y]]); }
+  else cands.push([anchor(a, bcx, bcy), anchor(b, acx, acy)]);
+  if (bcx > a.x + a.w || bcx < a.x) if (acy < b.y || acy > b.y + b.h) cands.push([[bcx > acx ? a.x + a.w : a.x, acy], [bcx, acy], [bcx, bcy > acy ? b.y : b.y + b.h]]);
+  if (acx > b.x + b.w || acx < b.x) if (bcy < a.y || bcy > a.y + a.h) cands.push([[acx, bcy > acy ? a.y + a.h : a.y], [acx, bcy], [acx < bcx ? b.x : b.x + b.w, bcy]]);
+  for (const k of [14, 26, 38]) {
+    const yb = Math.max(a.y + a.h, b.y + b.h) + k, ya = Math.min(a.y, b.y) - k;
+    const xr = Math.max(a.x + a.w, b.x + b.w) + k, xl = Math.min(a.x, b.x) - k;
+    cands.push([[acx, a.y + a.h], [acx, yb], [bcx, yb], [bcx, b.y + b.h]]);
+    cands.push([[acx, a.y], [acx, ya], [bcx, ya], [bcx, b.y]]);
+    cands.push([[a.x + a.w, acy], [xr, acy], [xr, bcy], [b.x + b.w, bcy]]);
+    cands.push([[a.x, acy], [xl, acy], [xl, bcy], [b.x, bcy]]);
+  }
+  const clear = pts => pts.every((p, i) => i === 0 || !obst.some(r => segHits(pts[i - 1], p, r)));
+  const hitsOf = pts => pts.reduce((n, p, i) => n + (i ? obst.filter(r => segHits(pts[i - 1], p, r)).length : 0), 0);
+  return cands.find(clear) || cands.map(c => [hitsOf(c), c]).sort((x, y) => x[0] - y[0])[0][1];
+}
+const STYLE = {
+  Composition: {s: 'dfill'}, Aggregation: {s: 'dhol'}, Assignment: {s: 'dot', e: 'afill'},
+  Realization: {e: 'thol', da: '5 3'}, Serving: {e: 'open'}, Access: {da: '1.5 3'},
+  Influence: {e: 'open', da: '6 4'}, Triggering: {e: 'tfill'}, Flow: {e: 'tfill', da: '6 4'},
+  Specialization: {e: 'thol'}, Association: {}
+};
+function marks(r) {
+  const st = Object.assign({}, STYLE[r.type]);
+  if (r.type === 'Access') { if (/Write/.test(r.access)) st.e = 'small'; if (/Read/.test(r.access)) st.s = 'small'; }
+  return st;
+}
+const DEFS = `<defs>
+<marker id="m-dfill" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--line)"/></marker>
+<marker id="m-dhol" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--sheet)" stroke="var(--line)"/></marker>
+<marker id="m-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="4" cy="4" r="3.2" fill="var(--line)"/></marker>
+<marker id="m-afill" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,4L0,8Z" fill="var(--line)"/></marker>
+<marker id="m-tfill" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L12,5L0,10Z" fill="var(--line)"/></marker>
+<marker id="m-thol" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L13,6L1,11Z" fill="var(--sheet)" stroke="var(--line)" stroke-width="1.2"/></marker>
+<marker id="m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L11,6L1,11" fill="none" stroke="var(--line)" stroke-width="1.3"/></marker>
+<marker id="m-small" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L7,4L1,7" fill="none" stroke="var(--line)" stroke-width="1.2"/></marker>
+</defs>`;
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+function connSvg(r, pts, cls, label, obst = []) {
+  const st = marks(r);
+  const ms = (st.s ? ` marker-start="url(#m-${st.s})"` : '') + (st.e ? ` marker-end="url(#m-${st.e})"` : '');
+  let s = `<path class="${cls}" d="M${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}"${st.da ? ` stroke-dasharray="${st.da}"` : ''}${ms}/>`;
+  if (label) {
+    let best = 1, len = -1;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (l > len) { len = l; best = i; } }
+    const p = pts[best - 1], q = pts[best];
+    const lx = (p[0] + q[0]) / 2 + 4, ly = (p[1] + q[1]) / 2 - 4, lw = label.length * 6;
+    const clash = obst.some(n => lx < n.x + n.w && lx + lw > n.x && ly - 10 < n.y + n.h && ly + 2 > n.y);
+    if (len > lw + 24 && !clash) s += `<text class="cl" x="${((p[0] + q[0]) / 2 + 4).toFixed(1)}" y="${((p[1] + q[1]) / 2 - 4).toFixed(1)}">${esc(label)}</text>`;
+  }
+  return s;
+}
+
+/* ---------- view rendering ---------- */
+function drawView(v) {
+  const kids = new Set(v.nodes.map(n => n.p).filter(p => p !== null));
+  let nodes = '', conns = '';
+  v.nodes.forEach((n, i) => {
+    const e = E[n.el], parent = kids.has(i) || e.t === 'Grouping';
+    const pad = 6, fs = 13.5;
+    let body = shape(e.t, n.x, n.y, n.w, n.h).replace('class="sh"', `class="sh ${fillClass(n.el)}"`);
+    body += `<g transform="translate(${n.x + n.w - 24},${n.y + 6})">${icon(e.t, 0, 0)}</g>`;
+    let lines, ty;
+    if (parent) {
+      lines = wrap(e.n, n.w - 44, 13).slice(0, 1);
+      body += `<text x="${n.x + (e.t === 'Grouping' ? 8 : 10)}" y="${n.y + 18}" font-size="13" font-weight="600">${esc(lines[0])}</text>`;
+    } else {
+      const left = /Event$/.test(e.t) ? 14 : 0, maxw = n.w - 2 * pad - 22 - left;
+      lines = wrap(e.n, maxw, fs).slice(0, Math.max(2, Math.floor((n.h - 10) / (fs * 1.22))));
+      const lh = fs * 1.22, objHead = ['BusinessObject','DataObject','Contract','Product'].includes(e.t) ? 8 : 0;
+      ty = n.y + n.h / 2 - (lines.length - 1) * lh / 2 + fs * 0.36 + objHead;
+      body += lines.map((l, j) => `<text x="${n.x + n.w / 2 + left / 2}" y="${(ty + j * lh).toFixed(1)}" font-size="${fs}" text-anchor="middle">${esc(l)}</text>`).join('');
+    }
+    nodes += `<g class="nd" data-i="${i}" data-k="${n.el}" tabindex="0" role="button" aria-label="${esc(e.n)}, ${esc(split(e.t))}"><title>${esc(split(e.t))}: ${esc(e.n)}</title>${body}</g>`;
+  });
+  v.conns.forEach((c, j) => {
+    const r = R[c.r], a = v.nodes[c.s], b = v.nodes[c.t];
+    const anc = new Set([c.s, c.t]);
+    for (const i0 of [c.s, c.t]) { let p = v.nodes[i0].p; while (p !== null) { anc.add(p); p = v.nodes[p].p; } }
+    const obst = v.nodes.filter((n, i) => !anc.has(i) && !kids.has(i) && E[n.el].t !== 'Grouping');
+    const pts = route(a, b, obst);
+    const label = r.name || (r.type === 'Influence' ? r.influence : '');
+    const tip = `${E[r.s].n} → ${r.type}${r.access ? ' (' + r.access + ')' : ''}${r.name ? ' "' + r.name + '"' : ''} → ${E[r.t].n}`;
+    conns += `<g data-c="${j}" data-s="${c.s}" data-t="${c.t}"><title>${esc(tip)}</title>${connSvg(r, pts, 'cn', label, obst)}</g>`;
+  });
+  $('sheet').innerHTML = `<svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${esc(v.name)} diagram"><g>${nodes}</g><g>${conns}</g></svg>`;
+}
+
+function showView(key, keepSel) {
+  cur = V.find(v => v.key === key) || V[0];
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.k === cur.key));
+  $('vname').textContent = cur.name;
+  $('vblurb').textContent = cur.blurb;
+  $('vvp').textContent = cur.viewpoint;
+  $('vadm').textContent = cur.adm;
+  $('vlegend').innerHTML = cur.key === 'capabilities'
+    ? [['Transform','--h-t'],['Improve','--h-i'],['Sustain','--h-s']].map(([l, c]) => `<span><i style="background:var(${c})"></i>${l}</span>`).join('')
+    : [...new Set(cur.nodes.map(n => E[n.el].l))].filter(l => l !== 'Other').map(l => `<span><i style="background:var(${LVAR[l]})"></i>${esc(l)}</span>`).join('');
+  drawView(cur);
+  if (keepSel && sel) highlight(sel); else if (!keepSel) sel = null;
+}
+
+function highlight(k) {
+  const svg = $('sheet').querySelector('svg'); if (!svg) return;
+  const idx = new Set([...svg.querySelectorAll('.nd')].filter(g => g.dataset.k === k).map(g => +g.dataset.i));
+  svg.querySelectorAll('.nd').forEach(g => g.classList.toggle('sel', idx.has(+g.dataset.i)));
+  svg.querySelectorAll('[data-c]').forEach(g => g.querySelector('path').classList.toggle('hl', idx.has(+g.dataset.s) || idx.has(+g.dataset.t)));
+  const first = svg.querySelector('.nd.sel');
+  if (first && first.scrollIntoView) first.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+
+function select(k) {
+  sel = k;
+  const e = E[k];
+  const rels = RL.filter(r => r.s === k || r.t === k);
+  const verb = r => {
+    const out = r.s === k, other = out ? r.t : r.s;
+    const v = {Composition: out ? 'is composed of' : 'is part of', Aggregation: out ? 'aggregates' : 'is aggregated by',
+      Assignment: out ? 'is assigned to' : 'is assigned from', Realization: out ? 'realises' : 'is realised by',
+      Serving: out ? 'serves' : 'is served by', Access: out ? `accesses (${(r.access || 'access').toLowerCase()})` : `is accessed by (${(r.access || 'access').toLowerCase()})`,
+      Influence: out ? `influences (${r.influence || ''})` : `is influenced by (${r.influence || ''})`, Triggering: out ? 'triggers' : 'is triggered by',
+      Flow: out ? 'flows to' : 'receives flow from', Specialization: out ? 'specialises' : 'is specialised by', Association: 'is associated with'}[r.type];
+    return {v: v + (r.name ? ` "${r.name}"` : ''), o: other};
+  };
+  const props = Object.entries(e.p).map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b)}</div>`).join('');
+  const vs = viewsOf(k);
+  $('info').innerHTML = `<div class="ty">${esc(split(e.t))} · ${esc(e.l)} layer</div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p>
+    ${props ? `<div class="props">${props}</div>` : ''}
+    <div class="ty">Appears on</div><div class="pv">${vs.map(v => `<button type="button" data-v="${v.key}">${esc(v.name)}</button>`).join('') || '<span class="ty">No view (model only)</span>'}</div>
+    <ul>${rels.map(r => { const x = verb(r); return `<li><span class="rt">${esc(x.v)}</span><button type="button" data-k="${x.o}">${esc(E[x.o].n)}</button> <span class="rt">${esc(split(E[x.o].t))}</span></li>`; }).join('')}</ul>`;
+  highlight(k);
+}
+$('info').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { location.hash = b.dataset.v; showView(b.dataset.v, true); }
+  if (b.dataset.k) { const k = b.dataset.k; if (!viewsOf(k).some(v => v === cur) && viewsOf(k)[0]) { location.hash = viewsOf(k)[0].key; showView(viewsOf(k)[0].key, true); } select(k); }
+});
+$('sheet').addEventListener('click', ev => { const g = ev.target.closest('.nd'); if (g) select(g.dataset.k); });
+$('sheet').addEventListener('keydown', ev => { const g = ev.target.closest('.nd'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); select(g.dataset.k); } });
+$('sheet').addEventListener('mouseover', ev => { const g = ev.target.closest('.nd'); if (g && !sel) highlight(g.dataset.k); });
+
+/* ---------- tabs and routing ---------- */
+$('tabs').innerHTML = V.map(v => `<a href="#${v.key}" data-k="${v.key}">${esc(v.tab)}</a>`).join('');
+const route0 = () => { const h = location.hash.slice(1); showView(V.some(v => v.key === h) ? h : V[0].key, true); };
+addEventListener('hashchange', route0);
+
+function openEl(k) {
+  const vs = viewsOf(k); const target = vs.includes(cur) ? cur : vs[0];
+  if (target) { if (location.hash.slice(1) !== target.key) history.replaceState(null, '', '#' + target.key); showView(target.key, true); }
+  select(k);
+  document.querySelector('.viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- ADM map ---------- */
+const ADM = [
+  ['P / A', 'Preliminary and Architecture Vision', ['motivation', 'outcome-vs', 'arch-governance', 'compliance', 'class1-na', 'loyalty-spinoff', 'acquisition']],
+  ['B', 'Business Architecture', ['organization', 'capabilities', 'value-stream', 'outcome-vs', 'booking', 'disruption', 'data-governance', 'ecosystem', 'class1-na', 'loyalty-spinoff', 'acquisition']],
+  ['C', 'Information Systems Architecture', ['applications', 'data-platform', 'ai-solutions', 'data-governance', 'booking', 'disruption']],
+  ['D', 'Technology Architecture', ['locations', 'technology', 'cloud-platform', 'ai-solutions', 'booking']],
+  ['E / F', 'Opportunities and Solutions, Migration Planning', ['roadmap', 'programme-trace', 'ecosystem', 'loyalty-spinoff', 'acquisition', 'solution-delivery']],
+  ['G / H', 'Implementation Governance, Change Management', ['change-governance', 'arch-governance', 'decisions', 'compliance', 'class1-na', 'solution-delivery', 'roadmap']],
+  ['RM', 'Requirements Management (centre of the ADM)', ['motivation', 'data-governance', 'locations']],
+];
+$('adm').innerHTML = ADM.map(([p, n, vs]) => `<div><b>${p}</b><small>${n}</small>${vs.map(k => `<a href="#${k}">${esc(V.find(v => v.key === k).name)}</a>`).join('')}</div>`).join('');
+$('adm').addEventListener('click', ev => { if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- traceability chain ---------- */
+const CHAIN = [['drv_retail', 'drives'], ['as_anc', 'shapes'], ['g_rev', 'realised by'], ['o_anc', 'needs'], ['rq_ndc', 'met by'], ['ac_apigw', 'served by'], ['ts_api', 'from'], ['ss_apim', 'on'], ['n_cloud', 'delivered in'], ['wp1', '']];
+$('chain').innerHTML = CHAIN.map(([k, v]) => `<button type="button" data-k="${k}" style="background:var(${LVAR[E[k].l]})"><small>${esc(split(E[k].t))}</small>${esc(E[k].n)}</button>${v ? `<span class="ar">${v} →</span>` : ''}`).join('');
+$('chain').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- role coverage ---------- */
+const COVER = [
+  ['Define and evolve standards, reference architectures and patterns for AI, data, operational analytics and cloud-native platforms', ['arch-governance'], ['bp_std', 'bo_ra_data', 'bo_ra_rt', 'bo_ra_ai', 'bo_ra_cloud']],
+  ['Lead enterprise-scale solution design aligned with business strategy, technology roadmaps and regulation', ['motivation', 'compliance', 'class1-na', 'roadmap'], ['drv_retail', 'c_gdpr', 'c_partis', 'c_aiact', 'c_ccspa', 'c_appr', 'coa_retail', 'pl_eco']],
+  ['Oversee end-to-end architecture from inception and conceptual architecture to detailed design and implementation', ['solution-delivery'], ['bp_incep', 'bp_concept', 'bp_detail', 'bp_impl']],
+  ['Define and govern BI and analytics consumption: semantic layers, metrics frameworks, reporting patterns', ['data-platform', 'arch-governance'], ['ac_semantic', 'do_metric', 'rq_metric', 'bo_ra_data']],
+  ['Senior technical advisor to executives, product owners and engineering leaders', ['solution-delivery'], ['bs_advice', 'stk_exec', 'br_po', 'br_englead']],
+  ['Evaluate and select emerging technology: LLMs, agentic AI, AI/ML and optimisation, data engineering, BI, LLMOps, MLOps, DataOps', ['arch-governance', 'ai-solutions', 'class1-na'], ['bp_eval', 'bo_scorecard', 'bo_tradar', 'ac_agent', 'ac_disr', 'ac_tail', 'ac_contprice']],
+  ['Architectural oversight of data lakes, EDW, ODS, streaming and event-driven systems', ['data-platform', 'applications'], ['ac_lake', 'do_gold', 'do_ods', 'ss_kafka', 'ae_status']],
+  ['Enterprise data models and AI solution frameworks for predictive analytics, real-time intelligence and automation', ['data-governance', 'data-platform', 'ai-solutions'], ['bo_edm', 'do_silver', 'ac_fc', 'ac_opsan', 'ac_disr']],
+  ['Architecture governance: technical review boards, design approvals, compliance validation', ['arch-governance', 'decisions'], ['ba_arb', 'bp_review', 'bp_comply', 'bo_adrreg', 'adr_007', 'adr_009']],
+  ['Mentor architects, data engineers and AI practitioners; raise architectural maturity', ['solution-delivery'], ['bp_mentor', 'o_maturity']],
+  ['Modernisation: cloud-native platforms, Kubernetes, serverless', ['cloud-platform', 'technology', 'roadmap'], ['n_k8s', 'ts_fn', 'bo_ra_cloud', 'wp4']],
+  ['Security and data governance: encryption, IAM/RBAC, classification, lineage, privacy', ['data-governance', 'cloud-platform', 'compliance'], ['rq_rbac', 'ss_iam', 'ts_sec', 'ac_siem', 'rq_pci', 'bp_classify', 'ac_catalog', 'ac_consent']],
+  ['Executive artefacts: roadmaps, capability maps, investment recommendations', ['capabilities', 'roadmap', 'solution-delivery'], ['cap_enable', 'wp_prog', 'pl_eco', 'bo_invest']],
+  ['Architectural leadership to internal and external delivery teams', ['solution-delivery'], ['br_deliv', 'ba_partner', 'bp_impl']],
+  ['Solution architecture documents, maintained with enterprise architects', ['solution-delivery'], ['bo_sad', 'br_ea', 'ac_ea', 'dl_sad']],
+  ['Continuous improvement with post-implementation feedback', ['solution-delivery'], ['bp_pir', 'bo_lessons']],
+  ['Standard solution templates for business use cases', ['solution-delivery'], ['bo_t_pred', 'bo_t_genai', 'bo_t_rt', 'bo_t_dp']],
+  ['Performance and cost optimisation: modelling strategy, aggregation, caching, usage patterns', ['data-platform', 'cloud-platform', 'ecosystem'], ['do_agg', 'ts_cache', 'rq_perf', 'p_finops', 'ac_finops', 'rq_focus']],
+];
+$('cover').innerHTML = COVER.map(([a, vs, ks]) => `<tr><td>${esc(a)}</td><td>${vs.map(k => `<a href="#${k}">${esc(V.find(v => v.key === k).tab)}</a>`).join(', ')}</td><td>${ks.map(k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`).join(', ')}</td></tr>`).join('');
+$('cover').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- version 7: segments, gap matrix, change requests ---------- */
+$('segtab').innerHTML = M.domains.map(d => `<tr><td><b>${esc(d.label)}</b></td><td>${esc(d.desc)}</td><td>${d.elements}</td><td>${d.rels}</td></tr>`).join('');
+const chips = ks => ks.length ? ks.map(k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`).join(', ') : '<span style="color:var(--mute)">None</span>';
+$('gaptab').innerHTML = M.gaps.map(g => `<tr><td>${chips([g.from])} to ${chips([g.to])}</td><td>${chips(g.kept)}</td><td>${chips(g.added)}</td><td>${chips(g.removed)}</td><td>${chips(g.gaps)}</td></tr>`).join('');
+const CRS = Object.keys(E).filter(k => /^cr_\d+$/.test(k)).sort();
+const crTo = (k, re) => RL.filter(r => r.s === k && re.test(r.t)).map(r => r.t);
+$('crtab').innerHTML = CRS.map(k => `<tr><td>${chips([k])}<br><small style="color:var(--mute)">${esc(E[k].d)}</small></td><td>${chips(crTo(k, /^adr_/))}</td><td>${chips(crTo(k, /^wp/))}</td></tr>`).join('');
+for (const id of ['segtab', 'gaptab', 'crtab']) $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- decision register ---------- */
+const ADR = Object.entries(E).filter(([k]) => /^adr_\d+$/.test(k)).sort((a, b) => a[0].localeCompare(b[0]));
+const adrLinks = k => RL.filter(r => r.s === k && (r.type === 'Association' || r.type === 'Influence')).map(r => r.t);
+const chip = k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`;
+let adrSt = '';
+function renderAdr() {
+  $('adrtab').innerHTML = ADR.filter(([, e]) => !adrSt || e.p['Status'].startsWith(adrSt)).map(([k, e]) => {
+    const ln = adrLinks(k), no = e.n.slice(0, 7), title = e.n.slice(8);
+    return `<tr><td><button type="button" class="chip" data-k="${k}"><b>${esc(no)}</b> ${esc(title)}</button><br><small style="color:var(--mute)">${esc(e.p['Domain'])}. ${esc(e.d)}</small>${e.p['v6 impact'] && e.p['v6 impact'] !== 'New in v6' ? `<br><small><b>v6:</b> ${esc(e.p['v6 impact'].split(': ').slice(1).join(': '))}</small>` : ''}</td>`
+      + `<td><span class="st ${e.p['Status'].startsWith('Approved') ? 'ok' : e.p['Status'].startsWith('Superseded') ? 'sx' : 'pr'}">${esc(e.p['Status'])}</span>${imp(e)}</td>`
+      + `<td>${esc(e.p['Owner'])}<br><small style="color:var(--mute)">${esc(e.p['Review'])}</small></td>`
+      + `<td>${esc(e.p['Selected option'])}</td>`
+      + `<td>${ln.filter(t => E[t].t === 'WorkPackage').map(t => `<button type="button" class="chip" data-k="${t}">${esc(t.toUpperCase())}</button>`).join('')}</td>`
+      + `<td>${ln.filter(t => E[t].t !== 'WorkPackage').map(chip).join('')}</td></tr>`;
+  }).join('');
+}
+function imp(e) { const v = e.p['v6 impact'] || ''; const t = v.split(':')[0];
+  return t ? `<br><span class="v6t ${t === 'New in v6' ? 'new' : t === 'No change' ? 'nc' : 'am'}" title="${esc(v)}">${esc(t === 'New in v6' ? 'New in v6' : 'v6: ' + t.toLowerCase())}</span>` : ''; }
+const adrN = s => ADR.filter(([, e]) => !s || e.p['Status'].startsWith(s)).length;
+$('adrf').innerHTML = [['', 'All'], ['Approved', 'Approved'], ['Proposed', 'Proposed'], ['Superseded', 'Superseded']].map(([v, l]) => `<button type="button" data-s="${v}" aria-pressed="${v === ''}">${l} (${adrN(v)})</button>`).join('');
+$('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; adrSt = b.dataset.s; for (const x of $('adrf').children) x.setAttribute('aria-pressed', x === b); renderAdr(); });
+$('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+renderAdr();
+
+/* ---------- investment ---------- */
+const WPS = Object.entries(E).filter(([k, e]) => e.p['Recommendation']);
+$('invtab').innerHTML = WPS.map(([k, e]) => { const i = +e.p['Investment (EUR m)'], b = +e.p['Expected annual benefit (EUR m)'];
+  return `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${i.toFixed(1)}</td><td>${b.toFixed(1)}</td><td>${(i / b).toFixed(1)} years</td><td>${esc(e.p['Recommendation'])}</td></tr>`; }).join('')
+  + `<tr><td><b>Programme total</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p['Investment (EUR m)'], 0).toFixed(1)}</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p['Expected annual benefit (EUR m)'], 0).toFixed(1)}</b></td><td></td><td></td></tr>`;
+$('invtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- counts ---------- */
+const count = (arr, f) => arr.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});
+const lc = count(Object.values(E), e => e.l), rc = count(RL, r => r.type);
+const lmax = Math.max(...Object.values(lc)), rmax = Math.max(...Object.values(rc));
+$('layers').innerHTML = LAYERS.filter(l => lc[l]).map(l => `<div><span>${esc(l)}</span><span class="b" style="width:${lc[l] / lmax * 100}%;background:var(${LVAR[l]})"></span><em>${lc[l]}</em></div>`).join('');
+$('reltypes').innerHTML = Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<div><span>${t}</span><span class="b" style="width:${n / rmax * 100}%;background:var(--acc)"></span><em>${n}</em></div>`).join('');
+
+/* ---------- v6 changes ---------- */
+const V6 = [
+  ['Loyalty spin-off: ArcPoints becomes a separate company', 'loyalty-spinoff', [
+    ['Motivation', ['drv_loyval', 'as_loyent', 'c_cdsa', 'c_tsa', 'rq_loysep', 'rq_loyapi', 'o_tsaexit']],
+    ['Strategy', ['coa_spin', 'cap_partner', 'cap_loy']],
+    ['Business', ['ba_loyco', 'br_tsaprov', 'ct_cpa', 'ct_tsa', 'ct_dsa', 'bs_points', 'bo_liab']],
+    ['Application and data', ['ai_loyapi', 'ac_cleanroom', 'do_member', 'do_accrual']],
+    ['Technology', ['n_loyten', 'ts_xtenant']],
+    ['Migration', ['wp9', 'dl9', 'gap_loy', 'pl_d1']],
+    ['Decisions', ['adr_016', 'adr_017', 'adr_020']]]],
+  ['Acquisition: Tamarack Air joins and is merged', 'acquisition', [
+    ['Motivation', ['drv_scale', 'as_acqest', 'c_merger', 'rq_cleanroom', 'rq_dayone', 'o_syn', 'o_onepss']],
+    ['Strategy', ['coa_acq', 'cap_mna', 'res_acqfleet']],
+    ['Business', ['ba_acq', 'ba_imo', 'bp_cleanteam', 'bp_pmi', 'bo_synergy']],
+    ['Application and data', ['ac_acqpss', 'ac_acqops', 'ac_migr', 'do_acqpnr', 'do_xref']],
+    ['Technology', ['n_acqdc', 'cn_acq']],
+    ['Migration', ['wp10', 'dl10', 'gap_acq', 'ie_close']],
+    ['Decisions', ['adr_018', 'adr_019', 'adr_020']]]],
+];
+$('v6tab').innerHTML = V6.map(([t, v, ls]) => `<tr><td><b>${esc(t)}</b><br><a href="#${v}">Open the ${esc(V.find(x => x.key === v).tab.replace(' (v6)', ''))} view</a></td><td>${ls.map(([l, ks]) => `<div class="v6l"><span>${l}</span><span>${ks.map(chip).join(', ')}</span></div>`).join('')}</td></tr>`).join('');
+$('v6tab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+const v6c = count(ADR.map(([, e]) => e), e => (e.p['v6 impact'] || '').split(':')[0]);
+const inv = ks => ks.reduce((t, k) => t + +E[k].p['Investment (EUR m)'], 0);
+$('v6sum').innerHTML = [[v6c['New in v6'], 'new decisions'], [v6c['Amended'], 'amended'], [v6c['Superseded'], 'superseded'], [v6c['No change'], 'unchanged'],
+  ['EUR ' + inv(['wp9', 'wp10']).toFixed(0) + 'm', 'added investment (sample)'], [2, 'new views']]
+  .map(([n, l]) => `<div><b>${n}</b><small>${l}</small></div>`).join('');
+
+
+/* ---------- catalogue ---------- */
+$('lf').innerHTML += LAYERS.filter(l => lc[l]).map(l => `<option>${esc(l)}</option>`).join('');
+const rows = Object.entries(E).sort((a, b) => LAYERS.indexOf(a[1].l) - LAYERS.indexOf(b[1].l) || a[1].t.localeCompare(b[1].t) || a[1].n.localeCompare(b[1].n));
+function renderCat() {
+  const q = $('q').value.trim().toLowerCase(), lf = $('lf').value;
+  const hit = rows.filter(([k, e]) => (!lf || e.l === lf) && (!q || (e.n + ' ' + e.d + ' ' + e.t).toLowerCase().includes(q)));
+  $('cat').innerHTML = hit.map(([k, e]) => `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${esc(split(e.t))}</td><td><i style="background:var(${LVAR[e.l]})"></i>${esc(e.l)}</td><td>${viewsOf(k).length}</td></tr>`).join('');
+  $('catn').textContent = `${hit.length} of ${rows.length} elements`;
+}
+$('q').addEventListener('input', renderCat); $('lf').addEventListener('change', renderCat);
+$('cat').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+addEventListener('claude:export', e => e.detail.setRows('#cat', rows.map(([k, e]) => ({Name: e.n, Type: split(e.t), Layer: e.l, Description: e.d, Views: viewsOf(k).map(v => v.name).join('; ')}))));
+renderCat();
+
+/* ---------- notation ---------- */
+const NOTE = [
+  ['Composition', 'is made of; the part cannot exist alone'], ['Aggregation', 'groups; the part can exist alone'],
+  ['Assignment', 'who or what performs the behaviour'], ['Realization', 'makes something more abstract real'],
+  ['Serving', 'provides its functionality to'], ['Access', 'reads or writes information'],
+  ['Influence', 'helps (+) or hurts (−) a motivation element'], ['Triggering', 'causes the next step to start'],
+  ['Flow', 'passes information or goods'], ['Association', 'related, with no further meaning'],
+];
+$('notes').innerHTML = NOTE.map(([t, d]) => `<div><svg viewBox="0 0 90 24">${connSvg({type: t, access: 'Write'}, [[8, 12], [82, 12]], 'cn', '')}</svg><span><b>${t}</b> ${d}</span></div>`).join('')
+  ;
+
+/* ---------- copy XML ---------- */
+let xml = null;
+fetch('skyarc-airways-archimate.xml').then(r => r.ok ? r.text() : null).then(t => { xml = t; }).catch(() => {});
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+$('copyxml').addEventListener('click', () => {
+  if (!xml) { toast('The model file is still loading. Try again in a moment.'); return; }
+  navigator.clipboard.writeText(xml).then(() => toast('Model XML copied')).catch(() => toast('Copy was blocked. Use Open model file instead.'));
+});
+
+route0();
+}
+</script>
+</body>
+</html>

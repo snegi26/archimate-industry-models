@@ -1,0 +1,91 @@
+# SkyArc Airways: an airline modelled end to end in ArchiMate 3.2
+
+A fictional case study in enterprise architecture. SkyArc Airways is a Class 1 North American and
+transatlantic network carrier moving from tickets and PNRs to retail-style offers and orders, under
+Canadian, US and EU rules. It is also spinning off its loyalty programme and acquiring another airline.
+
+The architecture is one ArchiMate 3.2 model, built as code, with every view mapped to a phase of the
+TOGAF ADM.
+
+**Interactive showcase:** `docs/index.html` (served by GitHub Pages from the `docs` folder) · [Model file (Open Exchange XML)](model/skyarc-airways-archimate.xml) · [ADR pack (PDF)](docs/skyarc-adr-pack-v6.pdf) · [Validation results](docs/validation.md)
+
+> SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
+
+## The case in two minutes
+
+| | |
+| --- | --- |
+| **Problem** | Move from tickets to offers and orders, recover from disruption automatically, use data and AI lawfully, spin off loyalty and absorb an acquired carrier, under three regulatory regimes. |
+| **Approach** | One model partitioned into twelve domain segments. Twenty binding architecture decisions (ADRs) link the design to the work packages that fund it. |
+| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and a EUR 89m investment case for EUR 92m a year in sample benefits. |
+
+## In numbers
+
+512 elements · 1,187 relationships · 26 views · 12 domain segments · 20 ADRs · 10 architecture contracts.
+The model passes the Open Group exchange-format schema and the ArchiMate 3.2 relationship rules
+([details](docs/validation.md)).
+
+## Selected views
+
+| Outcome value stream | Data & analytics platform |
+| --- | --- |
+| ![Outcome value stream](docs/views/outcome-vs.png) | ![Data platform](docs/views/data-platform.png) |
+| **Acquisition: Day 1 to one order platform** | **Migration roadmap** |
+| ![Acquisition](docs/views/acquisition.png) | ![Roadmap](docs/views/roadmap.png) |
+| **Capability map with maturity heat map** | **Architecture contracts and change requests** |
+| ![Capabilities](docs/views/capabilities.png) | ![Contracts and change](docs/views/change-governance.png) |
+
+All 26 views are in [docs/views](docs/views).
+
+## Views by TOGAF ADM phase
+
+| Phase | Views |
+| --- | --- |
+| Preliminary and A: Architecture Vision | Motivation, outcome value stream, compliance, loyalty spin-off, acquisition |
+| B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem |
+| C: Information Systems Architecture | Applications, data governance, data platform, AI solutions |
+| D: Technology Architecture | Locations, technology and physical, cloud platform |
+| E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery |
+| G and H: Implementation Governance and Change Management | Architecture governance, decision register, contracts and change requests |
+
+## Domain segments
+
+The model is partitioned the way a Class 1 network carrier organises its business units. Each
+segment is a Python module in [`src/domains`](src/domains) and a folder in the model file.
+
+Enterprise strategy · Passenger commercial · Cargo · Loyalty · Customer experience · Operations ·
+Finance · IT: data & AI · IT: technology & cloud · Safety, security & compliance · Corporate development ·
+Enterprise architecture & transformation.
+
+## Open it in Archi
+
+1. Install [Archi](https://www.archimatetool.com/) (free, open source).
+2. File > Import > Open Exchange XML Model, and choose `model/skyarc-airways-archimate.xml`.
+3. The model tree is organised by layer, then by domain segment. Every view carries its viewpoint,
+   ADM phase, stakeholders and concerns as properties.
+
+## Architecture as code
+
+Python is the source of truth; the XML and the showcase page are generated.
+
+    pip install lxml
+    cd src
+    python build_model.py --xsd path/to/archimate-xsd   # writes out/skyarc-airways-archimate.xml and validates it
+    python assemble.py                                   # writes out/site/index.html
+
+| Path | What it holds |
+| --- | --- |
+| `src/domains/` | One module per segment: elements, properties and relationships, each with a stable ID |
+| `src/model.py` | Aggregates the segments and checks that no key is defined twice |
+| `src/views.py` | Diagram layouts, viewpoints, stakeholders and concerns |
+| `src/build_model.py` | Writes the exchange file, the organisation folders and the page data |
+| `src/adr_pack.py` | Builds the ADR pack from the model |
+| `tools/validate.py` | Schema, relationship-rule and diagram checks |
+
+## Standards used
+
+- ArchiMate 3.2 Specification and the Open Group ArchiMate Model Exchange File Format 3.1
+- TOGAF Standard, 10th Edition: ADM phases, architecture partitioning, building blocks, gap analysis,
+  architecture contracts and change management
+- Industry references modelled as content: IATA NDC, ONE Order and ONE Record; EASA Part-IS; EU AI Act;
+  Canada APPR and CCSPA; FinOps FOCUS

@@ -1,0 +1,65 @@
+"""Narrative for the ADRs added in v6 (ADR pack v6). Structured like the v5.1 pack:
+context, three evaluated options, decision and NFRs, failure modes, fitness functions."""
+
+ADR_TEXT = {
+    "adr_016": {
+        "context": "The board plans to spin the frequent-flyer programme off into ArcPoints, a separate company with outside investors. Today members, accruals, redemption seats, identity and the customer data platform share databases with the airline (as_loyent). ArcPoints must operate from the effective date, but it has no systems or staff of its own.",
+        "cols": ["Time to Day 1", "Separation risk", "Ongoing cost"],
+        "options": [
+            ("A. Keep loyalty on the airline platform permanently", "Fastest", "Fails the separation; shared data breaks controller rules", "Hidden cross-subsidy", "Rejected"),
+            ("B. Clone-and-go copy of the platform at signing", "Slow (copy before close)", "Two diverging copies; member data duplicated", "Double run cost", "Rejected"),
+            ("C. API-first logical separation, TSA, then tenant move", "Day 1 ready", "Clear boundary from Day 1", "TSA fee recovered at cost plus margin", "Selected"),
+        ],
+        "decision": "On the effective date, member data, access rights and environments are split logically and every airline-loyalty exchange goes through the ArcPoints accrual and redemption API (ai_loyapi). SkyArc runs the loyalty platform for ArcPoints under the TSA (ct_tsa), with an exit date per service (rq_tsaexit). The platform moves to ArcPoints' own Azure tenant (n_loyten) within 18 months. NFRs: <300 ms p95 accrual and balance calls; 99.9% partner API availability; zero shared database connections after Day 1.",
+        "failure": "If the partner API is unavailable, the order system queues accruals and replays them; redemptions fail closed with a clear message rather than oversell award seats.",
+        "fitness": "Automated scan blocking any direct database link between airline and loyalty schemas; monthly TSA exit-readiness score per service.",
+    },
+    "adr_017": {
+        "context": "After the spin-off SkyArc and ArcPoints are separate data controllers (c_cdsa). Joint marketing, tier recognition and service recovery still need passenger and member data, but PIPEDA, Quebec Law 25 and GDPR need a contract, a lawful basis and consent for every use.",
+        "cols": ["Privacy posture", "Commercial value", "Effort"],
+        "options": [
+            ("A. Replicate member data into the airline CDP", "Breaks controller separation", "High", "Low", "Rejected"),
+            ("B. No data sharing at all", "Safe", "Loses tier recognition and joint offers", "Low", "Rejected"),
+            ("C. Data sharing agreement, consent and a data clean room", "Purpose-bound, auditable", "Keeps the key uses", "Moderate (WP9, WP5)", "Selected"),
+        ],
+        "decision": "Only the fields and purposes listed in the data sharing agreement (ct_dsa) are exchanged, through the partner API (rq_loyapi). Joint analytics run on hashed identifiers in the data clean room (ac_cleanroom); no raw member records land in the airline CDP. Consent and erasure events flow both ways and extend ADR-012. NFRs: erasure propagated to the other party within 72 hours; 100% of shared fields mapped to a purpose.",
+        "failure": "If the clean room or the consent feed is down, joint campaigns pause; tier recognition falls back to the tier carried on the order.",
+        "fitness": "Quarterly audit comparing exchanged fields with the agreement; automated test that no member table exists outside the ArcPoints tenant after TSA exit.",
+    },
+    "adr_018": {
+        "context": "Tamarack Air runs a different PSS and DCS (as_acqest). ADR-002 governs PSS-OMS coexistence for one carrier only. After close two carriers, two PSSs and SkyArc's order system must coexist without split bookings or broken check-in, and synergies need one platform within 24 months (o_onepss).",
+        "cols": ["Customer risk", "Synergy timing", "Cost"],
+        "options": [
+            ("A. Big-bang host migration at close", "Very high; no pre-close access allowed", "Fastest", "High rollback cost", "Rejected"),
+            ("B. Keep two PSSs permanently", "Low", "No IT synergies", "Two vendor contracts", "Rejected"),
+            ("C. Coexist behind the control plane, migrate by cohort", "Low; cohorts can roll back", "Within 24 months", "Moderate (WP10)", "Selected"),
+        ],
+        "decision": "The system-of-record register (bo_sor) gains a carrier dimension. Tamarack stays on its own PSS (ac_acqpss) on Day 1, connected through the integration control plane. The migration factory (ac_migr) moves bookings into SkyArc orders cohort by cohort (by route and departure month), using the cross-reference (do_xref). Supersedes ADR-002. NFRs: 100% booking reconciliation per cohort; <0.01% migration defects; no cohort migrated inside 72 hours of departure.",
+        "failure": "A cohort that fails reconciliation is rolled back to the Tamarack PSS and the next cohort waits; IROPS freezes migration.",
+        "fitness": "Reconciliation gate per cohort in CI/CD; weekly count of bookings left on the Tamarack PSS against plan.",
+    },
+    "adr_019": {
+        "context": "Until close the two airlines are competitors (c_merger). Exchanging competitively sensitive data or connecting systems early is gun-jumping. Yet Day 1 needs both brands to sell and reprotect each other's customers (rq_dayone).",
+        "cols": ["Legal risk", "Day 1 readiness", "Effort"],
+        "options": [
+            ("A. Connect systems and share data at signing", "Unacceptable gun-jumping", "High", "Low", "Rejected"),
+            ("B. Do nothing until close", "Safe", "Poor; months of planning lost", "Low", "Rejected"),
+            ("C. Clean team before close, interline and event bridge on Day 1", "Controlled", "Good", "Moderate (WP10)", "Selected"),
+        ],
+        "decision": "Before close a ring-fenced clean team (bp_cleanteam) analyses aggregated data in the clean room (ac_cleanroom). On Day 1 the airlines sell each other's flights through the SRSIA interline API (ai_ooil, ct_srsia, extending ADR-003) and share flight and booking events through the control plane (ac_intcp), not through shared inventory. NFRs: Day 1 interline sell and reprotection on 100% of overlapping routes; flight events shared within 60 seconds.",
+        "failure": "If the interline link fails, agents reprotect manually under the existing interline agreement; event loss is replayed from the control plane.",
+        "fitness": "Pre-close access log review by counsel; Day 1 rehearsal with synthetic bookings on both PSSs.",
+    },
+    "adr_020": {
+        "context": "Both scenarios connect estates SkyArc does not control: ArcPoints' new tenant and Tamarack's hosting (n_acqdc). EASA Part-IS and Canada's CCSPA (c_ccspa) apply to Tamarack once it is part of the group, and a trusted link to an unknown estate is the usual way in for attackers.",
+        "cols": ["Security posture", "Integration speed", "Effort"],
+        "options": [
+            ("A. Flat network trust at close", "Weak; inherits unknown risk", "Fastest", "Low", "Rejected"),
+            ("B. No connectivity until full rebuild", "Strong", "Blocks Day 1", "High", "Rejected"),
+            ("C. Segmented interconnect, cross-tenant identity, SIEM first", "Least privilege", "Service by service", "Moderate (WP6, WP9, WP10)", "Selected"),
+        ],
+        "decision": "Tamarack connects through a segmented interim interconnect (cn_acq) opened one service at a time; ArcPoints through cross-tenant private connectivity and B2B identity (ts_xtenant). No link opens until the estate's logs flow into the SIEM (ac_siem) and its identities are federated (ss_iam). The ISMS scope extends to Tamarack at close, extending ADR-011. NFRs: 100% of interconnect flows on an allow-list; Tamarack in SIEM before Day 1.",
+        "failure": "On a detected compromise the interconnect is cut at the firewall and Day 1 falls back to interline messaging only.",
+        "fitness": "Monthly allow-list drift check; quarterly penetration test of both interconnects.",
+    },
+}
