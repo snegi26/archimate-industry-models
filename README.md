@@ -89,3 +89,12 @@ Python is the source of truth; the XML and the showcase page are generated.
   architecture contracts and change management
 - Industry references modelled as content: IATA NDC, ONE Order and ONE Record; EASA Part-IS; EU AI Act;
   Canada APPR and CCSPA; FinOps FOCUS
+
+## Licence
+
+- Code in `src/` and `tools/`: [MIT](LICENSE).
+- Model, diagrams, ADRs and documentation: [CC BY 4.0](LICENSE-CONTENT). Reuse and adapt them with credit.
+
+SkyArc Airways, ArcPoints and Tamarack Air are fictional, and all figures are sample values.
+ArchiMate and TOGAF are registered trademarks of The Open Group; this project is not affiliated
+with or endorsed by The Open Group, and the licences above grant no rights to those marks.
