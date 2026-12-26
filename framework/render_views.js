@@ -16,6 +16,8 @@ const { chromium } = require('playwright');
   for (const key of keys) {
     await page.evaluate(k => { location.hash = k; }, key);
     await page.waitForFunction(k => document.querySelector(`#tabs a[data-k="${k}"]`).getAttribute('aria-current') === 'true', key);
+    const crossing = await page.$$eval('#sheet [data-crosses] > title', titles => titles.map(x => x.textContent));
+    crossing.forEach(line => console.log(`note: ${key}: line crosses a box: ${line}`));
     await page.locator('#sheet svg').screenshot({ path: path.join(out, `${key}.png`) });
   }
   await browser.close();

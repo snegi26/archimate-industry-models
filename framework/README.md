@@ -37,8 +37,8 @@ Conventions the page relies on:
 ## What is checked
 
 `build.py` stops on unknown keys, duplicate IDs, elements on no view or with no relationship, overlapping
-or overflowing boxes, and labels too long for their box. It also notes relationship patterns that the
-validated airline model does not use. `tools/validate.py` is the authority on the schema and the ArchiMate rules.
+or overflowing boxes, and labels too long for their box. `tools/validate.py` is the authority on the schema and the ArchiMate rules.
+`render_views.js` lists the lines that cross a box, so you can move it.
 
 Both rule files come from the [Archi repository](https://github.com/archimatetool/archi):
 `org.opengroup.archimate.xmlexchange/xsd` and `com.archimatetool.model/model/relationships.xml`. The schemas

@@ -9,10 +9,8 @@ import sys
 from pathlib import Path
 
 from archikit import export, load
-from archikit.check import check, precedent_triples
+from archikit.check import check
 from archikit.page import write_page
-
-PRECEDENT = Path(__file__).resolve().parents[1] / "model" / "skyarc-airways-archimate.xml"
 
 
 def main():
@@ -23,9 +21,7 @@ def main():
     args = ap.parse_args()
 
     project = load(args.folder)
-    errors, notes = check(project, precedent_triples(PRECEDENT))
-    for line in notes:
-        print("note:", line)
+    errors = check(project)
     for line in errors:
         print("error:", line)
     if errors:
