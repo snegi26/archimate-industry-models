@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[[title]]</title>
 <meta name="description" content="[[description]]">
+<meta name="claude:search" content="[[description]]">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -444,7 +445,7 @@ function drawView(v) {
     const pts = route(a, b, obst);
     const label = r.name || (r.type === 'Influence' ? r.influence : '');
     const tip = `${E[r.s].n} → ${r.type}${r.access ? ' (' + r.access + ')' : ''}${r.name ? ' "' + r.name + '"' : ''} → ${E[r.t].n}`;
-    conns += `<g data-c="${j}" data-s="${c.s}" data-t="${c.t}"><title>${esc(tip)}</title>${connSvg(r, pts, 'cn', label, obst)}</g>`;
+    conns += `<g data-c="${j}" data-s="${c.s}" data-t="${c.t}"${pts.some((p, i) => i && obst.some(n => segHits(pts[i - 1], p, n))) ? ' data-crosses' : ''}><title>${esc(tip)}</title>${connSvg(r, pts, 'cn', label, obst)}</g>`;
   });
   $('sheet').innerHTML = `<svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${esc(v.name)} diagram"><g>${nodes}</g><g>${conns}</g></svg>`;
 }

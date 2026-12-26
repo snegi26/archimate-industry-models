@@ -48,6 +48,14 @@ All 26 views are in [docs/views](docs/views).
 | E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery |
 | G and H: Implementation Governance and Change Management | Architecture governance, decision register, contracts and change requests |
 
+## Other industries
+
+The exporter, checks and page builder live in [`framework`](framework/README.md), so the same method can be
+applied to a new industry. Each one is a thin first slice, not a full enterprise model.
+
+- [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank, from loan application to funded loan,
+  with services mapped to BIAN service domains.
+
 ## Domain segments
 
 The model is partitioned the way a Class 1 network carrier organises its business units. Each
@@ -78,7 +86,9 @@ Python is the source of truth; the XML and the showcase page are generated.
 | `src/domains/` | One module per segment: elements, properties and relationships, each with a stable ID |
 | `src/model.py` | Aggregates the segments and checks that no key is defined twice |
 | `src/views.py` | Diagram layouts, viewpoints, stakeholders and concerns |
-| `src/build_model.py` | Writes the exchange file, the organisation folders and the page data |
+| `src/build_model.py` | Airline settings; calls the shared exporter |
+| `framework/` | Shared exporter, checks, page builder and a starter for new industries |
+| `industries/` | Models for other industries, built with the framework |
 | `src/adr_pack.py` | Builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
 

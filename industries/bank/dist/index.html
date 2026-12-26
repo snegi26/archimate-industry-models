@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkwater Bank in ArchiMate</title>
+<meta name="description" content="An ArchiMate 3.2 model of a fictional Canadian bank, from loan application to funded loan.">
+<meta name="claude:search" content="An ArchiMate 3.2 model of a fictional Canadian bank, from loan application to funded loan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#a3abc2);--pale:light-dark(#eef2ff,#131a2e);--rule:light-dark(#d5dbec,#26304a);--cobalt:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--line:light-dark(#3b3f4a,#b7bfd6);--sheet:light-dark(#ffffff,#0e1322);
+--str:light-dark(#f5deaa,#4d3f1f);--bus:light-dark(#ffffb5,#46461c);--app:light-dark(#b5ffff,#1a4447);--tec:light-dark(#c9e7b7,#25402a);--mot:light-dark(#ccccff,#302f5c);--imp:light-dark(#ffe0e0,#4d2a2e);--mig:light-dark(#e0ffe0,#1f3d27);
+--h-t:light-dark(#f0a868,#8a4a17);--h-i:light-dark(#f5d08a,#6b5220);--h-s:light-dark(#faebcb,#3a3222);--h-p:light-dark(#fff7e6,#1c1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--cobalt);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:28px 24px}
+header p{color:#dbe3ff;margin:12px 0 0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font:600 32px/1 "Space Grotesk",sans-serif}
+.figs span{display:block;font:500 13px/1.3 Inter,sans-serif;color:#dbe3ff;margin-top:6px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hbtns button,.hbtns a{background:#fff;color:#0b1a66;border:0;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hbtns a{background:transparent;color:#fff;border:1px solid #9fb3ff}
+nav.tabs{background:var(--pale);border-bottom:1px solid var(--rule);position:relative}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=true]{background:var(--cobalt);color:#fff}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;padding-block:20px}
+.vhead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.vhead .meta{font-size:14px;color:var(--mute)}
+.vhead .meta b{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:auto;max-height:78vh}
+.sheet svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.nd{cursor:pointer}
+.nd .sh{stroke:var(--line);stroke-width:1}
+.nd:hover .sh,.nd.sel .sh{stroke:var(--acc);stroke-width:2.5}
+.nd .ic{fill:none;stroke:var(--ink);stroke-width:1.2}
+.nd .icf{fill:var(--ink);stroke:none}
+.cn{fill:none;stroke:var(--line);stroke-width:1.2}
+.cn.hl{stroke:var(--acc);stroke-width:2.4}
+.cl{font-size:10.5px;fill:var(--mute);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dim{opacity:.25}
+.L-Strategy{fill:var(--str)}.L-Business{fill:var(--bus)}.L-Application{fill:var(--app)}.L-Technology,.L-Physical{fill:var(--tec)}.L-Motivation{fill:var(--mot)}.L-Implementation{fill:var(--imp)}.L-Migration{fill:var(--mig)}.L-Other{fill:none}
+.H-Transform{fill:var(--h-t)}.H-Improve{fill:var(--h-i)}.H-Sustain{fill:var(--h-s)}.H-Parent{fill:var(--h-p)}
+aside{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--pale);align-self:start;position:sticky;top:12px;max-height:78vh;overflow:auto}
+aside .ty{font-size:13px;color:var(--mute)}
+aside h3{margin:4px 0 8px;font-size:20px}
+aside ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+aside li{padding:6px 0;border-top:1px solid var(--rule)}
+aside li button,.chip{background:none;border:0;padding:0;color:var(--acc);text-align:left;min-height:0;text-decoration:underline;text-underline-offset:2px}
+aside .rt{color:var(--mute);font-size:12.5px;display:block}
+.pv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pv button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;min-height:36px;font-size:13px}
+.props{font-size:14px;margin:8px 0}
+section{padding-block:40px;border-top:1px solid var(--rule)}
+section.band{background:var(--pale)}
+.adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.adm div{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.adm b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;color:var(--acc)}
+.adm small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.adm a{display:block;font-size:14px;padding:3px 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:16px}
+.chain button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:left;font-size:14px;color:var(--ink);max-width:220px;background:var(--bus)}
+.chain button small{display:block;font-size:12px;color:var(--mute)}
+.chain .ar{align-self:center;color:var(--mute);font-size:13px}
+.start{padding:34px 0 8px}.start h2{margin-bottom:16px}.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.sgrid>div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--sheet)}.sgrid small{display:block;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.sgrid p{margin:0;font-size:15px;line-height:1.5}.snote{color:var(--mute);font-size:13px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{height:18px;border:1px solid var(--line);border-radius:3px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.find input,.find select{font-size:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);min-height:44px}
+.find input{flex:1 1 260px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--pale)}
+td i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);margin-right:6px}
+.tbl{max-height:520px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:12px}
+.notes div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.notes svg{width:90px;height:24px}
+ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars div{grid-template-columns:110px minmax(0,1fr) 34px}}
+#adrtab td:nth-child(5) .chip,#adrtab td:nth-child(6) .chip{display:block;margin:0 0 4px}.filt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.filt button[aria-pressed=true]{background:var(--acc);color:var(--sheet);border-color:var(--acc)}.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;border:1px solid currentColor}.st.ok{color:light-dark(#2e7d4f,#86d6a3)}.st.pr{color:light-dark(#8a5a00,#e8b866)}.filt button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;min-height:36px;font-size:14px}
+.v6{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 16px}.v6 div{border:1px solid var(--rule);border-radius:8px;padding:8px 14px;background:var(--sheet);min-width:110px}.v6 b{display:block;font-size:22px;font-family:"Space Grotesk",sans-serif}.v6 small{color:var(--mute)}.v6l{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:3px 0}.v6l>span:first-child{color:var(--mute);font-size:14px}.v6t{display:inline-block;margin-top:6px;font-size:12px;padding:1px 7px;border-radius:10px}.v6t.new{background:var(--acc);color:var(--sheet)}.v6t.am{border:1px dashed currentColor;color:var(--mute)}.v6t.nc{color:var(--mute)}.st.sx{color:var(--mute);text-decoration:line-through}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1 id="phead"></h1>
+      <p id="plede"></p>
+      <div class="hbtns"><button id="copyxml" type="button">Copy model XML</button><a id="openxml" target="_blank" rel="noopener">Open model file</a></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+  <section class="start" aria-labelledby="starth">
+    <div class="wrap">
+      <h2 id="starth">Start here: the case in two minutes</h2>
+      <div class="sgrid" id="cards"></div>
+      <p class="snote" id="pnote"></p>
+    </div>
+  </section>
+  <div class="wrap viewer">
+    <div class="vhead">
+      <div>
+        <h2 id="vname">Views</h2>
+        <p id="vblurb"></p>
+        <div class="vhead meta"><span><b id="vvp"></b> · TOGAF ADM <span id="vadm"></span></span></div>
+      </div>
+      <div class="legend" id="vlegend"></div>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <aside id="info" aria-live="polite">
+      <div class="ty">Select an element</div>
+      <h3>Click any box in the diagram</h3>
+      <p>You will see its ArchiMate type, what it means here, and every relationship it has across the whole model, including the other views it appears on.</p>
+    </aside>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Every view answers a TOGAF ADM phase</h2>
+      <p>ArchiMate is the modelling language; the ADM is the method. Each phase produces the views a stakeholder needs, and the same model elements are reused across them, so a change in one phase is visible in every other.</p>
+      <div class="adm" id="adm"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>One thread from driver to technology</h2>
+      <p>The point of a single connected model: you can walk from why the organisation is changing to what gets built, where it runs and which work package delivers it. Click a step to open it in the diagram.</p>
+      <div class="chain" id="chain"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Segments and gap analysis</h2>
+      <p>The content is partitioned into segments. Each one is a source module and a folder in the model file.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:26%">Segment</th><th>What it holds</th><th style="width:10%">Elements</th><th style="width:12%">Relationships</th></tr></thead><tbody id="segtab"></tbody></table></div>
+      <h3 style="margin-top:26px">Gap analysis between plateaus</h3>
+      <p>Derived from what each plateau contains: kept, added and retired building blocks for every transition, and the gaps that the target plateau closes.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:22%">Transition</th><th>Kept</th><th>Added</th><th>Retired</th><th style="width:16%">Gaps closed</th></tr></thead><tbody id="gaptab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Architecture decision register</h2>
+      <p>Each decision is an object in the model, linked to the elements it decides about and the work packages that fund it. Select an element to open it in its diagram.</p>
+      <div class="filt" id="adrf" role="group" aria-label="Filter decisions by status"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Decision</th><th style="width:11%">Status</th><th style="width:15%">Owner and review</th><th style="width:15%">Selected option</th><th style="width:7%">Work packages</th><th>Decides about</th></tr></thead><tbody id="adrtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Investment by work package</h2>
+      <p>Investment and expected benefit are properties of each work package. All figures are sample values.</p>
+      <div class="scroll"><table class="stack"><thead id="invhead"></thead><tbody id="invtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <h2>Elements by layer</h2>
+        <div class="bars" id="layers"></div>
+      </div>
+      <div>
+        <h2>Relationships by type</h2>
+        <div class="bars" id="reltypes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Element catalogue</h2>
+      <p>Every element in the model with its type, layer and the views it appears on. Select a row to open it.</p>
+      <div class="find">
+        <label class="sr" for="q" hidden>Search elements</label>
+        <input id="q" type="search" placeholder="Search names and descriptions" aria-label="Search elements">
+        <select id="lf" aria-label="Filter by layer"><option value="">All layers</option></select>
+      </div>
+      <div class="tbl"><table class="stack"><thead><tr><th>Name</th><th>Type</th><th>Layer</th><th>Views</th></tr></thead><tbody id="cat"></tbody></table></div>
+      <p id="catn" style="margin-top:8px;color:var(--mute);font-size:14px"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Reading the notation</h2>
+      <p>Colours mark the layer: strategy in tan, business yellow, application turquoise, technology and physical green, motivation lilac, implementation pink and migration pale green. Shapes mark the aspect: rounded boxes for behaviour, square boxes for structure, pills for services. Lines carry meaning too:</p>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Open the model in Archi</h2>
+      <p>The file is in the Open Group ArchiMate Model Exchange File Format, so any compliant tool can import it with diagrams, colours and properties.</p>
+      <ol class="steps">
+        <li>Open the model file with the button at the top and save it as <code id="fname"></code>, or use Copy model XML and paste it into a new file.</li>
+        <li>In Archi choose File, Import, Open Exchange XML Model, and pick the file.</li>
+        <li>The model tree is organised by layer, then by segment. Each view carries its viewpoint, ADM phase, stakeholders and concerns as properties.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ul id="sources"></ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="pfoot"></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="model" type="application/json">{"elements":{"stk_cust":{"t":"Stakeholder","n":"Borrowers","d":"People who apply for a personal loan.","l":"Motivation","p":{}},"stk_board":{"t":"Stakeholder","n":"Board and executives","d":"Own the risk appetite and fund the programme.","l":"Motivation","p":{}},"stk_osfi":{"t":"Stakeholder","n":"OSFI","d":"Office of the Superintendent of Financial Institutions, the federal prudential regulator.","l":"Motivation","p":{}},"stk_fcac":{"t":"Stakeholder","n":"FCAC","d":"Financial Consumer Agency of Canada, which supervises consumer protection at banks.","l":"Motivation","p":{}},"stk_fintrac":{"t":"Stakeholder","n":"FINTRAC","d":"Canada's financial intelligence unit and anti-money-laundering supervisor.","l":"Motivation","p":{}},"drv_speed":{"t":"Driver","n":"Borrowers expect a decision in minutes","d":"Digital lenders have reset what borrowers expect.","l":"Motivation","p":{}},"drv_cost":{"t":"Driver","n":"Manual lending is costly","d":"Re-keying and paper raise the cost of each loan.","l":"Motivation","p":{}},"drv_core":{"t":"Driver","n":"The core banking platform is ageing","d":"Loan accounts sit on a batch-based mainframe that is slow and risky to change.","l":"Motivation","p":{}},"drv_reg":{"t":"Driver","n":"Scrutiny of models and resilience is rising","d":"OSFI expects full adherence to E-21 by 1 September 2026, and E-23 takes effect on 1 May 2027.","l":"Motivation","p":{}},"as_manual":{"t":"Assessment","n":"40% of applications are re-keyed","d":"Sample finding: branch staff copy application data between three systems.","l":"Motivation","p":{}},"as_batch":{"t":"Assessment","n":"Batch posting delays funding by a day","d":"Sample finding: a loan signed today is posted overnight and paid tomorrow.","l":"Motivation","p":{}},"as_model":{"t":"Assessment","n":"Credit decisions are hard to reproduce","d":"Sample finding: score, policy version and input data are kept in separate places.","l":"Motivation","p":{}},"g_fast":{"t":"Goal","n":"Fund approved loans the same day","d":"Turn a good decision into money without waiting for batch.","l":"Motivation","p":{}},"g_risk":{"t":"Goal","n":"Lend within risk appetite","d":"Grow without loosening credit policy.","l":"Motivation","p":{}},"g_trust":{"t":"Goal","n":"Prove every credit decision","d":"Show customers, auditors and regulators why a decision was made.","l":"Motivation","p":{}},"o_minutes":{"t":"Outcome","n":"80% of decisions within 5 minutes","d":"Sample target for complete applications.","l":"Motivation","p":{}},"o_sameday":{"t":"Outcome","n":"90% of loans funded the same day","d":"Sample target, measured from signature to funds received.","l":"Motivation","p":{}},"o_loss":{"t":"Outcome","n":"Loss rate stays within appetite","d":"Sample target: no rise in the 12-month default rate as automation grows.","l":"Motivation","p":{}},"o_audit":{"t":"Outcome","n":"Every decision can be replayed","d":"Any decision can be reproduced from its stored inputs, policy and model version.","l":"Motivation","p":{}},"p_bian":{"t":"Principle","n":"Name services after BIAN domains","d":"Use the BIAN Service Landscape as the shared vocabulary for service boundaries.","l":"Motivation","p":{}},"p_thin":{"t":"Principle","n":"Keep the core thin","d":"The core keeps balances. Origination, decisions and payments live outside it.","l":"Motivation","p":{}},"p_explain":{"t":"Principle","n":"No unexplained credit decision","d":"A decision that cannot be explained is not used.","l":"Motivation","p":{}},"coa_strangle":{"t":"CourseOfAction","n":"Replace the core progressively","d":"New loans open on the new ledger while existing loans run off or migrate later.","l":"Strategy","p":{}},"val_funds":{"t":"Value","n":"Money when it is needed","d":"What the borrower gets from the value stream.","l":"Motivation","p":{}},"vs_loan":{"t":"ValueStream","n":"Application to funded loan","d":"From a borrower's first request to money in the account.","l":"Strategy","p":{}},"vs1":{"t":"ValueStream","n":"Apply","d":"The borrower asks for an amount and a term.","l":"Strategy","p":{}},"vs2":{"t":"ValueStream","n":"Verify","d":"Identity, income and existing debts are confirmed.","l":"Strategy","p":{}},"vs3":{"t":"ValueStream","n":"Decide","d":"The bank approves, refers or declines.","l":"Strategy","p":{}},"vs4":{"t":"ValueStream","n":"Agree","d":"The borrower sees the cost of borrowing and signs.","l":"Strategy","p":{}},"vs5":{"t":"ValueStream","n":"Fund","d":"The loan account opens and the money is paid out.","l":"Strategy","p":{}},"cap_lend":{"t":"Capability","n":"Consumer lending","d":"Offer, decide and fulfil loans to individuals.","l":"Strategy","p":{}},"cap_orig":{"t":"Capability","n":"Loan origination","d":"Capture and progress an application.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Transform"}},"cap_decide":{"t":"Capability","n":"Credit decisioning","d":"Apply policy and score to reach a decision.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Transform"}},"cap_agree":{"t":"Capability","n":"Disclosure and agreement","d":"Disclose the cost of borrowing and conclude the contract.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Improve"}},"cap_fulfil":{"t":"Capability","n":"Loan fulfilment","d":"Open the account and release the funds.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_trust":{"t":"Capability","n":"Customer trust","d":"Know the customer and keep crime out.","l":"Strategy","p":{}},"cap_party":{"t":"Capability","n":"Party management","d":"Keep one record of each customer and their consents.","l":"Strategy","p":{"Maturity (current)":"3","Maturity (target)":"4","Investment focus":"Improve"}},"cap_kyc":{"t":"Capability","n":"Identity and AML control","d":"Verify identity and screen for financial crime.","l":"Strategy","p":{"Maturity (current)":"3","Maturity (target)":"4","Investment focus":"Improve"}},"cap_enable":{"t":"Capability","n":"Enabling capabilities","d":"What every lending product relies on.","l":"Strategy","p":{}},"cap_core":{"t":"Capability","n":"Loan accounting","d":"Hold balances, interest and postings.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Transform"}},"cap_pay":{"t":"Capability","n":"Payments","d":"Move money out of and into the bank.","l":"Strategy","p":{"Maturity (current)":"3","Maturity (target)":"4","Investment focus":"Improve"}},"cap_mrm":{"t":"Capability","n":"Model risk management","d":"Inventory, rate, validate and monitor models.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Transform"}},"cap_data":{"t":"Capability","n":"Decision evidence","d":"Keep the records that prove what was decided and why.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_res":{"t":"Capability","n":"Operational resilience","d":"Keep critical operations within their disruption tolerance.","l":"Strategy","p":{"Maturity (current)":"3","Maturity (target)":"4","Investment focus":"Sustain"}},"ba_cust":{"t":"BusinessActor","n":"Borrower","d":"An individual applying for a personal loan.","l":"Business","p":{}},"bi_app":{"t":"BusinessInterface","n":"Mobile and web banking","d":"Where the borrower applies, signs and tracks the loan.","l":"Business","p":{}},"bs_loan":{"t":"BusinessService","n":"Personal loan service","d":"Apply for, agree and receive an unsecured personal loan.","l":"Business","p":{}},"pr_loan":{"t":"Product","n":"Personal loan","d":"Fixed-rate, fixed-term unsecured loan. Sample product.","l":"Business","p":{}},"bo_app":{"t":"BusinessObject","n":"Loan application","d":"Amount, term, purpose, income and consent.","l":"Business","p":{}},"ac_channel":{"t":"ApplicationComponent","n":"Digital lending app","d":"Lending journey inside mobile and web banking.","l":"Application","p":{"Building block":"SBB"}},"ac_party":{"t":"ApplicationComponent","n":"Party and consent master","d":"One record per customer, with consents and their expiry.","l":"Application","p":{"Building block":"ABB"}},"do_party":{"t":"DataObject","n":"Party record","d":"Name, contact details, identifiers and consents.","l":"Application","p":{"Classification":"Personal","Data owner":"Chief customer officer","Retention":"Life of relationship plus 7 years (sample)"}},"sd_party":{"t":"BusinessFunction","n":"Party Reference Data Directory","d":"BIAN service domain. Maintains reference data about each party.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_offer":{"t":"BusinessFunction","n":"Customer Offer","d":"BIAN service domain. Orchestrates an offer from application to acceptance.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"be_submit":{"t":"BusinessEvent","n":"Application submitted","d":"The borrower submits a complete application.","l":"Business","p":{}},"bp_orig":{"t":"BusinessProcess","n":"Originate a personal loan","d":"End-to-end process behind the value stream.","l":"Business","p":{}},"bp_apply":{"t":"BusinessProcess","n":"Capture application","d":"Collect the request and pre-fill known data.","l":"Business","p":{}},"bp_verify":{"t":"BusinessProcess","n":"Verify identity and income","d":"Confirm who the borrower is and what they earn.","l":"Business","p":{}},"bp_decide":{"t":"BusinessProcess","n":"Decide credit","d":"Apply policy, score and affordability.","l":"Business","p":{}},"bp_agree":{"t":"BusinessProcess","n":"Disclose and sign","d":"Present the information box and disclosure statement, then sign.","l":"Business","p":{}},"bp_fund":{"t":"BusinessProcess","n":"Open the account and fund the loan","d":"Create the loan account and pay the borrower.","l":"Business","p":{}},"be_funded":{"t":"BusinessEvent","n":"Loan funded","d":"The borrower has the money.","l":"Business","p":{}},"bo_disc":{"t":"BusinessObject","n":"Disclosure statement","d":"Principal, rate, APR, term, payments and total cost of borrowing.","l":"Business","p":{}},"bo_agree":{"t":"Contract","n":"Loan agreement","d":"The signed credit agreement.","l":"Business","p":{}},"ac_los":{"t":"ApplicationComponent","n":"Loan origination platform","d":"Runs the case from application to funding and calls the other services.","l":"Application","p":{"Building block":"SBB"}},"as_orig":{"t":"ApplicationService","n":"Origination service","d":"Create, progress and track a loan case.","l":"Application","p":{}},"ac_docs":{"t":"ApplicationComponent","n":"Agreement platform","d":"Generates disclosures and agreements and captures signatures.","l":"Application","p":{"Building block":"SBB"}},"as_sign":{"t":"ApplicationService","n":"Disclosure and signing service","d":"Produce the disclosure, present it and record consent and signature.","l":"Application","p":{}},"ac_ledger":{"t":"ApplicationComponent","n":"Cloud loan ledger","d":"Real-time loan accounts for new loans.","l":"Application","p":{"Building block":"SBB"}},"as_ledger":{"t":"ApplicationService","n":"Loan account service","d":"Open an account, post to it and report the balance.","l":"Application","p":{}},"do_loan":{"t":"DataObject","n":"Loan account record","d":"Terms, balance, interest and postings.","l":"Application","p":{"Classification":"Personal","Data owner":"Head of consumer lending","Retention":"7 years after closure (sample)"}},"ac_core":{"t":"ApplicationComponent","n":"Legacy core banking","d":"Batch system holding existing loan accounts and the general ledger feed.","l":"Application","p":{}},"ac_branch":{"t":"ApplicationComponent","n":"Branch lending workstation","d":"Legacy tool that staff use to re-key applications.","l":"Application","p":{}},"sd_agree":{"t":"BusinessFunction","n":"Sales Product Agreement","d":"BIAN service domain. Maintains the agreement for a product sold.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_loan":{"t":"BusinessFunction","n":"Consumer Loan","d":"BIAN service domain. Fulfils a consumer loan facility.","l":"Business","p":{"BIAN evidence":"Named in v14.0 release notes"}},"sd_position":{"t":"BusinessFunction","n":"Position Keeping","d":"BIAN service domain. Keeps the financial transaction log and balance.","l":"Business","p":{"BIAN evidence":"Named in v14.0 release notes"}},"c_aml":{"t":"Constraint","n":"PCMLTFA identity rules","d":"Proceeds of Crime (Money Laundering) and Terrorist Financing Act: verify the identity of account holders before the first transaction other than an initial deposit.","l":"Motivation","p":{}},"c_fcpf":{"t":"Constraint","n":"Consumer protection rules","d":"Financial Consumer Protection Framework Regulations (SOR/2021-181) under the Bank Act: information box, APR and disclosure statement.","l":"Motivation","p":{}},"c_rate":{"t":"Constraint","n":"35% APR ceiling","d":"Criminal rate of interest since 1 January 2025. Some commercial, pawn and payday loans have separate rules.","l":"Motivation","p":{}},"c_l25":{"t":"Constraint","n":"Quebec Law 25 on automation","d":"Section 12.1: tell people when a decision is fully automated, explain it on request and let them put their case to staff.","l":"Motivation","p":{}},"c_cdb":{"t":"Constraint","n":"Open banking rules (draft)","d":"Consumer-Driven Banking Regulations, proposed in June 2026. Lending accounts are in the proposed data scope. Watch for the final text.","l":"Motivation","p":{}},"c_e23":{"t":"Constraint","n":"OSFI E-23 model risk","d":"Guideline E-23 (2027), effective 1 May 2027. Covers AI and machine-learning models.","l":"Motivation","p":{}},"c_e21":{"t":"Constraint","n":"OSFI E-21 resilience","d":"Guideline E-21, with full adherence expected by 1 September 2026.","l":"Motivation","p":{}},"c_b13":{"t":"Constraint","n":"OSFI B-13 technology risk","d":"Guideline B-13, effective 1 January 2024: governance, technology operations and cyber security.","l":"Motivation","p":{}},"rq_verify":{"t":"Requirement","n":"Verify identity before funding","d":"No loan account is used until identity is verified and recorded.","l":"Motivation","p":{"Priority":"Must","Source":"PCMLTFA and FINTRAC guidance"}},"rq_disclose":{"t":"Requirement","n":"Disclose cost before signing","d":"Show the information box, APR and disclosure statement before the borrower signs.","l":"Motivation","p":{"Priority":"Must","Source":"SOR/2021-181"}},"rq_cap":{"t":"Requirement","n":"Block offers above the ceiling","d":"Test the APR, including fees, on every offer.","l":"Motivation","p":{"Priority":"Must","Source":"Criminal Code and SOR/2024-114"}},"rq_reason":{"t":"Requirement","n":"Give reasons and human review","d":"Every decline carries its main reasons and a route to an underwriter.","l":"Motivation","p":{"Priority":"Must","Source":"Quebec Law 25, section 12.1"}},"rq_consent":{"t":"Requirement","n":"Share data only with consent","d":"Record, honour and expire each consent.","l":"Motivation","p":{"Priority":"Should","Source":"Proposed Consumer-Driven Banking Regulations"}},"rq_inventory":{"t":"Requirement","n":"Register and validate models","d":"No credit model runs without an inventory entry, a risk rating and an independent review.","l":"Motivation","p":{"Priority":"Must","Source":"OSFI Guideline E-23 (2027)"}},"rq_tolerance":{"t":"Requirement","n":"Restore lending in 2 hours","d":"Sample disruption tolerance for the origination service.","l":"Motivation","p":{"Priority":"Must","Source":"OSFI Guideline E-21"}},"rq_cyber":{"t":"Requirement","n":"Protect customer data","d":"Strong workload identity, encryption and monitoring for each service.","l":"Motivation","p":{"Priority":"Must","Source":"OSFI Guideline B-13"}},"rq_audit":{"t":"Requirement","n":"Keep a decision record","d":"Store inputs, policy version, model version, reasons and outcome, unchangeable once written.","l":"Motivation","p":{"Priority":"Must","Source":"Internal audit (sample)"}},"rq_sts":{"t":"Requirement","n":"Decide without re-keying","d":"Data is captured once and passed between services.","l":"Motivation","p":{"Priority":"Should","Source":"Programme (sample)"}},"rq_instant":{"t":"Requirement","n":"Pay out on signature","d":"Release funds as soon as the agreement is signed and checks pass.","l":"Motivation","p":{"Priority":"Should","Source":"Programme (sample)"}},"br_uw":{"t":"BusinessRole","n":"Underwriter","d":"Decides referred cases and reviews contested decisions.","l":"Business","p":{}},"br_mrm":{"t":"BusinessRole","n":"Model risk team","d":"Reviews models independently of the people who build them.","l":"Business","p":{}},"bp_review":{"t":"BusinessProcess","n":"Review referred case","d":"A person decides when policy refers the case or the borrower contests it.","l":"Business","p":{}},"bp_validate":{"t":"BusinessProcess","n":"Validate credit model","d":"Independent review of soundness, performance and explainability.","l":"Business","p":{}},"ac_kyc":{"t":"ApplicationComponent","n":"Identity and AML screening","d":"Verifies identity and screens names against lists.","l":"Application","p":{"Building block":"ABB"}},"as_kyc":{"t":"ApplicationService","n":"Identity verification service","d":"Returns a verified, referred or failed result with evidence.","l":"Application","p":{}},"ac_decide":{"t":"ApplicationComponent","n":"Credit decision engine","d":"Combines policy rules, affordability and score. Policy is versioned separately from the model.","l":"Application","p":{"Building block":"ABB"}},"as_decide":{"t":"ApplicationService","n":"Credit decision service","d":"Returns approve, refer or decline with reasons.","l":"Application","p":{}},"ac_model":{"t":"ApplicationComponent","n":"Credit scoring model","d":"Estimates the probability of default and the main contributing factors.","l":"Application","p":{}},"ac_registry":{"t":"ApplicationComponent","n":"Model inventory","d":"Owner, version, risk rating, approved uses and monitoring results for each model.","l":"Application","p":{"Building block":"ABB"}},"ac_audit":{"t":"ApplicationComponent","n":"Decision evidence store","d":"Append-only store of decision records.","l":"Application","p":{"Building block":"ABB"}},"as_bureau":{"t":"ApplicationService","n":"Credit report service","d":"External service: credit history and score from a credit bureau.","l":"Application","p":{}},"ba_bureau":{"t":"BusinessActor","n":"Credit bureau","d":"External provider of credit reports.","l":"Business","p":{}},"do_decision":{"t":"DataObject","n":"Decision record","d":"Inputs, policy version, model version, reasons and outcome.","l":"Application","p":{"Classification":"Personal","Data owner":"Chief risk officer","Retention":"7 years (sample)"}},"do_model":{"t":"DataObject","n":"Model inventory entry","d":"Model owner, version, risk rating and approved uses.","l":"Application","p":{"Classification":"Internal","Data owner":"Chief risk officer","Retention":"Life of model plus 7 years (sample)"}},"sd_regcomp":{"t":"BusinessFunction","n":"Regulatory Compliance","d":"BIAN service domain. Assesses compliance with regulation.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_uw":{"t":"BusinessFunction","n":"Underwriting","d":"BIAN service domain. Assesses the risk of a proposed loan.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_rating":{"t":"BusinessFunction","n":"Customer Credit Rating","d":"BIAN service domain. Maintains the bank's view of a customer's credit standing.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_models":{"t":"BusinessFunction","n":"Credit Risk Models","d":"BIAN service domain. Builds and maintains credit risk models.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_archive":{"t":"BusinessFunction","n":"Archive Services","d":"BIAN service domain. Keeps and retrieves archived records.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"ac_payhub":{"t":"ApplicationComponent","n":"Payment hub","d":"Chooses the rail, sends the payment and tracks its status.","l":"Application","p":{"Building block":"ABB"}},"as_pay":{"t":"ApplicationService","n":"Payout service","d":"Pay an amount to a verified account and confirm the result.","l":"Application","p":{}},"as_rtr":{"t":"ApplicationService","n":"Real-Time Rail","d":"External service run by Payments Canada for instant, irrevocable payments. Launched in late 2026 with an initial limit of CAD 100,000 per transaction.","l":"Application","p":{}},"do_pay":{"t":"DataObject","n":"Payout instruction","d":"Payer, payee, amount, rail and status.","l":"Application","p":{"Classification":"Personal","Data owner":"Head of payments","Retention":"7 years (sample)"}},"sd_disb":{"t":"BusinessFunction","n":"Disbursement","d":"BIAN service domain. Releases funds for a product.","l":"Business","p":{"BIAN evidence":"Listed in Service Landscape v10.0"}},"sd_payinit":{"t":"BusinessFunction","n":"Payment Order Initiation","d":"BIAN service domain. Captures and starts a payment order.","l":"Business","p":{"BIAN evidence":"Renamed from Payment Initiation in v14.0"}},"n_region_a":{"t":"Node","n":"Primary cloud region (Canada)","d":"Runs the lending services.","l":"Technology","p":{}},"n_region_b":{"t":"Node","n":"Recovery region","d":"Second Canadian cloud region. Takes over when the primary region fails.","l":"Technology","p":{}},"n_k8s":{"t":"Node","n":"Container platform","d":"Managed Kubernetes cluster for the lending services.","l":"Technology","p":{}},"n_k8s2":{"t":"Node","n":"Standby container platform","d":"Same configuration, scaled down until needed.","l":"Technology","p":{}},"ss_kafka":{"t":"SystemSoftware","n":"Event streaming software","d":"Carries lending events between services.","l":"Technology","p":{}},"ss_db":{"t":"SystemSoftware","n":"Distributed SQL database","d":"Stores loan, case and payout data.","l":"Technology","p":{}},"ss_db2":{"t":"SystemSoftware","n":"Database replica","d":"Copy of the primary database in the recovery region.","l":"Technology","p":{}},"ts_run":{"t":"TechnologyService","n":"Container runtime service","d":"Runs, scales and restarts containers.","l":"Technology","p":{"Building block":"SBB"}},"ts_event":{"t":"TechnologyService","n":"Event streaming service","d":"Publish and subscribe to lending events.","l":"Technology","p":{"Building block":"SBB"}},"ts_db":{"t":"TechnologyService","n":"Managed database service","d":"Transactional storage with replication.","l":"Technology","p":{"Building block":"SBB"}},"ts_worm":{"t":"TechnologyService","n":"Write-once storage service","d":"Storage that cannot be altered during its retention period.","l":"Technology","p":{"Building block":"SBB"}},"ts_key":{"t":"TechnologyService","n":"Key management service","d":"Creates, stores and rotates encryption keys.","l":"Technology","p":{}},"ts_iam":{"t":"TechnologyService","n":"Workload identity service","d":"Short-lived identities for services and staff.","l":"Technology","p":{}},"ts_obs":{"t":"TechnologyService","n":"Monitoring service","d":"Logs, metrics, traces and alerts.","l":"Technology","p":{}},"fac_dc":{"t":"Facility","n":"Bank data centre","d":"Houses the mainframe.","l":"Physical","p":{}},"n_main":{"t":"Node","n":"Mainframe","d":"Runs the legacy core.","l":"Technology","p":{}},"ts_batch":{"t":"TechnologyService","n":"Batch processing service","d":"Overnight processing for the legacy core.","l":"Technology","p":{}},"cn_link":{"t":"CommunicationNetwork","n":"Private interconnect","d":"Dedicated link between the data centre and the cloud.","l":"Technology","p":{}},"adr_001":{"t":"BusinessObject","n":"ADR-001 Use BIAN service domains as service boundaries","d":"Each service covers one or more whole BIAN service domains. Rejected: boundaries drawn around today's teams.","l":"Business","p":{"Status":"Approved","Domain":"Application","Owner":"Chief architect","Review":"Yearly","Selected option":"Whole BIAN service domains"}},"adr_002":{"t":"BusinessObject","n":"ADR-002 Keep credit policy apart from the model","d":"Policy rules and the scoring model are versioned and approved separately. Rejected: one model that also encodes policy.","l":"Business","p":{"Status":"Approved","Domain":"Risk","Owner":"Chief risk officer","Review":"Every 6 months","Selected option":"Separate policy and model"}},"adr_003":{"t":"BusinessObject","n":"ADR-003 Write every decision to write-once storage","d":"Inputs, versions, reasons and outcome are stored together. Rejected: rebuilding decisions from application logs.","l":"Business","p":{"Status":"Approved","Domain":"Data","Owner":"Chief risk officer","Review":"Yearly","Selected option":"Write-once decision record"}},"adr_004":{"t":"BusinessObject","n":"ADR-004 Open new loans on a cloud ledger","d":"New loans start on the new ledger, and the legacy core keeps existing ones. Rejected: a single cutover, and wrapping the legacy core.","l":"Business","p":{"Status":"Approved","Domain":"Application","Owner":"Head of consumer lending","Review":"At each plateau","Selected option":"Progressive replacement"}},"adr_005":{"t":"BusinessObject","n":"ADR-005 Pay out on the Real-Time Rail first","d":"Use the instant rail when the bank and the payee's institution can, and fall back to existing rails. Rejected: waiting until every institution has joined.","l":"Business","p":{"Status":"Proposed","Domain":"Payments","Owner":"Head of payments","Review":"When rail participation changes","Selected option":"Instant rail with fallback"}},"wp1":{"t":"WorkPackage","n":"WP1 Digital origination","d":"Origination platform, digital journey and agreements.","l":"Implementation & Migration","p":{"Investment (CAD m)":"6.0","Expected annual benefit (CAD m)":"2.5","Recommendation":"Approve"}},"wp2":{"t":"WorkPackage","n":"WP2 Decisions and model risk","d":"Decision engine, model inventory and evidence store.","l":"Implementation & Migration","p":{"Investment (CAD m)":"7.5","Expected annual benefit (CAD m)":"3.6","Recommendation":"Approve first: needed for E-23"}},"wp3":{"t":"WorkPackage","n":"WP3 Cloud loan ledger","d":"New ledger, cloud platform and recovery region.","l":"Implementation & Migration","p":{"Investment (CAD m)":"14.0","Expected annual benefit (CAD m)":"4.4","Recommendation":"Approve in stages"}},"wp4":{"t":"WorkPackage","n":"WP4 Instant payout","d":"Payment hub and connection to the Real-Time Rail.","l":"Implementation & Migration","p":{"Investment (CAD m)":"4.5","Expected annual benefit (CAD m)":"1.9","Recommendation":"Approve after WP3 design"}},"pl_base":{"t":"Plateau","n":"Today: branch and batch","d":"Applications are re-keyed and loans are posted overnight.","l":"Implementation & Migration","p":{}},"pl_t1":{"t":"Plateau","n":"2027: digital decision","d":"Applications and decisions are digital. Loans still open on the legacy core.","l":"Implementation & Migration","p":{}},"pl_tgt":{"t":"Plateau","n":"2028: same-day funding","d":"New loans open on the cloud ledger and pay out at once.","l":"Implementation & Migration","p":{}},"gap_rekey":{"t":"Gap","n":"Applications are re-keyed","d":"Closed by the 2027 plateau.","l":"Implementation & Migration","p":{}},"gap_dec":{"t":"Gap","n":"No reproducible digital decision","d":"Closed by the 2027 plateau.","l":"Implementation & Migration","p":{}},"gap_ledger":{"t":"Gap","n":"No real-time loan ledger","d":"Closed by the 2028 plateau.","l":"Implementation & Migration","p":{}},"gap_pay":{"t":"Gap","n":"No instant payout","d":"Closed by the 2028 plateau.","l":"Implementation & Migration","p":{}}},"rels":[{"id":"id-rel-001","s":"stk_cust","t":"drv_speed","type":"Association"},{"id":"id-rel-002","s":"stk_board","t":"drv_cost","type":"Association"},{"id":"id-rel-003","s":"stk_board","t":"drv_core","type":"Association"},{"id":"id-rel-004","s":"stk_osfi","t":"drv_reg","type":"Association"},{"id":"id-rel-005","s":"stk_fcac","t":"drv_reg","type":"Association"},{"id":"id-rel-006","s":"drv_speed","t":"as_manual","type":"Association"},{"id":"id-rel-007","s":"drv_cost","t":"as_manual","type":"Association"},{"id":"id-rel-008","s":"drv_core","t":"as_batch","type":"Association"},{"id":"id-rel-009","s":"drv_reg","t":"as_model","type":"Association"},{"id":"id-rel-010","s":"as_manual","t":"g_fast","type":"Influence","influence":"+"},{"id":"id-rel-011","s":"as_batch","t":"g_fast","type":"Influence","influence":"+"},{"id":"id-rel-012","s":"as_model","t":"g_risk","type":"Influence","influence":"+"},{"id":"id-rel-013","s":"as_model","t":"g_trust","type":"Influence","influence":"+"},{"id":"id-rel-014","s":"o_minutes","t":"g_fast","type":"Realization"},{"id":"id-rel-015","s":"o_sameday","t":"g_fast","type":"Realization"},{"id":"id-rel-016","s":"o_loss","t":"g_risk","type":"Realization"},{"id":"id-rel-017","s":"o_audit","t":"g_trust","type":"Realization"},{"id":"id-rel-018","s":"p_thin","t":"g_fast","type":"Influence","influence":"+"},{"id":"id-rel-019","s":"p_explain","t":"g_trust","type":"Influence","influence":"+"},{"id":"id-rel-020","s":"p_bian","t":"g_fast","type":"Influence","influence":"+"},{"id":"id-rel-021","s":"coa_strangle","t":"g_fast","type":"Realization"},{"id":"id-rel-022","s":"vs_loan","t":"vs1","type":"Composition"},{"id":"id-rel-023","s":"vs_loan","t":"vs2","type":"Composition"},{"id":"id-rel-024","s":"vs_loan","t":"vs3","type":"Composition"},{"id":"id-rel-025","s":"vs_loan","t":"vs4","type":"Composition"},{"id":"id-rel-026","s":"vs_loan","t":"vs5","type":"Composition"},{"id":"id-rel-027","s":"vs1","t":"vs2","type":"Flow","name":"application"},{"id":"id-rel-028","s":"vs2","t":"vs3","type":"Flow","name":"verified case"},{"id":"id-rel-029","s":"vs3","t":"vs4","type":"Flow","name":"offer"},{"id":"id-rel-030","s":"vs4","t":"vs5","type":"Flow","name":"signed loan"},{"id":"id-rel-031","s":"vs_loan","t":"val_funds","type":"Association"},{"id":"id-rel-032","s":"stk_cust","t":"val_funds","type":"Association"},{"id":"id-rel-033","s":"cap_lend","t":"cap_orig","type":"Composition"},{"id":"id-rel-034","s":"cap_lend","t":"cap_decide","type":"Composition"},{"id":"id-rel-035","s":"cap_lend","t":"cap_agree","type":"Composition"},{"id":"id-rel-036","s":"cap_lend","t":"cap_fulfil","type":"Composition"},{"id":"id-rel-037","s":"cap_trust","t":"cap_party","type":"Composition"},{"id":"id-rel-038","s":"cap_trust","t":"cap_kyc","type":"Composition"},{"id":"id-rel-039","s":"cap_enable","t":"cap_core","type":"Composition"},{"id":"id-rel-040","s":"cap_enable","t":"cap_pay","type":"Composition"},{"id":"id-rel-041","s":"cap_enable","t":"cap_mrm","type":"Composition"},{"id":"id-rel-042","s":"cap_enable","t":"cap_data","type":"Composition"},{"id":"id-rel-043","s":"cap_enable","t":"cap_res","type":"Composition"},{"id":"id-rel-044","s":"cap_orig","t":"vs1","type":"Serving"},{"id":"id-rel-045","s":"cap_party","t":"vs1","type":"Serving"},{"id":"id-rel-046","s":"cap_kyc","t":"vs2","type":"Serving"},{"id":"id-rel-047","s":"cap_decide","t":"vs3","type":"Serving"},{"id":"id-rel-048","s":"cap_mrm","t":"vs3","type":"Serving"},{"id":"id-rel-049","s":"cap_agree","t":"vs4","type":"Serving"},{"id":"id-rel-050","s":"cap_data","t":"vs4","type":"Serving"},{"id":"id-rel-051","s":"cap_fulfil","t":"vs5","type":"Serving"},{"id":"id-rel-052","s":"cap_core","t":"vs5","type":"Serving"},{"id":"id-rel-053","s":"cap_pay","t":"vs5","type":"Serving"},{"id":"id-rel-054","s":"stk_fintrac","t":"c_aml","type":"Association"},{"id":"id-rel-055","s":"stk_fcac","t":"c_fcpf","type":"Association"},{"id":"id-rel-056","s":"stk_osfi","t":"c_e23","type":"Association"},{"id":"id-rel-057","s":"stk_osfi","t":"c_e21","type":"Association"},{"id":"id-rel-058","s":"stk_osfi","t":"c_b13","type":"Association"},{"id":"id-rel-101","s":"bs_loan","t":"ba_cust","type":"Serving"},{"id":"id-rel-102","s":"bi_app","t":"bs_loan","type":"Assignment"},{"id":"id-rel-103","s":"bi_app","t":"ba_cust","type":"Serving"},{"id":"id-rel-104","s":"pr_loan","t":"bs_loan","type":"Aggregation"},{"id":"id-rel-105","s":"pr_loan","t":"bo_agree","type":"Aggregation"},{"id":"id-rel-106","s":"ac_channel","t":"ac_los","type":"Flow","name":"application"},{"id":"id-rel-107","s":"ac_channel","t":"bi_app","type":"Serving"},{"id":"id-rel-108","s":"ac_party","t":"do_party","type":"Access","access":"ReadWrite"},{"id":"id-rel-109","s":"ac_party","t":"ac_los","type":"Serving"},{"id":"id-rel-110","s":"ac_party","t":"rq_consent","type":"Realization"},{"id":"id-rel-111","s":"ac_party","t":"sd_party","type":"Serving"},{"id":"id-rel-112","s":"sd_party","t":"cap_party","type":"Realization"},{"id":"id-rel-113","s":"sd_offer","t":"cap_orig","type":"Realization"},{"id":"id-rel-201","s":"be_submit","t":"bp_apply","type":"Triggering"},{"id":"id-rel-202","s":"bp_orig","t":"bp_apply","type":"Composition"},{"id":"id-rel-203","s":"bp_orig","t":"bp_verify","type":"Composition"},{"id":"id-rel-204","s":"bp_orig","t":"bp_decide","type":"Composition"},{"id":"id-rel-205","s":"bp_orig","t":"bp_agree","type":"Composition"},{"id":"id-rel-206","s":"bp_orig","t":"bp_fund","type":"Composition"},{"id":"id-rel-207","s":"bp_orig","t":"bs_loan","type":"Realization"},{"id":"id-rel-208","s":"bp_apply","t":"bp_verify","type":"Triggering"},{"id":"id-rel-209","s":"bp_verify","t":"bp_decide","type":"Triggering"},{"id":"id-rel-210","s":"bp_decide","t":"bp_agree","type":"Triggering"},{"id":"id-rel-211","s":"bp_agree","t":"bp_fund","type":"Triggering"},{"id":"id-rel-212","s":"bp_fund","t":"be_funded","type":"Triggering"},{"id":"id-rel-213","s":"bp_apply","t":"bo_app","type":"Access","access":"Write"},{"id":"id-rel-214","s":"bp_verify","t":"bo_app","type":"Access","access":"Read"},{"id":"id-rel-215","s":"bp_agree","t":"bo_disc","type":"Access","access":"Write"},{"id":"id-rel-216","s":"bp_agree","t":"bo_agree","type":"Access","access":"Write"},{"id":"id-rel-217","s":"bp_fund","t":"bo_agree","type":"Access","access":"Read"},{"id":"id-rel-218","s":"ac_los","t":"as_orig","type":"Realization"},{"id":"id-rel-219","s":"as_orig","t":"bp_apply","type":"Serving"},{"id":"id-rel-220","s":"ac_los","t":"ac_kyc","type":"Flow","name":"identity check"},{"id":"id-rel-221","s":"ac_los","t":"ac_decide","type":"Flow","name":"decision request"},{"id":"id-rel-222","s":"ac_los","t":"ac_docs","type":"Flow","name":"approved offer"},{"id":"id-rel-223","s":"ac_los","t":"ac_ledger","type":"Flow","name":"signed loan"},{"id":"id-rel-224","s":"ac_los","t":"rq_sts","type":"Realization"},{"id":"id-rel-225","s":"ac_los","t":"sd_offer","type":"Serving"},{"id":"id-rel-226","s":"ac_docs","t":"as_sign","type":"Realization"},{"id":"id-rel-227","s":"as_sign","t":"bp_agree","type":"Serving"},{"id":"id-rel-228","s":"ac_docs","t":"rq_disclose","type":"Realization"},{"id":"id-rel-229","s":"ac_docs","t":"sd_agree","type":"Serving"},{"id":"id-rel-230","s":"ac_ledger","t":"as_ledger","type":"Realization"},{"id":"id-rel-231","s":"as_ledger","t":"bp_fund","type":"Serving"},{"id":"id-rel-232","s":"ac_ledger","t":"do_loan","type":"Access","access":"ReadWrite"},{"id":"id-rel-233","s":"ac_ledger","t":"ac_payhub","type":"Flow","name":"payout request"},{"id":"id-rel-234","s":"ac_ledger","t":"ac_core","type":"Flow","name":"daily postings"},{"id":"id-rel-235","s":"ac_ledger","t":"sd_loan","type":"Serving"},{"id":"id-rel-236","s":"ac_ledger","t":"sd_position","type":"Serving"},{"id":"id-rel-237","s":"sd_agree","t":"cap_agree","type":"Realization"},{"id":"id-rel-238","s":"sd_loan","t":"cap_core","type":"Realization"},{"id":"id-rel-239","s":"sd_position","t":"cap_core","type":"Realization"},{"id":"id-rel-240","s":"bp_decide","t":"bp_review","type":"Triggering","name":"referred"},{"id":"id-rel-301","s":"c_aml","t":"rq_verify","type":"Influence","influence":"+"},{"id":"id-rel-302","s":"c_fcpf","t":"rq_disclose","type":"Influence","influence":"+"},{"id":"id-rel-303","s":"c_rate","t":"rq_cap","type":"Influence","influence":"+"},{"id":"id-rel-304","s":"c_l25","t":"rq_reason","type":"Influence","influence":"+"},{"id":"id-rel-305","s":"c_cdb","t":"rq_consent","type":"Influence","influence":"+"},{"id":"id-rel-306","s":"c_e23","t":"rq_inventory","type":"Influence","influence":"+"},{"id":"id-rel-307","s":"c_e21","t":"rq_tolerance","type":"Influence","influence":"+"},{"id":"id-rel-308","s":"c_b13","t":"rq_cyber","type":"Influence","influence":"+"},{"id":"id-rel-309","s":"rq_sts","t":"o_minutes","type":"Realization"},{"id":"id-rel-310","s":"rq_instant","t":"o_sameday","type":"Realization"},{"id":"id-rel-311","s":"rq_cap","t":"o_loss","type":"Realization"},{"id":"id-rel-312","s":"rq_audit","t":"o_audit","type":"Realization"},{"id":"id-rel-313","s":"rq_reason","t":"o_audit","type":"Realization"},{"id":"id-rel-314","s":"br_uw","t":"bp_review","type":"Assignment"},{"id":"id-rel-315","s":"br_mrm","t":"bp_validate","type":"Assignment"},{"id":"id-rel-316","s":"bp_review","t":"do_decision","type":"Access","access":"ReadWrite"},{"id":"id-rel-317","s":"bp_validate","t":"do_model","type":"Access","access":"ReadWrite"},{"id":"id-rel-318","s":"bp_review","t":"rq_reason","type":"Realization"},{"id":"id-rel-319","s":"bp_validate","t":"rq_inventory","type":"Realization"},{"id":"id-rel-320","s":"ac_kyc","t":"as_kyc","type":"Realization"},{"id":"id-rel-321","s":"as_kyc","t":"bp_verify","type":"Serving"},{"id":"id-rel-322","s":"ac_kyc","t":"rq_verify","type":"Realization"},{"id":"id-rel-323","s":"ac_kyc","t":"sd_regcomp","type":"Serving"},{"id":"id-rel-324","s":"ac_decide","t":"as_decide","type":"Realization"},{"id":"id-rel-325","s":"as_decide","t":"bp_decide","type":"Serving"},{"id":"id-rel-326","s":"ac_decide","t":"rq_cap","type":"Realization"},{"id":"id-rel-327","s":"ac_decide","t":"ac_audit","type":"Flow","name":"decision record"},{"id":"id-rel-328","s":"ac_decide","t":"sd_uw","type":"Serving"},{"id":"id-rel-329","s":"ac_decide","t":"sd_rating","type":"Serving"},{"id":"id-rel-330","s":"ac_model","t":"ac_decide","type":"Serving"},{"id":"id-rel-331","s":"ac_registry","t":"ac_model","type":"Flow","name":"approved version"},{"id":"id-rel-332","s":"ac_registry","t":"do_model","type":"Access","access":"ReadWrite"},{"id":"id-rel-333","s":"ac_registry","t":"rq_inventory","type":"Realization"},{"id":"id-rel-334","s":"ac_registry","t":"sd_models","type":"Serving"},{"id":"id-rel-335","s":"ac_audit","t":"do_decision","type":"Access","access":"Write"},{"id":"id-rel-336","s":"ac_audit","t":"rq_audit","type":"Realization"},{"id":"id-rel-337","s":"ac_audit","t":"sd_archive","type":"Serving"},{"id":"id-rel-338","s":"ba_bureau","t":"as_bureau","type":"Association"},{"id":"id-rel-339","s":"as_bureau","t":"ac_decide","type":"Serving"},{"id":"id-rel-340","s":"sd_regcomp","t":"cap_kyc","type":"Realization"},{"id":"id-rel-341","s":"sd_uw","t":"cap_decide","type":"Realization"},{"id":"id-rel-342","s":"sd_rating","t":"cap_decide","type":"Realization"},{"id":"id-rel-343","s":"sd_models","t":"cap_mrm","type":"Realization"},{"id":"id-rel-344","s":"sd_archive","t":"cap_data","type":"Realization"},{"id":"id-rel-401","s":"ac_payhub","t":"as_pay","type":"Realization"},{"id":"id-rel-402","s":"as_pay","t":"bp_fund","type":"Serving"},{"id":"id-rel-403","s":"ac_payhub","t":"do_pay","type":"Access","access":"ReadWrite"},{"id":"id-rel-404","s":"ac_payhub","t":"rq_instant","type":"Realization"},{"id":"id-rel-405","s":"ac_payhub","t":"sd_disb","type":"Serving"},{"id":"id-rel-406","s":"ac_payhub","t":"sd_payinit","type":"Serving"},{"id":"id-rel-407","s":"as_rtr","t":"ac_payhub","type":"Serving"},{"id":"id-rel-408","s":"sd_disb","t":"cap_fulfil","type":"Realization"},{"id":"id-rel-409","s":"sd_payinit","t":"cap_pay","type":"Realization"},{"id":"id-rel-501","s":"n_region_a","t":"n_k8s","type":"Composition"},{"id":"id-rel-502","s":"n_region_a","t":"ss_kafka","type":"Composition"},{"id":"id-rel-503","s":"n_region_a","t":"ss_db","type":"Composition"},{"id":"id-rel-504","s":"n_region_b","t":"n_k8s2","type":"Composition"},{"id":"id-rel-505","s":"n_region_b","t":"ss_db2","type":"Composition"},{"id":"id-rel-506","s":"n_k8s","t":"ts_run","type":"Realization"},{"id":"id-rel-507","s":"ss_kafka","t":"ts_event","type":"Realization"},{"id":"id-rel-508","s":"ss_db","t":"ts_db","type":"Realization"},{"id":"id-rel-509","s":"ss_db","t":"ss_db2","type":"Association","name":"replication"},{"id":"id-rel-510","s":"n_region_a","t":"ts_worm","type":"Realization"},{"id":"id-rel-511","s":"n_region_a","t":"ts_key","type":"Realization"},{"id":"id-rel-512","s":"n_region_a","t":"ts_iam","type":"Realization"},{"id":"id-rel-513","s":"n_region_a","t":"ts_obs","type":"Realization"},{"id":"id-rel-514","s":"n_region_b","t":"rq_tolerance","type":"Realization"},{"id":"id-rel-515","s":"ts_run","t":"ac_los","type":"Serving"},{"id":"id-rel-516","s":"ts_run","t":"ac_kyc","type":"Serving"},{"id":"id-rel-517","s":"ts_run","t":"ac_decide","type":"Serving"},{"id":"id-rel-518","s":"ts_run","t":"ac_docs","type":"Serving"},{"id":"id-rel-519","s":"ts_run","t":"ac_ledger","type":"Serving"},{"id":"id-rel-520","s":"ts_run","t":"ac_payhub","type":"Serving"},{"id":"id-rel-521","s":"ts_event","t":"ac_los","type":"Serving"},{"id":"id-rel-522","s":"ts_db","t":"ac_ledger","type":"Serving"},{"id":"id-rel-523","s":"ts_worm","t":"ac_audit","type":"Serving"},{"id":"id-rel-524","s":"ts_key","t":"rq_cyber","type":"Realization"},{"id":"id-rel-525","s":"ts_iam","t":"rq_cyber","type":"Realization"},{"id":"id-rel-526","s":"ts_obs","t":"rq_cyber","type":"Realization"},{"id":"id-rel-527","s":"n_main","t":"ts_batch","type":"Assignment"},{"id":"id-rel-528","s":"ts_batch","t":"ac_core","type":"Serving"},{"id":"id-rel-529","s":"fac_dc","t":"n_main","type":"Composition"},{"id":"id-rel-530","s":"cn_link","t":"n_main","type":"Association"},{"id":"id-rel-531","s":"cn_link","t":"n_region_a","type":"Association"},{"id":"id-rel-601","s":"adr_001","t":"p_bian","type":"Association"},{"id":"id-rel-602","s":"adr_001","t":"ac_los","type":"Association"},{"id":"id-rel-603","s":"adr_001","t":"wp1","type":"Association"},{"id":"id-rel-604","s":"adr_002","t":"p_explain","type":"Association"},{"id":"id-rel-605","s":"adr_002","t":"ac_decide","type":"Association"},{"id":"id-rel-606","s":"adr_002","t":"ac_model","type":"Association"},{"id":"id-rel-607","s":"adr_002","t":"wp2","type":"Association"},{"id":"id-rel-608","s":"adr_003","t":"ac_audit","type":"Association"},{"id":"id-rel-609","s":"adr_003","t":"wp2","type":"Association"},{"id":"id-rel-610","s":"adr_004","t":"p_thin","type":"Association"},{"id":"id-rel-611","s":"adr_004","t":"coa_strangle","type":"Association"},{"id":"id-rel-612","s":"adr_004","t":"ac_ledger","type":"Association"},{"id":"id-rel-613","s":"adr_004","t":"wp3","type":"Association"},{"id":"id-rel-614","s":"adr_005","t":"ac_payhub","type":"Association"},{"id":"id-rel-615","s":"adr_005","t":"as_rtr","type":"Association"},{"id":"id-rel-616","s":"adr_005","t":"wp4","type":"Association"},{"id":"id-rel-617","s":"wp1","t":"ac_los","type":"Realization"},{"id":"id-rel-618","s":"wp1","t":"ac_docs","type":"Realization"},{"id":"id-rel-619","s":"wp2","t":"ac_decide","type":"Realization"},{"id":"id-rel-620","s":"wp2","t":"ac_registry","type":"Realization"},{"id":"id-rel-621","s":"wp2","t":"ac_audit","type":"Realization"},{"id":"id-rel-622","s":"wp3","t":"ac_ledger","type":"Realization"},{"id":"id-rel-623","s":"wp3","t":"n_region_b","type":"Realization"},{"id":"id-rel-624","s":"wp4","t":"ac_payhub","type":"Realization"},{"id":"id-rel-625","s":"wp1","t":"pl_t1","type":"Realization"},{"id":"id-rel-626","s":"wp2","t":"pl_t1","type":"Realization"},{"id":"id-rel-627","s":"wp3","t":"pl_tgt","type":"Realization"},{"id":"id-rel-628","s":"wp4","t":"pl_tgt","type":"Realization"},{"id":"id-rel-629","s":"pl_base","t":"pl_t1","type":"Triggering"},{"id":"id-rel-630","s":"pl_t1","t":"pl_tgt","type":"Triggering"},{"id":"id-rel-631","s":"pl_base","t":"ac_branch","type":"Aggregation"},{"id":"id-rel-632","s":"pl_base","t":"ac_core","type":"Aggregation"},{"id":"id-rel-633","s":"pl_t1","t":"ac_core","type":"Aggregation"},{"id":"id-rel-634","s":"pl_t1","t":"ac_los","type":"Aggregation"},{"id":"id-rel-635","s":"pl_t1","t":"ac_docs","type":"Aggregation"},{"id":"id-rel-636","s":"pl_t1","t":"ac_decide","type":"Aggregation"},{"id":"id-rel-637","s":"pl_t1","t":"ac_registry","type":"Aggregation"},{"id":"id-rel-638","s":"pl_t1","t":"ac_audit","type":"Aggregation"},{"id":"id-rel-639","s":"pl_tgt","t":"ac_core","type":"Aggregation"},{"id":"id-rel-640","s":"pl_tgt","t":"ac_los","type":"Aggregation"},{"id":"id-rel-641","s":"pl_tgt","t":"ac_docs","type":"Aggregation"},{"id":"id-rel-642","s":"pl_tgt","t":"ac_decide","type":"Aggregation"},{"id":"id-rel-643","s":"pl_tgt","t":"ac_registry","type":"Aggregation"},{"id":"id-rel-644","s":"pl_tgt","t":"ac_audit","type":"Aggregation"},{"id":"id-rel-645","s":"pl_tgt","t":"ac_ledger","type":"Aggregation"},{"id":"id-rel-646","s":"pl_tgt","t":"ac_payhub","type":"Aggregation"},{"id":"id-rel-647","s":"gap_rekey","t":"pl_t1","type":"Association"},{"id":"id-rel-648","s":"gap_dec","t":"pl_t1","type":"Association"},{"id":"id-rel-649","s":"gap_ledger","t":"pl_tgt","type":"Association"},{"id":"id-rel-650","s":"gap_pay","t":"pl_tgt","type":"Association"},{"id":"id-rel-651","s":"wp1","t":"gap_rekey","type":"Association"},{"id":"id-rel-652","s":"wp2","t":"gap_dec","type":"Association"},{"id":"id-rel-653","s":"wp3","t":"gap_ledger","type":"Association"},{"id":"id-rel-654","s":"wp4","t":"gap_pay","type":"Association"}],"views":[{"key":"motivation","tab":"Motivation","name":"Why Larkwater is changing its lending","viewpoint":"Motivation viewpoint","adm":"Preliminary and Phase A: Architecture Vision","std":"Motivation","stk":"Board; regulators; borrowers","con":"Why the bank is changing and what it commits to","blurb":"Drivers and findings lead to three goals: fund faster, stay within risk appetite, and prove every decision. Outcomes make the goals measurable and requirements make them buildable.","phases":["P/A","RM"],"w":1200,"h":660,"nodes":[{"el":"stk_cust","x":45,"y":20,"w":255,"h":55,"p":null,"d":0},{"el":"stk_board","x":330,"y":20,"w":255,"h":55,"p":null,"d":0},{"el":"stk_osfi","x":615,"y":20,"w":255,"h":55,"p":null,"d":0},{"el":"stk_fcac","x":900,"y":20,"w":255,"h":55,"p":null,"d":0},{"el":"drv_speed","x":45,"y":125,"w":255,"h":60,"p":null,"d":0},{"el":"drv_cost","x":330,"y":125,"w":255,"h":60,"p":null,"d":0},{"el":"drv_core","x":615,"y":125,"w":255,"h":60,"p":null,"d":0},{"el":"drv_reg","x":900,"y":125,"w":255,"h":60,"p":null,"d":0},{"el":"as_manual","x":45,"y":235,"w":330,"h":60,"p":null,"d":0},{"el":"as_batch","x":435,"y":235,"w":330,"h":60,"p":null,"d":0},{"el":"as_model","x":825,"y":235,"w":330,"h":60,"p":null,"d":0},{"el":"g_fast","x":45,"y":345,"w":330,"h":60,"p":null,"d":0},{"el":"g_risk","x":435,"y":345,"w":330,"h":60,"p":null,"d":0},{"el":"g_trust","x":825,"y":345,"w":330,"h":60,"p":null,"d":0},{"el":"o_minutes","x":45,"y":455,"w":255,"h":60,"p":null,"d":0},{"el":"o_sameday","x":330,"y":455,"w":255,"h":60,"p":null,"d":0},{"el":"o_loss","x":615,"y":455,"w":255,"h":60,"p":null,"d":0},{"el":"o_audit","x":900,"y":455,"w":255,"h":60,"p":null,"d":0},{"el":"rq_sts","x":45,"y":565,"w":204,"h":60,"p":null,"d":0},{"el":"rq_instant","x":271,"y":565,"w":204,"h":60,"p":null,"d":0},{"el":"rq_cap","x":497,"y":565,"w":204,"h":60,"p":null,"d":0},{"el":"rq_reason","x":723,"y":565,"w":204,"h":60,"p":null,"d":0},{"el":"rq_audit","x":949,"y":565,"w":204,"h":60,"p":null,"d":0}],"conns":[{"r":0,"s":0,"t":4},{"r":1,"s":1,"t":5},{"r":2,"s":1,"t":6},{"r":3,"s":2,"t":7},{"r":4,"s":3,"t":7},{"r":5,"s":4,"t":8},{"r":6,"s":5,"t":8},{"r":7,"s":6,"t":9},{"r":8,"s":7,"t":10},{"r":9,"s":8,"t":11},{"r":10,"s":9,"t":11},{"r":11,"s":10,"t":12},{"r":12,"s":10,"t":13},{"r":13,"s":14,"t":11},{"r":14,"s":15,"t":11},{"r":15,"s":16,"t":12},{"r":16,"s":17,"t":13},{"r":119,"s":18,"t":14},{"r":120,"s":19,"t":15},{"r":121,"s":20,"t":16},{"r":122,"s":22,"t":17},{"r":123,"s":21,"t":17}]},{"key":"value-stream","tab":"Value stream","name":"Value stream: application to funded loan","viewpoint":"Value stream viewpoint","adm":"Phase B: Business Architecture","std":"Layered","stk":"Head of consumer lending; borrowers","con":"Which capabilities each stage depends on","blurb":"Five stages take a borrower from request to money. Each stage is served by the capabilities above and below it.","phases":["P/A","B"],"w":1200,"h":570,"nodes":[{"el":"cap_orig","x":45,"y":20,"w":170,"h":60,"p":null,"d":0},{"el":"cap_kyc","x":275,"y":20,"w":170,"h":60,"p":null,"d":0},{"el":"cap_decide","x":505,"y":20,"w":170,"h":60,"p":null,"d":0},{"el":"cap_agree","x":735,"y":20,"w":170,"h":60,"p":null,"d":0},{"el":"cap_fulfil","x":965,"y":20,"w":170,"h":60,"p":null,"d":0},{"el":"vs_loan","x":20,"y":150,"w":1160,"h":115,"p":null,"d":0},{"el":"vs1","x":45,"y":185,"w":170,"h":64,"p":5,"d":1},{"el":"vs2","x":275,"y":185,"w":170,"h":64,"p":5,"d":1},{"el":"vs3","x":505,"y":185,"w":170,"h":64,"p":5,"d":1},{"el":"vs4","x":735,"y":185,"w":170,"h":64,"p":5,"d":1},{"el":"vs5","x":965,"y":185,"w":170,"h":64,"p":5,"d":1},{"el":"cap_party","x":45,"y":335,"w":170,"h":60,"p":null,"d":0},{"el":"cap_mrm","x":505,"y":335,"w":170,"h":60,"p":null,"d":0},{"el":"cap_data","x":735,"y":335,"w":170,"h":60,"p":null,"d":0},{"el":"cap_core","x":935,"y":335,"w":110,"h":60,"p":null,"d":0},{"el":"cap_pay","x":1060,"y":335,"w":110,"h":60,"p":null,"d":0},{"el":"stk_cust","x":45,"y":470,"w":170,"h":65,"p":null,"d":0},{"el":"val_funds","x":275,"y":470,"w":170,"h":65,"p":null,"d":0}],"conns":[{"r":26,"s":6,"t":7},{"r":27,"s":7,"t":8},{"r":28,"s":8,"t":9},{"r":29,"s":9,"t":10},{"r":30,"s":5,"t":17},{"r":31,"s":16,"t":17},{"r":43,"s":0,"t":6},{"r":44,"s":11,"t":6},{"r":45,"s":1,"t":7},{"r":46,"s":2,"t":8},{"r":47,"s":12,"t":8},{"r":48,"s":3,"t":9},{"r":49,"s":13,"t":9},{"r":50,"s":4,"t":10},{"r":51,"s":14,"t":10},{"r":52,"s":15,"t":10}]},{"key":"capabilities","tab":"Capability map","name":"Capability map with maturity heat map","viewpoint":"Capability map viewpoint","adm":"Phase B: Business Architecture","std":"Capability Map","stk":"Board; investment committee","con":"Where to invest first","blurb":"The deeper the colour, the bigger the gap between current and target maturity. Origination, decisioning, fulfilment, loan accounting, model risk and decision evidence need the most work.","phases":["B"],"w":1200,"h":400,"nodes":[{"el":"cap_lend","x":20,"y":20,"w":760,"h":160,"p":null,"d":0},{"el":"cap_orig","x":30,"y":70,"w":170,"h":80,"p":0,"d":1},{"el":"cap_decide","x":220,"y":70,"w":170,"h":80,"p":0,"d":1},{"el":"cap_agree","x":410,"y":70,"w":170,"h":80,"p":0,"d":1},{"el":"cap_fulfil","x":600,"y":70,"w":170,"h":80,"p":0,"d":1},{"el":"cap_trust","x":800,"y":20,"w":380,"h":160,"p":null,"d":0},{"el":"cap_party","x":820,"y":70,"w":160,"h":80,"p":5,"d":1},{"el":"cap_kyc","x":1000,"y":70,"w":160,"h":80,"p":5,"d":1},{"el":"cap_enable","x":20,"y":210,"w":1160,"h":160,"p":null,"d":0},{"el":"cap_core","x":60,"y":260,"w":200,"h":80,"p":8,"d":1},{"el":"cap_pay","x":280,"y":260,"w":200,"h":80,"p":8,"d":1},{"el":"cap_mrm","x":500,"y":260,"w":200,"h":80,"p":8,"d":1},{"el":"cap_data","x":720,"y":260,"w":200,"h":80,"p":8,"d":1},{"el":"cap_res","x":940,"y":260,"w":200,"h":80,"p":8,"d":1}],"conns":[]},{"key":"bian","tab":"BIAN mapping","name":"Capabilities, BIAN service domains and components","viewpoint":"Reference model mapping","adm":"Phases B and C: Business and Application Architecture","std":"Layered","stk":"Enterprise and solution architects","con":"Whether service boundaries follow the industry reference model","blurb":"Each lane reads left to right: a capability, the BIAN service domain that realises it, and the component that serves the domain. Service domains are modelled here as business functions.","phases":["B","C"],"w":1200,"h":610,"nodes":[{"el":"cap_orig","x":25,"y":30,"w":160,"h":70,"p":null,"d":0},{"el":"cap_party","x":25,"y":125,"w":160,"h":70,"p":null,"d":0},{"el":"cap_kyc","x":25,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"cap_agree","x":25,"y":315,"w":160,"h":70,"p":null,"d":0},{"el":"cap_fulfil","x":25,"y":410,"w":160,"h":70,"p":null,"d":0},{"el":"cap_pay","x":25,"y":505,"w":160,"h":70,"p":null,"d":0},{"el":"sd_offer","x":220,"y":30,"w":160,"h":70,"p":null,"d":0},{"el":"sd_party","x":220,"y":125,"w":160,"h":70,"p":null,"d":0},{"el":"sd_regcomp","x":220,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"sd_agree","x":220,"y":315,"w":160,"h":70,"p":null,"d":0},{"el":"sd_disb","x":220,"y":410,"w":160,"h":70,"p":null,"d":0},{"el":"sd_payinit","x":220,"y":505,"w":160,"h":70,"p":null,"d":0},{"el":"ac_los","x":415,"y":30,"w":160,"h":70,"p":null,"d":0},{"el":"ac_party","x":415,"y":125,"w":160,"h":70,"p":null,"d":0},{"el":"ac_kyc","x":415,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"ac_docs","x":415,"y":315,"w":160,"h":70,"p":null,"d":0},{"el":"ac_payhub","x":415,"y":410,"w":160,"h":165,"p":null,"d":0},{"el":"cap_decide","x":625,"y":30,"w":160,"h":165,"p":null,"d":0},{"el":"cap_mrm","x":625,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"cap_core","x":625,"y":315,"w":160,"h":165,"p":null,"d":0},{"el":"cap_data","x":625,"y":505,"w":160,"h":70,"p":null,"d":0},{"el":"sd_uw","x":820,"y":30,"w":160,"h":70,"p":null,"d":0},{"el":"sd_rating","x":820,"y":125,"w":160,"h":70,"p":null,"d":0},{"el":"sd_models","x":820,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"sd_loan","x":820,"y":315,"w":160,"h":70,"p":null,"d":0},{"el":"sd_position","x":820,"y":410,"w":160,"h":70,"p":null,"d":0},{"el":"sd_archive","x":820,"y":505,"w":160,"h":70,"p":null,"d":0},{"el":"ac_decide","x":1015,"y":30,"w":160,"h":165,"p":null,"d":0},{"el":"ac_registry","x":1015,"y":220,"w":160,"h":70,"p":null,"d":0},{"el":"ac_ledger","x":1015,"y":315,"w":160,"h":165,"p":null,"d":0},{"el":"ac_audit","x":1015,"y":505,"w":160,"h":70,"p":null,"d":0}],"conns":[{"r":66,"s":13,"t":12},{"r":68,"s":13,"t":7},{"r":69,"s":7,"t":1},{"r":70,"s":6,"t":0},{"r":95,"s":12,"t":6},{"r":99,"s":15,"t":9},{"r":105,"s":29,"t":24},{"r":106,"s":29,"t":25},{"r":107,"s":9,"t":3},{"r":108,"s":24,"t":19},{"r":109,"s":25,"t":19},{"r":133,"s":14,"t":8},{"r":138,"s":27,"t":21},{"r":139,"s":27,"t":22},{"r":144,"s":28,"t":23},{"r":147,"s":30,"t":26},{"r":150,"s":8,"t":2},{"r":151,"s":21,"t":17},{"r":152,"s":22,"t":17},{"r":153,"s":23,"t":18},{"r":154,"s":26,"t":20},{"r":159,"s":16,"t":10},{"r":160,"s":16,"t":11},{"r":162,"s":10,"t":4},{"r":163,"s":11,"t":5}]},{"key":"journey","tab":"Loan journey (layered)","name":"Layered view: originate a personal loan","viewpoint":"Layered viewpoint","adm":"Phases B, C and D","std":"Layered","stk":"Product owner; solution architects","con":"How one loan runs through every layer","blurb":"The borrower's service, the process behind it, the application services that support each step, and the platform they run on.","phases":["B","C","D"],"w":1200,"h":790,"nodes":[{"el":"bi_app","x":45,"y":20,"w":160,"h":60,"p":null,"d":0},{"el":"ba_cust","x":235,"y":20,"w":160,"h":60,"p":null,"d":0},{"el":"bs_loan","x":425,"y":20,"w":160,"h":60,"p":null,"d":0},{"el":"pr_loan","x":805,"y":20,"w":160,"h":60,"p":null,"d":0},{"el":"be_submit","x":45,"y":130,"w":160,"h":60,"p":null,"d":0},{"el":"bo_app","x":235,"y":130,"w":160,"h":60,"p":null,"d":0},{"el":"bo_disc","x":615,"y":130,"w":160,"h":60,"p":null,"d":0},{"el":"bo_agree","x":805,"y":130,"w":160,"h":60,"p":null,"d":0},{"el":"be_funded","x":995,"y":130,"w":160,"h":60,"p":null,"d":0},{"el":"bp_orig","x":30,"y":235,"w":1140,"h":125,"p":null,"d":0},{"el":"bp_apply","x":45,"y":275,"w":160,"h":60,"p":9,"d":1},{"el":"bp_verify","x":235,"y":275,"w":160,"h":60,"p":9,"d":1},{"el":"bp_decide","x":425,"y":275,"w":160,"h":60,"p":9,"d":1},{"el":"bp_agree","x":615,"y":275,"w":160,"h":60,"p":9,"d":1},{"el":"bp_fund","x":805,"y":275,"w":350,"h":60,"p":9,"d":1},{"el":"as_orig","x":45,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"as_kyc","x":235,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"as_decide","x":425,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"as_sign","x":615,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"as_ledger","x":805,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"as_pay","x":995,"y":410,"w":160,"h":60,"p":null,"d":0},{"el":"ac_los","x":45,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ac_kyc","x":235,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ac_decide","x":425,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ac_docs","x":615,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ac_ledger","x":805,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ac_payhub","x":995,"y":520,"w":160,"h":60,"p":null,"d":0},{"el":"ts_run","x":45,"y":630,"w":1110,"h":50,"p":null,"d":0},{"el":"n_k8s","x":45,"y":720,"w":1110,"h":50,"p":null,"d":0}],"conns":[{"r":58,"s":2,"t":1},{"r":59,"s":0,"t":2},{"r":60,"s":0,"t":1},{"r":61,"s":3,"t":2},{"r":62,"s":3,"t":7},{"r":71,"s":4,"t":10},{"r":77,"s":9,"t":2},{"r":78,"s":10,"t":11},{"r":79,"s":11,"t":12},{"r":80,"s":12,"t":13},{"r":81,"s":13,"t":14},{"r":82,"s":14,"t":8},{"r":83,"s":10,"t":5},{"r":84,"s":11,"t":5},{"r":85,"s":13,"t":6},{"r":86,"s":13,"t":7},{"r":87,"s":14,"t":7},{"r":88,"s":21,"t":15},{"r":89,"s":15,"t":10},{"r":96,"s":24,"t":18},{"r":97,"s":18,"t":13},{"r":100,"s":25,"t":19},{"r":101,"s":19,"t":14},{"r":130,"s":22,"t":16},{"r":131,"s":16,"t":11},{"r":134,"s":23,"t":17},{"r":135,"s":17,"t":12},{"r":155,"s":26,"t":20},{"r":156,"s":20,"t":14},{"r":169,"s":28,"t":27},{"r":178,"s":27,"t":21},{"r":179,"s":27,"t":22},{"r":180,"s":27,"t":23},{"r":181,"s":27,"t":24},{"r":182,"s":27,"t":25},{"r":183,"s":27,"t":26}]},{"key":"decisioning","tab":"Credit decision","name":"Credit decision, evidence and model risk","viewpoint":"Decision control viewpoint","adm":"Phase C, with Requirements Management","std":"Layered","stk":"Chief risk officer; model risk team; internal audit","con":"Whether each automated decision is explainable, reviewed and reproducible","blurb":"The engine applies policy and calls a registered model. Referred or contested cases go to an underwriter. Every decision is written to an append-only evidence store.","phases":["C","RM"],"w":1200,"h":690,"nodes":[{"el":"br_uw","x":345,"y":20,"w":210,"h":55,"p":null,"d":0},{"el":"br_mrm","x":945,"y":20,"w":210,"h":55,"p":null,"d":0},{"el":"bp_decide","x":45,"y":125,"w":210,"h":60,"p":null,"d":0},{"el":"bp_review","x":345,"y":125,"w":210,"h":60,"p":null,"d":0},{"el":"bp_validate","x":945,"y":125,"w":210,"h":60,"p":null,"d":0},{"el":"as_decide","x":45,"y":245,"w":210,"h":60,"p":null,"d":0},{"el":"rq_reason","x":345,"y":245,"w":210,"h":60,"p":null,"d":0},{"el":"rq_inventory","x":945,"y":245,"w":210,"h":60,"p":null,"d":0},{"el":"ac_decide","x":45,"y":365,"w":210,"h":60,"p":null,"d":0},{"el":"ac_model","x":645,"y":365,"w":210,"h":60,"p":null,"d":0},{"el":"ac_registry","x":945,"y":365,"w":210,"h":60,"p":null,"d":0},{"el":"as_bureau","x":45,"y":485,"w":210,"h":60,"p":null,"d":0},{"el":"ac_audit","x":345,"y":485,"w":210,"h":60,"p":null,"d":0},{"el":"rq_audit","x":645,"y":485,"w":210,"h":60,"p":null,"d":0},{"el":"do_model","x":945,"y":485,"w":210,"h":60,"p":null,"d":0},{"el":"ba_bureau","x":45,"y":605,"w":210,"h":60,"p":null,"d":0},{"el":"do_decision","x":345,"y":605,"w":210,"h":60,"p":null,"d":0}],"conns":[{"r":110,"s":2,"t":3},{"r":124,"s":0,"t":3},{"r":125,"s":1,"t":4},{"r":126,"s":3,"t":16},{"r":127,"s":4,"t":14},{"r":128,"s":3,"t":6},{"r":129,"s":4,"t":7},{"r":134,"s":8,"t":5},{"r":135,"s":5,"t":2},{"r":137,"s":8,"t":12},{"r":140,"s":9,"t":8},{"r":141,"s":10,"t":9},{"r":142,"s":10,"t":14},{"r":143,"s":10,"t":7},{"r":145,"s":12,"t":16},{"r":146,"s":12,"t":13},{"r":148,"s":15,"t":11},{"r":149,"s":11,"t":8}]},{"key":"applications","tab":"Applications","name":"Application cooperation for lending","viewpoint":"Application cooperation viewpoint","adm":"Phase C: Information Systems Architecture","std":"Layered","stk":"Solution architects; data owners","con":"Which systems exchange what","blurb":"The origination platform runs the case. The new ledger opens the account, asks the payment hub to pay out, and sends daily postings to the legacy core.","phases":["C"],"w":1200,"h":640,"nodes":[{"el":"do_party","x":35,"y":30,"w":200,"h":65,"p":null,"d":0},{"el":"ac_kyc","x":345,"y":30,"w":200,"h":65,"p":null,"d":0},{"el":"do_pay","x":965,"y":30,"w":200,"h":65,"p":null,"d":0},{"el":"ac_party","x":35,"y":150,"w":200,"h":65,"p":null,"d":0},{"el":"ac_docs","x":655,"y":150,"w":200,"h":65,"p":null,"d":0},{"el":"as_rtr","x":965,"y":150,"w":200,"h":65,"p":null,"d":0},{"el":"ac_channel","x":35,"y":290,"w":200,"h":65,"p":null,"d":0},{"el":"ac_los","x":345,"y":290,"w":200,"h":65,"p":null,"d":0},{"el":"ac_ledger","x":655,"y":290,"w":200,"h":65,"p":null,"d":0},{"el":"ac_payhub","x":965,"y":290,"w":200,"h":65,"p":null,"d":0},{"el":"as_bureau","x":35,"y":430,"w":200,"h":65,"p":null,"d":0},{"el":"ac_decide","x":345,"y":430,"w":200,"h":65,"p":null,"d":0},{"el":"do_loan","x":655,"y":430,"w":200,"h":65,"p":null,"d":0},{"el":"ac_core","x":965,"y":430,"w":200,"h":65,"p":null,"d":0},{"el":"ac_model","x":35,"y":550,"w":200,"h":65,"p":null,"d":0},{"el":"ac_audit","x":345,"y":550,"w":200,"h":65,"p":null,"d":0}],"conns":[{"r":63,"s":6,"t":7},{"r":65,"s":3,"t":0},{"r":66,"s":3,"t":7},{"r":90,"s":7,"t":1},{"r":91,"s":7,"t":11},{"r":92,"s":7,"t":4},{"r":93,"s":7,"t":8},{"r":102,"s":8,"t":12},{"r":103,"s":8,"t":9},{"r":104,"s":8,"t":13},{"r":137,"s":11,"t":15},{"r":140,"s":14,"t":11},{"r":149,"s":10,"t":11},{"r":157,"s":9,"t":2},{"r":161,"s":5,"t":9}]},{"key":"technology","tab":"Technology & resilience","name":"Cloud regions, platform services and the legacy core","viewpoint":"Technology and resilience viewpoint","adm":"Phase D: Technology Architecture","std":"Layered","stk":"Head of infrastructure; CISO; OSFI","con":"Where lending runs and how it recovers","blurb":"New services run in a Canadian cloud region with a second region for recovery. The legacy core stays in the bank's data centre until its loans run off.","phases":["D"],"w":1200,"h":690,"nodes":[{"el":"ac_ledger","x":220,"y":20,"w":165,"h":65,"p":null,"d":0},{"el":"ac_los","x":405,"y":20,"w":165,"h":65,"p":null,"d":0},{"el":"ac_audit","x":590,"y":20,"w":165,"h":65,"p":null,"d":0},{"el":"ts_run","x":35,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"ts_db","x":220,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"ts_event","x":405,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"ts_worm","x":590,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"n_region_a","x":20,"y":290,"w":760,"h":130,"p":null,"d":0},{"el":"n_k8s","x":35,"y":335,"w":165,"h":60,"p":7,"d":1},{"el":"ss_db","x":220,"y":335,"w":165,"h":60,"p":7,"d":1},{"el":"ss_kafka","x":405,"y":335,"w":165,"h":60,"p":7,"d":1},{"el":"ts_key","x":35,"y":480,"w":195,"h":60,"p":null,"d":0},{"el":"ts_iam","x":250,"y":480,"w":195,"h":60,"p":null,"d":0},{"el":"ts_obs","x":465,"y":480,"w":195,"h":60,"p":null,"d":0},{"el":"rq_cyber","x":35,"y":600,"w":625,"h":55,"p":null,"d":0},{"el":"rq_tolerance","x":810,"y":20,"w":165,"h":65,"p":null,"d":0},{"el":"n_region_b","x":800,"y":170,"w":185,"h":250,"p":null,"d":0},{"el":"n_k8s2","x":815,"y":215,"w":155,"h":70,"p":16,"d":1},{"el":"ss_db2","x":815,"y":335,"w":155,"h":60,"p":16,"d":1},{"el":"ac_core","x":1010,"y":20,"w":165,"h":65,"p":null,"d":0},{"el":"ts_batch","x":1010,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"fac_dc","x":1000,"y":290,"w":185,"h":130,"p":null,"d":0},{"el":"n_main","x":1015,"y":335,"w":155,"h":60,"p":21,"d":1},{"el":"cn_link","x":690,"y":480,"w":495,"h":60,"p":null,"d":0}],"conns":[{"r":169,"s":8,"t":3},{"r":170,"s":10,"t":5},{"r":171,"s":9,"t":4},{"r":172,"s":9,"t":18},{"r":173,"s":7,"t":6},{"r":174,"s":7,"t":11},{"r":175,"s":7,"t":12},{"r":176,"s":7,"t":13},{"r":177,"s":16,"t":15},{"r":178,"s":3,"t":1},{"r":182,"s":3,"t":0},{"r":184,"s":5,"t":1},{"r":185,"s":4,"t":0},{"r":186,"s":6,"t":2},{"r":187,"s":11,"t":14},{"r":188,"s":12,"t":14},{"r":189,"s":13,"t":14},{"r":190,"s":22,"t":20},{"r":191,"s":20,"t":19},{"r":193,"s":23,"t":22},{"r":194,"s":23,"t":7}]},{"key":"compliance","tab":"Compliance","name":"From rule to requirement to control","viewpoint":"Compliance viewpoint","adm":"Phase A, with Requirements Management and Phase G","std":"Layered","stk":"Chief compliance officer; OSFI; FCAC; FINTRAC","con":"Which rule applies and what meets it","blurb":"Each column takes one Canadian rule to the requirement it creates and the component that meets it. The open banking column is a draft rule to watch.","phases":["P/A","G/H","RM"],"w":1200,"h":520,"nodes":[{"el":"stk_fintrac","x":20,"y":20,"w":138,"h":55,"p":null,"d":0},{"el":"stk_fcac","x":166,"y":20,"w":138,"h":55,"p":null,"d":0},{"el":"stk_osfi","x":750,"y":20,"w":430,"h":55,"p":null,"d":0},{"el":"c_aml","x":20,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_fcpf","x":166,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_rate","x":312,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_l25","x":458,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_cdb","x":604,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_e23","x":750,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_e21","x":896,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"c_b13","x":1042,"y":125,"w":138,"h":90,"p":null,"d":0},{"el":"rq_verify","x":20,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_disclose","x":166,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_cap","x":312,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_reason","x":458,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_consent","x":604,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_inventory","x":750,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_tolerance","x":896,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"rq_cyber","x":1042,"y":265,"w":138,"h":90,"p":null,"d":0},{"el":"ac_kyc","x":20,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"ac_docs","x":166,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"ac_decide","x":312,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"bp_review","x":458,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"ac_party","x":604,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"ac_registry","x":750,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"n_region_b","x":896,"y":405,"w":138,"h":90,"p":null,"d":0},{"el":"ts_iam","x":1042,"y":405,"w":138,"h":90,"p":null,"d":0}],"conns":[{"r":53,"s":0,"t":3},{"r":54,"s":1,"t":4},{"r":55,"s":2,"t":8},{"r":56,"s":2,"t":9},{"r":57,"s":2,"t":10},{"r":67,"s":23,"t":15},{"r":98,"s":20,"t":12},{"r":111,"s":3,"t":11},{"r":112,"s":4,"t":12},{"r":113,"s":5,"t":13},{"r":114,"s":6,"t":14},{"r":115,"s":7,"t":15},{"r":116,"s":8,"t":16},{"r":117,"s":9,"t":17},{"r":118,"s":10,"t":18},{"r":128,"s":22,"t":14},{"r":132,"s":19,"t":11},{"r":136,"s":21,"t":13},{"r":143,"s":24,"t":16},{"r":177,"s":25,"t":17},{"r":188,"s":26,"t":18}]},{"key":"decisions","tab":"Decisions","name":"Architecture decisions and what they govern","viewpoint":"Decision register viewpoint","adm":"Phase G: Implementation Governance","std":"Layered","stk":"Architecture board; domain owners","con":"Which decisions are binding, why, and who pays for them","blurb":"Five decisions link the principles above them to the components and work packages below them.","phases":["G/H"],"w":1200,"h":560,"nodes":[{"el":"p_bian","x":35,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"p_explain","x":270,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"p_thin","x":740,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"coa_strangle","x":975,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"adr_001","x":35,"y":150,"w":190,"h":105,"p":null,"d":0},{"el":"adr_002","x":270,"y":150,"w":190,"h":105,"p":null,"d":0},{"el":"adr_003","x":505,"y":150,"w":190,"h":105,"p":null,"d":0},{"el":"adr_004","x":740,"y":150,"w":190,"h":105,"p":null,"d":0},{"el":"adr_005","x":975,"y":150,"w":190,"h":105,"p":null,"d":0},{"el":"ac_los","x":35,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_decide","x":270,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_audit","x":505,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_ledger","x":740,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_payhub","x":975,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_model","x":270,"y":405,"w":190,"h":50,"p":null,"d":0},{"el":"as_rtr","x":975,"y":405,"w":190,"h":50,"p":null,"d":0},{"el":"wp1","x":35,"y":480,"w":190,"h":55,"p":null,"d":0},{"el":"wp2","x":270,"y":480,"w":190,"h":55,"p":null,"d":0},{"el":"wp3","x":740,"y":480,"w":190,"h":55,"p":null,"d":0},{"el":"wp4","x":975,"y":480,"w":190,"h":55,"p":null,"d":0}],"conns":[{"r":140,"s":14,"t":10},{"r":161,"s":15,"t":13},{"r":195,"s":4,"t":0},{"r":196,"s":4,"t":9},{"r":197,"s":4,"t":16},{"r":198,"s":5,"t":1},{"r":199,"s":5,"t":10},{"r":200,"s":5,"t":14},{"r":201,"s":5,"t":17},{"r":202,"s":6,"t":11},{"r":203,"s":6,"t":17},{"r":204,"s":7,"t":2},{"r":205,"s":7,"t":3},{"r":206,"s":7,"t":12},{"r":207,"s":7,"t":18},{"r":208,"s":8,"t":13},{"r":209,"s":8,"t":15},{"r":210,"s":8,"t":19}]},{"key":"roadmap","tab":"Roadmap","name":"Plateaus, gaps and work packages","viewpoint":"Implementation and migration viewpoint","adm":"Phases E and F: Opportunities, Solutions and Migration Planning","std":"Layered","stk":"Investment committee; programme director","con":"What is delivered when, and which gap it closes","blurb":"Decisions go digital first, on the legacy core. The new ledger and instant payout follow.","phases":["E/F"],"w":1200,"h":580,"nodes":[{"el":"pl_base","x":20,"y":30,"w":350,"h":325,"p":null,"d":0},{"el":"ac_branch","x":35,"y":70,"w":155,"h":62,"p":0,"d":1},{"el":"ac_core","x":200,"y":70,"w":155,"h":62,"p":0,"d":1},{"el":"pl_t1","x":425,"y":30,"w":350,"h":325,"p":null,"d":0},{"el":"ac_core","x":440,"y":70,"w":155,"h":62,"p":3,"d":1},{"el":"ac_los","x":605,"y":70,"w":155,"h":62,"p":3,"d":1},{"el":"ac_docs","x":440,"y":139,"w":155,"h":62,"p":3,"d":1},{"el":"ac_decide","x":605,"y":139,"w":155,"h":62,"p":3,"d":1},{"el":"ac_registry","x":440,"y":208,"w":155,"h":62,"p":3,"d":1},{"el":"ac_audit","x":605,"y":208,"w":155,"h":62,"p":3,"d":1},{"el":"pl_tgt","x":830,"y":30,"w":350,"h":325,"p":null,"d":0},{"el":"ac_core","x":845,"y":70,"w":155,"h":62,"p":10,"d":1},{"el":"ac_los","x":1010,"y":70,"w":155,"h":62,"p":10,"d":1},{"el":"ac_docs","x":845,"y":139,"w":155,"h":62,"p":10,"d":1},{"el":"ac_decide","x":1010,"y":139,"w":155,"h":62,"p":10,"d":1},{"el":"ac_registry","x":845,"y":208,"w":155,"h":62,"p":10,"d":1},{"el":"ac_audit","x":1010,"y":208,"w":155,"h":62,"p":10,"d":1},{"el":"ac_ledger","x":845,"y":277,"w":155,"h":62,"p":10,"d":1},{"el":"ac_payhub","x":1010,"y":277,"w":155,"h":62,"p":10,"d":1},{"el":"gap_rekey","x":425,"y":400,"w":165,"h":60,"p":null,"d":0},{"el":"gap_dec","x":610,"y":400,"w":165,"h":60,"p":null,"d":0},{"el":"gap_ledger","x":830,"y":400,"w":165,"h":60,"p":null,"d":0},{"el":"gap_pay","x":1015,"y":400,"w":165,"h":60,"p":null,"d":0},{"el":"wp1","x":425,"y":500,"w":165,"h":60,"p":null,"d":0},{"el":"wp2","x":610,"y":500,"w":165,"h":60,"p":null,"d":0},{"el":"wp3","x":830,"y":500,"w":165,"h":60,"p":null,"d":0},{"el":"wp4","x":1015,"y":500,"w":165,"h":60,"p":null,"d":0}],"conns":[{"r":223,"s":0,"t":3},{"r":224,"s":3,"t":10},{"r":241,"s":19,"t":3},{"r":242,"s":20,"t":3},{"r":243,"s":21,"t":10},{"r":244,"s":22,"t":10},{"r":245,"s":23,"t":19},{"r":246,"s":24,"t":20},{"r":247,"s":25,"t":21},{"r":248,"s":26,"t":22}]}],"domains":[{"key":"strategy","label":"Enterprise strategy","desc":"Why the bank is changing, the value stream and the capability map.","elements":44,"rels":58},{"key":"customer","label":"Customer and channels","desc":"The borrower, the channels and the party record.","elements":10,"rels":13},{"key":"lending","label":"Consumer lending","desc":"The origination process, the agreement and the loan account.","elements":22,"rels":40},{"key":"risk","label":"Risk and compliance","desc":"Rules, requirements, credit decisions, model risk and financial crime.","elements":39,"rels":44},{"key":"payments","label":"Payments","desc":"Paying the loan out.","elements":6,"rels":9},{"key":"technology","label":"Technology and resilience","desc":"Cloud regions, platform services and the legacy mainframe.","elements":18,"rels":31},{"key":"governance","label":"Architecture and change","desc":"Decisions, work packages, plateaus and gaps.","elements":16,"rels":54}],"gaps":[{"from":"pl_base","to":"pl_t1","kept":["ac_core"],"added":["ac_los","ac_docs","ac_decide","ac_registry","ac_audit"],"removed":["ac_branch"],"gaps":["gap_dec","gap_rekey"]},{"from":"pl_t1","to":"pl_tgt","kept":["ac_core","ac_los","ac_docs","ac_decide","ac_registry","ac_audit"],"added":["ac_ledger","ac_payhub"],"removed":[],"gaps":["gap_ledger","gap_pay"]}],"page":{"title":"Larkwater Bank in ArchiMate","description":"An ArchiMate 3.2 model of a fictional Canadian bank, from loan application to funded loan.","heading":"A bank loan, from application to funds, in ArchiMate 3.2","lede":"Larkwater Bank is a fictional Canadian bank that wants to decide personal loans in minutes and fund them the same day, while replacing its core and proving every credit decision.","cards":[["The problem","Applications are re-keyed, the core posts overnight, and credit decisions are hard to reproduce."],["The approach","One value stream, traced from driver to cloud region. Services follow BIAN service domains."],["The tension","Speed against proof: every automated decision must be explainable, capped and replayable."],["The outcome","Four work packages and three plateaus, CAD 32m for CAD 12.4m a year in sample benefits."]],"note":"Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.","footer":"Fictional sample content. ArchiMate and TOGAF are standards of The Open Group. BIAN is the Banking Industry Architecture Network. This project is not affiliated with or endorsed by either.","currency":"CAD m","chain":[["drv_core","shows as"],["as_batch","shapes"],["g_fast","realised by"],["o_sameday","needs"],["rq_instant","met by"],["ac_payhub","served by"],["ts_run","from"],["n_k8s","in"],["n_region_a",""]],"sources":[["BIAN Service Landscape 14.0 release notes (February 2026)","https://bian.org/wp-content/uploads/2026/02/BIAN-v14.0-Release-Notes-v1.0_-Final-Version.pdf"],["BIAN Service Landscape 10.0, value chain view","https://bian.org/servicelandscape-10-0-0/views/view_51974.html"],["OSFI Guideline E-23, Model Risk Management (2027)","https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027"],["OSFI Guideline E-21 backgrounder","https://www.osfi-bsif.gc.ca/en/news/backgrounder-guideline-e-21-operational-risk-resilience"],["OSFI Guideline B-13, summary by Torys","https://www.torys.com/en/our-latest-thinking/publications/2024/03/osfis-guidance-on-technology-and-cyber-risk-management"],["FINTRAC: when to verify identity, financial entities","https://fintrac-canafe.canada.ca/guidance-directives/client-clientele/client/fin-eng"],["Financial Consumer Protection Framework Regulations (SOR/2021-181)","https://laws-lois.justice.gc.ca/eng/regulations/SOR-2021-181/FullText.html"],["Criminal Interest Rate Regulations (SOR/2024-114)","https://gazette.gc.ca/rp-pr/p2/2024/2024-06-19/html/sor-dors114-eng.html"],["Quebec Law 25, section 12.1, explained","https://secureprivacy.ai/blog/quebec-law-25-automated-decision-making"],["Draft Consumer-Driven Banking Regulations, summary by DLA Piper","https://www.dlapiper.com/en-ie/insights/publications/2026/08/preparing-for-open-banking-key-takeaways-from-canadas-draft-consumer-driven-banking-regulations"],["Real-Time Rail launch, PaymentsJournal","https://www.paymentsjournal.com/canadas-real-time-payments-system-goes-live/"]],"filename":"larkwater-bank-archimate.xml"}}</script>
+<script>
+{
+const M = JSON.parse(document.getElementById('model').textContent);
+const E = M.elements, R = M.rels, V = M.views, RL = R.filter(r => !r.retired);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAYERS = ['Motivation','Strategy','Business','Application','Technology','Physical','Implementation & Migration','Other'];
+const LVAR = {Motivation:'--mot',Strategy:'--str',Business:'--bus',Application:'--app',Technology:'--tec',Physical:'--tec','Implementation & Migration':'--imp',Other:'--pale'};
+const split = t => t.replace(/([a-z])([A-Z])/g, '$1 $2');
+const viewsOf = k => V.filter(v => v.nodes.some(n => n.el === k));
+let cur = V[0], sel = null;
+
+/* ---------- page text from config.py ---------- */
+const PG = M.page;
+$('phead').textContent = PG.heading; $('plede').textContent = PG.lede; $('pnote').textContent = PG.note; $('pfoot').textContent = PG.footer;
+$('cards').innerHTML = PG.cards.map(([label, text]) => `<div><small>${esc(label)}</small><p>${esc(text)}</p></div>`).join('');
+$('sources').innerHTML = PG.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('');
+$('openxml').href = PG.filename; $('fname').textContent = PG.filename;
+
+/* ---------- header figures ---------- */
+
+$('figs').innerHTML = [[Object.keys(E).length,'elements'],[RL.length,'relationships'],[V.length,'views'],[new Set(Object.values(E).map(e=>e.l).filter(l=>l!=='Other')).size,'layers']]
+  .map(([n,l]) => `<div>${n}<span>${l}</span></div>`).join('');
+
+/* ---------- shapes and icons ---------- */
+const SERVICE = /Service$/, BEHAV = /(Process|Function|Interaction)$/, EVENT = /Event$/;
+const MOTIV = ['Stakeholder','Driver','Assessment','Goal','Outcome','Principle','Requirement','Constraint','Meaning'];
+function fillClass(k) {
+  const e = E[k];
+  if (e.t === 'Plateau' || e.t === 'Gap') return 'L-Migration';
+  if (e.p['Investment focus']) return 'H-' + e.p['Investment focus'];
+  if (e.t === 'Capability') return 'H-Parent';
+  return 'L-' + e.l.split(' ')[0];
+}
+function shape(t, x, y, w, h) {
+  const r = (rx) => `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+  if (SERVICE.test(t)) return r(Math.min(h / 2, 28));
+  if (EVENT.test(t)) return `<path class="sh" d="M${x},${y}H${x+w-h/2}A${h/2},${h/2} 0 0 1 ${x+w-h/2},${y+h}H${x}L${x+12},${y+h/2}Z"/>`;
+  if (BEHAV.test(t) || ['Capability','WorkPackage','CourseOfAction'].includes(t)) return r(10);
+  if (t === 'ValueStream') return `<path class="sh" d="M${x},${y}H${x+w-16}L${x+w},${y+h/2}L${x+w-16},${y+h}H${x}L${x+16},${y+h/2}Z"/>`;
+  if (t === 'Value') return `<ellipse class="sh" cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`;
+  if (MOTIV.includes(t)) { const c = 8; return `<path class="sh" d="M${x+c},${y}H${x+w-c}L${x+w},${y+c}V${y+h-c}L${x+w-c},${y+h}H${x+c}L${x},${y+h-c}V${y+c}Z"/>`; }
+  if (t === 'Node') { const d = 10; return `<path class="sh" d="M${x},${y+d}L${x+d},${y}H${x+w}V${y+h-d}L${x+w-d},${y+h}H${x}Z M${x},${y+d}H${x+w-d}V${y+h} M${x+w-d},${y+d}L${x+w},${y}"/>`; }
+  if (['BusinessObject','DataObject','Contract','Product'].includes(t)) {
+    let s = r(0) + `<path class="sh" d="M${x},${y+16}H${x+w}"/>`;
+    if (t === 'Contract') s += `<path class="sh" d="M${x},${y+h-14}H${x+w}"/>`;
+    return s;
+  }
+  if (t === 'Representation' || t === 'Deliverable') return `<path class="sh" d="M${x},${y}H${x+w}V${y+h-8}C${x+w*0.75},${y+h-20} ${x+w*0.25},${y+h+6} ${x},${y+h-6}Z"/>`;
+  if (t === 'Artifact') return `<path class="sh" d="M${x},${y}H${x+w-14}L${x+w},${y+14}V${y+h}H${x}Z M${x+w-14},${y}V${y+14}H${x+w}"/>`;
+  if (t === 'Grouping') return `<path class="sh" d="M${x},${y+20}V${y+h}H${x+w}V${y+20}H${x+Math.min(200,w*0.5)}V${y}H${x}V${y+20}" fill="none" stroke-dasharray="6 4"/>`;
+  return r(2);
+}
+function icon(t, x, y) { // 18x14 box with top-left at x,y
+  const I = (d, f) => `<path class="${f ? 'icf' : 'ic'}" d="${d}"/>`;
+  const c = (cx, cy, rr, f) => `<circle class="${f ? 'icf' : 'ic'}" cx="${x+cx}" cy="${y+cy}" r="${rr}"/>`;
+  const P = (pts) => 'M' + pts.map(([a, b]) => `${x+a},${y+b}`).join('L');
+  if (/Actor$/.test(t)) return c(9,3,2.5) + I(P([[9,5.5],[9,10]]) + P([[4,7],[14,7]]) + P([[5,15],[9,10],[13,15]]));
+  if (/Role$/.test(t) || t === 'Stakeholder') return I(`M${x+5},${y+2}H${x+14}A3,6 0 0 1 ${x+14},${y+14}H${x+5}A3,6 0 0 1 ${x+5},${y+2}Z`) + `<ellipse class="ic" cx="${x+14}" cy="${y+8}" rx="3" ry="6"/>`;
+  if (/Interface$/.test(t)) return c(13,8,4) + I(P([[1,8],[9,8]]));
+  if (/Process$/.test(t)) return I(P([[1,6],[11,6],[11,3],[17,8],[11,13],[11,10],[1,10]]) + 'Z');
+  if (/Function$/.test(t)) return I(P([[3,14],[3,5],[9,1],[15,5],[15,14],[9,10]]) + 'Z');
+  if (t === 'ApplicationComponent') return I(`M${x+5},${y+1}h12v13h-12z`) + I(`M${x+2},${y+3}h6v3h-6z M${x+2},${y+9}h6v3h-6z`);
+  if (t === 'Device') return I(`M${x+2},${y+1}h14v9h-14z M${x},${y+14}l2,-4h14l2,4z`);
+  if (t === 'SystemSoftware') return c(10,7,6) + I(`M${x+4},${y+12}A6,6 0 0 1 ${x+6},${y+3}`);
+  if (t === 'CommunicationNetwork') return c(3,10,2,1) + c(15,10,2,1) + c(6,3,2,1) + c(12,3,2,1) + I(P([[3,10],[6,3],[12,3],[15,10],[3,10]]));
+  if (t === 'Equipment') return c(7,9,4) + c(13,5,3) + I(P([[7,3],[7,5]]) + P([[7,13],[7,15]]) + P([[1,9],[3,9]]) + P([[11,9],[13,9]]));
+  if (t === 'Facility') return I(P([[1,14],[1,1],[4,1],[4,8],[9,4],[9,8],[14,4],[14,8],[17,6],[17,14]]) + 'Z');
+  if (t === 'DistributionNetwork') return I(P([[1,5],[17,5]]) + P([[1,10],[17,10]]) + P([[4,2],[1,5],[4,8]]) + P([[14,7],[17,10],[14,13]]));
+  if (t === 'Material') return I(P([[5,1],[13,1],[17,8],[13,15],[5,15],[1,8]]) + 'Z');
+  if (t === 'Driver') return c(9,8,6) + c(9,8,1.5,1) + I(P([[9,0],[9,16]]) + P([[1,8],[17,8]]) + P([[3,2],[15,14]]) + P([[15,2],[3,14]]));
+  if (t === 'Assessment') return c(7,6,5) + I(P([[11,10],[17,16]]));
+  if (t === 'Goal') return c(9,8,7) + c(9,8,4) + c(9,8,1.5,1);
+  if (t === 'Outcome' || t === 'CourseOfAction') return c(8,9,6) + c(8,9,3) + I(P([[8,9],[17,1]]) + P([[13,1],[17,1],[17,5]]));
+  if (t === 'Principle') return I(`M${x+3},${y+1}h12v14h-12z`) + I(P([[9,3],[9,10]])) + c(9,12.5,1,1);
+  if (t === 'Requirement' || t === 'Constraint') return I(P([[5,2],[18,2],[13,14],[0,14]]) + 'Z' + (t === 'Constraint' ? P([[8,2],[3,14]]) : ''));
+  if (t === 'Capability') return I(`M${x+1},${y+11}h5v4h-5z M${x+6},${y+7}h5v8h-5z M${x+11},${y+3}h5v12h-5z`);
+  if (t === 'Resource') return I(`M${x+1},${y+3}h14v10h-14z M${x+15},${y+6}h2v4h-2z M${x+5},${y+5}v6 M${x+9},${y+5}v6`);
+  if (t === 'WorkPackage') return I(`M${x+15},${y+8}A6,6 0 1 1 ${x+9},${y+2}`) + I(P([[6,0],[9,2],[6,5]]));
+  if (t === 'Plateau') return I(P([[6,3],[17,3]]) + P([[3,8],[14,8]]) + P([[0,13],[11,13]]));
+  if (t === 'Gap') return c(9,8,5.5) + I(P([[1,6],[17,6]]) + P([[1,10],[17,10]]));
+  return '';
+}
+function wrap(txt, maxw, size) {
+  const cw = size * 0.6, words = txt.split(' '), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (t.length * cw > maxw && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* ---------- connection routing ---------- */
+function anchor(b, tx, ty) { // point on rectangle b border towards (tx,ty)
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return [cx, cy];
+  const s = Math.min(Math.abs(dx) > 0 ? (b.w / 2) / Math.abs(dx) : Infinity, Math.abs(dy) > 0 ? (b.h / 2) / Math.abs(dy) : Infinity);
+  return [cx + dx * s, cy + dy * s];
+}
+function segHits(p, q, r) { // Liang-Barsky: does segment p-q cross rectangle r (shrunk by 3px)?
+  const x0 = r.x + 3, x1 = r.x + r.w - 3, y0 = r.y + 3, y1 = r.y + r.h - 3;
+  let t0 = 0, t1 = 1; const dx = q[0] - p[0], dy = q[1] - p[1];
+  for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]]) {
+    if (pp === 0) { if (qq < 0) return false; continue; }
+    const t = qq / pp;
+    if (pp < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+  }
+  return t0 < t1;
+}
+const inside = (p, q) => q.x >= p.x && q.y >= p.y && q.x + q.w <= p.x + p.w && q.y + q.h <= p.y + p.h;
+function route(a, b, obst) {
+  if (inside(a, b) || inside(b, a)) { const [o, i] = inside(a, b) ? [a, b] : [b, a]; const p = [i.x + i.w / 2, i.y]; const q = [i.x + i.w / 2, o.y + 22]; return o === a ? [q, p] : [p, q]; }
+  const acx = a.x + a.w / 2, acy = a.y + a.h / 2, bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+  const ox0 = Math.max(a.x, b.x), ox1 = Math.min(a.x + a.w, b.x + b.w), oy0 = Math.max(a.y, b.y), oy1 = Math.min(a.y + a.h, b.y + b.h);
+  const cands = [];
+  if (ox1 - ox0 > 24) { const x = (ox0 + ox1) / 2; cands.push(a.y < b.y ? [[x, a.y + a.h], [x, b.y]] : [[x, a.y], [x, b.y + b.h]]); }
+  else if (oy1 - oy0 > 16) { const y = (oy0 + oy1) / 2; cands.push(a.x < b.x ? [[a.x + a.w, y], [b.x, y]] : [[a.x, y], [b.x + b.w, y]]); }
+  else cands.push([anchor(a, bcx, bcy), anchor(b, acx, acy)]);
+  if (bcx > a.x + a.w || bcx < a.x) if (acy < b.y || acy > b.y + b.h) cands.push([[bcx > acx ? a.x + a.w : a.x, acy], [bcx, acy], [bcx, bcy > acy ? b.y : b.y + b.h]]);
+  if (acx > b.x + b.w || acx < b.x) if (bcy < a.y || bcy > a.y + a.h) cands.push([[acx, bcy > acy ? a.y + a.h : a.y], [acx, bcy], [acx < bcx ? b.x : b.x + b.w, bcy]]);
+  for (const k of [14, 26, 38]) {
+    const yb = Math.max(a.y + a.h, b.y + b.h) + k, ya = Math.min(a.y, b.y) - k;
+    const xr = Math.max(a.x + a.w, b.x + b.w) + k, xl = Math.min(a.x, b.x) - k;
+    cands.push([[acx, a.y + a.h], [acx, yb], [bcx, yb], [bcx, b.y + b.h]]);
+    cands.push([[acx, a.y], [acx, ya], [bcx, ya], [bcx, b.y]]);
+    cands.push([[a.x + a.w, acy], [xr, acy], [xr, bcy], [b.x + b.w, bcy]]);
+    cands.push([[a.x, acy], [xl, acy], [xl, bcy], [b.x, bcy]]);
+  }
+  const clear = pts => pts.every((p, i) => i === 0 || !obst.some(r => segHits(pts[i - 1], p, r)));
+  const hitsOf = pts => pts.reduce((n, p, i) => n + (i ? obst.filter(r => segHits(pts[i - 1], p, r)).length : 0), 0);
+  return cands.find(clear) || cands.map(c => [hitsOf(c), c]).sort((x, y) => x[0] - y[0])[0][1];
+}
+const STYLE = {
+  Composition: {s: 'dfill'}, Aggregation: {s: 'dhol'}, Assignment: {s: 'dot', e: 'afill'},
+  Realization: {e: 'thol', da: '5 3'}, Serving: {e: 'open'}, Access: {da: '1.5 3'},
+  Influence: {e: 'open', da: '6 4'}, Triggering: {e: 'tfill'}, Flow: {e: 'tfill', da: '6 4'},
+  Specialization: {e: 'thol'}, Association: {}
+};
+function marks(r) {
+  const st = Object.assign({}, STYLE[r.type]);
+  if (r.type === 'Access') { if (/Write/.test(r.access)) st.e = 'small'; if (/Read/.test(r.access)) st.s = 'small'; }
+  return st;
+}
+const DEFS = `<defs>
+<marker id="m-dfill" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--line)"/></marker>
+<marker id="m-dhol" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--sheet)" stroke="var(--line)"/></marker>
+<marker id="m-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="4" cy="4" r="3.2" fill="var(--line)"/></marker>
+<marker id="m-afill" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,4L0,8Z" fill="var(--line)"/></marker>
+<marker id="m-tfill" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L12,5L0,10Z" fill="var(--line)"/></marker>
+<marker id="m-thol" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L13,6L1,11Z" fill="var(--sheet)" stroke="var(--line)" stroke-width="1.2"/></marker>
+<marker id="m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L11,6L1,11" fill="none" stroke="var(--line)" stroke-width="1.3"/></marker>
+<marker id="m-small" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L7,4L1,7" fill="none" stroke="var(--line)" stroke-width="1.2"/></marker>
+</defs>`;
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+function connSvg(r, pts, cls, label, obst = []) {
+  const st = marks(r);
+  const ms = (st.s ? ` marker-start="url(#m-${st.s})"` : '') + (st.e ? ` marker-end="url(#m-${st.e})"` : '');
+  let s = `<path class="${cls}" d="M${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}"${st.da ? ` stroke-dasharray="${st.da}"` : ''}${ms}/>`;
+  if (label) {
+    let best = 1, len = -1;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (l > len) { len = l; best = i; } }
+    const p = pts[best - 1], q = pts[best];
+    const lx = (p[0] + q[0]) / 2 + 4, ly = (p[1] + q[1]) / 2 - 4, lw = label.length * 6;
+    const clash = obst.some(n => lx < n.x + n.w && lx + lw > n.x && ly - 10 < n.y + n.h && ly + 2 > n.y);
+    if (len > lw + 24 && !clash) s += `<text class="cl" x="${((p[0] + q[0]) / 2 + 4).toFixed(1)}" y="${((p[1] + q[1]) / 2 - 4).toFixed(1)}">${esc(label)}</text>`;
+  }
+  return s;
+}
+
+/* ---------- view rendering ---------- */
+function drawView(v) {
+  const kids = new Set(v.nodes.map(n => n.p).filter(p => p !== null));
+  let nodes = '', conns = '';
+  v.nodes.forEach((n, i) => {
+    const e = E[n.el], parent = kids.has(i) || e.t === 'Grouping';
+    const pad = 6, fs = 13.5;
+    let body = shape(e.t, n.x, n.y, n.w, n.h).replace('class="sh"', `class="sh ${fillClass(n.el)}"`);
+    body += `<g transform="translate(${n.x + n.w - 24},${n.y + 6})">${icon(e.t, 0, 0)}</g>`;
+    let lines, ty;
+    if (parent) {
+      lines = wrap(e.n, n.w - 44, 13).slice(0, 1);
+      body += `<text x="${n.x + (e.t === 'Grouping' ? 8 : 10)}" y="${n.y + 18}" font-size="13" font-weight="600">${esc(lines[0])}</text>`;
+    } else {
+      const left = /Event$/.test(e.t) ? 14 : 0, maxw = n.w - 2 * pad - 22 - left;
+      lines = wrap(e.n, maxw, fs).slice(0, Math.max(2, Math.floor((n.h - 10) / (fs * 1.22))));
+      const lh = fs * 1.22, objHead = ['BusinessObject','DataObject','Contract','Product'].includes(e.t) ? 8 : 0;
+      ty = n.y + n.h / 2 - (lines.length - 1) * lh / 2 + fs * 0.36 + objHead;
+      body += lines.map((l, j) => `<text x="${n.x + n.w / 2 + left / 2}" y="${(ty + j * lh).toFixed(1)}" font-size="${fs}" text-anchor="middle">${esc(l)}</text>`).join('');
+    }
+    nodes += `<g class="nd" data-i="${i}" data-k="${n.el}" tabindex="0" role="button" aria-label="${esc(e.n)}, ${esc(split(e.t))}"><title>${esc(split(e.t))}: ${esc(e.n)}</title>${body}</g>`;
+  });
+  v.conns.forEach((c, j) => {
+    const r = R[c.r], a = v.nodes[c.s], b = v.nodes[c.t];
+    const anc = new Set([c.s, c.t]);
+    for (const i0 of [c.s, c.t]) { let p = v.nodes[i0].p; while (p !== null) { anc.add(p); p = v.nodes[p].p; } }
+    const obst = v.nodes.filter((n, i) => !anc.has(i) && !kids.has(i) && E[n.el].t !== 'Grouping');
+    const pts = route(a, b, obst);
+    const label = r.name || (r.type === 'Influence' ? r.influence : '');
+    const tip = `${E[r.s].n} → ${r.type}${r.access ? ' (' + r.access + ')' : ''}${r.name ? ' "' + r.name + '"' : ''} → ${E[r.t].n}`;
+    conns += `<g data-c="${j}" data-s="${c.s}" data-t="${c.t}"${pts.some((p, i) => i && obst.some(n => segHits(pts[i - 1], p, n))) ? ' data-crosses' : ''}><title>${esc(tip)}</title>${connSvg(r, pts, 'cn', label, obst)}</g>`;
+  });
+  $('sheet').innerHTML = `<svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${esc(v.name)} diagram"><g>${nodes}</g><g>${conns}</g></svg>`;
+}
+
+function showView(key, keepSel) {
+  cur = V.find(v => v.key === key) || V[0];
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.k === cur.key));
+  $('vname').textContent = cur.name;
+  $('vblurb').textContent = cur.blurb;
+  $('vvp').textContent = cur.viewpoint;
+  $('vadm').textContent = cur.adm;
+  $('vlegend').innerHTML = cur.nodes.some(n => E[n.el].p['Investment focus'])
+    ? [['Transform','--h-t'],['Improve','--h-i'],['Sustain','--h-s']].map(([l, c]) => `<span><i style="background:var(${c})"></i>${l}</span>`).join('')
+    : [...new Set(cur.nodes.map(n => E[n.el].l))].filter(l => l !== 'Other').map(l => `<span><i style="background:var(${LVAR[l]})"></i>${esc(l)}</span>`).join('');
+  drawView(cur);
+  if (keepSel && sel) highlight(sel); else if (!keepSel) sel = null;
+}
+
+function highlight(k) {
+  const svg = $('sheet').querySelector('svg'); if (!svg) return;
+  const idx = new Set([...svg.querySelectorAll('.nd')].filter(g => g.dataset.k === k).map(g => +g.dataset.i));
+  svg.querySelectorAll('.nd').forEach(g => g.classList.toggle('sel', idx.has(+g.dataset.i)));
+  svg.querySelectorAll('[data-c]').forEach(g => g.querySelector('path').classList.toggle('hl', idx.has(+g.dataset.s) || idx.has(+g.dataset.t)));
+  const first = svg.querySelector('.nd.sel');
+  if (first && first.scrollIntoView) first.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+
+function select(k) {
+  sel = k;
+  const e = E[k];
+  const rels = RL.filter(r => r.s === k || r.t === k);
+  const verb = r => {
+    const out = r.s === k, other = out ? r.t : r.s;
+    const v = {Composition: out ? 'is composed of' : 'is part of', Aggregation: out ? 'aggregates' : 'is aggregated by',
+      Assignment: out ? 'is assigned to' : 'is assigned from', Realization: out ? 'realises' : 'is realised by',
+      Serving: out ? 'serves' : 'is served by', Access: out ? `accesses (${(r.access || 'access').toLowerCase()})` : `is accessed by (${(r.access || 'access').toLowerCase()})`,
+      Influence: out ? `influences (${r.influence || ''})` : `is influenced by (${r.influence || ''})`, Triggering: out ? 'triggers' : 'is triggered by',
+      Flow: out ? 'flows to' : 'receives flow from', Specialization: out ? 'specialises' : 'is specialised by', Association: 'is associated with'}[r.type];
+    return {v: v + (r.name ? ` "${r.name}"` : ''), o: other};
+  };
+  const props = Object.entries(e.p).map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b)}</div>`).join('');
+  const vs = viewsOf(k);
+  $('info').innerHTML = `<div class="ty">${esc(split(e.t))} · ${esc(e.l)} layer</div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p>
+    ${props ? `<div class="props">${props}</div>` : ''}
+    <div class="ty">Appears on</div><div class="pv">${vs.map(v => `<button type="button" data-v="${v.key}">${esc(v.name)}</button>`).join('') || '<span class="ty">No view (model only)</span>'}</div>
+    <ul>${rels.map(r => { const x = verb(r); return `<li><span class="rt">${esc(x.v)}</span><button type="button" data-k="${x.o}">${esc(E[x.o].n)}</button> <span class="rt">${esc(split(E[x.o].t))}</span></li>`; }).join('')}</ul>`;
+  highlight(k);
+}
+$('info').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { location.hash = b.dataset.v; showView(b.dataset.v, true); }
+  if (b.dataset.k) { const k = b.dataset.k; if (!viewsOf(k).some(v => v === cur) && viewsOf(k)[0]) { location.hash = viewsOf(k)[0].key; showView(viewsOf(k)[0].key, true); } select(k); }
+});
+$('sheet').addEventListener('click', ev => { const g = ev.target.closest('.nd'); if (g) select(g.dataset.k); });
+$('sheet').addEventListener('keydown', ev => { const g = ev.target.closest('.nd'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); select(g.dataset.k); } });
+$('sheet').addEventListener('mouseover', ev => { const g = ev.target.closest('.nd'); if (g && !sel) highlight(g.dataset.k); });
+
+/* ---------- tabs and routing ---------- */
+$('tabs').innerHTML = V.map(v => `<a href="#${v.key}" data-k="${v.key}">${esc(v.tab)}</a>`).join('');
+const route0 = () => { const h = location.hash.slice(1); showView(V.some(v => v.key === h) ? h : V[0].key, true); };
+addEventListener('hashchange', route0);
+
+function openEl(k) {
+  const vs = viewsOf(k); const target = vs.includes(cur) ? cur : vs[0];
+  if (target) { if (location.hash.slice(1) !== target.key) history.replaceState(null, '', '#' + target.key); showView(target.key, true); }
+  select(k);
+  document.querySelector('.viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- ADM map ---------- */
+const ADM = [
+  ['P/A', 'Preliminary and Architecture Vision'], ['B', 'Business Architecture'], ['C', 'Information Systems Architecture'],
+  ['D', 'Technology Architecture'], ['E/F', 'Opportunities and Solutions, Migration Planning'],
+  ['G/H', 'Implementation Governance, Change Management'], ['RM', 'Requirements Management (centre of the ADM)'],
+].map(([p, n]) => [p, n, V.filter(v => (v.phases || []).includes(p))]).filter(([, , vs]) => vs.length);
+$('adm').innerHTML = ADM.map(([p, n, vs]) => `<div><b>${p}</b><small>${n}</small>${vs.map(v => `<a href="#${v.key}">${esc(v.name)}</a>`).join('')}</div>`).join('');
+$('adm').addEventListener('click', ev => { if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- traceability chain ---------- */
+const CHAIN = PG.chain;
+$('chain').innerHTML = CHAIN.map(([k, v]) => `<button type="button" data-k="${k}" style="background:var(${LVAR[E[k].l]})"><small>${esc(split(E[k].t))}</small>${esc(E[k].n)}</button>${v ? `<span class="ar">${v} →</span>` : ''}`).join('');
+$('chain').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- segments and gap matrix ---------- */
+$('segtab').innerHTML = M.domains.map(d => `<tr><td><b>${esc(d.label)}</b></td><td>${esc(d.desc)}</td><td>${d.elements}</td><td>${d.rels}</td></tr>`).join('');
+const chips = ks => ks.length ? ks.map(k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`).join(', ') : '<span style="color:var(--mute)">None</span>';
+$('gaptab').innerHTML = M.gaps.map(g => `<tr><td>${chips([g.from])} to ${chips([g.to])}</td><td>${chips(g.kept)}</td><td>${chips(g.added)}</td><td>${chips(g.removed)}</td><td>${chips(g.gaps)}</td></tr>`).join('');
+for (const id of ['segtab', 'gaptab']) $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- decision register ---------- */
+const ADR = Object.entries(E).filter(([k]) => /^adr_\d+$/.test(k)).sort((a, b) => a[0].localeCompare(b[0]));
+const adrLinks = k => RL.filter(r => r.s === k && (r.type === 'Association' || r.type === 'Influence')).map(r => r.t);
+const chip = k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`;
+let adrSt = '';
+function renderAdr() {
+  $('adrtab').innerHTML = ADR.filter(([, e]) => !adrSt || e.p['Status'].startsWith(adrSt)).map(([k, e]) => {
+    const ln = adrLinks(k), no = e.n.split(' ')[0], title = e.n.split(' ').slice(1).join(' ');
+    return `<tr><td><button type="button" class="chip" data-k="${k}"><b>${esc(no)}</b> ${esc(title)}</button><br><small style="color:var(--mute)">${esc(e.p['Domain'])}. ${esc(e.d)}</small></td>`
+      + `<td><span class="st ${e.p['Status'].startsWith('Approved') ? 'ok' : e.p['Status'].startsWith('Superseded') ? 'sx' : 'pr'}">${esc(e.p['Status'])}</span></td>`
+      + `<td>${esc(e.p['Owner'])}<br><small style="color:var(--mute)">${esc(e.p['Review'])}</small></td>`
+      + `<td>${esc(e.p['Selected option'])}</td>`
+      + `<td>${ln.filter(t => E[t].t === 'WorkPackage').map(t => `<button type="button" class="chip" data-k="${t}">${esc(t.toUpperCase())}</button>`).join('')}</td>`
+      + `<td>${ln.filter(t => E[t].t !== 'WorkPackage').map(chip).join('')}</td></tr>`;
+  }).join('');
+}
+const adrN = s => ADR.filter(([, e]) => !s || e.p['Status'].startsWith(s)).length;
+$('adrf').innerHTML = [['', 'All'], ['Approved', 'Approved'], ['Proposed', 'Proposed'], ['Superseded', 'Superseded']].filter(([v]) => !v || adrN(v)).map(([v, l]) => `<button type="button" data-s="${v}" aria-pressed="${v === ''}">${l} (${adrN(v)})</button>`).join('');
+$('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; adrSt = b.dataset.s; for (const x of $('adrf').children) x.setAttribute('aria-pressed', x === b); renderAdr(); });
+$('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+renderAdr();
+
+/* ---------- investment ---------- */
+const INV = `Investment (${PG.currency})`, BEN = `Expected annual benefit (${PG.currency})`;
+$('invhead').innerHTML = `<tr><th>Work package</th><th>${esc(INV)}</th><th>${esc(BEN)}</th><th>Payback</th><th>Recommendation</th></tr>`;
+const WPS = Object.entries(E).filter(([k, e]) => e.p['Recommendation']);
+$('invtab').innerHTML = WPS.map(([k, e]) => { const i = +e.p[INV], b = +e.p[BEN];
+  return `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${i.toFixed(1)}</td><td>${b.toFixed(1)}</td><td>${b ? (i / b).toFixed(1) + ' years' : 'Enabler'}</td><td>${esc(e.p['Recommendation'])}</td></tr>`; }).join('')
+  + `<tr><td><b>Programme total</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[INV], 0).toFixed(1)}</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[BEN], 0).toFixed(1)}</b></td><td></td><td></td></tr>`;
+$('invtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- counts ---------- */
+const count = (arr, f) => arr.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});
+const lc = count(Object.values(E), e => e.l), rc = count(RL, r => r.type);
+const lmax = Math.max(...Object.values(lc)), rmax = Math.max(...Object.values(rc));
+$('layers').innerHTML = LAYERS.filter(l => lc[l]).map(l => `<div><span>${esc(l)}</span><span class="b" style="width:${lc[l] / lmax * 100}%;background:var(${LVAR[l]})"></span><em>${lc[l]}</em></div>`).join('');
+$('reltypes').innerHTML = Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<div><span>${t}</span><span class="b" style="width:${n / rmax * 100}%;background:var(--acc)"></span><em>${n}</em></div>`).join('');
+
+/* ---------- catalogue ---------- */
+$('lf').innerHTML += LAYERS.filter(l => lc[l]).map(l => `<option>${esc(l)}</option>`).join('');
+const rows = Object.entries(E).sort((a, b) => LAYERS.indexOf(a[1].l) - LAYERS.indexOf(b[1].l) || a[1].t.localeCompare(b[1].t) || a[1].n.localeCompare(b[1].n));
+function renderCat() {
+  const q = $('q').value.trim().toLowerCase(), lf = $('lf').value;
+  const hit = rows.filter(([k, e]) => (!lf || e.l === lf) && (!q || (e.n + ' ' + e.d + ' ' + e.t).toLowerCase().includes(q)));
+  $('cat').innerHTML = hit.map(([k, e]) => `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${esc(split(e.t))}</td><td><i style="background:var(${LVAR[e.l]})"></i>${esc(e.l)}</td><td>${viewsOf(k).length}</td></tr>`).join('');
+  $('catn').textContent = `${hit.length} of ${rows.length} elements`;
+}
+$('q').addEventListener('input', renderCat); $('lf').addEventListener('change', renderCat);
+$('cat').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+addEventListener('claude:export', e => e.detail.setRows('#cat', rows.map(([k, e]) => ({Name: e.n, Type: split(e.t), Layer: e.l, Description: e.d, Views: viewsOf(k).map(v => v.name).join('; ')}))));
+renderCat();
+
+/* ---------- notation ---------- */
+const NOTE = [
+  ['Composition', 'is made of; the part cannot exist alone'], ['Aggregation', 'groups; the part can exist alone'],
+  ['Assignment', 'who or what performs the behaviour'], ['Realization', 'makes something more abstract real'],
+  ['Serving', 'provides its functionality to'], ['Access', 'reads or writes information'],
+  ['Influence', 'helps (+) or hurts (−) a motivation element'], ['Triggering', 'causes the next step to start'],
+  ['Flow', 'passes information or goods'], ['Association', 'related, with no further meaning'],
+];
+$('notes').innerHTML = NOTE.map(([t, d]) => `<div><svg viewBox="0 0 90 24">${connSvg({type: t, access: 'Write'}, [[8, 12], [82, 12]], 'cn', '')}</svg><span><b>${t}</b> ${d}</span></div>`).join('')
+  ;
+
+/* ---------- copy XML ---------- */
+let xml = null;
+fetch(PG.filename).then(r => r.ok ? r.text() : null).then(t => { xml = t; }).catch(() => {});
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+$('copyxml').addEventListener('click', () => {
+  if (!xml) { toast('The model file is still loading. Try again in a moment.'); return; }
+  navigator.clipboard.writeText(xml).then(() => toast('Model XML copied')).catch(() => toast('Copy was blocked. Use Open model file instead.'));
+});
+
+route0();
+}
+</script>
+</body>
+</html>
