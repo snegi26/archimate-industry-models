@@ -2225,67 +2225,67 @@
             </style>
           </node>
         </node>
-        <node identifier="id-node-capabilities-008" elementRef="id-cap_cis" xsi:type="Element" x="20" y="180" w="360" h="120">
+        <node identifier="id-node-capabilities-008" elementRef="id-cap_cis" xsi:type="Element" x="20" y="260" w="360" h="120">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="247" b="230"/>
           </style>
-          <node identifier="id-node-capabilities-009" elementRef="id-cap_edge" xsi:type="Element" x="37" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-009" elementRef="id-cap_edge" xsi:type="Element" x="37" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="240" g="168" b="104"/>
             </style>
           </node>
-          <node identifier="id-node-capabilities-010" elementRef="id-cap_conn" xsi:type="Element" x="207" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-010" elementRef="id-cap_conn" xsi:type="Element" x="207" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="245" g="208" b="138"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-capabilities-011" elementRef="id-cap_prot" xsi:type="Element" x="420" y="180" w="360" h="120">
+        <node identifier="id-node-capabilities-011" elementRef="id-cap_prot" xsi:type="Element" x="420" y="260" w="360" h="120">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="247" b="230"/>
           </style>
-          <node identifier="id-node-capabilities-012" elementRef="id-cap_dcs" xsi:type="Element" x="437" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-012" elementRef="id-cap_dcs" xsi:type="Element" x="437" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="240" g="168" b="104"/>
             </style>
           </node>
-          <node identifier="id-node-capabilities-013" elementRef="id-cap_assure" xsi:type="Element" x="607" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-013" elementRef="id-cap_assure" xsi:type="Element" x="607" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="245" g="208" b="138"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-capabilities-014" elementRef="id-cap_dev" xsi:type="Element" x="820" y="180" w="360" h="120">
+        <node identifier="id-node-capabilities-014" elementRef="id-cap_dev" xsi:type="Element" x="820" y="260" w="360" h="120">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="247" b="230"/>
           </style>
-          <node identifier="id-node-capabilities-015" elementRef="id-cap_req" xsi:type="Element" x="837" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-015" elementRef="id-cap_req" xsi:type="Element" x="837" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="245" g="208" b="138"/>
             </style>
           </node>
-          <node identifier="id-node-capabilities-016" elementRef="id-cap_acq" xsi:type="Element" x="1007" y="220" w="155" h="60">
+          <node identifier="id-node-capabilities-016" elementRef="id-cap_acq" xsi:type="Element" x="1007" y="300" w="155" h="60">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="245" g="208" b="138"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-capabilities-017" elementRef="id-res_people" xsi:type="Element" x="50" y="345" w="220" h="60">
+        <node identifier="id-node-capabilities-017" elementRef="id-res_people" xsi:type="Element" x="217" y="170" w="165" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="245" g="222" b="170"/>
           </style>
         </node>
-        <node identifier="id-node-capabilities-018" elementRef="id-res_stock" xsi:type="Element" x="330" y="345" w="220" h="60">
+        <node identifier="id-node-capabilities-018" elementRef="id-res_stock" xsi:type="Element" x="397" y="170" w="165" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="245" g="222" b="170"/>

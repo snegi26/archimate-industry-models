@@ -37,13 +37,13 @@ VIEWS = [
         props=frameworks("C1 Capability Taxonomy", "CV-2 Capability Taxonomy"),
         blurb="What the force must be able to do. The deeper the colour, the bigger the gap between current and target "
               "maturity. The four deepest are what this slice delivers.",
-        height=430,
+        height=400,
         nodes=[box("cap_log", 20, 20, 560, 120, row(["cap_vis", "cap_demand", "cap_dist"], 60, w=165, gap=15, x0=20, x1=580)),
          box("cap_c2", 620, 20, 560, 120, row(["cap_coord", "cap_share"], 60, w=240, gap=30, x0=620, x1=1180)),
-         box("cap_cis", 20, 180, 360, 120, row(["cap_edge", "cap_conn"], 220, w=155, gap=15, x0=20, x1=380)),
-         box("cap_prot", 420, 180, 360, 120, row(["cap_dcs", "cap_assure"], 220, w=155, gap=15, x0=420, x1=780)),
-         box("cap_dev", 820, 180, 360, 120, row(["cap_req", "cap_acq"], 220, w=155, gap=15, x0=820, x1=1180))]
-        + row(["res_people", "res_stock"], 345, w=220, gap=60, x0=20, x1=580),
+         box("cap_cis", 20, 260, 360, 120, row(["cap_edge", "cap_conn"], 300, w=155, gap=15, x0=20, x1=380)),
+         box("cap_prot", 420, 260, 360, 120, row(["cap_dcs", "cap_assure"], 300, w=155, gap=15, x0=420, x1=780)),
+         box("cap_dev", 820, 260, 360, 120, row(["cap_req", "cap_acq"], 300, w=155, gap=15, x0=820, x1=1180))]
+        + [box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60)],
     ),
     make_view(
         "value-stream", "Value stream", "From mission need to fielded capability",
