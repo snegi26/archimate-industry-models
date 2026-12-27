@@ -17,11 +17,11 @@ TOGAF ADM.
 | --- | --- |
 | **Problem** | Move from tickets to offers and orders, recover from disruption automatically, use data and AI lawfully, spin off loyalty and absorb an acquired carrier, under three regulatory regimes. |
 | **Approach** | One model partitioned into twelve domain segments. Twenty binding architecture decisions (ADRs) link the design to the work packages that fund it. |
-| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and a EUR 89m investment case for EUR 92m a year in sample benefits. |
+| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a EUR 101m investment case for EUR 97m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. |
 
 ## In numbers
 
-512 elements · 1,187 relationships · 26 views · 12 domain segments · 20 ADRs · 10 architecture contracts.
+595 elements · 1,385 relationships · 28 views · 12 domain segments · 21 ADRs · 11 architecture contracts.
 The model passes the Open Group exchange-format schema and the ArchiMate 3.2 relationship rules
 ([details](docs/validation.md)).
 
@@ -34,17 +34,28 @@ The model passes the Open Group exchange-format schema and the ArchiMate 3.2 rel
 | ![Acquisition](docs/views/acquisition.png) | ![Roadmap](docs/views/roadmap.png) |
 | **Capability map with maturity heat map** | **Architecture contracts and change requests** |
 | ![Capabilities](docs/views/capabilities.png) | ![Contracts and change](docs/views/change-governance.png) |
+| **Cyber risk: threats, risks and controls** | **Cyber and OT security architecture** |
+| ![Cyber risk](docs/views/cyber-risk.png) | ![Cyber and OT security](docs/views/cyber-ot.png) |
 
-All 26 views are in [docs/views](docs/views).
+All 28 views are in [docs/views](docs/views).
+
+## Cyber and OT security
+
+Version 8 adds cyber and operational technology (OT) security using the ArchiMate risk and security overlay:
+threat agents and threat events (tagged with MITRE ATT&CK techniques), vulnerabilities, six rated risks,
+control objectives, and twelve control measures tagged with their NIST CSF 2.0 function. The OT estate covers
+hub baggage and hangar systems in IEC 62443 zones behind an IT/OT DMZ, aircraft onboard networks, electronic
+flight bags, the aircraft-ground datalink and signed software loads under ED-202A/DO-326A. ADR-021 records the
+zones-and-conduits and assume-breach recovery decision, and WP11 funds it. Ratings and figures are sample values.
 
 ## Views by TOGAF ADM phase
 
 | Phase | Views |
 | --- | --- |
-| Preliminary and A: Architecture Vision | Motivation, outcome value stream, compliance, loyalty spin-off, acquisition |
-| B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem |
+| Preliminary and A: Architecture Vision | Motivation, outcome value stream, cyber risk, compliance, loyalty spin-off, acquisition |
+| B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem, cyber and OT security |
 | C: Information Systems Architecture | Applications, data governance, data platform, AI solutions |
-| D: Technology Architecture | Locations, technology and physical, cloud platform |
+| D: Technology Architecture | Locations, technology and physical, cloud platform, cyber and OT security |
 | E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery |
 | G and H: Implementation Governance and Change Management | Architecture governance, decision register, contracts and change requests |
 
@@ -53,8 +64,8 @@ All 26 views are in [docs/views](docs/views).
 The exporter, checks and page builder live in [`framework`](framework/README.md), so the same method can be
 applied to a new industry. Each one is a thin first slice, not a full enterprise model.
 
-- [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank, from loan application to funded loan,
-  with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
+- [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank covering lending, payments,
+  fraud, open banking and security, with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
 - [Valmere Defence Force](industries/defense/README.md): a fictional, unclassified defence force, from mission need to
   fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/defense/)
 

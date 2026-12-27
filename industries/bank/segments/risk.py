@@ -2,7 +2,7 @@
 from archikit import R
 
 LABEL = "Risk and compliance"
-DESCRIPTION = "Rules, requirements, credit decisions, model risk and financial crime."
+DESCRIPTION = "Rules, requirements, credit decisions, model risk and identity checks."
 
 # key -> (ArchiMate type, name, documentation)
 ELEMENTS = {
@@ -19,8 +19,9 @@ ELEMENTS = {
         "Section 12.1: tell people when a decision is fully automated, explain it on request and let them put "
         "their case to staff."),
     "c_cdb": ("Constraint", "Open banking rules (draft)",
-        "Consumer-Driven Banking Regulations, proposed in June 2026. Lending accounts are in the proposed "
-        "data scope. Watch for the final text."),
+        "Consumer-Driven Banking Regulations, proposed in June 2026. They cover consent, availability, "
+        "records and breach reports. Deposit and payment accounts come first, then lending. No final text was "
+        "found in December 2026."),
     "c_e23": ("Constraint", "OSFI E-23 model risk",
         "Guideline E-23 (2027), effective 1 May 2027. Covers AI and machine-learning models."),
     "c_e21": ("Constraint", "OSFI E-21 resilience",
@@ -36,7 +37,7 @@ ELEMENTS = {
         "Every decline carries its main reasons and a route to an underwriter."),
     "rq_consent": ("Requirement", "Share data only with consent", "Record, honour and expire each consent."),
     "rq_inventory": ("Requirement", "Register and validate models",
-        "No credit model runs without an inventory entry, a risk rating and an independent review."),
+        "No credit or fraud model runs without an inventory entry, a risk rating and an independent review."),
     "rq_tolerance": ("Requirement", "Restore lending in 2 hours",
         "Sample disruption tolerance for the origination service."),
     "rq_cyber": ("Requirement", "Protect customer data",
@@ -50,7 +51,7 @@ ELEMENTS = {
     "br_mrm": ("BusinessRole", "Model risk team", "Reviews models independently of the people who build them."),
     "bp_review": ("BusinessProcess", "Review referred case",
         "A person decides when policy refers the case or the borrower contests it."),
-    "bp_validate": ("BusinessProcess", "Validate credit model",
+    "bp_validate": ("BusinessProcess", "Validate model",
         "Independent review of soundness, performance and explainability."),
     "ac_kyc": ("ApplicationComponent", "Identity and AML screening",
         "Verifies identity and screens names against lists."),
@@ -78,6 +79,69 @@ ELEMENTS = {
         "BIAN service domain. Builds and maintains credit risk models."),
     "sd_archive": ("BusinessFunction", "Archive Services",
         "BIAN service domain. Keeps and retrieves archived records."),
+    "c_rtr13": ("Constraint", "RTR Rule 13 on fraud management",
+        "Payments Canada rule, effective 24 August 2026: confirmation of payee, a fraud assessment before "
+        "each payment is sent, monitoring, and sharing of fraud data."),
+    "c_fraudact": ("Constraint", "Bank Act rules on consumer-targeted fraud",
+        "Added by Bill C-15, which received royal assent on 26 March 2026. In force on a date set by order. "
+        "Supporting regulations, proposed in June 2026, would apply from 1 July 2027."),
+    "c_str": ("Constraint", "Suspicious transaction reports",
+        "Proceeds of Crime (Money Laundering) and Terrorist Financing Act: report to FINTRAC as soon as "
+        "practicable once there are reasonable grounds to suspect. There is no monetary threshold, and "
+        "attempted transactions count."),
+    "rq_anyhour": ("Requirement", "Reserve funds at any hour",
+        "Confirm and reserve the balance without waiting for the core."),
+    "rq_once": ("Requirement", "Never pay twice",
+        "One instruction leads to at most one payment, even when a reply is lost."),
+    "rq_payee": ("Requirement", "Show who will be paid",
+        "Run confirmation of payee and explain the risk of a mismatch before the payer decides."),
+    "rq_score": ("Requirement", "Assess fraud before sending",
+        "Get a real-time assessment for each payment, then decide to send, hold or refuse."),
+    "rq_fast": ("Requirement", "Assess risk within half a second",
+        "Sample limit, so that checks do not slow ordinary payments."),
+    "rq_share": ("Requirement", "Share confirmed fraud data",
+        "Feed the central risk list and send fraud statistics to Payments Canada each month."),
+    "rq_str": ("Requirement", "Report suspicious transactions",
+        "Send each report promptly and do not reveal it to the customer."),
+    "rq_controls": ("Requirement", "Let customers control payment features",
+        "Ask for consent before enabling a feature, and let customers lower limits or switch it off."),
+    "rq_victim": ("Requirement", "Help victims and explain remedies",
+        "Decide whether the customer is a victim, offer the remedies available and record the result."),
+    "c_fapi": ("Constraint", "FAPI 2.0 security profile",
+        "OpenID Foundation profile for high-value APIs. The Bank of Canada chose it for open banking in "
+        "December 2026, and its guidance is still to come."),
+    "c_incident": ("Constraint", "OSFI incident reporting advisory",
+        "Report a technology or cyber incident to OSFI within 24 hours, or sooner if possible."),
+    "c_pqc": ("Constraint", "OSFI letter on post-quantum migration",
+        "December 2026 letter: speed up the move to quantum-safe cryptography, and choose solutions that can "
+        "be replaced quickly."),
+    "c_ccspa": ("Constraint", "Critical Cyber Systems Protection Act",
+        "Passed in June 2026 and not in force. It would add a cyber security program, supply chain duties and "
+        "incident reports to the Communications Security Establishment within 72 hours at most."),
+    "rq_renew": ("Requirement", "Renew each consent every 12 months",
+        "Ask again, with a fresh sign-in, or stop sharing."),
+    "rq_revoke": ("Requirement", "Stop sharing on request", "Withdrawal cancels the tokens as well as the record."),
+    "rq_partner": ("Requirement", "Share only with listed partners",
+        "Check the public registry before each release of data."),
+    "rq_token": ("Requirement", "Tie each token to one partner",
+        "A stolen access token is useless without the partner's private key."),
+    "rq_avail": ("Requirement", "Stay 99.5% available", "Measured each month, as the draft regulations propose."),
+    "rq_mfa": ("Requirement", "Use phishing-resistant sign-in",
+        "Passkeys for sign-in, with a second check for risky steps."),
+    "rq_sign": ("Requirement", "Sign and check every rail message",
+        "A message changed or created outside the gateway is rejected."),
+    "rq_vault": ("Requirement", "Restore from clean, isolated copies",
+        "Copies that an attacker on the network cannot change or delete."),
+    "rq_priv": ("Requirement", "Grant privileged access per task",
+        "Short, approved and recorded sessions. No standing administrator rights."),
+    "rq_build": ("Requirement", "Run only checked and signed builds",
+        "Scan each dependency, list the parts and refuse unsigned software."),
+    "rq_detect": ("Requirement", "Detect attacks across teams",
+        "Join sign-in, partner, payment and administrator events."),
+    "rq_report": ("Requirement", "Report incidents within 24 hours",
+        "Tell OSFI first, then the Bank of Canada and customers where their rules apply."),
+    "rq_agile": ("Requirement", "Replace encryption without redesign",
+        "Applications ask for protection by purpose, not by algorithm."),
 }
 
 PROPERTIES = {
@@ -162,6 +226,94 @@ PROPERTIES = {
     "sd_archive": {
         "BIAN evidence": "Listed in Service Landscape v10.0",
     },
+    "rq_anyhour": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_once": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_payee": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 7 and 11",
+    },
+    "rq_score": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 13 and 14",
+    },
+    "rq_fast": {
+        "Priority": "Should",
+        "Source": "Programme (sample)",
+    },
+    "rq_share": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 5, 12 and 15",
+    },
+    "rq_str": {
+        "Priority": "Must",
+        "Source": "PCMLTFA and FINTRAC guidance",
+    },
+    "rq_controls": {
+        "Priority": "Must",
+        "Source": "Bank Act, as amended by Bill C-15",
+    },
+    "rq_victim": {
+        "Priority": "Must",
+        "Source": "Bank Act, as amended by Bill C-15",
+    },
+    "rq_renew": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_revoke": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_partner": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_token": {
+        "Priority": "Must",
+        "Source": "FAPI 2.0 Security Profile",
+    },
+    "rq_avail": {
+        "Priority": "Should",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_mfa": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations and OSFI Guideline B-13",
+    },
+    "rq_sign": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_vault": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_priv": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_build": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_detect": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-13",
+    },
+    "rq_report": {
+        "Priority": "Must",
+        "Source": "OSFI incident reporting advisory",
+    },
+    "rq_agile": {
+        "Priority": "Should",
+        "Source": "OSFI letter, December 2026",
+    },
 }
 
 # Each relationship sits in the segment of its source element.
@@ -210,4 +362,30 @@ RELATIONSHIPS = [
     R("id-rel-342", "sd_rating", "Realization", "cap_decide"),
     R("id-rel-343", "sd_models", "Realization", "cap_mrm"),
     R("id-rel-344", "sd_archive", "Realization", "cap_data"),
+    R("id-rel-704", "c_rtr13", "Influence", "rq_payee", influence="+"),
+    R("id-rel-705", "c_rtr13", "Influence", "rq_score", influence="+"),
+    R("id-rel-706", "c_rtr13", "Influence", "rq_share", influence="+"),
+    R("id-rel-707", "c_str", "Influence", "rq_str", influence="+"),
+    R("id-rel-708", "c_fraudact", "Influence", "rq_controls", influence="+"),
+    R("id-rel-709", "c_fraudact", "Influence", "rq_victim", influence="+"),
+    R("id-rel-710", "rq_anyhour", "Realization", "o_pay"),
+    R("id-rel-711", "rq_once", "Realization", "o_pay"),
+    R("id-rel-712", "rq_payee", "Realization", "o_fraud"),
+    R("id-rel-713", "rq_score", "Realization", "o_fraud"),
+    R("id-rel-714", "rq_fast", "Realization", "o_friction"),
+    R("id-rel-715", "ac_registry", "Flow", "ac_fmodel", name="approved version"),
+    R("id-rel-716", "ac_registry", "Serving", "sd_fraudmodel"),
+    R("id-rel-910", "c_cdb", "Influence", "rq_renew", influence="+"),
+    R("id-rel-911", "c_cdb", "Influence", "rq_partner", influence="+"),
+    R("id-rel-912", "c_cdb", "Influence", "rq_avail", influence="+"),
+    R("id-rel-913", "c_cdb", "Influence", "rq_mfa", influence="+"),
+    R("id-rel-914", "c_fapi", "Influence", "rq_token", influence="+"),
+    R("id-rel-915", "c_b13", "Influence", "rq_detect", influence="+"),
+    R("id-rel-916", "c_incident", "Influence", "rq_report", influence="+"),
+    R("id-rel-917", "c_pqc", "Influence", "rq_agile", influence="+"),
+    R("id-rel-918", "c_ccspa", "Influence", "rq_build", influence="+"),
+    R("id-rel-919", "rq_revoke", "Realization", "o_revoke"),
+    R("id-rel-920", "rq_token", "Realization", "o_scrape"),
+    R("id-rel-921", "rq_detect", "Realization", "o_detect"),
+    R("id-rel-922", "rq_agile", "Realization", "o_crypto"),
 ]

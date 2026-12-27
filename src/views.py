@@ -34,7 +34,7 @@ TABS = {"motivation": "Motivation", "capabilities": "Capability map", "value-str
         "arch-governance": "Architecture governance", "solution-delivery": "Solution delivery",
         "compliance": "Compliance & cyber", "ecosystem": "Ecosystem & interline",
         "class1-na": "North America & AI RM", "loyalty-spinoff": "Loyalty spin-off (v6)",
-        "acquisition": "Acquisition (v6)", "outcome-vs": "Outcome value stream", "touchpoints": "Touchpoints", "decisions": "Decision register", "roadmap": "Roadmap", "programme-trace": "Programme trace", "change-governance": "Contracts & change",
+        "acquisition": "Acquisition (v6)", "outcome-vs": "Outcome value stream", "touchpoints": "Touchpoints", "decisions": "Decision register", "roadmap": "Roadmap", "cyber-risk": "Cyber risk", "cyber-ot": "Cyber & OT security", "programme-trace": "Programme trace", "change-governance": "Contracts & change",
         "organization": "Organisation", "locations": "Locations"}
 ENABLING_DATA = ["cap_dgov", "cap_dplat", "cap_ai", "cap_xops", "cap_arch"]
 ENABLING_CLOUD = ["cap_plat", "cap_iam", "cap_sec", "cap_obs", "cap_finops"]
@@ -471,17 +471,17 @@ view(
 )
 
 # 7g. Decision register ---------------------------------------------------------
-_adr_keys = [f"adr_{i:03d}" for i in range(1, 21)]
+_adr_keys = [f"adr_{i:03d}" for i in range(1, 22)]
 view(
-    "decisions", "Architecture decision register (ADR-001 to ADR-020)", "Architecture governance viewpoint",
+    "decisions", "Architecture decision register (ADR-001 to ADR-021)", "Architecture governance viewpoint",
     "Phase G: Implementation Governance, and Phase H",
-    "The twenty binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to "
+    "The twenty-one binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to "
     "see the elements it decides about and the work packages that fund it; the register below the diagrams lists "
     "them all. Deviations go through the time-boxed exception process.",
-    590,
+    692,
     row(["ba_arb", "br_ea", "bp_exc", "ac_ea", "bo_adr"], 20, w=200, h=60, gap=30)
-    + [box("bo_adrreg", 20, 120, 1160, 450,
-           sum((row(_adr_keys[i:i + 5], 160 + (i // 5) * 102, w=212, h=95, gap=13, x0=20, x1=1180) for i in range(0, 20, 5)), []))],
+    + [box("bo_adrreg", 20, 120, 1160, 552,
+           sum((row(_adr_keys[i:i + 5], 160 + (i // 5) * 102, w=212, h=95, gap=13, x0=20, x1=1180) for i in range(0, 21, 5)), []))],
 )
 
 # 8. Roadmap ------------------------------------------------------------------
@@ -502,6 +502,52 @@ view(
     + [box("ie_fund", 20, 600, 130, 60),
        box("wp_prog", 180, 555, 1000, 140,
            row(["wp1", "wp2", "wp3", "wp4", "wp5", "wp6", "wp7", "wp8"], 605, w=115, h=75, gap=10, x0=180, x1=1180))]
+)
+
+# 7h. Cyber security (v8) --------------------------------------------------------
+view(
+    "cyber-risk", "Cyber risk: threats, risks and controls", "Risk and security overlay",
+    "Phase A: Architecture Vision and Requirements Management",
+    "Uses the ArchiMate risk and security overlay. Threat agents cause threat events, which together with "
+    "vulnerabilities create risks. Risks drive control objectives, and control measures realise them. The "
+    "cyber and OT architecture view shows what implements each measure. Each risk carries its likelihood, "
+    "impact and inherent and residual rating, and each measure its NIST CSF 2.0 function.",
+    850,
+    row(["ta_crime", "ta_state", "ta_insider", "stk_ciso", "drv_cyber", "p_assume"], 20, w=175, h=70, gap=17)
+    + row(["te_phish", "te_ransom", "te_ddos", "te_ato"], 125, w=275, h=55, gap=20)
+    + row(["te_ot", "te_load", "te_gnss", "te_prompt"], 190, w=275, h=55, gap=20)
+    + row(["vu_3p", "vu_pwd", "vu_flat", "vu_legacy", "c_airsec"], 300, w=200, h=70, gap=30)
+    + row(["rk_outage", "rk_fraud", "rk_breach", "rk_ai", "rk_ot", "rk_nav"], 410, w=180, h=70, gap=12)
+    + row(["co_contain", "co_recover", "co_ident", "co_otsafe", "g_ops"], 525, w=200, h=60, gap=30)
+    + row(["cm_segment", "cm_edr", "cm_vuln", "cm_3prm", "cm_backup", "cm_mfa"], 640, w=180, h=70, gap=12)
+    + row(["cm_pam", "cm_ddos", "cm_aiguard", "cm_otmon", "cm_air", "cm_gnss"], 745, w=180, h=70, gap=12),
+)
+
+view(
+    "cyber-ot", "Cyber and OT security architecture", "Security and OT architecture",
+    "Phases B to D, with Phase E for the resilience programme",
+    "The NIST CSF 2.0 functions as capabilities, the cyber security function and its processes, the security "
+    "platforms that implement the controls, and the OT and aircraft estate: hub baggage and hangar systems in "
+    "IEC 62443 zones behind an IT/OT DMZ, aircraft networks, flight bags and signed software loads.",
+    910,
+    [box("cap_cyber", 20, 20, 1160, 110,
+         row(["cap_csf_gv", "cap_csf_id", "cap_csf_pr", "cap_csf_de", "cap_csf_rs", "cap_csf_rc", "cap_otsec"], 58, w=150, h=58, gap=12, x0=20, x1=1180))]
+    + row(["ba_ciso", "br_soc", "br_csirt", "br_otsec", "bo_riskreg", "bo_playbook"], 150, w=175, h=60, gap=17)
+    + [box("bf_cyber", 20, 230, 1160, 110,
+           row(["bp_threatintel", "bp_vuln", "bp_tprm", "bp_otsec", "bp_secinc", "bp_cyberrec"], 268, w=175, h=60, gap=13, x0=20, x1=1180))]
+    + row(["as_detect", "ac_siem", "ac_edr", "ac_cnapp", "ac_pam", "ac_vuln", "ac_otmon", "ac_backup", "ac_waf"], 365, w=120, h=70, gap=10)
+    + [box("loc_hub", 20, 465, 620, 300,
+           [box("fac_hub", 35, 505, 180, 120, [box("eq_bhs", 47, 545, 156, 65)]),
+            box("fac_hangar", 230, 505, 180, 120, [box("eq_test", 242, 545, 156, 65)]),
+            box("n_otdmz", 430, 525, 190, 65),
+            box("cn_ot", 35, 660, 375, 60)]),
+
+       box("eq_nb", 660, 465, 250, 150, [box("eq_acnet", 680, 510, 210, 70)]),
+       box("eq_wb", 930, 465, 250, 70),
+       box("dev_efb", 930, 550, 250, 65),
+       box("cn_datalink", 660, 640, 250, 60), box("ar_lsap", 930, 640, 120, 60), box("ac_mro", 1060, 640, 120, 60),
+       box("n_cloud", 660, 715, 250, 50), box("n_dc", 930, 715, 250, 50)]
+    + row(["wp11", "dl11", "ctr_wp11", "adr_021", "cr_004", "gap_cyber"], 810, w=175, h=70, gap=17),
 )
 
 # 8b. Programme trace (v7) ------------------------------------------------------
@@ -600,6 +646,8 @@ VIEW_META = {
     "outcome-vs": ("Outcome Realization", "Executive board; investment committee", "Which stages and capabilities realise each committed outcome"),
     "decisions": ("Layered", "Architecture review board; domain owners", "Which decisions are binding and who owns them"),
     "roadmap": ("Implementation and Migration", "Programme directors; investment committee", "How plateaus, work packages and deliverables close the gaps"),
+    "cyber-risk": ("Layered", "CISO; executive board; regulators", "Which threats and weaknesses create each cyber risk and which controls reduce it"),
+    "cyber-ot": ("Layered", "CISO; OT and infrastructure leads; maintenance and engineering", "How cyber and OT security is organised, implemented and funded"),
     "programme-trace": ("Layered", "Investment committee; programme directors", "Why each work package exists and which outcomes it serves"),
     "change-governance": ("Layered", "Architecture review board; delivery leads", "Which contract governs each work package and how changes are handled"),
     "organization": ("Layered", "Executive board; divisional heads", "Who performs each business function and which collaborations SkyArc takes part in"),
@@ -616,7 +664,7 @@ VIEW_DOMAIN = {
     "data-governance": "data_ai", "data-platform": "data_ai", "ai-solutions": "data_ai",
     "technology": "technology", "cloud-platform": "technology", "compliance": "security",
     "acquisition": "corpdev", "arch-governance": "governance", "solution-delivery": "governance",
-    "decisions": "governance", "roadmap": "governance", "programme-trace": "governance",
+    "decisions": "governance", "roadmap": "governance", "programme-trace": "governance", "cyber-risk": "security", "cyber-ot": "security",
     "change-governance": "governance", "organization": "strategy", "locations": "technology",
 }
 for _v in VIEWS:
