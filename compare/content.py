@@ -5,7 +5,7 @@ exchange files. This module only holds the judgement a model cannot supply, whic
 pattern or the same question. It refers to elements by key, and the build stops if a key no longer exists.
 """
 
-SITE = "https://snegi26.github.io/skyarc-archimate-airline/"
+SITE = "https://snegi26.github.io/archimate-industry-models/"
 
 # key -> (short name, what it is, exchange file under docs/, page address)
 MODELS = {

@@ -45,9 +45,9 @@ PAGE = {
     "chain": [("drv_ops", "leads to"), ("g_picture", "measured by"), ("o_fresh", "needs"), ("cap_vis", "delivered by"),
               ("ac_picture", "runs on"), ("n_nat", "")],
     "related": [
-        ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
-        ("Larkwater Bank", "https://snegi26.github.io/skyarc-archimate-airline/bank/"),
-        ("Compare all three", "https://snegi26.github.io/skyarc-archimate-airline/compare/"),
+        ("SkyArc Airways", "https://snegi26.github.io/archimate-industry-models/"),
+        ("Larkwater Bank", "https://snegi26.github.io/archimate-industry-models/bank/"),
+        ("Compare all three", "https://snegi26.github.io/archimate-industry-models/compare/"),
     ],
     "sources": [
         ("NATO Architecture Framework v4.1 (March 2026)", "https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-v4-1-en.pdf"),

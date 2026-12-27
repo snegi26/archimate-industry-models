@@ -4,7 +4,7 @@ A fictional Canadian bank in ArchiMate 3.2. The model follows three value stream
 an unsecured personal loan from application to funded, an instant payment from instruction to confirmed, and account data
 from a partner's request to the customer's review. Fraud control and cyber security run across all three.
 
-[Showcase page](https://snegi26.github.io/skyarc-archimate-airline/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
 
 > Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.
 
