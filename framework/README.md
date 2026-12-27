@@ -11,11 +11,14 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
 4. Lay out the diagrams in `views.py`.
 5. Build, validate and render:
 
-       pip install lxml
+       pip install -r requirements.txt
        python framework/build.py industries/<name> --xsd path/to/xsd
        python tools/validate.py industries/<name>/dist/<file>.xml --xsd path/to/xsd --rules path/to/relationships.xml
        node framework/render_views.js industries/<name>/dist      # PNGs; needs Playwright
        python tools/build_site.py                                # copies the page to docs/ for GitHub Pages
+
+   `python tools/rebuild.py` rebuilds every model and page at once. Pull requests rebuild and validate all models,
+   and a new `industries/<name>` folder is picked up without extra setup.
 
 ## What an industry provides
 

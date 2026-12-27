@@ -1,0 +1,69 @@
+name: Models
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: models-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Rebuild and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The ArchiMate schema and relationship rules are read from Archi's repository, not copied into this one.
+      - name: Fetch the ArchiMate rule files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: archimatetool/archi
+          ref: e0ba88c6b3391e0d3c5839917474d1b6085adbe4 # release_5.9.0
+          path: .archi
+          persist-credentials: false
+          sparse-checkout: |
+            com.archimatetool.model/model
+            org.opengroup.archimate.xmlexchange/xsd
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Rebuild every model
+        id: rebuild
+        run: python tools/rebuild.py
+
+      - name: Validate against the schema and ArchiMate rules
+        run: |
+          xsd=.archi/org.opengroup.archimate.xmlexchange/xsd
+          rules=.archi/com.archimatetool.model/model/relationships.xml
+          # Use the local copy of xml.xsd instead of downloading it from w3.org.
+          sed -i 's#schemaLocation="http://www.w3.org/[^"]*xml.xsd"#schemaLocation="xml.xsd"#' "$xsd"/*.xsd
+          failed=0
+          for model in model/*.xml industries/*/dist/*.xml; do
+            echo "== $model"
+            python tools/validate.py "$model" --xsd "$xsd" --rules "$rules" || failed=1
+          done
+          exit $failed
+
+      - name: Check that the committed files match the source
+        if: ${{ !cancelled() && steps.rebuild.outcome == 'success' }}
+        run: |
+          changed=$(git status --porcelain)
+          if [ -n "$changed" ]; then
+            echo "::error::Generated files are out of date. Run 'python tools/rebuild.py' and commit the result."
+            echo "$changed"
+            exit 1
+          fi
