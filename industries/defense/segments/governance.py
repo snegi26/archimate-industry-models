@@ -1,6 +1,6 @@
 """Architecture & transformation segment.
 
-Decisions, plateaus and work packages for the two increments.
+Decisions, plateaus and work packages for each increment.
 
 Elements: key -> (ArchiMate type, name, documentation).
 Relationships carry their exchange-format ID explicitly, so entries can be added,
@@ -9,7 +9,7 @@ moved between segments or deleted without renumbering anything.
 from archikit import R
 
 LABEL = 'Architecture & transformation'
-DESCRIPTION = 'Decisions, plateaus and work packages for the two increments.'
+DESCRIPTION = 'Decisions, plateaus and work packages for each increment.'
 
 ELEMENTS = {
     'ba_da': ('BusinessActor', 'Design authority', 'Architects, users and security staff who approve decisions.'),
@@ -17,7 +17,7 @@ ELEMENTS = {
     'adr_001': ('BusinessObject', 'ADR-001 Offline-first with store-and-forward sync', 'Context: links fail for days. Decision: each site keeps its own data and syncs later. Rejected: a central web app, which stops with the link. Consequence: conflicts will happen, and a planner resolves them.'),
     'adr_002': ('BusinessObject', 'ADR-002 Labels bound to data, checked on every request', 'Context: partners change with each operation. Decision: STANAG 4774 labels bound per STANAG 4778. Rejected: relying on separate networks alone. Consequence: clerks must confirm a label, so the app suggests one.'),
     'adr_003': ('BusinessObject', 'ADR-003 One guard between national and mission networks', 'Context: national data must not leak to the mission network. Decision: one-way release through a guard with a human fallback. Rejected: partner accounts on the national network. Consequence: the guard is a single point of failure for sharing, but not for national work.'),
-    'adr_004': ('BusinessObject', 'ADR-004 Field in two increments', 'Context: single large programmes take five years. Decision: supply picture first, partner release second. Rejected: one release with everything. Consequence: partners wait for the second increment.'),
+    'adr_004': ('BusinessObject', 'ADR-004 Field in small increments', 'Context: single large programmes take five years. Decision: supply picture first, then partner release, then the readiness view. Rejected: one release with everything. Consequence: partners and the readiness cell wait for later increments.'),
     'adr_005': ('BusinessObject', 'ADR-005 One control baseline, mapped once', 'Context: Canadian and US catalogues overlap. Decision: assess against ITSP.10.033 and map to NIST SP 800-53 Rev. 5, its source. Rejected: two separate assessments. Consequence: Canadian-specific controls are tracked apart.'),
     'pl_base': ('Plateau', 'Baseline 2027: spreadsheets and retyping', 'Reports by spreadsheet and manual release.'),
     'pl_1': ('Plateau', 'Increment 1, 2028: national supply picture', 'Units report on or off line; planners see one picture.'),
@@ -29,16 +29,25 @@ ELEMENTS = {
     'wp2': ('WorkPackage', 'WP2 Guard and partner gateway', 'Release rules, guard, gateway and partner onboarding.'),
     'dl1': ('Deliverable', 'Authorized supply picture in use with one unit', 'Includes training and support.'),
     'dl2': ('Deliverable', 'Authorized partner feed in use', 'First partner connected.'),
+    'adr_006': ('BusinessObject', 'ADR-006 Calculate the rating, let the commander decide', 'Context: typed reports are late, and data alone misses things. Decision: calculate from source systems, then the unit commander confirms or overrides. Rejected: fully automatic ratings, and typed reports. Consequence: two ratings are stored, and overrides are reviewed.'),
+    'adr_007': ('BusinessObject', 'ADR-007 Keep readiness on the national network', 'Context: combined readiness data shows what the force cannot do. Decision: no route to the mission network. Rejected: sharing ratings through the partner gateway. Consequence: partners are told which units are coming, by a person.'),
+    'pl_3': ('Plateau', 'Increment 3, 2030: readiness view', 'Unit ratings come from source systems every day.'),
+    'gap_ready': ('Gap', 'No current view of unit readiness', 'Closed by increment 3.'),
+    'wp3': ('WorkPackage', 'WP3 Readiness view', 'Feeds, rating rules, readiness service and training for commanders.'),
+    'dl3': ('Deliverable', 'Authorized readiness view in use', 'Covers the relief units first.'),
 }
 
 PROPERTIES = {
     'adr_001': {'Status': 'Proposed', 'Domain': 'Deployed technology', 'Owner': 'Enterprise architect', 'Review': 'After the first field trial', 'Selected option': 'Local data and sync', 'Work packages': 'wp1'},
     'adr_002': {'Status': 'Proposed', 'Domain': 'Security', 'Owner': 'Security authority', 'Review': 'When the coalition label policy changes', 'Selected option': 'Data-centric security', 'Work packages': 'wp1, wp2'},
     'adr_003': {'Status': 'Proposed', 'Domain': 'Coalition sharing', 'Owner': 'Security authority', 'Review': 'Before increment 2', 'Selected option': 'Guarded one-way release', 'Work packages': 'wp2'},
-    'adr_004': {'Status': 'Proposed', 'Domain': 'Capability delivery', 'Owner': 'Capability sponsor', 'Review': 'At each authorization', 'Selected option': 'Two increments', 'Work packages': 'wp1, wp2'},
+    'adr_004': {'Status': 'Proposed', 'Domain': 'Capability delivery', 'Owner': 'Capability sponsor', 'Review': 'At each authorization', 'Selected option': 'Small increments, each authorized on its own', 'Work packages': 'wp1, wp2'},
     'adr_005': {'Status': 'Proposed', 'Domain': 'Security', 'Owner': 'Security authority', 'Review': 'When either catalogue is updated', 'Selected option': 'ITSP.10.033 with a NIST mapping', 'Work packages': 'wp1, wp2'},
     'wp1': {'Investment (CAD m)': '9.0', 'Expected annual benefit (CAD m)': '3.0', 'Recommendation': 'Approve'},
     'wp2': {'Investment (CAD m)': '6.0', 'Expected annual benefit (CAD m)': '1.5', 'Recommendation': 'Approve after the first field trial'},
+    'adr_006': {'Status': 'Proposed', 'Domain': 'Force readiness', 'Owner': 'Readiness lead', 'Review': 'After three months of overrides', 'Selected option': 'Calculated rating with commander override', 'Work packages': 'wp3'},
+    'adr_007': {'Status': 'Proposed', 'Domain': 'Security', 'Owner': 'Security authority', 'Review': 'Before any request to share ratings', 'Selected option': 'National network only', 'Work packages': 'wp3'},
+    'wp3': {'Investment (CAD m)': '5.0', 'Expected annual benefit (CAD m)': '2.0', 'Recommendation': 'Approve once increment 1 is in use'},
 }
 
 RELATIONSHIPS = [
@@ -92,4 +101,42 @@ RELATIONSHIPS = [
     R('id-rel-648', 'pl_2', 'Aggregation', 'ac_guard'),
     R('id-rel-649', 'pl_2', 'Aggregation', 'ac_gateway'),
     R('id-rel-650', 'pl_2', 'Aggregation', 'ac_iam'),
+    R('id-rel-651', 'bo_reg', 'Aggregation', 'adr_006'),
+    R('id-rel-652', 'bo_reg', 'Aggregation', 'adr_007'),
+    R('id-rel-653', 'adr_006', 'Realization', 'rq_over'),
+    R('id-rel-654', 'adr_007', 'Realization', 'rq_agg'),
+    R('id-rel-655', 'adr_006', 'Association', 'ac_ready'),
+    R('id-rel-656', 'adr_007', 'Association', 'do_ready'),
+    R('id-rel-657', 'adr_006', 'Association', 'wp3'),
+    R('id-rel-658', 'adr_007', 'Association', 'wp3'),
+    R('id-rel-659', 'pl_2', 'Triggering', 'pl_3'),
+    R('id-rel-660', 'gap_ready', 'Association', 'pl_2'),
+    R('id-rel-661', 'gap_ready', 'Association', 'pl_3'),
+    R('id-rel-662', 'wp1', 'Triggering', 'wp3'),
+    R('id-rel-663', 'wp3', 'Realization', 'dl3'),
+    R('id-rel-664', 'dl3', 'Realization', 'pl_3'),
+    R('id-rel-665', 'wp3', 'Realization', 'coa_incr'),
+    R('id-rel-666', 'pl_base', 'Aggregation', 'ac_hr'),
+    R('id-rel-667', 'pl_base', 'Aggregation', 'ac_maint'),
+    R('id-rel-668', 'pl_base', 'Aggregation', 'ac_train'),
+    R('id-rel-669', 'pl_1', 'Aggregation', 'ac_hr'),
+    R('id-rel-670', 'pl_1', 'Aggregation', 'ac_maint'),
+    R('id-rel-671', 'pl_1', 'Aggregation', 'ac_train'),
+    R('id-rel-672', 'pl_2', 'Aggregation', 'ac_hr'),
+    R('id-rel-673', 'pl_2', 'Aggregation', 'ac_maint'),
+    R('id-rel-674', 'pl_2', 'Aggregation', 'ac_train'),
+    R('id-rel-675', 'pl_3', 'Aggregation', 'ac_nls'),
+    R('id-rel-676', 'pl_3', 'Aggregation', 'ac_hr'),
+    R('id-rel-677', 'pl_3', 'Aggregation', 'ac_maint'),
+    R('id-rel-678', 'pl_3', 'Aggregation', 'ac_train'),
+    R('id-rel-679', 'pl_3', 'Aggregation', 'ac_field'),
+    R('id-rel-680', 'pl_3', 'Aggregation', 'ac_picture'),
+    R('id-rel-681', 'pl_3', 'Aggregation', 'ac_label'),
+    R('id-rel-682', 'pl_3', 'Aggregation', 'ac_pdp'),
+    R('id-rel-683', 'pl_3', 'Aggregation', 'ac_audit'),
+    R('id-rel-684', 'pl_3', 'Aggregation', 'n_edge'),
+    R('id-rel-685', 'pl_3', 'Aggregation', 'ac_guard'),
+    R('id-rel-686', 'pl_3', 'Aggregation', 'ac_gateway'),
+    R('id-rel-687', 'pl_3', 'Aggregation', 'ac_iam'),
+    R('id-rel-688', 'pl_3', 'Aggregation', 'ac_ready'),
 ]

@@ -10,7 +10,7 @@ DOCUMENTATION = (
     "standards are cited."
 )
 
-SEGMENTS = ["strategy", "delivery", "logistics", "coalition", "security", "technology", "governance"]
+SEGMENTS = ["strategy", "delivery", "logistics", "readiness", "coalition", "security", "technology", "governance"]
 
 # Property names in this list keep their exchange-file IDs between versions. Append only.
 PINNED_PROPS = [

@@ -89,4 +89,8 @@ RELATIONSHIPS = [
     R('id-rel-437', 'do_request', 'Aggregation', 'do_label'),
     R('id-rel-438', 'ac_pdp', 'Realization', 'cap_dcs'),
     R('id-rel-439', 'as_decide', 'Serving', 'bp_release'),
+    R('id-rel-440', 'as_label', 'Serving', 'ac_ready'),
+    R('id-rel-441', 'as_decide', 'Serving', 'ac_ready'),
+    R('id-rel-442', 'ac_pdp', 'Realization', 'rq_agg'),
+    R('id-rel-443', 'drv_threat', 'Association', 'rq_agg'),
 ]

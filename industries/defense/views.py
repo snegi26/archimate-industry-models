@@ -18,15 +18,15 @@ VIEWS = [
         stakeholders="Defence board; relief force commander",
         concerns="Why change, and how success is measured",
         props=frameworks("C2 Enterprise Vision", "CV-1 Vision"),
-        blurb="Three drivers and what today's way of working costs, the goals that answer them, and the measurable "
+        blurb="Four drivers and what today's way of working costs, the goals that answer them, and the measurable "
               "outcomes and principles every later view must honour.",
         height=690,
-        nodes=row(["stk_board", "stk_cmd", "stk_partner", "stk_sec"], 20, w=200, gap=80)
-        + row(["drv_ops", "drv_coal", "drv_threat"], 130, w=230, gap=110)
-        + row(["as_slow", "as_stale", "as_manual"], 245, w=230, gap=110)
-        + row(["g_field", "g_picture", "g_share"], 360, w=230, gap=110)
-        + row(["o_18m", "o_fresh", "o_release"], 475, w=230, gap=110)
-        + row(["p_offline", "p_data", "p_open"], 600, w=230, gap=110),
+        nodes=row(["stk_ready", "stk_cmd", "stk_board", "stk_partner", "stk_sec"], 20, w=190, gap=40)
+        + row(["drv_notice", "drv_ops", "drv_coal", "drv_threat"], 130, w=230, gap=50)
+        + row(["as_ready", "as_stale", "as_slow", "as_manual"], 245, w=230, gap=50)
+        + row(["g_ready", "g_picture", "g_field", "g_share"], 360, w=230, gap=50)
+        + row(["o_ready", "o_fresh", "o_18m", "o_release"], 475, w=230, gap=50)
+        + row(["p_judge", "p_offline", "p_open", "p_data"], 600, w=230, gap=50),
     ),
     make_view(
         "capabilities", "Capability map", "Capability map with maturity heat map",
@@ -36,14 +36,15 @@ VIEWS = [
         concerns="Which capabilities need investment",
         props=frameworks("C1 Capability Taxonomy", "CV-2 Capability Taxonomy"),
         blurb="What the force must be able to do. The deeper the colour, the bigger the gap between current and target "
-              "maturity. The four deepest are what this slice delivers.",
-        height=400,
+              "maturity. The five deepest are what the three increments deliver.",
+        height=540,
         nodes=[box("cap_log", 20, 20, 560, 120, row(["cap_vis", "cap_demand", "cap_dist"], 60, w=165, gap=15, x0=20, x1=580)),
          box("cap_c2", 620, 20, 560, 120, row(["cap_coord", "cap_share"], 60, w=240, gap=30, x0=620, x1=1180)),
+         box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60),
+         box("cap_force", 20, 410, 1160, 120, row(["cap_assess", "cap_people", "cap_equip", "cap_train"], 450, w=240, gap=40, x0=20, x1=1180)),
          box("cap_cis", 20, 260, 360, 120, row(["cap_edge", "cap_conn"], 300, w=155, gap=15, x0=20, x1=380)),
          box("cap_prot", 420, 260, 360, 120, row(["cap_dcs", "cap_assure"], 300, w=155, gap=15, x0=420, x1=780)),
-         box("cap_dev", 820, 260, 360, 120, row(["cap_req", "cap_acq"], 300, w=155, gap=15, x0=820, x1=1180))]
-        + [box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60)],
+         box("cap_dev", 820, 260, 360, 120, row(["cap_req", "cap_acq"], 300, w=155, gap=15, x0=820, x1=1180))],
     ),
     make_view(
         "value-stream", "Value stream", "From mission need to fielded capability",
@@ -83,6 +84,48 @@ VIEWS = [
            box("as_picture", 490, 455, 200, 60), box("do_status", 790, 455, 170, 60)]
         + [box("ac_field", 215, 560, 180, 60), box("ac_picture", 490, 560, 200, 60), box("ac_nls", 790, 560, 170, 60)]
         + [box("ac_label", 20, 650, 150, 60), box("as_label", 215, 650, 180, 60), box("ts_sync", 490, 650, 200, 60)],
+    ),
+    make_view(
+        "readiness", "Readiness", "Which units can go, and what to fix first",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases B and C: Business and Information Systems Architecture", phases=["B", "C"], segment="readiness",
+        stakeholders="Readiness lead; unit commanders",
+        concerns="Whether a unit can leave within its notice to move, and why not",
+        props=frameworks("L4 Logical Activities", "OV-5b Operational Activity Model"),
+        blurb="The second thread. Four systems feed one rating service every day, and the supply picture from the first "
+              "increment is one of them. The unit commander confirms or overrides each rating, and a warning order "
+              "starts the choice of units to send.",
+        height=780,
+        nodes=[box("ba_rcell", 20, 20, 190, 60), box("br_analyst", 250, 20, 190, 60), box("br_ucmd", 550, 20, 190, 60),
+               box("bs_ready", 780, 20, 190, 60), box("ba_lcc", 1000, 20, 180, 60),
+               box("bp_ready", 20, 200, 960, 120,
+                   row(["bp_collect", "bp_rate", "bp_judge", "bp_gap", "bp_select"], 240, w=165, gap=25, x0=20, x1=980)),
+               box("be_order", 1020, 240, 160, 60),
+               box("bo_rating", 415, 380, 170, 60), box("bo_plan", 605, 380, 170, 60), box("bo_ntm", 990, 380, 170, 60),
+               box("as_rate", 210, 500, 180, 60), box("do_ready", 415, 500, 170, 60), box("as_match", 795, 500, 180, 60),
+               box("ac_ready", 300, 610, 675, 60),
+               box("do_rules", 1010, 610, 170, 60)]
+        + [box(k, 300 + i * 175, 710, 150, 60) for i, k in enumerate(["ac_hr", "ac_maint", "ac_train", "ac_picture"])],
+    ),
+    make_view(
+        "readiness-trust", "Readiness: trust & protection", "Why a rating can be trusted, and who may see it",
+        viewpoint="Requirements realization viewpoint (motivation to technology)", std="Layered",
+        adm="Phases A, C, D and G, with Requirements Management", phases=["P/A", "C", "D", "G/H", "RM"], segment="readiness",
+        stakeholders="Readiness lead; security authority; unit commanders",
+        concerns="How ratings are explained, challenged and protected",
+        props=frameworks("L8 Logical Constraints", "None (fit-for-purpose view)"),
+        blurb="A rating is calculated from source data against a published four-pillar model, explained, and open to a "
+              "commander's override. Combined readiness data is more sensitive than its parts, so it stays on the "
+              "national network and has no route to partners.",
+        height=690,
+        nodes=row(["stk_ready", "g_ready", "p_judge", "drv_threat"], 20, w=220, gap=70)
+        + [box("c_pets", 25, 135, 220, 60), box("o_ready", 315, 135, 200, 60), box("p_data", 955, 135, 220, 60)]
+        + row(["do_rules", "rq_src", "rq_why", "rq_over", "rq_agg"], 260, w=200, h=65, gap=37)
+        + [box("adr_006", 725, 385, 200, 80), box("adr_007", 960, 385, 200, 80),
+           box("ac_ready", 20, 385, 675, 80)]
+        + [box("art_ready", 20, 510, 160, 60), box("ts_nat", 190, 510, 160, 60), box("ts_feed", 360, 510, 160, 60),
+           box("as_decide", 530, 510, 165, 60), box("do_ready", 725, 510, 200, 60)]
+        + [box("ss_k8s", 20, 610, 330, 60), box("ss_feed", 360, 610, 160, 60), box("ac_pdp", 530, 610, 165, 60)],
     ),
     make_view(
         "sharing", "Coalition sharing", "Release part of the picture to partners",
@@ -150,33 +193,33 @@ VIEWS = [
         + [box("cn_field", 40, 620, 320, 60), box("cn_sat", 390, 620, 300, 60), box("cn_msn", 730, 620, 430, 60)],
     ),
     make_view(
-        "roadmap", "Roadmap", "Two increments to a shared picture",
+        "roadmap", "Roadmap", "Three increments, each useful on its own",
         viewpoint="Implementation and migration viewpoint", std="Implementation and Migration",
         adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
         stakeholders="Defence board; delivery team",
         concerns="What arrives when, and which gap it closes",
         props=frameworks("Cr Capability Roadmap", "PV-2 Project Timelines"),
         blurb="The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in "
-              "daily use. Dates and costs are sample values.",
+              "daily use. The readiness view needs the supply picture as one of its four inputs, so it comes last. Dates and costs are sample values.",
         height=450,
-        nodes=row(["pl_base", "pl_1", "pl_2"], 20, w=290, h=70, gap=110)
-        + row(["gap_off", "gap_share"], 145, w=230, gap=170)
-        + row(["dl1", "dl2"], 250, w=290, gap=110, x0=400, x1=1200)
-        + row(["ie_fund", "wp1", "wp2"], 365, w=290, gap=110),
+        nodes=row(["pl_base", "pl_1", "pl_2", "pl_3"], 20, w=240, h=70, gap=60)
+        + row(["gap_off", "gap_share", "gap_ready"], 145, w=210, gap=90)
+        + row(["dl1", "dl2", "dl3"], 250, w=240, gap=60, x0=300, x1=1200)
+        + row(["ie_fund", "wp1", "wp2", "wp3"], 365, w=240, gap=60),
     ),
     make_view(
-        "decisions", "Decisions", "Architecture decisions for the slice",
+        "decisions", "Decisions", "Architecture decisions",
         viewpoint="Architecture governance viewpoint", std="Layered",
         adm="Phase G: Implementation Governance", phases=["G/H"], segment="governance",
         stakeholders="Design authority; security authority",
         concerns="Which decisions bind the design, and why",
         props=frameworks("None (project-specific view)", "None (fit-for-purpose view)"),
-        blurb="Five proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
+        blurb="Seven proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
               "its context, the rejected option and the consequence.",
         height=460,
         nodes=row(["ba_da"], 20, w=230)
         + [box("bo_reg", 15, 130, 1170, 165,
-               row(["adr_001", "adr_002", "adr_003", "adr_004", "adr_005"], 170, w=215, h=110, gap=15, x0=15, x1=1185))]
-        + row(["rq_offline", "coa_label", "rq_label", "rq_auto", "coa_incr", "c_ctrl"], 365, w=180, h=65, gap=16),
+               row([f"adr_00{i}" for i in range(1, 8)], 170, w=155, h=115, gap=10, x0=15, x1=1185))]
+        + row(["rq_offline", "coa_label", "rq_auto", "coa_incr", "c_ctrl", "rq_over", "rq_agg"], 365, w=155, h=75, gap=10, x0=15, x1=1185),
     ),
 ]
