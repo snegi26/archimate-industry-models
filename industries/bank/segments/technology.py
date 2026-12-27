@@ -27,6 +27,14 @@ ELEMENTS = {
     "ts_batch": ("TechnologyService", "Batch processing service", "Overnight processing for the legacy core."),
     "cn_link": ("CommunicationNetwork", "Private interconnect",
         "Dedicated link between the data centre and the cloud."),
+    "n_hsm": ("Node", "Hardware security modules",
+        "Tamper-resistant devices that hold the keys for payments and tokens."),
+    "ts_hsm": ("TechnologyService", "Signing service",
+        "Signs and checks messages and tokens. Keys never leave the hardware."),
+    "n_vault": ("Node", "Isolated recovery vault",
+        "Separate account, network and administrators from the rest of the bank."),
+    "ts_vault": ("TechnologyService", "Clean recovery service",
+        "Keeps unchangeable copies and tests that they restore."),
 }
 
 PROPERTIES = {
@@ -41,6 +49,12 @@ PROPERTIES = {
     },
     "ts_worm": {
         "Building block": "SBB",
+    },
+    "ts_hsm": {
+        "Building block": "ABB",
+    },
+    "ts_vault": {
+        "Building block": "ABB",
     },
 }
 
@@ -77,4 +91,25 @@ RELATIONSHIPS = [
     R("id-rel-529", "fac_dc", "Composition", "n_main"),
     R("id-rel-530", "cn_link", "Association", "n_main"),
     R("id-rel-531", "cn_link", "Association", "n_region_a"),
+    R("id-rel-810", "ts_run", "Serving", "ac_party"),
+    R("id-rel-811", "ts_run", "Serving", "ac_rtrgw"),
+    R("id-rel-812", "ts_run", "Serving", "ac_fraud"),
+    R("id-rel-813", "ts_run", "Serving", "ac_alert"),
+    R("id-rel-814", "ts_run", "Serving", "ac_liq"),
+    R("id-rel-815", "ts_run", "Serving", "ac_bal"),
+    R("id-rel-816", "ts_run", "Serving", "ac_case"),
+    R("id-rel-817", "ts_event", "Serving", "ac_profile"),
+    R("id-rel-818", "ts_db", "Serving", "ac_bal"),
+    R("id-rel-926", "n_hsm", "Realization", "ts_hsm"),
+    R("id-rel-927", "n_vault", "Realization", "ts_vault"),
+    R("id-rel-928", "ts_hsm", "Serving", "ac_rtrgw"),
+    R("id-rel-929", "ts_hsm", "Serving", "ac_ciam"),
+    R("id-rel-930", "ts_hsm", "Realization", "rq_sign"),
+    R("id-rel-931", "ts_vault", "Serving", "ac_ledger"),
+    R("id-rel-932", "ts_vault", "Serving", "ac_bal"),
+    R("id-rel-933", "ts_vault", "Serving", "bp_restore"),
+    R("id-rel-934", "ts_vault", "Realization", "rq_vault"),
+    R("id-rel-935", "ts_run", "Serving", "ac_apigw"),
+    R("id-rel-936", "ts_run", "Serving", "ac_ciam"),
+    R("id-rel-937", "ts_run", "Serving", "ac_datasvc"),
 ]
