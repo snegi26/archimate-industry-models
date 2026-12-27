@@ -127,9 +127,9 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
       <h2 id="starth">Start here: the case in two minutes</h2>
       <div class="sgrid">
         <div><small>The problem</small><p>A network airline must move from tickets and PNRs to retail-style offers and orders, recover from disruption automatically, use data and AI lawfully, spin off its loyalty business and absorb an acquired carrier, all under Canadian, US and EU rules.</p></div>
-        <div><small>The approach</small><p>One ArchiMate 3.2 model, partitioned into twelve domain segments and built as code. Every view answers a TOGAF ADM phase, and twenty binding decisions (ADRs) tie the design to the work packages that fund it.</p></div>
+        <div><small>The approach</small><p>One ArchiMate 3.2 model, partitioned into twelve domain segments and built as code. Every view answers a TOGAF ADM phase, and twenty-one binding decisions (ADRs) tie the design to the work packages that fund it.</p></div>
         <div><small>Three views to open first</small><p><a href="#outcome-vs">Outcome value stream</a>: what the airline commits to and how.<br><a href="#data-platform">Data &amp; analytics platform</a>: from source to certified metric and model.<br><a href="#acquisition">Acquisition</a>: Day 1 to one order platform.</p></div>
-        <div><small>The outcome</small><p>A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and an investment case of EUR 89m for EUR 92m a year in sample benefits. The model validates against the Open Group schema.</p></div>
+        <div><small>The outcome</small><p>A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and an investment case of EUR 101m for EUR 97m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. The model validates against the Open Group schema.</p></div>
       </div>
       <p class="snote">SkyArc Airways, ArcPoints and Tamarack Air are fictional. Figures are sample values.</p>
       <p class="snote">Same method, other industries: <a href="https://snegi26.github.io/skyarc-archimate-airline/bank/">Larkwater Bank</a> · <a href="https://snegi26.github.io/skyarc-archimate-airline/defense/">Valmere Defence Force</a></p>
@@ -202,14 +202,22 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
   <section>
     <div class="wrap">
+      <h2>Cyber and OT security</h2>
+      <p>Version 8 adds cyber and operational technology (OT) security, modelled with the ArchiMate risk and security overlay. Threat agents and their threat events, together with vulnerabilities, create risks. Control objectives answer each risk, and control measures, each tagged with its NIST CSF 2.0 function, realise the objectives. The OT estate covers hub baggage and hangar systems in IEC 62443 zones behind an IT/OT DMZ, aircraft networks, flight bags and signed software loads. See the <a href="#cyber-risk">cyber risk view</a> and the <a href="#cyber-ot">cyber and OT architecture view</a>. Ratings are sample values.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:24%">Risk</th><th style="width:16%">Rating (inherent to residual)</th><th style="width:22%">Threats and weaknesses</th><th>Control objectives and measures</th></tr></thead><tbody id="cybertab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
       <h2>Architecture decision register</h2>
-      <p>Twenty binding decisions govern the programmes: fifteen from the baseline pack and five new in version 6. Each one is an object in the model, linked to the elements it decides about and the work packages that fund it, so a reviewer can go from a decision to the architecture and back. Select an element to open it in its diagram.</p>
+      <p>Twenty-one binding decisions govern the programmes: fifteen from the baseline pack, five new in version 6 and one new in version 8 for cyber and OT security. Each one is an object in the model, linked to the elements it decides about and the work packages that fund it, so a reviewer can go from a decision to the architecture and back. Select an element to open it in its diagram.</p>
       <div class="filt" id="adrf" role="group" aria-label="Filter decisions by status"></div>
       <div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Decision</th><th style="width:11%">Status</th><th style="width:15%">Owner and review</th><th style="width:15%">Selected option</th><th style="width:7%">Work packages</th><th>Decides about</th></tr></thead><tbody id="adrtab"></tbody></table></div>
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap">
       <h2>Investment recommendation for the programmes</h2>
       <p>Each work package, including the two corporate development packages added in version 6, carries its investment, expected annual benefit and recommendation as model properties, so the executive view and the architecture can't drift apart. Figures are sample values.</p>
@@ -217,7 +225,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     </div>
   </section>
 
-  <section>
+  <section class="band">
     <div class="wrap grid2">
       <div>
         <h2>Elements by layer</h2>
@@ -230,7 +238,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap">
       <h2>Element catalogue</h2>
       <p>Every element in the model with its type, layer and the views it appears on. Select a row to open it.</p>
@@ -244,7 +252,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     </div>
   </section>
 
-  <section>
+  <section class="band">
     <div class="wrap">
       <h2>Reading the notation</h2>
       <p>Colours mark the layer: strategy in tan, business yellow, application turquoise, technology and physical green, motivation lilac, implementation pink and migration pale green. Shapes mark the aspect: rounded boxes for behaviour, square boxes for structure, pills for services. Lines carry meaning too:</p>
@@ -252,14 +260,14 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap">
       <h2>Open the model in Archi</h2>
       <p>The file is in the Open Group ArchiMate Model Exchange File Format 3.1. It validates against the official XSD, and every relationship passes the ArchiMate 3.2 relationship table, so any compliant tool can import it with diagrams, colours and properties intact.</p>
       <ol class="steps">
         <li>Open the model file with the button at the top and save it as <code>skyarc-airways-archimate.xml</code>, or use Copy model XML and paste it into a new file.</li>
         <li>In Archi choose File, Import, Open Exchange XML Model, and pick the file.</li>
-        <li>Open any of the twenty-six views; the model tree is organised by layer and then by the twelve domain segments, with views and relationships filed the same way. Each view declares its standard viewpoint and carries its purpose, ADM phase, stakeholders and concerns as properties. Requirements and constraints carry a priority and a source, and components and platform services are marked as architecture or solution building blocks. ADRs carry their status, owner, review cycle, work packages and v6 impact as properties. Capabilities carry three properties (current maturity, target maturity, investment focus) that drive the heat map, and data objects carry their classification, data owner and retention period.</li>
+        <li>Open any of the twenty-eight views; the model tree is organised by layer and then by the twelve domain segments, with views and relationships filed the same way. Each view declares its standard viewpoint and carries its purpose, ADM phase, stakeholders and concerns as properties. Requirements and constraints carry a priority and a source, and components and platform services are marked as architecture or solution building blocks. ADRs carry their status, owner, review cycle, work packages and v6 impact as properties. Capabilities carry three properties (current maturity, target maturity, investment focus) that drive the heat map, and data objects carry their classification, data owner and retention period.</li>
       </ol>
     </div>
   </section>
@@ -530,13 +538,13 @@ function openEl(k) {
 
 /* ---------- ADM map ---------- */
 const ADM = [
-  ['P / A', 'Preliminary and Architecture Vision', ['motivation', 'outcome-vs', 'arch-governance', 'compliance', 'class1-na', 'loyalty-spinoff', 'acquisition']],
-  ['B', 'Business Architecture', ['organization', 'capabilities', 'value-stream', 'outcome-vs', 'booking', 'disruption', 'data-governance', 'ecosystem', 'class1-na', 'loyalty-spinoff', 'acquisition']],
+  ['P / A', 'Preliminary and Architecture Vision', ['motivation', 'outcome-vs', 'cyber-risk', 'arch-governance', 'compliance', 'class1-na', 'loyalty-spinoff', 'acquisition']],
+  ['B', 'Business Architecture', ['organization', 'capabilities', 'cyber-ot', 'value-stream', 'outcome-vs', 'booking', 'disruption', 'data-governance', 'ecosystem', 'class1-na', 'loyalty-spinoff', 'acquisition']],
   ['C', 'Information Systems Architecture', ['applications', 'data-platform', 'ai-solutions', 'data-governance', 'booking', 'disruption']],
-  ['D', 'Technology Architecture', ['locations', 'technology', 'cloud-platform', 'ai-solutions', 'booking']],
+  ['D', 'Technology Architecture', ['locations', 'technology', 'cloud-platform', 'cyber-ot', 'ai-solutions', 'booking']],
   ['E / F', 'Opportunities and Solutions, Migration Planning', ['roadmap', 'programme-trace', 'ecosystem', 'loyalty-spinoff', 'acquisition', 'solution-delivery']],
   ['G / H', 'Implementation Governance, Change Management', ['change-governance', 'arch-governance', 'decisions', 'compliance', 'class1-na', 'solution-delivery', 'roadmap']],
-  ['RM', 'Requirements Management (centre of the ADM)', ['motivation', 'data-governance', 'locations']],
+  ['RM', 'Requirements Management (centre of the ADM)', ['motivation', 'cyber-risk', 'data-governance', 'locations']],
 ];
 $('adm').innerHTML = ADM.map(([p, n, vs]) => `<div><b>${p}</b><small>${n}</small>${vs.map(k => `<a href="#${k}">${esc(V.find(v => v.key === k).name)}</a>`).join('')}</div>`).join('');
 $('adm').addEventListener('click', ev => { if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
@@ -578,6 +586,19 @@ const CRS = Object.keys(E).filter(k => /^cr_\d+$/.test(k)).sort();
 const crTo = (k, re) => RL.filter(r => r.s === k && re.test(r.t)).map(r => r.t);
 $('crtab').innerHTML = CRS.map(k => `<tr><td>${chips([k])}<br><small style="color:var(--mute)">${esc(E[k].d)}</small></td><td>${chips(crTo(k, /^adr_/))}</td><td>${chips(crTo(k, /^wp/))}</td></tr>`).join('');
 for (const id of ['segtab', 'gaptab', 'crtab']) $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- cyber risk register (v8) ---------- */
+{
+  const risks = Object.keys(E).filter(k => /^rk_/.test(k));
+  const into = (k, re) => RL.filter(r => r.t === k && re.test(r.s)).map(r => r.s);
+  const outOf = (k, re) => RL.filter(r => r.s === k && re.test(r.t)).map(r => r.t);
+  const rate = p => `${esc(p['Inherent risk'])} → ${esc(p['Residual risk'])}<br><small style="color:var(--mute)">Likelihood ${esc(p['Likelihood'])}, impact ${esc(p['Impact'])}</small>`;
+  $('cybertab').innerHTML = risks.map(k => {
+    const ctl = outOf(k, /^co_/).map(o => `<div class="v6l"><span>${chips([o])}</span><span>${chips(into(o, /^cm_/))}</span></div>`).join('');
+    return `<tr><td>${chips([k])}<br><small style="color:var(--mute)">Owner: ${esc(E[k].p['Owner'] || '')}</small></td><td>${rate(E[k].p)}</td><td>${chips([...into(k, /^te_/), ...into(k, /^vu_/)])}</td><td>${ctl}</td></tr>`;
+  }).join('');
+  $('cybertab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+}
 
 /* ---------- decision register ---------- */
 const ADR = Object.entries(E).filter(([k]) => /^adr_\d+$/.test(k)).sort((a, b) => a[0].localeCompare(b[0]));

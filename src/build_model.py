@@ -33,6 +33,7 @@ PINNED_PROPS = [
     "Owner", "Review", "Selected option", "Work packages", "v6 impact", "Owner (v6)",
     "Rationale", "Implications", "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns",
     "Priority", "Source", "Building block",
+    "MITRE ATT&CK", "Likelihood", "Impact", "Inherent risk", "Residual risk", "NIST CSF 2.0 function",
 ]
 
 

@@ -1,12 +1,12 @@
 # Validation results
 
-Run on 21 December 2026 against version 7 of the model.
+Run on 27 December 2026 against version 8 of the model.
 
 ```
 Schema: valid
-Relationship rules: 1187 checked
-Diagrams: 26 views checked
-512 elements, 1187 relationships, 0 problems
+Relationship rules: 1385 checked
+Diagrams: 28 views checked
+595 elements, 1385 relationships, 0 problems
 ```
 
 ## What is checked
