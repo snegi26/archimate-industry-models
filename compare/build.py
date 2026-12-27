@@ -35,6 +35,7 @@ class Model:
     relations: int
     views: list      # (key, name, phase letters)
     view_of: dict    # element key -> first view that shows it
+    shown: dict      # view key -> element keys on it
 
     def count(self, selector):
         """Count elements by key prefix ("adr_") or by ArchiMate type ("Driver")."""
@@ -87,7 +88,7 @@ def read_model(key):
                 for e in root.iterfind("a:elements/a:element", NS)}
     relations = root.findall("a:relationships/a:relationship", NS)
     links = {frozenset((short(r.get("source")), short(r.get("target")))) for r in relations}
-    views, view_of = [], {}
+    views, view_of, shown = [], {}, {}
     for view in root.iterfind(".//a:view", NS):
         view_key = view.get("identifier").removeprefix("id-view-")
         name = view.findtext("a:name", namespaces=NS)
@@ -95,10 +96,11 @@ def read_model(key):
         if not phases:
             raise SystemExit(f"{label}: view {view_key} names no ADM phase")
         views.append((view_key, name, phases))
-        for node in view.iter(f"{{{NS['a']}}}node"):
-            if node.get("elementRef"):
-                view_of.setdefault(short(node.get("elementRef")), view_key)
-    return Model(key, label, kind, url, elements, links, len(relations), views, view_of)
+        shown[view_key] = {short(node.get("elementRef")) for node in view.iter(f"{{{NS['a']}}}node")
+                           if node.get("elementRef")}
+        for element in shown[view_key]:
+            view_of.setdefault(element, view_key)
+    return Model(key, label, kind, url, elements, links, len(relations), views, view_of, shown)
 
 
 def check(models):
@@ -166,7 +168,7 @@ def phase_cell(model, letters, figures):
         return out + none("No view of this phase yet")
     out += f"<ul>{''.join(views[:VIEWS_SHOWN])}</ul>"
     if rest := views[VIEWS_SHOWN:]:
-        out += f"<details><summary>{len(rest)} more views</summary><ul>{''.join(rest)}</ul></details>"
+        out += f"<details><summary>{len(rest)} more</summary><ul>{''.join(rest)}</ul></details>"
     return out
 
 
@@ -189,10 +191,13 @@ def status(text):
 
 
 def decision(model, key):
+    # Link to the decision register that shows it; the bank has one register per topic.
+    registers = [view for view, *_ in model.views if view.endswith("decisions") and key in model.shown[view]]
+    view = (registers or [model.view_of[key]])[0]
     _type, name, _doc, props = model.elements[key]
     number, title = name.split(" ", 1)
     word = status(props["Status"])
-    return (f'<li><b>{escape(props["Selected option"])}</b><a href="{model.url}#decisions">{number}</a> '
+    return (f'<li><b>{escape(props["Selected option"])}</b><a href="{model.url}#{view}">{number}</a> '
             f'{escape(title)}<small><span class="st {word.lower()}">{word}</span> {escape(props["Owner"])}</small></li>')
 
 
