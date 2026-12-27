@@ -128,6 +128,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
       <h2 id="starth">Start here: the case in two minutes</h2>
       <div class="sgrid" id="cards"></div>
       <p class="snote" id="pnote"></p>
+      <p class="snote" id="related" hidden></p>
     </div>
   </section>
   <div class="wrap viewer">
@@ -265,6 +266,10 @@ const PG = M.page;
 $('phead').textContent = PG.heading; $('plede').textContent = PG.lede; $('pnote').textContent = PG.note; $('pfoot').textContent = PG.footer;
 $('cards').innerHTML = PG.cards.map(([label, text]) => `<div><small>${esc(label)}</small><p>${esc(text)}</p></div>`).join('');
 $('sources').innerHTML = PG.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('');
+if (PG.related) {
+  $('related').innerHTML = 'Same method, other industries: ' + PG.related.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join(' · ');
+  $('related').hidden = false;
+}
 $('openxml').href = PG.filename; $('fname').textContent = PG.filename;
 
 /* ---------- header figures ---------- */

@@ -43,6 +43,10 @@ PAGE = {
     "currency": "CAD m",  # must match the investment property names
     "chain": [("drv_ops", "leads to"), ("g_picture", "measured by"), ("o_fresh", "needs"), ("cap_vis", "delivered by"),
               ("ac_picture", "runs on"), ("n_nat", "")],
+    "related": [
+        ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
+        ("Larkwater Bank", "https://snegi26.github.io/skyarc-archimate-airline/bank/"),
+    ],
     "sources": [
         ("NATO Architecture Framework v4.1 (March 2026)", "https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-v4-1-en.pdf"),
         ("NATO guide to NAF with ArchiMate (June 2026)", "https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-ArchiMate-v4-1-en.pdf"),

@@ -43,6 +43,10 @@ PAGE = {
         ("drv_core", "shows as"), ("as_batch", "shapes"), ("g_fast", "realised by"), ("o_sameday", "needs"),
         ("rq_instant", "met by"), ("ac_payhub", "served by"), ("ts_run", "from"), ("n_k8s", "in"), ("n_region_a", ""),
     ],
+    "related": [
+        ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
+        ("Valmere Defence Force", "https://snegi26.github.io/skyarc-archimate-airline/defense/"),
+    ],
     "sources": [
         ("BIAN Service Landscape 14.0 release notes (February 2026)",
          "https://bian.org/wp-content/uploads/2026/02/BIAN-v14.0-Release-Notes-v1.0_-Final-Version.pdf"),

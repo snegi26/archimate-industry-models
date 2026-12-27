@@ -3,7 +3,7 @@
 A first slice of a fictional Canadian bank in ArchiMate 3.2. It follows one value stream, an unsecured personal
 loan from application to money in the account, all the way from driver to cloud region.
 
-[Showcase page](dist/index.html) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
+[Showcase page](https://snegi26.github.io/skyarc-archimate-airline/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
 
 > Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.
 
