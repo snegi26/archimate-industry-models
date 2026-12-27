@@ -225,4 +225,5 @@ RELATIONSHIPS = [
     R("id-rel-1219", "as_access", "Serving", "bp_setaccess"),
     R("id-rel-1220", "as_payroll", "Serving", "bp_paystaff"),
     R("id-rel-1221", "as_gl", "Serving", "bp_postcost"),
+    R("id-rel-1354", "ac_vendorreg", "Association", "am_invest", name="evidence for"),
 ]

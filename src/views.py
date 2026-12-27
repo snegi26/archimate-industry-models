@@ -6,6 +6,13 @@ listed: build_model.py adds every model relationship whose two ends are on the
 view, except those already shown by nesting.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "framework"))
+
+from archikit.maturity import scorecard_nodes  # noqa: E402
+
 W = 1200  # canvas width shared by all views
 
 
@@ -35,7 +42,8 @@ TABS = {"motivation": "Motivation", "capabilities": "Capability map", "value-str
         "compliance": "Compliance & cyber", "ecosystem": "Ecosystem & interline",
         "class1-na": "North America & AI RM", "loyalty-spinoff": "Loyalty spin-off (v6)",
         "acquisition": "Acquisition (v6)", "outcome-vs": "Outcome value stream", "touchpoints": "Touchpoints", "decisions": "Decision register", "roadmap": "Roadmap", "cyber-risk": "Cyber risk", "cyber-ot": "Cyber & OT security", "erp-hr": "ERP & HR", "programme-trace": "Programme trace", "change-governance": "Contracts & change",
-        "organization": "Organisation", "locations": "Locations"}
+        "organization": "Organisation", "locations": "Locations",
+        "maturity-scorecard": "Maturity scorecard", "maturity-roadmap": "Maturity roadmap"}
 ENABLING_DATA = ["cap_dgov", "cap_dplat", "cap_ai", "cap_xops", "cap_arch"]
 ENABLING_CLOUD = ["cap_plat", "cap_iam", "cap_sec", "cap_obs", "cap_finops"]
 COLS = [35 + i * 230 for i in range(5)]  # x of each enabling capability column (w=210)
@@ -589,10 +597,10 @@ view(
     row(["g_rev", "g_cx", "g_ops", "g_ai", "g_trust", "g_synergy", "g_loyrev"], 20, w=152, h=60, gap=14)
     + row(["o_anc", "o_self", "o_rebook", "o_fc", "o_agent", "o_maturity", "o_syn", "o_onepss", "o_tsaexit"], 120, w=118, h=70, gap=10)
     + row(["coa_retail", "coa_auto", "coa_ai", "coa_acq", "coa_spin"], 230, w=200, h=60, gap=30)
-    + [box("wp_prog", 20, 330, 760, 140,
-           row(["wp1", "wp2", "wp3", "wp4", "wp5", "wp6", "wp7", "wp8"], 375, w=85, h=75, gap=8, x0=20, x1=780)),
-       box("wp_mna", 800, 330, 380, 140,
-           row(["wp9", "wp10"], 375, w=160, h=75, gap=20, x0=800, x1=1180))]
+    + [box("wp_prog", 20, 330, 860, 140,
+           row(["wp1", "wp2", "wp3", "wp4", "wp5", "wp6", "wp7", "wp8", "wp13"], 375, w=85, h=75, gap=8, x0=20, x1=880)),
+       box("wp_mna", 900, 330, 280, 140,
+           row(["wp9", "wp10"], 375, w=125, h=75, gap=10, x0=900, x1=1180))]
     + row(["ie_fund", "ie_spin", "ie_close", "as_trans", "rq_transition"], 490, w=200, h=55, gap=30),
 )
 
@@ -648,6 +656,40 @@ view(
     + row(["c_pipeda", "c_ccspa", "c_appr"], 470, w=170, h=70, gap=20, x0=520, x1=1200),
 )
 
+# 8f. Architecture maturity (v10) ---------------------------------------------------------
+view(
+    "maturity-scorecard", "Architecture maturity scorecard: nine characteristics", "Architecture capability assessment",
+    "Preliminary phase: Architecture Capability",
+    "The Architecture Capability Maturity Model (ACMM) scores nine characteristics separately. Each is shown with its "
+    "level today and its target for 2030, next to the part of the model that supplies the evidence. Select one to see "
+    "its level for every year, what holds it back and why the target stops where it does.",
+    615,
+    scorecard_nodes({
+        "am_process": "bp_govarch", "am_develop": "ac_ea", "am_business": "bo_outled", "am_senior": "stk_exec",
+        "am_units": "br_domarch", "am_comms": "bp_mentor", "am_security": "cap_cyber", "am_govern": "ac_archchk",
+        "am_invest": "cm_3prm"}, assessor="br_matur", process="bp_matur", outcome="o_maturity"),
+)
+
+view(
+    "maturity-roadmap", "Architecture maturity roadmap 2026 to 2030", "Implementation and migration viewpoint",
+    "Preliminary phase, and Phases E to H",
+    "Three funded stages take the architecture practice from level 2 to level 4, in step with the programme's plateaus. "
+    "An independent assessment opens the first stage, releases the money for the third and confirms the result. "
+    "Automated checks and outcome baselines come first, because checks are cheap and a baseline cannot be measured later.",
+    780,
+    [box("gap_prac", 20, 15, 1160, 45)]
+    + row(["pl_base", "pl_tr", "pl_tgt", "pl_eco", "pl_core"], 95, w=212, h=65, gap=25)
+    + [box("dl_st1", 240, 195, 260, 80), box("dl_st2", 520, 195, 270, 80), box("dl_st3", 810, 195, 165, 80),
+       box("ctr_wp13", 985, 185, 205, 110),
+       box("ie_acmm0", 15, 350, 196, 65),
+       box("wp13", 230, 310, 960, 120,
+           [box("st_1", 240, 345, 260, 70), box("st_2", 520, 345, 360, 70), box("st_3", 900, 345, 280, 70)]),
+       box("cr_007", 15, 465, 196, 100), box("ie_acmm3", 890, 470, 145, 85), box("ie_acmm4", 1045, 470, 145, 85),
+       box("bo_outled", 130, 590, 160, 90), box("ac_archchk", 305, 590, 190, 90), box("br_domarch", 515, 590, 125, 90),
+       box("as_trans", 650, 590, 150, 90), box("as_nfr", 810, 590, 180, 90)]
+    + row(["rq_class", "rq_mlreg", "rq_focus"], 705, w=230, h=60, gap=20, x0=0, x1=800),
+)
+
 
 # View metadata (v7): standard ArchiMate viewpoint declared on the view, plus the TOGAF /
 # ISO 42010 stakeholders and concerns each view answers. Mixed cross-layer views use the
@@ -682,6 +724,8 @@ VIEW_META = {
     "change-governance": ("Layered", "Architecture review board; delivery leads", "Which contract governs each work package and how changes are handled"),
     "organization": ("Layered", "Executive board; divisional heads", "Who performs each business function and which collaborations SkyArc takes part in"),
     "locations": ("Layered", "Infrastructure lead; DPO; general counsel", "Where systems and sites are, and which jurisdiction's rules apply"),
+    "maturity-scorecard": ("Layered", "Executive board; internal audit; enterprise architects", "How mature the architecture practice is, on what evidence, and where it should stop"),
+    "maturity-roadmap": ("Layered", "Executive board; investment committee; enterprise architects", "Which steps raise the practice, when each is funded and what proves it worked"),
 }
 for _v in VIEWS:
     _v["std_viewpoint"], _v["stakeholders"], _v["concerns"] = VIEW_META[_v["key"]]
@@ -696,6 +740,7 @@ VIEW_DOMAIN = {
     "acquisition": "corpdev", "arch-governance": "governance", "solution-delivery": "governance",
     "decisions": "governance", "roadmap": "governance", "programme-trace": "governance", "cyber-risk": "security", "cyber-ot": "security", "erp-hr": "people",
     "change-governance": "governance", "organization": "strategy", "locations": "technology",
+    "maturity-scorecard": "governance", "maturity-roadmap": "governance",
 }
 for _v in VIEWS:
     _v["domain"] = VIEW_DOMAIN[_v["key"]]

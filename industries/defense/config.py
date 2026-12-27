@@ -25,6 +25,11 @@ PINNED_PROPS = [
     "Investment range (CAD m)", "Annual benefit range (CAD m)", "Annual running cost (CAD m)",
     "Net present value (CAD m)", "Net present value range (CAD m)", "Payback", "Build period",
     "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
+    "ACMM level, end of 2027", "ACMM level, end of 2028", "ACMM level, end of 2029",
+    "ACMM level, end of 2030", "ACMM level, end of 2031",
+    "Holding it back today", "Evidence for the target level", "Why this target",
+    "ACMM result, end of 2027", "ACMM result, end of 2028", "ACMM result, end of 2029",
+    "ACMM result, end of 2030", "ACMM result, end of 2031",
 ]
 
 PAGE = {

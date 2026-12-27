@@ -9,6 +9,7 @@ moved between segments or deleted without renumbering anything.
 from archikit import R
 
 from ..business_case import CASE
+from ..maturity import SCORECARD
 
 LABEL = 'Architecture & transformation'
 DESCRIPTION = 'Decisions, plateaus and work packages for each increment.'
@@ -48,6 +49,22 @@ ELEMENTS = {
     'gap_corp': ('Gap', 'No single record of people and spending', 'Closed by increment 4.'),
     'wp5': ('WorkPackage', 'WP5 ERP and core HR', 'Competition, contracts, data cleaning, integrations and extension layer.'),
     'dl4': ('Deliverable', 'Authorized ERP and HR in use', 'Existing systems are switched off after one full year-end.'),
+    'wp6': ('WorkPackage', 'WP6 Architecture practice', 'Raise the architecture practice from level 1 to level 3 in two stages, with level 4 for IT security and architecture governance. Each stage is funded after an independent assessment.'),
+    'st_1': ('WorkPackage', 'Stage 1 (2027 to 2028): approve and write down', 'Approve the decisions, write one review process, name a contact in each unit and start label and control checks.'),
+    'st_2': ('WorkPackage', 'Stage 2 (2029 to 2031): the same way for every increment', 'Use one process, one set of standards and one set of checks for every increment and IT purchase.'),
+    'dl_st1': ('Deliverable', 'Approved decisions, baseline scorecard and first checks live', 'The board has approved the binding decisions, and each outcome has a baseline checked in the field.'),
+    'dl_st2': ('Deliverable', 'Every increment and IT purchase reviewed before authorization', 'Evidence comes from the automated checks and is reused in the authorization.'),
+    'gap_prac': ('Gap', 'Architecture practice gap: sound proposals, but nothing approved, checked or measured yet', 'Closed in two stages by increment 4.'),
+    'ie_acmm0': ('ImplementationEvent', 'Baseline assessed, Q3 2027', 'The independent assessor replaces the estimated levels. If the baseline differs, the targets of stage 1 are reset.'),
+    'ie_acmm2': ('ImplementationEvent', 'Level 2 confirmed, end of 2028', 'Every characteristic is at level 2 or above. Gate for funding stage 2.'),
+    'ie_acmm3': ('ImplementationEvent', 'Level 3 confirmed, end of 2031', 'Every characteristic is at level 3 or above, with IT security and architecture governance at level 4.'),
+    'bp_matur': ('BusinessProcess', 'Assess architecture maturity', 'Yearly scoring of the nine characteristics against evidence.'),
+    'br_matur': ('BusinessRole', 'Independent maturity assessor', 'Defence audit staff from outside the design authority and the delivery team.'),
+    'br_contact': ('BusinessRole', 'Unit architecture contact', 'A trained person in a unit who takes part in reviews and hands over before rotating.'),
+    'bo_outled': ('BusinessObject', 'Outcome ledger', 'Baseline, target and field result for each outcome, updated after each relief operation.'),
+    'bo_notes': ('BusinessObject', 'Decision notes for units', 'One page for each binding decision, synced to every site and readable without a link.'),
+    'ac_archchk': ('ApplicationComponent', 'Automated architecture checks', 'Test labels, control settings and interfaces in each build, and save the results as evidence.'),
+    **SCORECARD.elements(),
 }
 
 PROPERTIES = {
@@ -67,6 +84,7 @@ PROPERTIES = {
 }
 # Work-package figures and recommendations come from business_case.py.
 PROPERTIES.update(CASE.properties())
+PROPERTIES.update(SCORECARD.properties())
 
 RELATIONSHIPS = [
     R('id-rel-601', 'ba_da', 'Association', 'bo_reg'),
@@ -230,4 +248,46 @@ RELATIONSHIPS = [
     R('id-rel-1059', 'pl_4', 'Aggregation', 'sb_erp'),
     R('id-rel-1060', 'pl_4', 'Aggregation', 'sb_hr'),
     R('id-rel-1061', 'pl_4', 'Aggregation', 'ac_ext'),
+    R('id-rel-1300', 'wp6', 'Composition', 'st_1'),
+    R('id-rel-1301', 'wp6', 'Composition', 'st_2'),
+    R('id-rel-1302', 'st_1', 'Realization', 'dl_st1'),
+    R('id-rel-1303', 'st_2', 'Realization', 'dl_st2'),
+    R('id-rel-1304', 'ie_acmm0', 'Triggering', 'st_1'),
+    R('id-rel-1305', 'st_1', 'Triggering', 'ie_acmm2'),
+    R('id-rel-1306', 'ie_acmm2', 'Triggering', 'st_2'),
+    R('id-rel-1307', 'st_2', 'Triggering', 'ie_acmm3'),
+    R('id-rel-1308', 'dl_st1', 'Realization', 'pl_1'),
+    R('id-rel-1309', 'dl_st2', 'Realization', 'pl_4'),
+    R('id-rel-1311', 'gap_prac', 'Association', 'pl_base'),
+    R('id-rel-1312', 'gap_prac', 'Association', 'pl_4'),
+    R('id-rel-1313', 'wp6', 'Realization', 'o_matur'),
+    R('id-rel-1314', 'st_1', 'Realization', 'ac_archchk'),
+    R('id-rel-1315', 'st_1', 'Realization', 'bo_outled'),
+    R('id-rel-1316', 'st_1', 'Realization', 'br_contact'),
+    R('id-rel-1317', 'st_1', 'Realization', 'bo_notes'),
+    R('id-rel-1318', 'st_1', 'Association', 'bo_reg', name='approves'),
+    R('id-rel-1319', 'ac_archchk', 'Realization', 'rq_label'),
+    R('id-rel-1320', 'ac_archchk', 'Realization', 'c_ctrl'),
+    R('id-rel-1321', 'ac_archchk', 'Serving', 'bp_assess'),
+    R('id-rel-1322', 'br_matur', 'Assignment', 'bp_matur'),
+    R('id-rel-1323', 'bp_matur', 'Access', 'bo_acmm', access='Write'),
+    R('id-rel-1324', 'bp_matur', 'Association', 'o_matur', name='measures'),
+    R('id-rel-1325', 'bo_outled', 'Association', 'o_fresh', name='measures'),
+    R('id-rel-1326', 'bo_outled', 'Association', 'o_release', name='measures'),
+    R('id-rel-1327', 'bo_outled', 'Association', 'o_ready', name='measures'),
+    R('id-rel-1328', 'bo_reg', 'Aggregation', 'bo_notes'),
+    R('id-rel-1329', 'as_practice', 'Aggregation', 'am_process'),
+    R('id-rel-1330', 'as_practice', 'Aggregation', 'am_develop'),
+    R('id-rel-1331', 'as_practice', 'Aggregation', 'am_business'),
+    R('id-rel-1332', 'as_practice', 'Aggregation', 'am_senior'),
+    R('id-rel-1333', 'as_practice', 'Aggregation', 'am_units'),
+    R('id-rel-1334', 'as_practice', 'Aggregation', 'am_comms'),
+    R('id-rel-1335', 'as_practice', 'Aggregation', 'am_security'),
+    R('id-rel-1336', 'as_practice', 'Aggregation', 'am_govern'),
+    R('id-rel-1337', 'as_practice', 'Aggregation', 'am_invest'),
+    R('id-rel-1338', 'ba_da', 'Association', 'am_process', name='evidence for'),
+    R('id-rel-1339', 'bo_reg', 'Association', 'am_develop', name='evidence for'),
+    R('id-rel-1340', 'bo_outled', 'Association', 'am_business', name='evidence for'),
+    R('id-rel-1341', 'br_contact', 'Association', 'am_units', name='evidence for'),
+    R('id-rel-1342', 'bo_notes', 'Association', 'am_comms', name='evidence for'),
 ]

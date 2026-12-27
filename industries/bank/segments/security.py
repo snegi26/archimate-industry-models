@@ -174,4 +174,5 @@ RELATIONSHIPS = [
     R("id-rel-1080", "z_sec", "Aggregation", "ac_pam"),
     R("id-rel-1081", "z_sec", "Aggregation", "n_hsm"),
     R("id-rel-1082", "z_sec", "Aggregation", "n_vault"),
+    R("id-rel-1355", "ac_pipeline", "Serving", "ac_archchk", name="runs"),
 ]

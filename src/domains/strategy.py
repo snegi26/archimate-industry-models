@@ -417,6 +417,9 @@ RELATIONSHIPS = [
     R('id-rel-1399', 'cap_corp', 'Composition', 'cap_p2p'),
     R('id-rel-1400', 'cap_corp', 'Composition', 'cap_h2r'),
     R('id-rel-1424', 'ba_airline', 'Association', 'ct_sap', name='party to'),
+    R('id-rel-1544', 'stk_exec', 'Association', 'ctr_wp13', name='party to'),
+    R('id-rel-1580', 'stk_exec', 'Association', 'am_senior', name='evidence for'),
+    R('id-rel-1583', 'cap_cyber', 'Association', 'am_security', name='evidence for'),
 ]
 
 # Outcome value stream stages, used by the outcome value stream view.

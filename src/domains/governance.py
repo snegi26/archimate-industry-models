@@ -7,6 +7,7 @@ Relationships carry their exchange-format ID explicitly, so entries can be added
 moved between domains or deleted without renumbering anything.
 """
 from business_case import CASE
+from maturity import SCORECARD
 
 from ._base import R
 
@@ -140,6 +141,25 @@ ELEMENTS = {
     'cr_006': ('BusinessObject', 'CR-006 Spread the programme over 2027 to 2030 (v9.2)', 'The 2028 build spend was high for an airline of this size; WP7, WP8 and WP12 were rescheduled in Phase F. Legal, deal and booking-system dates did not move.'),
     'rq_sorworker': ('Requirement', 'One system of record for every worker', 'Accounts, access and crew records are created, changed and removed only from core HR events.'),
     'rq_cleancore': ('Requirement', 'No modifications to the ERP or HR core', 'Extensions use released APIs and run outside the core so upgrades stay routine.'),
+    'wp13': ('WorkPackage', 'Architecture practice uplift', 'Raise the architecture practice from ACMM level 2 to level 4 in three stages, with level 5 for IT security and architecture governance only. Each stage is funded after an independent assessment of the one before.'),
+    'st_1': ('WorkPackage', 'Stage 1 (2027): baseline and first checks', 'Assess the starting level, record outcome baselines before the first go-lives, publish the standards and start simple automated checks.'),
+    'st_2': ('WorkPackage', 'Stage 2 (2028): defined everywhere', 'Signed contracts for most IT investments, a domain architect in each division, and signed cutover and recovery evidence at each plateau move.'),
+    'st_3': ('WorkPackage', 'Stage 3 (2029 to 2030): measured and steered', 'Quarterly practice metrics to the executives, funding decisions that use the outcome ledger, and standards that change because of waiver trends.'),
+    'dl_st1': ('Deliverable', 'Baseline scorecard, outcome baselines and first checks live', 'Checks for cost tags, named data owners and registered AI models run in the pipeline; every outcome in the ledger has a baseline.'),
+    'dl_st2': ('Deliverable', 'Contracts, domain architects and transition evidence in place', 'Most IT investments are governed under a contract; cutover, rollback and recovery tests are signed off for each plateau move.'),
+    'dl_st3': ('Deliverable', 'Practice metrics steer funding and standards', 'All IT investments are governed; the ledger holds two years of actuals; waiver trends have changed the standards.'),
+    'ctr_wp13': ('Contract', 'Architecture contract: WP13 Architecture practice uplift', 'Agreement between the executives and the enterprise architects who deliver WP13. The architecture board does not sign for itself.'),
+    'gap_prac': ('Gap', 'Architecture practice gap', 'A documented practice that is followed unevenly, with no measures, no outcome baselines and manual reviews only.'),
+    'ie_acmm0': ('ImplementationEvent', 'Baseline assessed, Q1 2027', 'The independent assessor replaces the estimated 2026 levels with assessed ones. Stage 1 can start; its targets are reset if the baseline differs.'),
+    'ie_acmm3': ('ImplementationEvent', 'Level 3 confirmed, end of 2028', 'Every characteristic is at level 3 or above in an independent assessment. Gate for funding stage 3.'),
+    'ie_acmm4': ('ImplementationEvent', 'Level 4 confirmed, end of 2030', 'Every characteristic is at level 4 or above, with IT security and architecture governance at level 5.'),
+    'bo_outled': ('BusinessObject', 'Outcome ledger', 'Baseline, target, actual and variance for each committed outcome, reviewed 90 and 180 days after go-live and every quarter after that.'),
+    'bp_matur': ('BusinessProcess', 'Assess architecture maturity', 'Yearly scoring of the nine characteristics against evidence, reported to the executives.'),
+    'br_matur': ('BusinessRole', 'Independent maturity assessor', 'Internal audit, with an outside firm for the baseline and for the level 3 and level 4 gates. Does not report to the enterprise architect.'),
+    'br_domarch': ('BusinessRole', 'Domain architect', 'Sits in a division, takes part in reviews and co-owns the standards that affect it.'),
+    'ac_archchk': ('ApplicationComponent', 'Automated architecture checks', 'Rules in the delivery pipeline: cost tags, named data owner and classification, registered AI model, approved patterns. They warn first and block once a standard has settled.'),
+    'cr_007': ('BusinessObject', 'CR-007 Raise the architecture practice to level 4 (v10)', 'The practice must govern twelve packages with manual reviews and no outcome baselines; added WP13. No architecture decision changes.'),
+    **SCORECARD.elements(),
 }
 
 PROPERTIES = {
@@ -173,6 +193,8 @@ PROPERTIES = {
 }
 # Work-package figures and recommendations come from business_case.py.
 PROPERTIES.update(CASE.properties())
+PROPERTIES.update(SCORECARD.properties())
+PROPERTIES['ac_archchk'] = {'Building block': 'ABB'}
 
 RELATIONSHIPS = [
     R('id-rel-266', 'pl_base', 'Triggering', 'pl_tr'),
@@ -680,6 +702,65 @@ RELATIONSHIPS = [
     R('id-rel-1523', 'cr_006', 'Association', 'adr_022', name='raised'),
     R('id-rel-1524', 'cr_006', 'Association', 'adr_023', name='raised'),
     R('id-rel-1525', 'dl12', 'Realization', 'pl_core'),
+    R('id-rel-1526', 'wp_prog', 'Composition', 'wp13'),
+    R('id-rel-1527', 'wp13', 'Composition', 'st_1'),
+    R('id-rel-1528', 'st_1', 'Realization', 'dl_st1'),
+    R('id-rel-1529', 'wp13', 'Composition', 'st_2'),
+    R('id-rel-1530', 'st_2', 'Realization', 'dl_st2'),
+    R('id-rel-1531', 'wp13', 'Composition', 'st_3'),
+    R('id-rel-1532', 'st_3', 'Realization', 'dl_st3'),
+    R('id-rel-1533', 'ie_acmm0', 'Triggering', 'st_1'),
+    R('id-rel-1534', 'st_1', 'Triggering', 'st_2'),
+    R('id-rel-1535', 'st_2', 'Triggering', 'ie_acmm3'),
+    R('id-rel-1536', 'ie_acmm3', 'Triggering', 'st_3'),
+    R('id-rel-1537', 'st_3', 'Triggering', 'ie_acmm4'),
+    R('id-rel-1538', 'dl_st1', 'Realization', 'pl_tr'),
+    R('id-rel-1539', 'dl_st2', 'Realization', 'pl_tgt'),
+    R('id-rel-1540', 'dl_st3', 'Realization', 'pl_core'),
+    R('id-rel-1541', 'gap_prac', 'Association', 'pl_base'),
+    R('id-rel-1542', 'gap_prac', 'Association', 'pl_core'),
+    R('id-rel-1543', 'ctr_wp13', 'Association', 'wp13', name='governs'),
+    R('id-rel-1545', 'br_ea', 'Association', 'ctr_wp13', name='party to'),
+    R('id-rel-1546', 'wp13', 'Realization', 'cap_arch'),
+    R('id-rel-1547', 'st_1', 'Realization', 'ac_archchk'),
+    R('id-rel-1548', 'st_1', 'Realization', 'bo_outled'),
+    R('id-rel-1549', 'st_2', 'Realization', 'br_domarch'),
+    R('id-rel-1550', 'ac_archchk', 'Serving', 'bp_comply'),
+    R('id-rel-1551', 'ac_archchk', 'Realization', 'rq_class'),
+    R('id-rel-1552', 'ac_archchk', 'Realization', 'rq_mlreg'),
+    R('id-rel-1553', 'ac_archchk', 'Realization', 'rq_focus'),
+    R('id-rel-1555', 'br_matur', 'Assignment', 'bp_matur'),
+    R('id-rel-1556', 'bp_matur', 'Access', 'bo_acmm', access='Write'),
+    R('id-rel-1557', 'bp_matur', 'Association', 'o_maturity', name='measures'),
+    R('id-rel-1558', 'bp_pir', 'Access', 'bo_outled', access='Write'),
+    R('id-rel-1559', 'bp_concept', 'Access', 'bo_outled', access='Read'),
+    R('id-rel-1560', 'bo_outled', 'Association', 'o_anc', name='measures'),
+    R('id-rel-1561', 'bo_outled', 'Association', 'o_self', name='measures'),
+    R('id-rel-1562', 'bo_outled', 'Association', 'o_rebook', name='measures'),
+    R('id-rel-1563', 'bo_outled', 'Association', 'o_fc', name='measures'),
+    R('id-rel-1564', 'bo_outled', 'Association', 'o_agent', name='measures'),
+    R('id-rel-1565', 'br_domarch', 'Assignment', 'bp_review'),
+    R('id-rel-1566', 'st_2', 'Association', 'as_trans', name='closes'),
+    R('id-rel-1567', 'st_2', 'Association', 'as_nfr', name='closes'),
+    R('id-rel-1568', 'as_practice', 'Aggregation', 'am_process'),
+    R('id-rel-1569', 'as_practice', 'Aggregation', 'am_develop'),
+    R('id-rel-1570', 'as_practice', 'Aggregation', 'am_business'),
+    R('id-rel-1571', 'as_practice', 'Aggregation', 'am_senior'),
+    R('id-rel-1572', 'as_practice', 'Aggregation', 'am_units'),
+    R('id-rel-1573', 'as_practice', 'Aggregation', 'am_comms'),
+    R('id-rel-1574', 'as_practice', 'Aggregation', 'am_security'),
+    R('id-rel-1575', 'as_practice', 'Aggregation', 'am_govern'),
+    R('id-rel-1576', 'as_practice', 'Aggregation', 'am_invest'),
+    R('id-rel-1577', 'bp_govarch', 'Association', 'am_process', name='evidence for'),
+    R('id-rel-1578', 'ac_ea', 'Association', 'am_develop', name='evidence for'),
+    R('id-rel-1579', 'bo_outled', 'Association', 'am_business', name='evidence for'),
+    R('id-rel-1581', 'br_domarch', 'Association', 'am_units', name='evidence for'),
+    R('id-rel-1582', 'bp_mentor', 'Association', 'am_comms', name='evidence for'),
+    R('id-rel-1584', 'ac_archchk', 'Association', 'am_govern', name='evidence for'),
+    R('id-rel-1586', 'bo_crlog', 'Aggregation', 'cr_007'),
+    R('id-rel-1587', 'cr_007', 'Association', 'wp13', name='funded by'),
+    R('id-rel-1588', 'bo_acmm', 'Association', 'as_practice', name='scores'),
+    R('id-rel-1589', 'wp13', 'Realization', 'o_maturity'),
 ]
 
 # Source data for the ADR pack (adr_pack.py): one tuple per ADR.

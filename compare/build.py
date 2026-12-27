@@ -38,7 +38,12 @@ class Model:
     shown: dict      # view key -> element keys on it
 
     def count(self, selector):
-        """Count elements by key prefix ("adr_") or by ArchiMate type ("Driver")."""
+        """Count elements by key prefix ("adr_") or by ArchiMate type ("Driver").
+
+        Programmes and stages are work packages too, so only the ones with a business case count as "WorkPackage".
+        """
+        if selector == "WorkPackage":
+            return sum("Recommendation" in e[3] for e in self.elements.values())
         if selector.endswith("_"):
             return sum(k.startswith(selector) for k in self.elements)
         return sum(e[0] == selector for e in self.elements.values())

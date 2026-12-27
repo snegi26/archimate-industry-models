@@ -304,4 +304,5 @@ RELATIONSHIPS = [
     R('id-rel-1336', 'bp_otsec', 'Access', 'ar_lsap', accessType='Read'),
     R('id-rel-1352', 'ac_otmon', 'Association', 'cn_ot', name='monitors'),
     R('id-rel-1438', 'bp_tprm', 'Access', 'ct_sap', accessType='Read'),
+    R('id-rel-1585', 'cm_3prm', 'Association', 'am_invest', name='evidence for'),
 ]

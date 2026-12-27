@@ -2406,6 +2406,17 @@
     <element identifier="id-do_metric" xsi:type="DataObject">
       <name xml:lang="en">Certified metric definitions</name>
       <documentation xml:lang="en">Metric formulas, owners and grain.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Chief data officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">Indefinite (versioned)</value>
+        </property>
+      </properties>
     </element>
     <element identifier="id-do_ref" xsi:type="DataObject">
       <name xml:lang="en">Reference data</name>
@@ -2425,6 +2436,17 @@
     <element identifier="id-do_ods" xsi:type="DataObject">
       <name xml:lang="en">Operational data store</name>
       <documentation xml:lang="en">Near real-time order and flight state for operational use.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Personal</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Operations director</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">30 days</value>
+        </property>
+      </properties>
     </element>
     <element identifier="id-ac_mlp" xsi:type="ApplicationComponent">
       <name xml:lang="en">ML platform (feature store &amp; model registry)</name>
@@ -2473,6 +2495,17 @@
     <element identifier="id-do_model" xsi:type="DataObject">
       <name xml:lang="en">Registered model version</name>
       <documentation xml:lang="en">Model artefact with lineage, metrics and approval.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Confidential</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">AI platform lead</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">Life of the model + 7 years</value>
+        </property>
+      </properties>
     </element>
     <element identifier="id-do_kb" xsi:type="DataObject">
       <name xml:lang="en">Knowledge base</name>
@@ -2517,6 +2550,17 @@
     <element identifier="id-do_agg" xsi:type="DataObject">
       <name xml:lang="en">Aggregate tables &amp; materialised views</name>
       <documentation xml:lang="en">Pre-aggregated gold data for the most used queries.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Confidential</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Chief data officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">Rebuilt from gold; no longer than gold</value>
+        </property>
+      </properties>
     </element>
     <element identifier="id-rq_agent" xsi:type="Requirement">
       <name xml:lang="en">AI agents act with delegated least-privilege authority</name>
@@ -5549,6 +5593,422 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-wp13" xsi:type="WorkPackage">
+      <name xml:lang="en">Architecture practice uplift</name>
+      <documentation xml:lang="en">Raise the architecture practice from ACMM level 2 to level 4 in three stages, with level 5 for IT security and architecture governance only. Each stage is funded after an independent assessment of the one before.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">7.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">6.4 to 9.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">0.9 to 2.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">0.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">-0.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-7.9 to 4.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">8.4 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2030 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 5 people × 48 months × CAD 14,000 a month = CAD 3.36m; Partner team: 1 person × 48 months × CAD 32,000 a month = CAD 1.54m; Architecture repository and dashboard licence during the build: 4 years × CAD 150,000 a year = CAD 0.60m; Independent maturity assessments: 5 assessments × CAD 80,000 each = CAD 0.40m; Training for architects and domain architects: 40 people × CAD 6,000 each = CAD 0.24m; Contingency: 15% × CAD 6.136m of build cost = CAD 0.92m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 3 people × 12 months × CAD 14,000 a month = CAD 0.50m; Architecture repository and dashboard licence: CAD 150,000; Independent maturity assessment: CAD 80,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Manual design checks replaced by automated ones: 300 reviews a year × 50 hours each × 35% (20% to 50%) automated × CAD 100 an hour = CAD 0.53m [staff time]; Less rework from late design changes: CAD 40m change spend a year after the programme × 10% lost to rework × 20% (10% to 30%) avoided = CAD 0.80m [cash]; Duplicate software not bought or renewed: CAD 45m software spend outside the cloud a year × 1.5% (0.5% to 2%) avoided = CAD 0.68m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Fewer failed cutovers and earlier warning when an outcome falls short, which protect the benefits of the other packages. Rework avoided before 2031 is not claimed.</value>
+        </property>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Fund stage 1 now and each later stage after an independent assessment, to protect the other packages (it only just pays for itself)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-st_1" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 1 (2027): baseline and first checks</name>
+      <documentation xml:lang="en">Assess the starting level, record outcome baselines before the first go-lives, publish the standards and start simple automated checks.</documentation>
+    </element>
+    <element identifier="id-st_2" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 2 (2028): defined everywhere</name>
+      <documentation xml:lang="en">Signed contracts for most IT investments, a domain architect in each division, and signed cutover and recovery evidence at each plateau move.</documentation>
+    </element>
+    <element identifier="id-st_3" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 3 (2029 to 2030): measured and steered</name>
+      <documentation xml:lang="en">Quarterly practice metrics to the executives, funding decisions that use the outcome ledger, and standards that change because of waiver trends.</documentation>
+    </element>
+    <element identifier="id-dl_st1" xsi:type="Deliverable">
+      <name xml:lang="en">Baseline scorecard, outcome baselines and first checks live</name>
+      <documentation xml:lang="en">Checks for cost tags, named data owners and registered AI models run in the pipeline; every outcome in the ledger has a baseline.</documentation>
+    </element>
+    <element identifier="id-dl_st2" xsi:type="Deliverable">
+      <name xml:lang="en">Contracts, domain architects and transition evidence in place</name>
+      <documentation xml:lang="en">Most IT investments are governed under a contract; cutover, rollback and recovery tests are signed off for each plateau move.</documentation>
+    </element>
+    <element identifier="id-dl_st3" xsi:type="Deliverable">
+      <name xml:lang="en">Practice metrics steer funding and standards</name>
+      <documentation xml:lang="en">All IT investments are governed; the ledger holds two years of actuals; waiver trends have changed the standards.</documentation>
+    </element>
+    <element identifier="id-ctr_wp13" xsi:type="Contract">
+      <name xml:lang="en">Architecture contract: WP13 Architecture practice uplift</name>
+      <documentation xml:lang="en">Agreement between the executives and the enterprise architects who deliver WP13. The architecture board does not sign for itself.</documentation>
+    </element>
+    <element identifier="id-gap_prac" xsi:type="Gap">
+      <name xml:lang="en">Architecture practice gap</name>
+      <documentation xml:lang="en">A documented practice that is followed unevenly, with no measures, no outcome baselines and manual reviews only.</documentation>
+    </element>
+    <element identifier="id-ie_acmm0" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Baseline assessed, Q1 2027</name>
+      <documentation xml:lang="en">The independent assessor replaces the estimated 2026 levels with assessed ones. Stage 1 can start; its targets are reset if the baseline differs.</documentation>
+    </element>
+    <element identifier="id-ie_acmm3" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Level 3 confirmed, end of 2028</name>
+      <documentation xml:lang="en">Every characteristic is at level 3 or above in an independent assessment. Gate for funding stage 3.</documentation>
+    </element>
+    <element identifier="id-ie_acmm4" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Level 4 confirmed, end of 2030</name>
+      <documentation xml:lang="en">Every characteristic is at level 4 or above, with IT security and architecture governance at level 5.</documentation>
+    </element>
+    <element identifier="id-bo_outled" xsi:type="BusinessObject">
+      <name xml:lang="en">Outcome ledger</name>
+      <documentation xml:lang="en">Baseline, target, actual and variance for each committed outcome, reviewed 90 and 180 days after go-live and every quarter after that.</documentation>
+    </element>
+    <element identifier="id-bp_matur" xsi:type="BusinessProcess">
+      <name xml:lang="en">Assess architecture maturity</name>
+      <documentation xml:lang="en">Yearly scoring of the nine characteristics against evidence, reported to the executives.</documentation>
+    </element>
+    <element identifier="id-br_matur" xsi:type="BusinessRole">
+      <name xml:lang="en">Independent maturity assessor</name>
+      <documentation xml:lang="en">Internal audit, with an outside firm for the baseline and for the level 3 and level 4 gates. Does not report to the enterprise architect.</documentation>
+    </element>
+    <element identifier="id-br_domarch" xsi:type="BusinessRole">
+      <name xml:lang="en">Domain architect</name>
+      <documentation xml:lang="en">Sits in a division, takes part in reviews and co-owns the standards that affect it.</documentation>
+    </element>
+    <element identifier="id-ac_archchk" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Automated architecture checks</name>
+      <documentation xml:lang="en">Rules in the delivery pipeline: cost tags, named data owner and classification, registered AI model, approved patterns. They warn first and block once a standard has settled.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cr_007" xsi:type="BusinessObject">
+      <name xml:lang="en">CR-007 Raise the architecture practice to level 4 (v10)</name>
+      <documentation xml:lang="en">The practice must govern twelve packages with manual reviews and no outcome baselines; added WP13. No architecture decision changes.</documentation>
+    </element>
+    <element identifier="id-bo_acmm" xsi:type="BusinessObject">
+      <name xml:lang="en">Architecture maturity scorecard (ACMM)</name>
+      <documentation xml:lang="en">Nine characteristics, scored separately every year. The claimed level is the one that all nine have reached. ACMM comes from the US Department of Commerce, and The Open Group presents it as an example. The levels for 2026 are estimates until the independent baseline assessment.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-59">
+          <value xml:lang="en">Level 2 claimed; mean 2.0; 100% at level 2 or above, 0% at level 3 or above, 0% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-60">
+          <value xml:lang="en">Level 2 claimed; mean 2.7; 100% at level 2 or above, 67% at level 3 or above, 0% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-61">
+          <value xml:lang="en">Level 3 claimed; mean 3.2; 100% at level 2 or above, 100% at level 3 or above, 22% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-62">
+          <value xml:lang="en">Level 3 claimed; mean 3.7; 100% at level 2 or above, 100% at level 3 or above, 67% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-63">
+          <value xml:lang="en">Level 4 claimed; mean 4.2; 100% at level 2 or above, 100% at level 3 or above, 100% at level 4 or above</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as_practice" xsi:type="Assessment">
+      <name xml:lang="en">Architecture practice: level 2, aiming for level 4</name>
+      <documentation xml:lang="en">The nine characteristics together. Mean 2.0 at the end of 2026 and 4.2 at the end of 2030.</documentation>
+    </element>
+    <element identifier="id-am_process" xsi:type="Assessment">
+      <name xml:lang="en">Architecture process: level 2 to 4</name>
+      <documentation xml:lang="en">The process is documented but followed unevenly. Level 4 gives predictable reviews. Constant tuning would cost more than it returns at this size.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">The process is documented but followed unevenly.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">Every programme follows it, and review time and quality are measured each quarter.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 4 gives predictable reviews. Constant tuning would cost more than it returns at this size.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_develop" xsi:type="Assessment">
+      <name xml:lang="en">Architecture development: level 2 to 4</name>
+      <documentation xml:lang="en">Baseline and target are modelled, but cutover and recovery evidence is still open. Level 4 keeps the model trusted. Live synchronisation of the whole repository is not worth its upkeep.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Baseline and target are modelled, but cutover and recovery evidence is still open.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">The repository is updated on a fixed cycle and carries signed cutover and recovery evidence.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 4 keeps the model trusted. Live synchronisation of the whole repository is not worth its upkeep.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_business" xsi:type="Assessment">
+      <name xml:lang="en">Business linkage: level 2 to 4</name>
+      <documentation xml:lang="en">Work packages trace to outcomes, but no outcome has a recorded baseline. Level 4 needs two years of actuals, so it cannot be claimed before 2030.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Work packages trace to outcomes, but no outcome has a recorded baseline.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">The outcome ledger compares baseline, target and actual, and funding changes because of it.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 4 needs two years of actuals, so it cannot be claimed before 2030.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_senior" xsi:type="Assessment">
+      <name xml:lang="en">Senior management involvement: level 2 to 4</name>
+      <documentation xml:lang="en">The board is aware and approves funding, but does not take part in reviews. Level 4 is direct involvement. More would take executive time from the two deals and the ERP move.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">The board is aware and approves funding, but does not take part in reviews.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">Executives take part in architecture reviews and see the scorecard every quarter.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 4 is direct involvement. More would take executive time from the two deals and the ERP move.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_units" xsi:type="Assessment">
+      <name xml:lang="en">Operating unit participation: level 2 to 4</name>
+      <documentation xml:lang="en">Architecture is run from the centre and the divisions take it up unevenly. Level 4 waits for Tamarack, whose integration ends in 2029.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Architecture is run from the centre and the divisions take it up unevenly.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">Each division, Tamarack included, has a named domain architect who takes part in reviews.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 4 waits for Tamarack, whose integration ends in 2029.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_comms" xsi:type="Assessment">
+      <name xml:lang="en">Architecture communication: level 2 to 4</name>
+      <documentation xml:lang="en">Views are published, but people have to go and look for them. Level 5 would need every decision-maker to use the documents for every IT decision.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Views are published, but people have to go and look for them.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">Documents are updated on a cycle, and each decision reaches the teams it affects.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 5 would need every decision-maker to use the documents for every IT decision.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_security" xsi:type="Assessment">
+      <name xml:lang="en">IT security: level 2 to 5</name>
+      <documentation xml:lang="en">Controls are modelled, but IT and OT networks are still flat and recovery is unproven. Level 5 pays here: EASA Part-IS already requires the airline to measure the security management system and correct what falls short.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">5</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Controls are modelled, but IT and OT networks are still flat and recovery is unproven.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">Security metrics lead to recorded changes in the architecture process.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 5 pays here: EASA Part-IS already requires the airline to measure the security management system and correct what falls short.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_govern" xsi:type="Assessment">
+      <name xml:lang="en">Architecture governance: level 2 to 5</name>
+      <documentation xml:lang="en">The board exists and reviews by hand, against a few standards. Level 5 pays here: the automated checks and the 180-day waivers already produce the data it needs.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">5</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">The board exists and reviews by hand, against a few standards.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">All IT investments are governed, and waiver trends have changed at least two standards in the year.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 5 pays here: the automated checks and the 180-day waivers already produce the data it needs.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_invest" xsi:type="Assessment">
+      <name xml:lang="en">IT investment and acquisition: level 2 to 4</name>
+      <documentation xml:lang="en">Packages have a business case, but purchases outside the programme are barely governed. Level 5 means no unplanned IT spending at all, which an airline that must react to outages cannot promise.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-51">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-52">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-53">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-54">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-55">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-56">
+          <value xml:lang="en">Packages have a business case, but purchases outside the programme are barely governed.</value>
+        </property>
+        <property propertyDefinitionRef="propid-57">
+          <value xml:lang="en">The architecture guides every planned IT purchase, including vendor clauses and unit cost.</value>
+        </property>
+        <property propertyDefinitionRef="propid-58">
+          <value xml:lang="en">Level 5 means no unplanned IT spending at all, which an airline that must react to outages cannot promise.</value>
+        </property>
+      </properties>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-stk_pax" target="id-drv_digital" xsi:type="Association"/>
@@ -7436,6 +7896,114 @@
       <name xml:lang="en">raised</name>
     </relationship>
     <relationship identifier="id-rel-1525" source="id-dl12" target="id-pl_core" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1526" source="id-wp_prog" target="id-wp13" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1527" source="id-wp13" target="id-st_1" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1528" source="id-st_1" target="id-dl_st1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1529" source="id-wp13" target="id-st_2" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1530" source="id-st_2" target="id-dl_st2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1531" source="id-wp13" target="id-st_3" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1532" source="id-st_3" target="id-dl_st3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1533" source="id-ie_acmm0" target="id-st_1" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1534" source="id-st_1" target="id-st_2" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1535" source="id-st_2" target="id-ie_acmm3" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1536" source="id-ie_acmm3" target="id-st_3" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1537" source="id-st_3" target="id-ie_acmm4" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1538" source="id-dl_st1" target="id-pl_tr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1539" source="id-dl_st2" target="id-pl_tgt" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1540" source="id-dl_st3" target="id-pl_core" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1541" source="id-gap_prac" target="id-pl_base" xsi:type="Association"/>
+    <relationship identifier="id-rel-1542" source="id-gap_prac" target="id-pl_core" xsi:type="Association"/>
+    <relationship identifier="id-rel-1543" source="id-ctr_wp13" target="id-wp13" xsi:type="Association">
+      <name xml:lang="en">governs</name>
+    </relationship>
+    <relationship identifier="id-rel-1544" source="id-stk_exec" target="id-ctr_wp13" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1545" source="id-br_ea" target="id-ctr_wp13" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1546" source="id-wp13" target="id-cap_arch" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1547" source="id-st_1" target="id-ac_archchk" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1548" source="id-st_1" target="id-bo_outled" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1549" source="id-st_2" target="id-br_domarch" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1550" source="id-ac_archchk" target="id-bp_comply" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1551" source="id-ac_archchk" target="id-rq_class" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1552" source="id-ac_archchk" target="id-rq_mlreg" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1553" source="id-ac_archchk" target="id-rq_focus" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1554" source="id-ts_cicd" target="id-ac_archchk" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1555" source="id-br_matur" target="id-bp_matur" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1556" source="id-bp_matur" target="id-bo_acmm" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-rel-1557" source="id-bp_matur" target="id-o_maturity" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1558" source="id-bp_pir" target="id-bo_outled" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-rel-1559" source="id-bp_concept" target="id-bo_outled" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-rel-1560" source="id-bo_outled" target="id-o_anc" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1561" source="id-bo_outled" target="id-o_self" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1562" source="id-bo_outled" target="id-o_rebook" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1563" source="id-bo_outled" target="id-o_fc" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1564" source="id-bo_outled" target="id-o_agent" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1565" source="id-br_domarch" target="id-bp_review" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1566" source="id-st_2" target="id-as_trans" xsi:type="Association">
+      <name xml:lang="en">closes</name>
+    </relationship>
+    <relationship identifier="id-rel-1567" source="id-st_2" target="id-as_nfr" xsi:type="Association">
+      <name xml:lang="en">closes</name>
+    </relationship>
+    <relationship identifier="id-rel-1568" source="id-as_practice" target="id-am_process" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1569" source="id-as_practice" target="id-am_develop" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1570" source="id-as_practice" target="id-am_business" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1571" source="id-as_practice" target="id-am_senior" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1572" source="id-as_practice" target="id-am_units" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1573" source="id-as_practice" target="id-am_comms" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1574" source="id-as_practice" target="id-am_security" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1575" source="id-as_practice" target="id-am_govern" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1576" source="id-as_practice" target="id-am_invest" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1577" source="id-bp_govarch" target="id-am_process" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1578" source="id-ac_ea" target="id-am_develop" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1579" source="id-bo_outled" target="id-am_business" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1580" source="id-stk_exec" target="id-am_senior" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1581" source="id-br_domarch" target="id-am_units" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1582" source="id-bp_mentor" target="id-am_comms" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1583" source="id-cap_cyber" target="id-am_security" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1584" source="id-ac_archchk" target="id-am_govern" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1585" source="id-cm_3prm" target="id-am_invest" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1586" source="id-bo_crlog" target="id-cr_007" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1587" source="id-cr_007" target="id-wp13" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1588" source="id-bo_acmm" target="id-as_practice" xsi:type="Association">
+      <name xml:lang="en">scores</name>
+    </relationship>
+    <relationship identifier="id-rel-1589" source="id-wp13" target="id-o_maturity" xsi:type="Realization"/>
   </relationships>
   <organizations>
     <item>
@@ -7751,6 +8319,13 @@
         <item identifierRef="id-adr_024"/>
         <item identifierRef="id-cr_005"/>
         <item identifierRef="id-cr_006"/>
+        <item identifierRef="id-ctr_wp13"/>
+        <item identifierRef="id-bo_outled"/>
+        <item identifierRef="id-bp_matur"/>
+        <item identifierRef="id-br_matur"/>
+        <item identifierRef="id-br_domarch"/>
+        <item identifierRef="id-cr_007"/>
+        <item identifierRef="id-bo_acmm"/>
       </item>
     </item>
     <item>
@@ -7912,6 +8487,7 @@
       <item>
         <label xml:lang="en">Enterprise architecture &amp; transformation</label>
         <item identifierRef="id-ac_ea"/>
+        <item identifierRef="id-ac_archchk"/>
       </item>
     </item>
     <item>
@@ -8142,6 +8718,16 @@
         <label xml:lang="en">Enterprise architecture &amp; transformation</label>
         <item identifierRef="id-rq_sorworker"/>
         <item identifierRef="id-rq_cleancore"/>
+        <item identifierRef="id-as_practice"/>
+        <item identifierRef="id-am_process"/>
+        <item identifierRef="id-am_develop"/>
+        <item identifierRef="id-am_business"/>
+        <item identifierRef="id-am_senior"/>
+        <item identifierRef="id-am_units"/>
+        <item identifierRef="id-am_comms"/>
+        <item identifierRef="id-am_security"/>
+        <item identifierRef="id-am_govern"/>
+        <item identifierRef="id-am_invest"/>
       </item>
     </item>
     <item>
@@ -8190,6 +8776,17 @@
         <item identifierRef="id-dl12"/>
         <item identifierRef="id-gap_erp"/>
         <item identifierRef="id-pl_core"/>
+        <item identifierRef="id-wp13"/>
+        <item identifierRef="id-st_1"/>
+        <item identifierRef="id-st_2"/>
+        <item identifierRef="id-st_3"/>
+        <item identifierRef="id-dl_st1"/>
+        <item identifierRef="id-dl_st2"/>
+        <item identifierRef="id-dl_st3"/>
+        <item identifierRef="id-gap_prac"/>
+        <item identifierRef="id-ie_acmm0"/>
+        <item identifierRef="id-ie_acmm3"/>
+        <item identifierRef="id-ie_acmm4"/>
       </item>
     </item>
     <item>
@@ -8441,6 +9038,9 @@
         <item identifierRef="id-rel-1399"/>
         <item identifierRef="id-rel-1400"/>
         <item identifierRef="id-rel-1424"/>
+        <item identifierRef="id-rel-1544"/>
+        <item identifierRef="id-rel-1580"/>
+        <item identifierRef="id-rel-1583"/>
       </item>
       <item>
         <label xml:lang="en">Passenger commercial</label>
@@ -9060,6 +9660,7 @@
         <item identifierRef="id-rel-1434"/>
         <item identifierRef="id-rel-1435"/>
         <item identifierRef="id-rel-1469"/>
+        <item identifierRef="id-rel-1554"/>
       </item>
       <item>
         <label xml:lang="en">Safety, security &amp; compliance</label>
@@ -9226,6 +9827,7 @@
         <item identifierRef="id-rel-1336"/>
         <item identifierRef="id-rel-1352"/>
         <item identifierRef="id-rel-1438"/>
+        <item identifierRef="id-rel-1585"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -9769,6 +10371,65 @@
         <item identifierRef="id-rel-1523"/>
         <item identifierRef="id-rel-1524"/>
         <item identifierRef="id-rel-1525"/>
+        <item identifierRef="id-rel-1526"/>
+        <item identifierRef="id-rel-1527"/>
+        <item identifierRef="id-rel-1528"/>
+        <item identifierRef="id-rel-1529"/>
+        <item identifierRef="id-rel-1530"/>
+        <item identifierRef="id-rel-1531"/>
+        <item identifierRef="id-rel-1532"/>
+        <item identifierRef="id-rel-1533"/>
+        <item identifierRef="id-rel-1534"/>
+        <item identifierRef="id-rel-1535"/>
+        <item identifierRef="id-rel-1536"/>
+        <item identifierRef="id-rel-1537"/>
+        <item identifierRef="id-rel-1538"/>
+        <item identifierRef="id-rel-1539"/>
+        <item identifierRef="id-rel-1540"/>
+        <item identifierRef="id-rel-1541"/>
+        <item identifierRef="id-rel-1542"/>
+        <item identifierRef="id-rel-1543"/>
+        <item identifierRef="id-rel-1545"/>
+        <item identifierRef="id-rel-1546"/>
+        <item identifierRef="id-rel-1547"/>
+        <item identifierRef="id-rel-1548"/>
+        <item identifierRef="id-rel-1549"/>
+        <item identifierRef="id-rel-1550"/>
+        <item identifierRef="id-rel-1551"/>
+        <item identifierRef="id-rel-1552"/>
+        <item identifierRef="id-rel-1553"/>
+        <item identifierRef="id-rel-1555"/>
+        <item identifierRef="id-rel-1556"/>
+        <item identifierRef="id-rel-1557"/>
+        <item identifierRef="id-rel-1558"/>
+        <item identifierRef="id-rel-1559"/>
+        <item identifierRef="id-rel-1560"/>
+        <item identifierRef="id-rel-1561"/>
+        <item identifierRef="id-rel-1562"/>
+        <item identifierRef="id-rel-1563"/>
+        <item identifierRef="id-rel-1564"/>
+        <item identifierRef="id-rel-1565"/>
+        <item identifierRef="id-rel-1566"/>
+        <item identifierRef="id-rel-1567"/>
+        <item identifierRef="id-rel-1568"/>
+        <item identifierRef="id-rel-1569"/>
+        <item identifierRef="id-rel-1570"/>
+        <item identifierRef="id-rel-1571"/>
+        <item identifierRef="id-rel-1572"/>
+        <item identifierRef="id-rel-1573"/>
+        <item identifierRef="id-rel-1574"/>
+        <item identifierRef="id-rel-1575"/>
+        <item identifierRef="id-rel-1576"/>
+        <item identifierRef="id-rel-1577"/>
+        <item identifierRef="id-rel-1578"/>
+        <item identifierRef="id-rel-1579"/>
+        <item identifierRef="id-rel-1581"/>
+        <item identifierRef="id-rel-1582"/>
+        <item identifierRef="id-rel-1584"/>
+        <item identifierRef="id-rel-1586"/>
+        <item identifierRef="id-rel-1587"/>
+        <item identifierRef="id-rel-1588"/>
+        <item identifierRef="id-rel-1589"/>
       </item>
     </item>
     <item>
@@ -9834,6 +10495,8 @@
         <item identifierRef="id-view-roadmap"/>
         <item identifierRef="id-view-programme-trace"/>
         <item identifierRef="id-view-change-governance"/>
+        <item identifierRef="id-view-maturity-scorecard"/>
+        <item identifierRef="id-view-maturity-roadmap"/>
       </item>
     </item>
   </organizations>
@@ -9981,6 +10644,45 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-50" type="string">
       <name xml:lang="en">Not counted</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-51" type="string">
+      <name xml:lang="en">ACMM level, end of 2026</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-52" type="string">
+      <name xml:lang="en">ACMM level, end of 2027</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-53" type="string">
+      <name xml:lang="en">ACMM level, end of 2028</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-54" type="string">
+      <name xml:lang="en">ACMM level, end of 2029</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-55" type="string">
+      <name xml:lang="en">ACMM level, end of 2030</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-56" type="string">
+      <name xml:lang="en">Holding it back today</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-57" type="string">
+      <name xml:lang="en">Evidence for the target level</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-58" type="string">
+      <name xml:lang="en">Why this target</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-59" type="string">
+      <name xml:lang="en">ACMM result, end of 2026</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-60" type="string">
+      <name xml:lang="en">ACMM result, end of 2027</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-61" type="string">
+      <name xml:lang="en">ACMM result, end of 2028</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-62" type="string">
+      <name xml:lang="en">ACMM result, end of 2029</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-63" type="string">
+      <name xml:lang="en">ACMM result, end of 2030</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>
@@ -16573,103 +17275,109 @@
             <fillColor r="245" g="222" b="170"/>
           </style>
         </node>
-        <node identifier="id-node-programme-trace-022" elementRef="id-wp_prog" xsi:type="Element" x="20" y="330" w="760" h="140">
+        <node identifier="id-node-programme-trace-022" elementRef="id-wp_prog" xsi:type="Element" x="20" y="330" w="860" h="140">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
-          <node identifier="id-node-programme-trace-023" elementRef="id-wp1" xsi:type="Element" x="32" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-023" elementRef="id-wp1" xsi:type="Element" x="35" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-024" elementRef="id-wp2" xsi:type="Element" x="125" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-024" elementRef="id-wp2" xsi:type="Element" x="128" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-025" elementRef="id-wp3" xsi:type="Element" x="218" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-025" elementRef="id-wp3" xsi:type="Element" x="221" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-026" elementRef="id-wp4" xsi:type="Element" x="311" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-026" elementRef="id-wp4" xsi:type="Element" x="314" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-027" elementRef="id-wp5" xsi:type="Element" x="404" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-027" elementRef="id-wp5" xsi:type="Element" x="407" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-028" elementRef="id-wp6" xsi:type="Element" x="497" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-028" elementRef="id-wp6" xsi:type="Element" x="500" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-029" elementRef="id-wp7" xsi:type="Element" x="590" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-029" elementRef="id-wp7" xsi:type="Element" x="593" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-030" elementRef="id-wp8" xsi:type="Element" x="683" y="375" w="85" h="75">
+          <node identifier="id-node-programme-trace-030" elementRef="id-wp8" xsi:type="Element" x="686" y="375" w="85" h="75">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+          <node identifier="id-node-programme-trace-031" elementRef="id-wp13" xsi:type="Element" x="779" y="375" w="85" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-programme-trace-031" elementRef="id-wp_mna" xsi:type="Element" x="800" y="330" w="380" h="140">
+        <node identifier="id-node-programme-trace-032" elementRef="id-wp_mna" xsi:type="Element" x="900" y="330" w="280" h="140">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
-          <node identifier="id-node-programme-trace-032" elementRef="id-wp9" xsi:type="Element" x="820" y="375" w="160" h="75">
+          <node identifier="id-node-programme-trace-033" elementRef="id-wp9" xsi:type="Element" x="910" y="375" w="125" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
-          <node identifier="id-node-programme-trace-033" elementRef="id-wp10" xsi:type="Element" x="1000" y="375" w="160" h="75">
+          <node identifier="id-node-programme-trace-034" elementRef="id-wp10" xsi:type="Element" x="1045" y="375" w="125" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="224" b="224"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-programme-trace-034" elementRef="id-ie_fund" xsi:type="Element" x="40" y="490" w="200" h="55">
+        <node identifier="id-node-programme-trace-035" elementRef="id-ie_fund" xsi:type="Element" x="40" y="490" w="200" h="55">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-programme-trace-035" elementRef="id-ie_spin" xsi:type="Element" x="270" y="490" w="200" h="55">
+        <node identifier="id-node-programme-trace-036" elementRef="id-ie_spin" xsi:type="Element" x="270" y="490" w="200" h="55">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-programme-trace-036" elementRef="id-ie_close" xsi:type="Element" x="500" y="490" w="200" h="55">
+        <node identifier="id-node-programme-trace-037" elementRef="id-ie_close" xsi:type="Element" x="500" y="490" w="200" h="55">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-programme-trace-037" elementRef="id-as_trans" xsi:type="Element" x="730" y="490" w="200" h="55">
+        <node identifier="id-node-programme-trace-038" elementRef="id-as_trans" xsi:type="Element" x="730" y="490" w="200" h="55">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-programme-trace-038" elementRef="id-rq_transition" xsi:type="Element" x="960" y="490" w="200" h="55">
+        <node identifier="id-node-programme-trace-039" elementRef="id-rq_transition" xsi:type="Element" x="960" y="490" w="200" h="55">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
@@ -16681,7 +17389,7 @@
         <connection identifier="id-conn-programme-trace-004" relationshipRef="id-rel-018" xsi:type="Relationship" source="id-node-programme-trace-010" target="id-node-programme-trace-003"/>
         <connection identifier="id-conn-programme-trace-005" relationshipRef="id-rel-051" xsi:type="Relationship" source="id-node-programme-trace-017" target="id-node-programme-trace-008"/>
         <connection identifier="id-conn-programme-trace-006" relationshipRef="id-rel-052" xsi:type="Relationship" source="id-node-programme-trace-018" target="id-node-programme-trace-010"/>
-        <connection identifier="id-conn-programme-trace-007" relationshipRef="id-rel-288" xsi:type="Relationship" source="id-node-programme-trace-034" target="id-node-programme-trace-022"/>
+        <connection identifier="id-conn-programme-trace-007" relationshipRef="id-rel-288" xsi:type="Relationship" source="id-node-programme-trace-035" target="id-node-programme-trace-022"/>
         <connection identifier="id-conn-programme-trace-008" relationshipRef="id-rel-289" xsi:type="Relationship" source="id-node-programme-trace-023" target="id-node-programme-trace-024"/>
         <connection identifier="id-conn-programme-trace-009" relationshipRef="id-rel-290" xsi:type="Relationship" source="id-node-programme-trace-024" target="id-node-programme-trace-026"/>
         <connection identifier="id-conn-programme-trace-010" relationshipRef="id-rel-299" xsi:type="Relationship" source="id-node-programme-trace-022" target="id-node-programme-trace-017"/>
@@ -16693,20 +17401,21 @@
         <connection identifier="id-conn-programme-trace-016" relationshipRef="id-rel-395" xsi:type="Relationship" source="id-node-programme-trace-019" target="id-node-programme-trace-004"/>
         <connection identifier="id-conn-programme-trace-017" relationshipRef="id-rel-498" xsi:type="Relationship" source="id-node-programme-trace-027" target="id-node-programme-trace-019"/>
         <connection identifier="id-conn-programme-trace-018" relationshipRef="id-rel-540" xsi:type="Relationship" source="id-node-programme-trace-013" target="id-node-programme-trace-003"/>
-        <connection identifier="id-conn-programme-trace-019" relationshipRef="id-rel-604" xsi:type="Relationship" source="id-node-programme-trace-037" target="id-node-programme-trace-038"/>
-        <connection identifier="id-conn-programme-trace-020" relationshipRef="id-rel-605" xsi:type="Relationship" source="id-node-programme-trace-038" target="id-node-programme-trace-003"/>
-        <connection identifier="id-conn-programme-trace-021" relationshipRef="id-rel-606" xsi:type="Relationship" source="id-node-programme-trace-024" target="id-node-programme-trace-038"/>
-        <connection identifier="id-conn-programme-trace-022" relationshipRef="id-rel-607" xsi:type="Relationship" source="id-node-programme-trace-026" target="id-node-programme-trace-038"/>
+        <connection identifier="id-conn-programme-trace-019" relationshipRef="id-rel-604" xsi:type="Relationship" source="id-node-programme-trace-038" target="id-node-programme-trace-039"/>
+        <connection identifier="id-conn-programme-trace-020" relationshipRef="id-rel-605" xsi:type="Relationship" source="id-node-programme-trace-039" target="id-node-programme-trace-003"/>
+        <connection identifier="id-conn-programme-trace-021" relationshipRef="id-rel-606" xsi:type="Relationship" source="id-node-programme-trace-024" target="id-node-programme-trace-039"/>
+        <connection identifier="id-conn-programme-trace-022" relationshipRef="id-rel-607" xsi:type="Relationship" source="id-node-programme-trace-026" target="id-node-programme-trace-039"/>
         <connection identifier="id-conn-programme-trace-023" relationshipRef="id-rel-699" xsi:type="Relationship" source="id-node-programme-trace-026" target="id-node-programme-trace-029"/>
         <connection identifier="id-conn-programme-trace-024" relationshipRef="id-rel-884" xsi:type="Relationship" source="id-node-programme-trace-014" target="id-node-programme-trace-006"/>
         <connection identifier="id-conn-programme-trace-025" relationshipRef="id-rel-885" xsi:type="Relationship" source="id-node-programme-trace-015" target="id-node-programme-trace-006"/>
         <connection identifier="id-conn-programme-trace-026" relationshipRef="id-rel-886" xsi:type="Relationship" source="id-node-programme-trace-016" target="id-node-programme-trace-007"/>
         <connection identifier="id-conn-programme-trace-027" relationshipRef="id-rel-897" xsi:type="Relationship" source="id-node-programme-trace-021" target="id-node-programme-trace-007"/>
         <connection identifier="id-conn-programme-trace-028" relationshipRef="id-rel-898" xsi:type="Relationship" source="id-node-programme-trace-020" target="id-node-programme-trace-006"/>
-        <connection identifier="id-conn-programme-trace-029" relationshipRef="id-rel-967" xsi:type="Relationship" source="id-node-programme-trace-035" target="id-node-programme-trace-032"/>
-        <connection identifier="id-conn-programme-trace-030" relationshipRef="id-rel-968" xsi:type="Relationship" source="id-node-programme-trace-036" target="id-node-programme-trace-033"/>
-        <connection identifier="id-conn-programme-trace-031" relationshipRef="id-rel-1127" xsi:type="Relationship" source="id-node-programme-trace-032" target="id-node-programme-trace-021"/>
-        <connection identifier="id-conn-programme-trace-032" relationshipRef="id-rel-1128" xsi:type="Relationship" source="id-node-programme-trace-033" target="id-node-programme-trace-020"/>
+        <connection identifier="id-conn-programme-trace-029" relationshipRef="id-rel-967" xsi:type="Relationship" source="id-node-programme-trace-036" target="id-node-programme-trace-033"/>
+        <connection identifier="id-conn-programme-trace-030" relationshipRef="id-rel-968" xsi:type="Relationship" source="id-node-programme-trace-037" target="id-node-programme-trace-034"/>
+        <connection identifier="id-conn-programme-trace-031" relationshipRef="id-rel-1127" xsi:type="Relationship" source="id-node-programme-trace-033" target="id-node-programme-trace-021"/>
+        <connection identifier="id-conn-programme-trace-032" relationshipRef="id-rel-1128" xsi:type="Relationship" source="id-node-programme-trace-034" target="id-node-programme-trace-020"/>
+        <connection identifier="id-conn-programme-trace-033" relationshipRef="id-rel-1589" xsi:type="Relationship" source="id-node-programme-trace-031" target="id-node-programme-trace-013"/>
       </view>
       <view identifier="id-view-change-governance" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Architecture contracts and change requests</name>
@@ -17402,6 +18111,376 @@
         <connection identifier="id-conn-locations-013" relationshipRef="id-rel-1097" xsi:type="Relationship" source="id-node-locations-018" target="id-node-locations-004"/>
         <connection identifier="id-conn-locations-014" relationshipRef="id-rel-1098" xsi:type="Relationship" source="id-node-locations-018" target="id-node-locations-011"/>
         <connection identifier="id-conn-locations-015" relationshipRef="id-rel-1099" xsi:type="Relationship" source="id-node-locations-016" target="id-node-locations-004"/>
+      </view>
+      <view identifier="id-view-maturity-scorecard" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Architecture maturity scorecard: nine characteristics</name>
+        <documentation xml:lang="en">Architecture capability assessment. TOGAF ADM: Preliminary phase: Architecture Capability. The Architecture Capability Maturity Model (ACMM) scores nine characteristics separately. Each is shown with its level today and its target for 2030, next to the part of the model that supplies the evidence. Select one to see its level for every year, what holds it back and why the target stops where it does.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Architecture capability assessment</value>
+          </property>
+          <property propertyDefinitionRef="propid-22">
+            <value xml:lang="en">Preliminary phase: Architecture Capability</value>
+          </property>
+          <property propertyDefinitionRef="propid-23">
+            <value xml:lang="en">Executive board; internal audit; enterprise architects</value>
+          </property>
+          <property propertyDefinitionRef="propid-24">
+            <value xml:lang="en">How mature the architecture practice is, on what evidence, and where it should stop</value>
+          </property>
+        </properties>
+        <node identifier="id-node-maturity-scorecard-001" elementRef="id-bp_govarch" xsi:type="Element" x="30" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-002" elementRef="id-ac_ea" xsi:type="Element" x="262" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-003" elementRef="id-bo_outled" xsi:type="Element" x="494" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-004" elementRef="id-stk_exec" xsi:type="Element" x="726" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-005" elementRef="id-br_domarch" xsi:type="Element" x="958" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-006" elementRef="id-as_practice" xsi:type="Element" x="10" y="115" w="1180" h="265">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+          <node identifier="id-node-maturity-scorecard-007" elementRef="id-am_process" xsi:type="Element" x="30" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-008" elementRef="id-am_develop" xsi:type="Element" x="262" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-009" elementRef="id-am_business" xsi:type="Element" x="494" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-010" elementRef="id-am_senior" xsi:type="Element" x="726" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-011" elementRef="id-am_units" xsi:type="Element" x="958" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-012" elementRef="id-am_comms" xsi:type="Element" x="30" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-013" elementRef="id-am_security" xsi:type="Element" x="262" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-014" elementRef="id-am_govern" xsi:type="Element" x="494" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-015" elementRef="id-am_invest" xsi:type="Element" x="726" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-maturity-scorecard-016" elementRef="id-bp_mentor" xsi:type="Element" x="30" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-017" elementRef="id-cap_cyber" xsi:type="Element" x="262" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-018" elementRef="id-ac_archchk" xsi:type="Element" x="494" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-019" elementRef="id-cm_3prm" xsi:type="Element" x="726" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-020" elementRef="id-bo_acmm" xsi:type="Element" x="958" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-021" elementRef="id-bp_matur" xsi:type="Element" x="958" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-022" elementRef="id-br_matur" xsi:type="Element" x="726" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-023" elementRef="id-o_maturity" xsi:type="Element" x="494" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-maturity-scorecard-001" relationshipRef="id-rel-1555" xsi:type="Relationship" source="id-node-maturity-scorecard-022" target="id-node-maturity-scorecard-021"/>
+        <connection identifier="id-conn-maturity-scorecard-002" relationshipRef="id-rel-1556" xsi:type="Relationship" source="id-node-maturity-scorecard-021" target="id-node-maturity-scorecard-020"/>
+        <connection identifier="id-conn-maturity-scorecard-003" relationshipRef="id-rel-1557" xsi:type="Relationship" source="id-node-maturity-scorecard-021" target="id-node-maturity-scorecard-023"/>
+        <connection identifier="id-conn-maturity-scorecard-004" relationshipRef="id-rel-1577" xsi:type="Relationship" source="id-node-maturity-scorecard-001" target="id-node-maturity-scorecard-007"/>
+        <connection identifier="id-conn-maturity-scorecard-005" relationshipRef="id-rel-1578" xsi:type="Relationship" source="id-node-maturity-scorecard-002" target="id-node-maturity-scorecard-008"/>
+        <connection identifier="id-conn-maturity-scorecard-006" relationshipRef="id-rel-1579" xsi:type="Relationship" source="id-node-maturity-scorecard-003" target="id-node-maturity-scorecard-009"/>
+        <connection identifier="id-conn-maturity-scorecard-007" relationshipRef="id-rel-1580" xsi:type="Relationship" source="id-node-maturity-scorecard-004" target="id-node-maturity-scorecard-010"/>
+        <connection identifier="id-conn-maturity-scorecard-008" relationshipRef="id-rel-1581" xsi:type="Relationship" source="id-node-maturity-scorecard-005" target="id-node-maturity-scorecard-011"/>
+        <connection identifier="id-conn-maturity-scorecard-009" relationshipRef="id-rel-1582" xsi:type="Relationship" source="id-node-maturity-scorecard-016" target="id-node-maturity-scorecard-012"/>
+        <connection identifier="id-conn-maturity-scorecard-010" relationshipRef="id-rel-1583" xsi:type="Relationship" source="id-node-maturity-scorecard-017" target="id-node-maturity-scorecard-013"/>
+        <connection identifier="id-conn-maturity-scorecard-011" relationshipRef="id-rel-1584" xsi:type="Relationship" source="id-node-maturity-scorecard-018" target="id-node-maturity-scorecard-014"/>
+        <connection identifier="id-conn-maturity-scorecard-012" relationshipRef="id-rel-1585" xsi:type="Relationship" source="id-node-maturity-scorecard-019" target="id-node-maturity-scorecard-015"/>
+        <connection identifier="id-conn-maturity-scorecard-013" relationshipRef="id-rel-1588" xsi:type="Relationship" source="id-node-maturity-scorecard-020" target="id-node-maturity-scorecard-006"/>
+      </view>
+      <view identifier="id-view-maturity-roadmap" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Architecture maturity roadmap 2026 to 2030</name>
+        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Preliminary phase, and Phases E to H. Three funded stages take the architecture practice from level 2 to level 4, in step with the programme's plateaus. An independent assessment opens the first stage, releases the money for the third and confirms the result. Automated checks and outcome baselines come first, because checks are cheap and a baseline cannot be measured later.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Implementation and migration viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-22">
+            <value xml:lang="en">Preliminary phase, and Phases E to H</value>
+          </property>
+          <property propertyDefinitionRef="propid-23">
+            <value xml:lang="en">Executive board; investment committee; enterprise architects</value>
+          </property>
+          <property propertyDefinitionRef="propid-24">
+            <value xml:lang="en">Which steps raise the practice, when each is funded and what proves it worked</value>
+          </property>
+        </properties>
+        <node identifier="id-node-maturity-roadmap-001" elementRef="id-gap_prac" xsi:type="Element" x="20" y="15" w="1160" h="45">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-002" elementRef="id-pl_base" xsi:type="Element" x="20" y="95" w="212" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-003" elementRef="id-pl_tr" xsi:type="Element" x="257" y="95" w="212" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-004" elementRef="id-pl_tgt" xsi:type="Element" x="494" y="95" w="212" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-005" elementRef="id-pl_eco" xsi:type="Element" x="731" y="95" w="212" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-006" elementRef="id-pl_core" xsi:type="Element" x="968" y="95" w="212" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-007" elementRef="id-dl_st1" xsi:type="Element" x="240" y="195" w="260" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-008" elementRef="id-dl_st2" xsi:type="Element" x="520" y="195" w="270" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-009" elementRef="id-dl_st3" xsi:type="Element" x="810" y="195" w="165" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-010" elementRef="id-ctr_wp13" xsi:type="Element" x="985" y="185" w="205" h="110">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-011" elementRef="id-ie_acmm0" xsi:type="Element" x="15" y="350" w="196" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-012" elementRef="id-wp13" xsi:type="Element" x="230" y="310" w="960" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+          <node identifier="id-node-maturity-roadmap-013" elementRef="id-st_1" xsi:type="Element" x="240" y="345" w="260" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-roadmap-014" elementRef="id-st_2" xsi:type="Element" x="520" y="345" w="360" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-roadmap-015" elementRef="id-st_3" xsi:type="Element" x="900" y="345" w="280" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-maturity-roadmap-016" elementRef="id-cr_007" xsi:type="Element" x="15" y="465" w="196" h="100">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-017" elementRef="id-ie_acmm3" xsi:type="Element" x="890" y="470" w="145" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-018" elementRef="id-ie_acmm4" xsi:type="Element" x="1045" y="470" w="145" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-019" elementRef="id-bo_outled" xsi:type="Element" x="130" y="590" w="160" h="90">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-020" elementRef="id-ac_archchk" xsi:type="Element" x="305" y="590" w="190" h="90">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-021" elementRef="id-br_domarch" xsi:type="Element" x="515" y="590" w="125" h="90">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-022" elementRef="id-as_trans" xsi:type="Element" x="650" y="590" w="150" h="90">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-023" elementRef="id-as_nfr" xsi:type="Element" x="810" y="590" w="180" h="90">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-024" elementRef="id-rq_class" xsi:type="Element" x="35" y="705" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-025" elementRef="id-rq_mlreg" xsi:type="Element" x="285" y="705" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-026" elementRef="id-rq_focus" xsi:type="Element" x="535" y="705" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-maturity-roadmap-001" relationshipRef="id-rel-266" xsi:type="Relationship" source="id-node-maturity-roadmap-002" target="id-node-maturity-roadmap-003"/>
+        <connection identifier="id-conn-maturity-roadmap-002" relationshipRef="id-rel-267" xsi:type="Relationship" source="id-node-maturity-roadmap-003" target="id-node-maturity-roadmap-004"/>
+        <connection identifier="id-conn-maturity-roadmap-003" relationshipRef="id-rel-697" xsi:type="Relationship" source="id-node-maturity-roadmap-004" target="id-node-maturity-roadmap-005"/>
+        <connection identifier="id-conn-maturity-roadmap-004" relationshipRef="id-rel-1492" xsi:type="Relationship" source="id-node-maturity-roadmap-005" target="id-node-maturity-roadmap-006"/>
+        <connection identifier="id-conn-maturity-roadmap-005" relationshipRef="id-rel-1528" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-007"/>
+        <connection identifier="id-conn-maturity-roadmap-006" relationshipRef="id-rel-1530" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-008"/>
+        <connection identifier="id-conn-maturity-roadmap-007" relationshipRef="id-rel-1532" xsi:type="Relationship" source="id-node-maturity-roadmap-015" target="id-node-maturity-roadmap-009"/>
+        <connection identifier="id-conn-maturity-roadmap-008" relationshipRef="id-rel-1533" xsi:type="Relationship" source="id-node-maturity-roadmap-011" target="id-node-maturity-roadmap-013"/>
+        <connection identifier="id-conn-maturity-roadmap-009" relationshipRef="id-rel-1534" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-014"/>
+        <connection identifier="id-conn-maturity-roadmap-010" relationshipRef="id-rel-1535" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-017"/>
+        <connection identifier="id-conn-maturity-roadmap-011" relationshipRef="id-rel-1536" xsi:type="Relationship" source="id-node-maturity-roadmap-017" target="id-node-maturity-roadmap-015"/>
+        <connection identifier="id-conn-maturity-roadmap-012" relationshipRef="id-rel-1537" xsi:type="Relationship" source="id-node-maturity-roadmap-015" target="id-node-maturity-roadmap-018"/>
+        <connection identifier="id-conn-maturity-roadmap-013" relationshipRef="id-rel-1538" xsi:type="Relationship" source="id-node-maturity-roadmap-007" target="id-node-maturity-roadmap-003"/>
+        <connection identifier="id-conn-maturity-roadmap-014" relationshipRef="id-rel-1539" xsi:type="Relationship" source="id-node-maturity-roadmap-008" target="id-node-maturity-roadmap-004"/>
+        <connection identifier="id-conn-maturity-roadmap-015" relationshipRef="id-rel-1540" xsi:type="Relationship" source="id-node-maturity-roadmap-009" target="id-node-maturity-roadmap-006"/>
+        <connection identifier="id-conn-maturity-roadmap-016" relationshipRef="id-rel-1541" xsi:type="Relationship" source="id-node-maturity-roadmap-001" target="id-node-maturity-roadmap-002"/>
+        <connection identifier="id-conn-maturity-roadmap-017" relationshipRef="id-rel-1542" xsi:type="Relationship" source="id-node-maturity-roadmap-001" target="id-node-maturity-roadmap-006"/>
+        <connection identifier="id-conn-maturity-roadmap-018" relationshipRef="id-rel-1543" xsi:type="Relationship" source="id-node-maturity-roadmap-010" target="id-node-maturity-roadmap-012"/>
+        <connection identifier="id-conn-maturity-roadmap-019" relationshipRef="id-rel-1547" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-020"/>
+        <connection identifier="id-conn-maturity-roadmap-020" relationshipRef="id-rel-1548" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-019"/>
+        <connection identifier="id-conn-maturity-roadmap-021" relationshipRef="id-rel-1549" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-021"/>
+        <connection identifier="id-conn-maturity-roadmap-022" relationshipRef="id-rel-1551" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-024"/>
+        <connection identifier="id-conn-maturity-roadmap-023" relationshipRef="id-rel-1552" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-025"/>
+        <connection identifier="id-conn-maturity-roadmap-024" relationshipRef="id-rel-1553" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-026"/>
+        <connection identifier="id-conn-maturity-roadmap-025" relationshipRef="id-rel-1566" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-022"/>
+        <connection identifier="id-conn-maturity-roadmap-026" relationshipRef="id-rel-1567" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-023"/>
+        <connection identifier="id-conn-maturity-roadmap-027" relationshipRef="id-rel-1587" xsi:type="Relationship" source="id-node-maturity-roadmap-016" target="id-node-maturity-roadmap-012"/>
       </view>
     </diagrams>
   </views>

@@ -10,7 +10,7 @@ field water, power and medical cold storage. Last come ERP and HR, modelled with
 
 [Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) · [Business case](dist/business-case.md) · [Diagrams](dist/views)
 
-325 elements · 641 relationships · 19 views · 11 segments · 13 decisions · 5 work packages · 5 plateaus, from the 2027
+352 elements · 688 relationships · 21 views · 11 segments · 13 decisions · 6 work packages · 5 plateaus, from the 2027
 baseline to the fourth increment in 2031
 
 ## Views
@@ -39,6 +39,18 @@ conformance to either framework.
 | Deployment | D | P2 Resource Structure | SV-1 |
 | Roadmap | E, F | Cr Capability Roadmap | PV-2 |
 | Decisions | G | None | None |
+| Maturity scorecard | Preliminary, G | None | None |
+| Maturity roadmap | E, F | Cr Capability Roadmap | PV-2 |
+
+## Architecture maturity
+
+WP6 raises the architecture practice from level 1 to level 3 by the end of 2031, on the nine characteristics of the
+Architecture Capability Maturity Model. It starts at level 1 because all thirteen decisions are still proposals. IT security
+and architecture governance go to level 4, because every increment needs that evidence for its authorization. Nothing goes
+to level 5. The 2027 levels are estimates until an independent assessment. See
+[the method and the comparison with the other two models](../../framework/MATURITY.md).
+
+![Maturity roadmap](dist/views/maturity-roadmap.png)
 
 ## How vendors are modelled
 

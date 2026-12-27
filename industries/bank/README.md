@@ -9,7 +9,7 @@ Finance, HR and vendor management are modelled from the need down to the product
 
 > Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.
 
-464 elements · 816 relationships · 38 views · 11 segments · 19 decisions · 10 work packages · 3 plateaus
+495 elements · 871 relationships · 40 views · 11 segments · 19 decisions · 11 work packages · 3 plateaus
 
 | Payment journey, layer by layer | Fraud decision before a payment is sent |
 | --- | --- |
@@ -43,12 +43,21 @@ Finance, HR and vendor management are modelled from the need down to the product
 - **SAP for finance, Workday for HR.** They are examples of a best-of-breed choice, not advice. The price is more
   integration, so the bank owns the hub, and HR owns the worker record that drives staff access.
 
+## Architecture maturity
+
+WP11 raises the architecture practice from level 2 to level 4 by the end of 2029, on the nine characteristics of the
+Architecture Capability Maturity Model. Four of them start at level 3, because BIAN and the regulators already give the bank
+structure. Only IT security goes to level 5. The 2026 levels are estimates until an independent assessment. See
+[the method and the comparison with the other two models](../../framework/MATURITY.md).
+
+![Maturity roadmap](dist/views/maturity-roadmap.png)
+
 ## Reference check (26 and 27 December 2026)
 
 | Reference | What was confirmed | Limit |
 | --- | --- | --- |
 | BIAN Service Landscape | 14.0 is current (February 2026). Its release notes name Consumer Loan and Position Keeping, and rename Payment Initiation to Payment Order Initiation. They add Payment Orchestration, Payment Confirmation, Payment Settlement and Payee Management, and rename Payment Rail Operations to Payment Rail. | They also add Customer Consent and Partner Management. The other 23 names come from the public 10.0 landscape. 14.0's notes do not list them as removed, but 11.0 to 13.0 were not checked, and the 14.0 portal needs registration. The notes do not define the payment domains, so their descriptions here are this model's reading. Each service domain carries a `BIAN evidence` property. |
-| OSFI E-23, E-21, B-13 | E-23 takes effect on 1 May 2027 and covers AI and machine learning. Full adherence to E-21 was expected by 1 September 2026. B-13 has applied since 1 January 2024. | B-13 was read in a law firm summary. |
+| OSFI E-23, E-21, B-13 | E-23 takes effect on 1 May 2027 and covers AI and machine learning. Full adherence to E-21 was expected by 1 September 2026. B-13 has applied since 1 January 2024. | B-13 was first read in a law firm summary. Its sections on architecture (2.1), risk indicators (1.2.1) and regular improvement (1.3.1) were then read on the [OSFI site](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management). |
 | Criminal rate of interest | 35% APR since 1 January 2025. | Exemptions for some commercial, pawn and payday loans are not modelled. |
 | Consumer protection (SOR/2021-181) | Information box, APR and disclosure statement for fixed-rate loans. | Section numbers are not cited in the model. |
 | PCMLTFA identity rules | Verify account holders before the first transaction other than an initial deposit. | Exceptions are not modelled. |

@@ -194,6 +194,9 @@ ELEMENTS = {
     "cap_p2p": ("Capability", "Procure to pay", "Buy, receive and pay for goods and services."),
     "cap_h2r": ("Capability", "Hire to retire", "Hire, pay, develop and part with staff."),
     "cap_vendor": ("Capability", "Vendor management", "Choose, contract, monitor and leave vendors."),
+    "o_matur": ("Outcome", "Architecture practice at level 4 by 2029",
+        "Measured every year on the nine characteristics of the Architecture Capability Maturity Model "
+        "(ACMM), with level 5 for IT security only."),
 }
 
 PROPERTIES = {
@@ -488,4 +491,8 @@ RELATIONSHIPS = [
     R("id-rel-1099", "cap_run", "Composition", "cap_h2r"),
     R("id-rel-1100", "cap_run", "Composition", "cap_vendor"),
     R("id-rel-1101", "stk_osfi", "Association", "c_b10"),
+    R("id-rel-1350", "o_matur", "Realization", "g_trust"),
+    R("id-rel-1351", "p_bian", "Association", "am_develop", name="evidence for"),
+    R("id-rel-1352", "stk_board", "Association", "am_senior", name="evidence for"),
+    R("id-rel-1353", "cap_secure", "Association", "am_security", name="evidence for"),
 ]

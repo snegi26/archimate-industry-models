@@ -3,7 +3,7 @@
 
 > Fictional sample figures. Every input below is an assumption made for this model, not data from a real organisation.
 
-CAD 71.3m to build, CAD 16.0m a year in benefits at full run and CAD 7.0m a year to operate. Net present value over ten years is minus CAD 34.3m, within a range of minus CAD 83.4m to minus CAD 11.0m.
+CAD 74.8m to build, CAD 16.5m a year in benefits at full run and CAD 7.3m a year to operate. Net present value over ten years is minus CAD 35.9m, within a range of minus CAD 87.3m to minus CAD 11.3m.
 
 Net present value covers 2027 to 2036 at a 7% real discount rate, after running costs and ramp-up. [How it works](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BUSINESS-CASE.md).
 
@@ -18,17 +18,18 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 | WP3 Readiness view | 2029 Q3 to 2030 Q2 | 4.6 (4.1 to 5.9) | 1.7 (1.0 to 2.3) | 0.5 | 0.5 (-4.1 to 3.1) | 0.0 | 5.7 years | 92% |
 | WP4 Cyber defence & OT security | 2027 Q1 to 2028 Q2 | 9.6 (8.7 to 12.5) | 0.0 (0.0 to 0.0) | 1.1 | -15.8 (-20.5 to -14.2) | -14.7 | Not within the window | No benefit is priced |
 | WP5 ERP and core HR | 2029 Q3 to 2031 Q2 | 34.6 (31.1 to 44.9) | 9.3 (7.7 to 11.0) | 3.4 | -12.9 (-31.9 to -4.2) | -13.2 | Not within the window | 150% |
-| **All packages** |  | 71.3 (64.1 to 92.5) | 16.0 (11.7 to 19.8) | 7.0 | -34.3 (-83.4 to -11.0) | -35.5 | Not within the window | 160% |
+| WP6 Architecture practice | 2027 Q3 to 2031 Q4 | 3.5 (3.2 to 4.6) | 0.5 (0.2 to 0.7) | 0.3 | -1.6 (-3.9 to -0.3) | -1.6 | Not within the window | 172% |
+| **All packages** |  | 74.8 (67.3 to 97.1) | 16.5 (11.9 to 20.5) | 7.3 | -35.9 (-87.3 to -11.3) | -37.1 | Not within the window | 160% |
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
 
-Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 94.0m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 98.2m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
 
 ### What the benefits are made of
 
 | Kind | CAD m a year | What it means |
 | --- | --- | --- |
-| Cash | 10.8 | Spending that stops or falls. |
+| Cash | 11.3 | Spending that stops or falls. |
 | Margin | 0.0 | Extra margin, not extra revenue. |
 | Staff time | 5.3 | Hours released. They become cash only if the work or the posts are removed. |
 | Risk | 0.0 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
@@ -161,3 +162,29 @@ Benefit a year at full run: **CAD 9.32m**
 - Better buying: CAD 160m spend a year × 1% (0.5% to 1.5%) saved = CAD 1.60m [cash]
 
 Not counted: Benefits after 2036. The package ends in 2031, so the window holds only about five years of use.
+
+## WP6 Architecture practice
+
+**Fund stage 1 with increment 1 and stage 2 only if level 2 is confirmed. The reason is dependable authorization evidence, not savings.** Build period: 2027 Q3 to 2031 Q4.
+
+Investment: **CAD 3.55m**
+
+- Own team: 2 people × 54 months × CAD 14,000 a month = CAD 1.51m
+- Partner team: 0.5 people × 54 months × CAD 32,000 a month = CAD 0.86m
+- Architecture repository licence during the build: 4.5 years × CAD 60,000 a year = CAD 0.27m
+- Independent maturity assessments: 5 assessments × CAD 50,000 each = CAD 0.25m
+- Training for architects and unit contacts: 15 people × CAD 4,000 each = CAD 0.06m
+- Contingency: 20% × CAD 2.956m of build cost = CAD 0.59m
+
+Running cost a year: **CAD 0.28m**
+
+- Support team: 1 person × 12 months × CAD 14,000 a month = CAD 0.17m
+- Architecture repository licence: CAD 60,000
+- Independent maturity assessment: CAD 50,000
+
+Benefit a year at full run: **CAD 0.50m**
+
+- Authorization evidence reused: 3 authorizations or renewals a year × CAD 500,000 each × 20% (10% to 30%) less work = CAD 0.30m [cash] (begins in month 25)
+- Fewer special interfaces: 2 interfaces a year × CAD 250,000 each × 40% (20% to 50%) avoided = CAD 0.20m [cash] (begins in month 25)
+
+Not counted: Partners and new units that connect sooner, and a design that survives staff rotation.

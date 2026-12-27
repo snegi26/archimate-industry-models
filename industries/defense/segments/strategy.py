@@ -81,6 +81,7 @@ ELEMENTS = {
     'cap_r2r': ('Capability', 'Record to report', 'Record money spent, close the books and report.'),
     'cap_p2p': ('Capability', 'Procure to pay', 'Order goods and services, receive them and pay.'),
     'cap_h2r': ('Capability', 'Hire to retire', 'Recruit, post, pay and release people.'),
+    'o_matur': ('Outcome', 'Architecture practice at level 3 by 2031', 'Measured every year on the nine characteristics of the Architecture Capability Maturity Model (ACMM), with level 4 for IT security and architecture governance (sample target).'),
 }
 
 PROPERTIES = {
@@ -202,4 +203,7 @@ RELATIONSHIPS = [
     R('id-rel-091', 'cap_corp', 'Composition', 'cap_h2r'),
     R('id-rel-092', 'cap_h2r', 'Serving', 'cap_people'),
     R('id-rel-093', 'cap_h2r', 'Realization', 'o_leave'),
+    R('id-rel-1343', 'stk_board', 'Association', 'am_senior', name='evidence for'),
+    R('id-rel-1344', 'cap_assure', 'Association', 'am_security', name='evidence for'),
+    R('id-rel-1347', 'o_matur', 'Realization', 'g_field'),
 ]

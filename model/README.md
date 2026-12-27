@@ -5,11 +5,11 @@ to retail-style offers and orders under Canadian, US and EU rules. It is also sp
 acquiring another airline. Of the [three models in this repository](../README.md), this is the one that covers a full
 enterprise.
 
-[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [Business case](business-case.md) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v9.2.pdf)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [Business case](business-case.md) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v9.3.pdf)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
-632 elements · 1,509 relationships · 29 views · 13 segments · 24 decisions · 12 work packages · 12 architecture contracts · 6 plateaus
+661 elements · 1,573 relationships · 31 views · 13 segments · 24 decisions · 13 work packages · 13 architecture contracts · 6 plateaus
 
 The ADR pack covers all 24 decisions, with the full text of ADR-016 to ADR-024.
 
@@ -32,10 +32,10 @@ The ADR pack covers all 24 decisions, with the full text of ADR-016 to ADR-024.
 | ![Capabilities](../docs/views/capabilities.png) | ![Contracts and change](../docs/views/change-governance.png) |
 | **Cyber risk: threats, risks and controls** | **Cyber and OT security architecture** |
 | ![Cyber risk](../docs/views/cyber-risk.png) | ![Cyber and OT security](../docs/views/cyber-ot.png) |
-| **ERP and HR: needs, building blocks and vendors** | |
-| ![ERP and HR](../docs/views/erp-hr.png) | |
+| **ERP and HR: needs, building blocks and vendors** | **Architecture maturity roadmap** |
+| ![ERP and HR](../docs/views/erp-hr.png) | ![Maturity roadmap](../docs/views/maturity-roadmap.png) |
 
-All 29 views are in [docs/views](../docs/views).
+All 31 views are in [docs/views](../docs/views).
 
 ## Cyber and OT security
 
@@ -62,16 +62,25 @@ Version 9 adds finance, procurement and core HR in six layers, so a vendor appea
 ADR-022 chooses one SAP suite over best of breed, ADR-023 makes core HR the worker system of record, and
 ADR-024 keeps a clean core with side-by-side extensions. WP12 funds the move and retires the legacy packages.
 
+## Architecture maturity
+
+Version 10 scores the architecture practice on the nine characteristics of the Architecture Capability Maturity Model and
+funds the improvement as WP13. The airline goes from level 2 to level 4 by the end of 2030. Only IT security and architecture
+governance go to level 5, because EASA Part-IS, the automated checks and the 180-day waivers already supply the data. The
+three stages each follow an independent assessment. Stage 1 records outcome baselines before the first go-lives and starts
+checks for cost tags, data owners and registered AI models. The 2026 levels are estimates until the baseline assessment.
+See [the method and the comparison with the other two models](../framework/MATURITY.md).
+
 ## Views by TOGAF ADM phase
 
 | Phase | Views |
 | --- | --- |
-| Preliminary and A: Architecture Vision | Motivation, outcome value stream, cyber risk, compliance, loyalty spin-off, acquisition |
+| Preliminary and A: Architecture Vision | Motivation, outcome value stream, cyber risk, maturity scorecard, compliance, loyalty spin-off, acquisition |
 | B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem, cyber and OT security, ERP and HR |
 | C: Information Systems Architecture | Applications, data governance, data platform, AI solutions, ERP and HR |
 | D: Technology Architecture | Locations, technology and physical, cloud platform, cyber and OT security, ERP and HR |
-| E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery, ERP and HR |
-| G and H: Implementation Governance and Change Management | Architecture governance, decision register, contracts and change requests |
+| E and F: Opportunities, Solutions and Migration Planning | Roadmap, maturity roadmap, programme trace, solution delivery, ERP and HR |
+| G and H: Implementation Governance and Change Management | Architecture governance, maturity scorecard, decision register, contracts and change requests |
 
 ## Domain segments
 

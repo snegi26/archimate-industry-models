@@ -36,7 +36,7 @@ two to three times too high.
 | Input | Ours | Benchmark | Verdict |
 | --- | --- | --- | --- |
 | Revenue per passenger | CAD 350 | Air Canada about CAD 494, Alaska about CAD 350 (same reports as above) | Holds |
-| Size of the programme | CAD 93m in 2028, or 2.2% of revenue | Airlines spend [3.6% of revenue](https://www.sita.aero/resources/surveys-reports/air-transport-it-insights-2025/airlines/) on all their IT | Holds, on the high side. It was CAD 127m, or 3.0%, before WP7, WP8 and WP12 were spread to 2030. Most of what is left in 2028 follows deal and contract dates |
+| Size of the programme | CAD 94m in 2028, or 2.2% of revenue | Airlines spend [3.6% of revenue](https://www.sita.aero/resources/surveys-reports/air-transport-it-insights-2025/airlines/) on all their IT | Holds, on the high side. It was CAD 127m, or 3.0%, before WP7, WP8 and WP12 were spread to 2030. Most of what is left in 2028 follows deal and contract dates |
 | Extras sold | CAD 40 a passenger | Air Canada about [CAD 88](https://www.bnnbloomberg.ca/business/2026/12/18/fee-revenues-hit-record-levels-at-air-canada-report-finds/), including loyalty income | Careful |
 | Continuous pricing | 0.6% more revenue | [1% to 2%](https://www.iata.org/contentassets/0688c780d9ad4a4fadb461b479d64e0d/creating-value-in-airline-retailing_final.pdf) in studies quoted by IATA | Careful |
 | Delay minute | CAD 90 | [USD 98](https://airlines.org/dataset/u-s-passenger-carrier-delay-costs/), about CAD 142, of which part cannot be avoided | Careful |
@@ -54,7 +54,7 @@ two to three times too high.
 
 | Input | Ours | Benchmark | Verdict |
 | --- | --- | --- | --- |
-| Size of the programme | CAD 61m in 2027 | Banks spend [6% to 12% of revenue](https://www.alixpartners.com/insights/102kd1r/how-much-should-retail-banks-spend-on-digital-and-ai-how-much-is-enough/) on technology. Revenue per employee at a small Canadian bank would put Larkwater near CAD 1.9bn, so CAD 115m to 230m | Holds, at a quarter to a half of a year's technology budget |
+| Size of the programme | CAD 62m in 2027 | Banks spend [6% to 12% of revenue](https://www.alixpartners.com/insights/102kd1r/how-much-should-retail-banks-spend-on-digital-and-ai-how-much-is-enough/) on technology. Revenue per employee at a small Canadian bank would put Larkwater near CAD 1.9bn, so CAD 115m to 230m | Holds, at a quarter to a half of a year's technology budget |
 | Average loan | CAD 18,000 | [CAD 18,302](https://www.transunion.ca/content/dam/transunion/ca/business/collateral/report/canada-q4-25-ciir-report.pdf) average instalment balance, CAD 20,394 for new loans | Holds |
 | Loans lost | 2.4% | 2.62% of instalment accounts are 60 days late (same report). That is arrears, not loss | Plausible, no direct benchmark |
 | Fraud losses | CAD 16m, or CAD 7 a customer | UK payment fraud was [GBP 1.28bn](https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release) in 2025, about CAD 34 for each resident. No Canadian figure per bank is public | Careful |
@@ -76,6 +76,15 @@ Two public programmes cost more. Canada's new federal HR and pay system has a pr
 about 80,000 users, or CAD 41,000 each, and it also covers supply and maintenance. At the Canadian figure, WP5 would cost
 about CAD 59m and not CAD 35m.
 
+## Architecture practice, all three models
+
+| Input | Ours | Benchmark | Verdict |
+| --- | --- | --- | --- |
+| Repository licence | CAD 150,000 a year for the airline, 120,000 for the bank, 60,000 for the force | Buyers paid [USD 27,000 to 115,000](https://www.vendr.com/marketplace/leanix) for one product, with a median of USD 58,000, about CAD 38,000 to 165,000. A vendor puts firms with 200 to 500 applications at [USD 50,000 to 200,000](https://www.ardoq.com/blog/enterprise-architecture-cost-in-2025) | Holds. The first source rests on six purchases, and the second sells a competing product |
+
+The bank and airline packages roughly break even, and the defence one does not pay for itself. No public benchmark was found for
+their benefits or team sizes, so treat those as judgement.
+
 ## No good public benchmark
 
 These rest on judgement. A real organisation would replace them first with its own data.
@@ -84,6 +93,8 @@ These rest on judgement. A real organisation would replace them first with its o
 - **Bank**: fraud losses and savings from a new fraud engine, margin on a loan, customers who stay, staff time released.
 - **Defense**: charter flights and their price, wasted relief stock, upkeep savings, reporting hours, the cost of guards and
   gateways. Published defence figures are for far larger forces or do not separate these items.
+- **Architecture practice**: team size, assessment price, number of design reviews, share automated, rework and duplicate
+  software avoided, authorization effort reused.
 - **All**: what the average IT project delivers comes from one study, first published in 2012.
 
 Inputs marked careful were not raised. Several of those sources are industry bodies or vendors, which have a reason to

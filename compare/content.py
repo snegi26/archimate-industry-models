@@ -136,6 +136,15 @@ PATTERNS = [
          "bank": ("BIAN service domains set the service boundaries.", ["p_bian", "sd_disb", "sd_payinit"]),
          "defense": ("NATO label formats and mission network profiles.", ["p_open", "rq_label", "c_fmn"]),
      }),
+    ("A maturity target that fits the organisation",
+     "The top level of a maturity model costs money and rarely pays everywhere, so each model says where to stop.", {
+         "airline": ("Level 2 to level 4 by 2030, held back by an acquisition. Level 5 only where law or automated checks "
+                     "already supply the data.", ["as_practice", "am_units", "am_security", "am_govern"]),
+         "bank": ("Level 2 to level 4 by 2029, a year sooner, because its regulator already expects a framework. Level 5 only "
+                  "in security.", ["as_practice", "c_b13", "am_security"]),
+         "defense": ("Level 1 to level 3 by 2031, because its decisions are still proposals. Level 4 only where "
+                     "authorization needs the evidence.", ["as_practice", "bo_reg", "am_security", "am_govern"]),
+     }),
 ]
 
 # The finance and HR vendor choice, in the same shape as PATTERNS: (aspect, note, {model: (text, [element keys])})
@@ -229,13 +238,14 @@ CONCLUSIONS = [
         "The reference model: IATA standards, BIAN service domains, or NATO and DoD viewpoints.",
         "The main tension: revenue against disruption, speed against proof, sharing against secrecy.",
         "The vendor choice for finance and HR: one suite, two vendors, or an open competition.",
+        "How far to take the architecture practice, from level 3 in the small force to level 4 in the airline and the bank.",
         "Who signs: a business owner, a risk officer, or a security authority.",
     ]),
     ("What this does not prove", [
         "All three models are fictional and come from the same author and framework, so some likeness is by design.",
         "The bank and defence models cover selected threads, so an empty cell means not modelled, not unnecessary.",
         "Product names are examples, not advice. Check hosting, terms and prices with the vendor.",
-        "Costs and benefits come from one method, but every input is invented. A higher return in one model says nothing about "
+        "Costs and benefits come from one method, but every input is invented, and so is every maturity level. A higher return in one model says nothing about "
         "its industry.",
     ]),
 ]

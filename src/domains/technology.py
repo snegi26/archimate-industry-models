@@ -286,4 +286,5 @@ RELATIONSHIPS = [
     R('id-rel-1434', 'loc_ca', 'Aggregation', 'n_sap_pce'),
     R('id-rel-1435', 'loc_ca', 'Aggregation', 'n_sap_sf'),
     R('id-rel-1469', 'n_dc', 'Realization', 'ac_legacyerp'),
+    R('id-rel-1554', 'ts_cicd', 'Serving', 'ac_archchk'),
 ]

@@ -3,7 +3,7 @@
 
 > Fictional sample figures. Every input below is an assumption made for this model, not data from a real organisation.
 
-CAD 105.4m to build, CAD 38.6m a year in benefits at full run and CAD 16.5m a year to operate. Net present value over ten years is CAD 8.8m, within a range of minus CAD 129.1m to CAD 80.6m.
+CAD 109.4m to build, CAD 39.7m a year in benefits at full run and CAD 17.0m a year to operate. Net present value over ten years is CAD 8.4m, within a range of minus CAD 134.0m to CAD 83.1m.
 
 Net present value covers 2027 to 2036 at a 7% real discount rate, after running costs and ramp-up. [How it works](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BUSINESS-CASE.md).
 
@@ -23,19 +23,20 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 | WP8 Cyber security | 2027 Q1 to 2027 Q4 | 12.0 (10.8 to 15.6) | 2.5 (1.6 to 3.1) | 2.2 | -11.3 (-24.9 to -5.1) | -11.3 | Not within the window | 180% |
 | WP9 People and access | 2027 Q1 to 2027 Q4 | 7.1 (6.4 to 9.2) | 3.1 (2.7 to 3.5) | 1.6 | 2.0 (-6.5 to 5.7) | 0.9 | 6.2 years | 89% |
 | WP10 Finance core | 2027 Q3 to 2028 Q4 | 18.6 (16.7 to 24.2) | 6.9 (5.2 to 8.3) | 2.6 | 3.8 (-16.2 to 13.6) | 1.2 | 6.4 years | 89% |
-| **All packages** |  | 105.4 (94.8 to 136.9) | 38.6 (25.5 to 48.4) | 16.5 | 8.8 (-129.1 to 80.6) | -4.9 | 7.4 years | 96% |
+| WP11 Architecture practice | 2027 Q1 to 2029 Q4 | 4.0 (3.6 to 5.2) | 1.1 (0.7 to 1.6) | 0.5 | -0.4 (-4.9 to 2.5) | -0.7 | 8.9 years | 108% |
+| **All packages** |  | 109.4 (98.4 to 142.1) | 39.7 (26.2 to 50.0) | 17.0 | 8.4 (-134.0 to 83.1) | -5.6 | 7.4 years | 96% |
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
 
-Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 150.8m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 156.0m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
 
 ### What the benefits are made of
 
 | Kind | CAD m a year | What it means |
 | --- | --- | --- |
-| Cash | 18.2 | Spending that stops or falls. |
+| Cash | 18.7 | Spending that stops or falls. |
 | Margin | 7.1 | Extra margin, not extra revenue. |
-| Staff time | 10.8 | Hours released. They become cash only if the work or the posts are removed. |
+| Staff time | 11.5 | Hours released. They become cash only if the work or the posts are removed. |
 | Risk | 2.3 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
 
 ## Facts used in more than one package
@@ -292,3 +293,30 @@ Benefit a year at full run: **CAD 6.94m**
 - Better buying: CAD 260m spend a year × 0.6% (0.3% to 0.8%) saved = CAD 1.56m [cash]
 
 Not counted: The risk of running finance on software without support.
+
+## WP11 Architecture practice
+
+**Fund stage 1 now and each later stage after an independent assessment. It roughly pays for itself, and OSFI expects the framework anyway.** Build period: 2027 Q1 to 2029 Q4.
+
+Investment: **CAD 4.02m**
+
+- Own team: 3 people × 36 months × CAD 14,000 a month = CAD 1.51m
+- Partner team: 1 person × 36 months × CAD 32,000 a month = CAD 1.15m
+- Architecture repository licence during the build: 3 years × CAD 120,000 a year = CAD 0.36m
+- Independent maturity assessments: 4 assessments × CAD 80,000 each = CAD 0.32m
+- Training for architects and domain architects: 25 people × CAD 6,000 each = CAD 0.15m
+- Contingency: 15% × CAD 3.494m of build cost = CAD 0.52m
+
+Running cost a year: **CAD 0.54m**
+
+- Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m
+- Architecture repository licence: CAD 120,000
+- Independent maturity assessment: CAD 80,000
+
+Benefit a year at full run: **CAD 1.14m**
+
+- Manual design checks replaced by automated ones: 160 reviews a year × 50 hours each × 35% (20% to 50%) automated × CAD 100 an hour = CAD 0.28m [staff time] (begins in month 13)
+- Less rework from late design changes: CAD 25m change spend a year after the programme × 10% lost to rework × 20% (10% to 30%) avoided = CAD 0.50m [cash]
+- Evidence for OSFI and auditors taken from the repository: 8 people × 30% (20% to 40%) of their time × CAD 150,000 a year each = CAD 0.36m [staff time] (begins in month 13)
+
+Not counted: Better buying, which WP10 counts, and a lower chance of findings by OSFI. Rework avoided before 2030 is not claimed.

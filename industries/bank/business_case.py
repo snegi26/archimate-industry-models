@@ -152,6 +152,25 @@ PACKAGES = {
             benefit("cash", "Better buying", cad(260e6, "spend a year"), pct((0.003, 0.006, 0.008), "saved"))),
         not_counted="The risk of running finance on software without support.",
         recommendation="Approve in stages, with extended maintenance budgeted"),
+    "wp11": WorkPackage(
+        start="2027-Q1", months=36, staff=3, partners=1,
+        costs=(cost("Architecture repository licence during the build", n(3, "years"), cad(120_000, "a year")),
+               cost("Independent maturity assessments", n(4, "assessments"), cad(80_000, "each")),
+               cost("Training for architects and domain architects", n(25, "people"), cad(6_000, "each"))),
+        contingency=0.15, support=2,
+        running=(cost("Architecture repository licence", cad(120_000)),
+                 cost("Independent maturity assessment", cad(80_000))),
+        benefits=(
+            benefit("staff time", "Manual design checks replaced by automated ones", n(160, "reviews a year"),
+                    n(50, "hours each"), pct((0.2, 0.35, 0.5), "automated"), cad(100, "an hour"), after=12),
+            benefit("cash", "Less rework from late design changes", cad(25e6, "change spend a year after the programme"),
+                    pct(0.10, "lost to rework"), pct((0.10, 0.20, 0.30), "avoided")),
+            benefit("staff time", "Evidence for OSFI and auditors taken from the repository", n(8, "people"),
+                    pct((0.2, 0.3, 0.4), "of their time"), cad(150_000, "a year each"), after=12)),
+        not_counted="Better buying, which WP10 counts, and a lower chance of findings by OSFI. Rework avoided before 2030 "
+                    "is not claimed.",
+        recommendation="Fund stage 1 now and each later stage after an independent assessment. It roughly pays for "
+                       "itself, and OSFI expects the framework anyway"),
 }
 
 CASE = BusinessCase("Larkwater Bank", FACTS, PACKAGES,

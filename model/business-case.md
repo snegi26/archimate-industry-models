@@ -3,7 +3,7 @@
 
 > Fictional sample figures. Every input below is an assumption made for this model, not data from a real organisation.
 
-CAD 271.2m to build, CAD 133.5m a year in benefits at full run and CAD 34.9m a year to operate. Net present value over ten years is CAD 227.0m, within a range of minus CAD 165.9m to CAD 453.4m.
+CAD 278.3m to build, CAD 135.5m a year in benefits at full run and CAD 35.6m a year to operate. Net present value over ten years is CAD 226.9m, within a range of minus CAD 173.8m to CAD 457.9m.
 
 Net present value covers 2027 to 2036 at a 7% real discount rate, after running costs and ramp-up. [How it works](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BUSINESS-CASE.md).
 
@@ -25,19 +25,20 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 | WP10 Tamarack integration: Day 1 to one order platform | 2027 Q3 to 2029 Q2 | 58.9 (53.0 to 76.5) | 28.4 (19.1 to 35.7) | 2.5 | 85.5 (6.9 to 131.7) | 67.9 | 3.8 years | 43% |
 | WP11 Cyber & OT resilience programme | 2027 Q1 to 2028 Q4 | 23.0 (20.7 to 30.0) | 2.9 (1.7 to 3.8) | 3.3 | -25.6 (-44.0 to -17.5) | -24.6 | Not within the window | 283% |
 | WP12 ERP & HR on SAP (S/4HANA and SuccessFactors) | 2029 Q1 to 2030 Q4 | 54.7 (49.2 to 71.1) | 18.4 (14.4 to 21.6) | 7.2 | -7.1 (-47.0 to 10.3) | -10.2 | 7.4 years | 111% |
-| **All packages** |  | 271.2 (244.1 to 352.9) | 133.5 (86.0 to 171.6) | 34.9 | 227.0 (-165.9 to 453.4) | 166.5 | 5.5 years | 65% |
+| WP13 Architecture practice uplift | 2027 Q1 to 2030 Q4 | 7.1 (6.4 to 9.2) | 2.0 (0.9 to 2.9) | 0.7 | -0.1 (-7.9 to 4.5) | -0.7 | 8.4 years | 101% |
+| **All packages** |  | 278.3 (250.5 to 362.1) | 135.5 (86.9 to 174.5) | 35.6 | 226.9 (-173.8 to 457.9) | 165.8 | 5.6 years | 66% |
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
 
-Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 246.2m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 254.0m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
 
 ### What the benefits are made of
 
 | Kind | CAD m a year | What it means |
 | --- | --- | --- |
-| Cash | 75.2 | Spending that stops or falls. |
+| Cash | 76.6 | Spending that stops or falls. |
 | Margin | 33.7 | Extra margin, not extra revenue. |
-| Staff time | 21.2 | Hours released. They become cash only if the work or the posts are removed. |
+| Staff time | 21.7 | Hours released. They become cash only if the work or the posts are removed. |
 | Risk | 3.4 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
 
 ## Facts used in more than one package
@@ -50,6 +51,7 @@ Stress test: large IT projects have on average run 45% over budget and delivered
 - Continuous pricing (WP8) and better forecasts (WP5) are counted on different routes, so no revenue counts twice.
 - WP5 counts only the contacts left after WP2 has removed 15%.
 - Building is spread over 2027 to 2030, so that no year costs much more than 2% of revenue. Dates set by law, by the two deals or by the booking-system contract do not move.
+- WP13 counts software outside the cloud only, because WP7 already counts cloud waste.
 - Each package is costed in full from 2027. Money spent in 2026 is not shown.
 
 ## WP1 NDC API & offer engine
@@ -351,3 +353,30 @@ Benefit a year at full run: **CAD 18.43m**
 - Better buying: CAD 900m spend a year × 0.6% (0.3% to 0.8%) saved = CAD 5.40m [cash]
 
 Not counted: The risk of running finance on software without support.
+
+## WP13 Architecture practice uplift
+
+**Fund stage 1 now and each later stage after an independent assessment, to protect the other packages (it only just pays for itself).** Build period: 2027 Q1 to 2030 Q4.
+
+Investment: **CAD 7.06m**
+
+- Own team: 5 people × 48 months × CAD 14,000 a month = CAD 3.36m
+- Partner team: 1 person × 48 months × CAD 32,000 a month = CAD 1.54m
+- Architecture repository and dashboard licence during the build: 4 years × CAD 150,000 a year = CAD 0.60m
+- Independent maturity assessments: 5 assessments × CAD 80,000 each = CAD 0.40m
+- Training for architects and domain architects: 40 people × CAD 6,000 each = CAD 0.24m
+- Contingency: 15% × CAD 6.136m of build cost = CAD 0.92m
+
+Running cost a year: **CAD 0.73m**
+
+- Support team: 3 people × 12 months × CAD 14,000 a month = CAD 0.50m
+- Architecture repository and dashboard licence: CAD 150,000
+- Independent maturity assessment: CAD 80,000
+
+Benefit a year at full run: **CAD 2.00m**
+
+- Manual design checks replaced by automated ones: 300 reviews a year × 50 hours each × 35% (20% to 50%) automated × CAD 100 an hour = CAD 0.53m [staff time] (begins in month 13)
+- Less rework from late design changes: CAD 40m change spend a year after the programme × 10% lost to rework × 20% (10% to 30%) avoided = CAD 0.80m [cash]
+- Duplicate software not bought or renewed: CAD 45m software spend outside the cloud a year × 1.5% (0.5% to 2%) avoided = CAD 0.68m [cash] (begins in month 25)
+
+Not counted: Fewer failed cutovers and earlier warning when an outcome falls short, which protect the benefits of the other packages. Rework avoided before 2031 is not claimed.
