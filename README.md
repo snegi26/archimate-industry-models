@@ -7,7 +7,7 @@ Canadian, US and EU rules. It is also spinning off its loyalty programme and acq
 The architecture is one ArchiMate 3.2 model, built as code, with every view mapped to a phase of the
 TOGAF ADM.
 
-**Interactive showcase:** [SkyArc Airways](https://snegi26.github.io/skyarc-archimate-airline/) · [Model file (Open Exchange XML)](model/skyarc-airways-archimate.xml) · [ADR pack (PDF)](docs/skyarc-adr-pack-v6.pdf) · [Validation results](docs/validation.md)
+**Interactive showcase:** [SkyArc Airways](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](model/skyarc-airways-archimate.xml) · [ADR pack (PDF)](docs/skyarc-adr-pack-v6.pdf) · [Validation results](docs/validation.md)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
@@ -65,11 +65,11 @@ The exporter, checks and page builder live in [`framework`](framework/README.md)
 applied to a new industry. Each one covers selected threads, not the full enterprise.
 
 - [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank covering lending, payments,
-  fraud, open banking and security, with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
+  fraud, open banking and security, with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/archimate-industry-models/bank/)
 - [Valmere Defence Force](industries/defense/README.md): a fictional, unclassified defence force, from mission need to
-  fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/defense/)
+  fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02. [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/)
 
-[**Three industries compared**](https://snegi26.github.io/skyarc-archimate-airline/compare/) lines up the three models by
+[**Three industries compared**](https://snegi26.github.io/archimate-industry-models/compare/) lines up the three models by
 TOGAF phase, architecture pattern and decision. It is generated from the published model files by [`compare/`](compare).
 
 ## Domain segments

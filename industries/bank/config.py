@@ -45,9 +45,9 @@ PAGE = {
         ("rq_instant", "met by"), ("ac_payhub", "served by"), ("ts_run", "from"), ("n_k8s", "in"), ("n_region_a", ""),
     ],
     "related": [
-        ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
-        ("Valmere Defence Force", "https://snegi26.github.io/skyarc-archimate-airline/defense/"),
-        ("Compare all three", "https://snegi26.github.io/skyarc-archimate-airline/compare/"),
+        ("SkyArc Airways", "https://snegi26.github.io/archimate-industry-models/"),
+        ("Valmere Defence Force", "https://snegi26.github.io/archimate-industry-models/defense/"),
+        ("Compare all three", "https://snegi26.github.io/archimate-industry-models/compare/"),
     ],
     "sources": [
         ("BIAN Service Landscape 14.0 release notes (February 2026)",
