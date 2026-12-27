@@ -1,4 +1,4 @@
-"""Narrative for the ADRs added in v6 (ADR pack v6). Structured like the v5.1 pack:
+"""Narrative for the ADRs added since v6 (ADR-016 onwards). Structured like the v5.1 pack:
 context, three evaluated options, decision and NFRs, failure modes, fitness functions."""
 
 ADR_TEXT = {
@@ -61,5 +61,17 @@ ADR_TEXT = {
         "decision": "Tamarack connects through a segmented interim interconnect (cn_acq) opened one service at a time; ArcPoints through cross-tenant private connectivity and B2B identity (ts_xtenant). No link opens until the estate's logs flow into the SIEM (ac_siem) and its identities are federated (ss_iam). The ISMS scope extends to Tamarack at close, extending ADR-011. NFRs: 100% of interconnect flows on an allow-list; Tamarack in SIEM before Day 1.",
         "failure": "On a detected compromise the interconnect is cut at the firewall and Day 1 falls back to interline messaging only.",
         "fitness": "Monthly allow-list drift check; quarterly penetration test of both interconnects.",
+    },
+    "adr_021": {
+        "context": "Hub baggage and hangar systems can be reached from the corporate network (vu_flat), and some of their controllers can no longer be patched (vu_legacy). Suppliers hold standing remote access (vu_3p). Ransomware could therefore stop the operation (rk_outage) or reach safety-relevant OT and aircraft systems (rk_ot), and recovery from a destructive attack has never been rehearsed (gap_cyber).",
+        "cols": ["Containment", "Recovery", "Effort"],
+        "options": [
+            ("A. Keep the flat network; add monitoring and endpoint tools", "Weak; an intruder is seen but not stopped", "Untested", "Low", "Rejected"),
+            ("B. Disconnect OT from IT completely", "Strong", "Untested; IT platforms stay exposed", "High; loses remote support and live baggage data", "Rejected"),
+            ("C. Zones and conduits, brokered access, immutable recovery", "Stops at zone boundaries", "Rehearsed from clean copies", "High (WP11, WP6)", "Selected"),
+        ],
+        "decision": "Baggage, gate and hangar systems move into separate IEC 62443 zones (cn_ot, cm_segment). The IT/OT DMZ (n_otdmz) is the only conduit to corporate IT, and vendor sessions are brokered, approved, time-boxed and recorded (ac_pam, cm_pam). Following the assume-breach principle (p_assume), tier-1 platforms are rebuilt in a clean environment from immutable copies (ac_backup, cm_backup). This extends ADR-011 to OT and complements the regional failover in ADR-007, which does not protect against corrupted data. NFRs: zero direct IT-to-OT paths; 100% of vendor OT sessions brokered and recorded; every tier-1 service restored within its approved RTO in a full rehearsal each year.",
+        "failure": "If the DMZ is lost or an intrusion is suspected, the conduit is closed and each OT zone keeps running locally, with vendor work done on site. If the primary platforms are encrypted, the incident commander (br_csirt) isolates them and tier-1 services are restored in the agreed order (bp_cyberrec).",
+        "fitness": "Continuous passive check for OT traffic that bypasses the DMZ (ac_otmon); monthly review of standing vendor accounts, with a target of zero; regular restore tests and one full cyber recovery rehearsal a year.",
     },
 }

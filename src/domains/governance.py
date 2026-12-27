@@ -855,6 +855,19 @@ ADRS_V6 = [('adr_016',
   'flow into the SIEM; Part-IS and CCSPA scope extends to Tamarack at close.',
   ['cn_acq', 'ts_xtenant', 'ss_iam', 'ac_siem', 'n_acqdc', 'n_loyten', 'c_ccspa'])]
 
+ADRS_V8 = [('adr_021',
+  'ADR-021',
+  'IT/OT zones and conduits with assume-breach cyber recovery',
+  'Cybersecurity',
+  'Proposed (2027)',
+  'CISO',
+  'Quarterly, and after every major incident or rehearsal',
+  ['wp11', 'wp6'],
+  'Zones and conduits + brokered vendor access + immutable recovery',
+  'OT and aircraft-support systems sit in IEC 62443 zones reached only through the IT/OT DMZ and brokered '
+  'vendor access; tier-1 platforms recover from immutable backups in a clean environment.',
+  ['n_otdmz', 'cn_ot', 'ac_pam', 'ac_backup', 'cm_segment', 'cm_pam', 'cm_backup', 'co_otsafe', 'p_assume'])]
+
 V6_IMPACT = {'adr_001': ('Amended',
              'Tamarack products join the product catalogue after their cohort migrates; until then they are '
              'sold through interline (ADR-019).'),
@@ -890,3 +903,8 @@ V6_IMPACT = {'adr_001': ('Amended',
  'adr_014': ('Amended',
              'The optimiser includes the Tamarack fleet once the operations merge into one certificate.'),
  'adr_015': ('No change', 'Tamarack routes get continuous pricing only after their cohort migrates.')}
+
+# Earlier decisions that v8 changes (change request CR-004).
+V8_IMPACT = {'adr_011': ('Amended',
+             'OT and aircraft-support systems join the ISMS scope, and OT monitoring feeds the SIEM; zones, '
+             'vendor access and recovery follow ADR-021.')}

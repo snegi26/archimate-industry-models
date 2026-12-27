@@ -31,7 +31,7 @@ for _d in DOMAIN_ORDER:
 
 RELATIONSHIPS.sort(key=lambda r: int(r[3]["id"].rsplit("-", 1)[1]))
 
-from domains.governance import ADRS, ADRS_V6, V6_IMPACT  # noqa: E402  (used by adr_pack.py)
+from domains.governance import ADRS, ADRS_V6, ADRS_V8, V6_IMPACT, V8_IMPACT  # noqa: E402  (used by adr_pack.py)
 from domains.strategy import OUTCOME_STAGES  # noqa: E402  (used by views.py)
 
 
