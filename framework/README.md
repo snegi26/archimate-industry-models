@@ -20,6 +20,8 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
    `python tools/rebuild.py` rebuilds every model and page at once. Pull requests rebuild and validate all models,
    and a new `industries/<name>` folder is picked up without extra setup.
 
+6. To include it in the comparison page, add it to `MODELS` in `compare/content.py` and fill in its cells.
+
 ## What an industry provides
 
 | File | Must define |
