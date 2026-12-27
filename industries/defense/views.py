@@ -37,8 +37,8 @@ VIEWS = [
         concerns="Which capabilities need investment",
         props=frameworks("C1 Capability Taxonomy", "CV-2 Capability Taxonomy"),
         blurb="What the force must be able to do. The deeper the colour, the bigger the gap between current and target "
-              "maturity. The six deepest are what the three increments deliver.",
-        height=620,
+              "maturity. The seven deepest are what the four increments deliver.",
+        height=760,
         nodes=[box("cap_log", 20, 20, 560, 120, row(["cap_vis", "cap_demand", "cap_dist"], 60, w=165, gap=15, x0=20, x1=580)),
          box("cap_c2", 620, 20, 560, 120, row(["cap_coord", "cap_share"], 60, w=240, gap=30, x0=620, x1=1180)),
          box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60),
@@ -47,7 +47,8 @@ VIEWS = [
              row(["cap_assure", "cap_dcs"], 300, w=230, gap=20, x0=340, x1=860)
              + row(["cap_cyber", "cap_ot"], 385, w=230, gap=20, x0=340, x1=860)),
          box("cap_dev", 880, 260, 300, 200, [box("cap_req", 905, 300, 250, 60), box("cap_acq", 905, 385, 250, 60)]),
-         box("cap_force", 20, 490, 1160, 120, row(["cap_assess", "cap_people", "cap_equip", "cap_train"], 530, w=240, gap=40, x0=20, x1=1180))],
+         box("cap_force", 20, 490, 1160, 120, row(["cap_assess", "cap_people", "cap_equip", "cap_train"], 530, w=240, gap=40, x0=20, x1=1180)),
+         box("cap_corp", 20, 630, 1160, 120, row(["cap_h2r", "cap_p2p", "cap_r2r"], 670, w=240, gap=40, x0=300, x1=1180))],
     ),
     make_view(
         "value-stream", "Value stream", "From mission need to fielded capability",
@@ -248,6 +249,78 @@ VIEWS = [
                box("te_ot", 270, 550, 430, 60), box("te_bridge", 980, 550, 200, 60), box("ba_attacker", 270, 660, 910, 55)],
     ),
     make_view(
+        "corporate-blocks", "ERP & HR building blocks", "What the force needs, apart from who supplies it",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases B, C and E: from capability to solution building blocks", phases=["B", "C", "E/F"], segment="corporate",
+        stakeholders="Corporate services lead; defence board; buyers",
+        concerns="What stays the same when a vendor changes",
+        props=frameworks("P1 Resource Types", "None (fit-for-purpose view)"),
+        blurb="Read from top to bottom: capability, generic application (architecture building block), product (solution "
+              "building block), contract, then vendor and hosting. No product is named. The existing systems and the new "
+              "products specialize the same two blocks, so replacing one leaves the capabilities untouched.",
+        height=590,
+        nodes=[box("cap_r2r", 40, 20, 230, 60), box("cap_p2p", 300, 20, 230, 60), box("cap_h2r", 670, 20, 490, 60),
+               box("abb_erp", 40, 140, 490, 60), box("abb_hr", 670, 140, 490, 60),
+               box("ac_fin", 40, 260, 210, 65), box("sb_erp", 300, 260, 230, 65),
+               box("sb_hr", 670, 260, 230, 65), box("ac_hr", 950, 260, 210, 65),
+               box("ct_erp", 335, 385, 195, 80), box("ct_hr", 670, 385, 195, 80),
+               box("n_erp", 40, 510, 190, 65), box("ba_erpv", 300, 510, 230, 65),
+               box("ba_hrv", 670, 510, 230, 65), box("n_hr", 970, 510, 190, 65)],
+    ),
+    make_view(
+        "worker-record", "Worker record", "One change to a person, passed to every system that needs it",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases B and C: Business and Information Systems Architecture", phases=["B", "C"], segment="corporate",
+        stakeholders="Corporate services lead; HR officers; security authority",
+        concerns="Who owns data about people, and what happens when someone joins, moves or leaves",
+        props=frameworks("L4 Logical Activities", "OV-5b Operational Activity Model"),
+        blurb="HR changes the worker record once. That change opens or closes access, refreshes the unit's readiness and charges "
+              "the right budget. Other systems receive a copy and never change it. The vendor's system holds no readiness rating.",
+        height=750,
+        nodes=[box("br_hr", 230, 20, 200, 55), box("br_fin", 935, 20, 200, 55), box("be_move", 15, 170, 150, 65),
+               box("bp_people", 195, 130, 985, 120,
+                   row(["bp_worker", "bp_access", "bp_avail", "bp_payw"], 170, w=200, gap=35, x0=195, x1=1170))]
+        + [box(k, 230 + i * 235, 310, 200, 60) for i, k in enumerate(["as_hr", "as_acct", "as_rate", "as_fin"])]
+        + [box("ac_iam", 465, 420, 200, 60), box("ac_ready", 700, 420, 200, 60), box("sb_erp", 935, 420, 200, 60),
+           box("rq_leaver", 15, 455, 170, 65), box("sb_hr", 230, 550, 905, 60),
+           box("do_worker", 230, 665, 200, 65), box("adr_011", 465, 660, 200, 75), box("rq_worker", 700, 665, 200, 65)],
+    ),
+    make_view(
+        "vendor-risks", "Vendor risks", "Four vendor risks, and what limits each one",
+        viewpoint="Risk and security overlay (Open Group W172)", std="Layered",
+        adm="Phases A, C and G, with Requirements Management", phases=["P/A", "C", "G/H", "RM"], segment="corporate",
+        stakeholders="Corporate services lead; security authority; buyers",
+        concerns="What happens if a vendor fails, is attacked or has to be replaced",
+        props=frameworks("L8 Logical Constraints", "None (fit-for-purpose view)"),
+        blurb="Read each column downwards: risk, requirement and what meets it. Contracts cover exit and data location. Our own "
+              "extension layer keeps the products easy to upgrade, and local hosting keeps relief work going when a vendor is down.",
+        height=560,
+        nodes=row(["stk_corp", "as_corp", "g_corp", "o_leave"], 20, w=230, gap=60, x0=0, x1=1200)
+        + row(["rk_lock", "rk_upg", "rk_vout", "rk_vdata"], 140, w=230, gap=60, x0=0, x1=1200)
+        + row(["rq_exit", "rq_std", "rq_alone", "rq_home"], 250, w=230, h=65, gap=60, x0=0, x1=1200)
+        + row(["ct_erp", "ac_ext", "ts_local", "ct_hr"], 370, w=230, h=65, gap=60, x0=0, x1=1200)
+        + [box("c_clause", 50, 485, 1100, 60)],
+    ),
+    make_view(
+        "vendor-boundary", "Vendor boundary", "What crosses to the vendors, and what stays home",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases C and D: Information Systems and Technology Architecture", phases=["C", "D"], segment="corporate",
+        stakeholders="Security authority; platform leads; corporate services lead",
+        concerns="Which data leaves our boundary, and where it is kept",
+        props=frameworks("P2 Resource Structure", "SV-1 Systems Interface Description"),
+        blurb="The vendors run their products in their own hosting, so every crossing is a named data flow. Goods received and "
+              "repair costs go out. Changes to people come back and drive access and readiness. Worker data stays in "
+              "approved national regions.",
+        height=710,
+        nodes=[box("z_own", 20, 20, 380, 545,
+                   [box("ac_maint", 50, 65, 240, 60), box("ac_nls", 50, 150, 240, 60), box("ac_ext", 50, 235, 240, 140),
+                    box("ac_iam", 50, 400, 240, 60), box("ac_ready", 50, 485, 240, 60)]),
+               box("z_vend", 700, 20, 480, 545,
+                   [box("sb_erp", 730, 65, 200, 220), box("n_erp", 980, 65, 170, 220),
+                    box("sb_hr", 730, 325, 200, 220), box("n_hr", 980, 325, 170, 220)]),
+               box("c_resid", 560, 620, 330, 75), box("rq_home", 960, 620, 220, 75)],
+    ),
+    make_view(
         "deployment", "Deployment", "Where the slice runs, with and without a link",
         viewpoint="Technology and physical viewpoints", std="Layered",
         adm="Phase D: Technology Architecture", phases=["D"], segment="technology",
@@ -273,21 +346,21 @@ VIEWS = [
         + [box("cn_field", 40, 620, 320, 60), box("cn_sat", 390, 620, 300, 60), box("cn_msn", 730, 620, 430, 60)],
     ),
     make_view(
-        "roadmap", "Roadmap", "Three increments, each useful on its own",
+        "roadmap", "Roadmap", "Four increments, each useful on its own",
         viewpoint="Implementation and migration viewpoint", std="Implementation and Migration",
         adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
         stakeholders="Defence board; delivery team",
         concerns="What arrives when, and which gap it closes",
         props=frameworks("Cr Capability Roadmap", "PV-2 Project Timelines"),
         blurb="The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in "
-              "daily use. The readiness view needs the supply picture as one of its four inputs, so it comes last. "
+              "daily use. The readiness view needs the supply picture as one of its four inputs, so it follows. ERP "
+              "and HR come last, because relief work does not wait for them. "
               "Cyber defence and OT security start with the first increment, because no site is authorized without them. Dates and costs are sample values.",
         height=450,
-        nodes=row(["pl_base", "pl_1", "pl_2", "pl_3"], 20, w=240, h=70, gap=60)
-        + row(["gap_off", "gap_share", "gap_ready"], 145, w=210, gap=90)
-        + row(["dl1", "dl2", "dl3"], 250, w=240, gap=60, x0=300, x1=1200)
-        + [box("ie_fund", 30, 250, 240, 60)]
-        + row(["wp4", "wp1", "wp2", "wp3"], 365, w=240, gap=60),
+        nodes=row(["pl_base", "pl_1", "pl_2", "pl_3", "pl_4"], 20, w=212, h=70, gap=25)
+        + [box(k, 153 + i * 237, 145, 180, 60) for i, k in enumerate(["gap_off", "gap_share", "gap_ready", "gap_corp"])]
+        + row(["ie_fund", "dl1", "dl2", "dl3", "dl4"], 240, w=212, h=80, gap=25)
+        + row(["wp4", "wp1", "wp2", "wp3", "wp5"], 365, w=212, gap=25),
     ),
     make_view(
         "decisions", "Decisions", "Architecture decisions",
@@ -296,13 +369,13 @@ VIEWS = [
         stakeholders="Design authority; security authority",
         concerns="Which decisions bind the design, and why",
         props=frameworks("None (project-specific view)", "None (fit-for-purpose view)"),
-        blurb="Nine proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
+        blurb="Thirteen proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
               "its context, the rejected option and the consequence.",
-        height=570,
-        nodes=row(["rq_offline", "coa_label", "rq_auto", "coa_incr", "c_ctrl"], 20, w=205, h=65, gap=25, x0=15, x1=1185)
-        + [box("bo_reg", 15, 135, 1170, 275,
-               row([f"adr_00{i}" for i in range(1, 6)], 175, w=205, h=100, gap=25, x0=15, x1=1185)
-               + row([f"adr_00{i}" for i in range(6, 10)], 295, w=205, h=100, gap=25, x0=15, x1=955))]
-        + row(["rq_over", "rq_agg", "rq_isolate", "rq_zone", "ba_da"], 470, w=205, h=65, gap=25, x0=15, x1=1185),
+        height=590,
+        nodes=row(["rq_offline", "coa_label", "rq_auto", "coa_incr", "c_ctrl", "rq_over", "rq_agg"], 20, w=155, h=70, gap=10, x0=15, x1=1185)
+        + [box("bo_reg", 15, 135, 1170, 290,
+               row([f"adr_00{i}" for i in range(1, 8)], 175, w=155, h=112, gap=10, x0=15, x1=1185)
+               + [box(f"adr_{i + 8:03d}", 27 + i * 165, 300, 155, 112) for i in range(6)])]
+        + row(["rq_isolate", "rq_zone", "rq_exit", "rq_worker", "rq_std", "rq_alone", "ba_da"], 490, w=155, h=75, gap=10, x0=15, x1=1185),
     ),
 ]

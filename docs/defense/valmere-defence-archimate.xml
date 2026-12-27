@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-valmere-defence-model" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
   <name xml:lang="en">Valmere Defence Force: ArchiMate 3.2 model</name>
-  <documentation xml:lang="en">A fictional, unclassified defence architecture: a small force supplies its units in a disaster relief operation, works without a link and shares part of its supply picture with partner nations. It also covers unit readiness, cyber defence and the security of field water, power and cold storage. Valmere is not a real country. Labels, dates and figures are samples, and only public standards are cited.</documentation>
+  <documentation xml:lang="en">A fictional, unclassified defence architecture: a small force supplies its units in a disaster relief operation, works without a link and shares part of its supply picture with partner nations. It also covers unit readiness, cyber defence, the security of field water, power and cold storage, and vendor-neutral ERP and HR. Valmere is not a real country. Labels, dates and figures are samples, and only public standards are cited.</documentation>
   <elements>
     <element identifier="id-stk_board" xsi:type="Stakeholder">
       <name xml:lang="en">Defence board</name>
@@ -454,6 +454,71 @@
     <element identifier="id-cap_ot" xsi:type="Capability">
       <name xml:lang="en">OT security</name>
       <documentation xml:lang="en">Protect the controllers that run water, power and cold storage.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">1</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-stk_corp" xsi:type="Stakeholder">
+      <name xml:lang="en">Corporate services lead</name>
+      <documentation xml:lang="en">Answers for pay, purchasing, accounts and personnel records.</documentation>
+    </element>
+    <element identifier="id-as_corp" xsi:type="Assessment">
+      <name xml:lang="en">Each system keeps its own list of people</name>
+      <documentation xml:lang="en">A person who leaves is removed from one list at a time (sample finding).</documentation>
+    </element>
+    <element identifier="id-g_corp" xsi:type="Goal">
+      <name xml:lang="en">One owner for each corporate record</name>
+      <documentation xml:lang="en">Every person, order and payment is recorded once and reused.</documentation>
+    </element>
+    <element identifier="id-o_leave" xsi:type="Outcome">
+      <name xml:lang="en">Leavers lose access the same day</name>
+      <documentation xml:lang="en">Down from about two weeks (sample target).</documentation>
+    </element>
+    <element identifier="id-cap_corp" xsi:type="Capability">
+      <name xml:lang="en">Corporate support</name>
+      <documentation xml:lang="en">Pay people, buy goods and account for money.</documentation>
+    </element>
+    <element identifier="id-cap_r2r" xsi:type="Capability">
+      <name xml:lang="en">Record to report</name>
+      <documentation xml:lang="en">Record money spent, close the books and report.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_p2p" xsi:type="Capability">
+      <name xml:lang="en">Procure to pay</name>
+      <documentation xml:lang="en">Order goods and services, receive them and pay.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_h2r" xsi:type="Capability">
+      <name xml:lang="en">Hire to retire</name>
+      <documentation xml:lang="en">Recruit, post, pay and release people.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-1">
           <value xml:lang="en">1</value>
@@ -1670,6 +1735,331 @@
       <name xml:lang="en">Utility readings</name>
       <documentation xml:lang="en">Water made, fuel left and store temperature.</documentation>
     </element>
+    <element identifier="id-abb_erp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">ERP (generic)</name>
+      <documentation xml:lang="en">Enterprise resource planning: finance, purchasing and materiel accounts. Says what is needed and names no product.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-abb_hr" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Core HR (generic)</name>
+      <documentation xml:lang="en">The worker record, posts, leave and pay inputs. Says what is needed and names no product.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_fin" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Finance &amp; purchasing system</name>
+      <documentation xml:lang="en">Existing system. The new ERP product replaces it in increment 4.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sb_erp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">ERP product (to be competed)</name>
+      <documentation xml:lang="en">Whichever product wins. It must meet the generic ERP and its open interfaces.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sb_hr" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Core HR product (to be competed)</name>
+      <documentation xml:lang="en">Whichever product wins. It replaces the existing personnel system in increment 4.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_ext" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Extension layer</name>
+      <documentation xml:lang="en">Holds everything specific to the force, such as posting rules, outside the products.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ba_erpv" xsi:type="BusinessActor">
+      <name xml:lang="en">ERP vendor (not yet chosen)</name>
+      <documentation xml:lang="en">Supplies and runs the ERP product. It may turn out to be the HR vendor too.</documentation>
+    </element>
+    <element identifier="id-ba_hrv" xsi:type="BusinessActor">
+      <name xml:lang="en">HR vendor (not yet chosen)</name>
+      <documentation xml:lang="en">Supplies and runs the core HR product.</documentation>
+    </element>
+    <element identifier="id-ct_erp" xsi:type="Contract">
+      <name xml:lang="en">ERP service contract</name>
+      <documentation xml:lang="en">Service levels, data location, audit rights, incident notice and exit.</documentation>
+    </element>
+    <element identifier="id-ct_hr" xsi:type="Contract">
+      <name xml:lang="en">Core HR service contract</name>
+      <documentation xml:lang="en">Service levels, data location, audit rights, incident notice and exit.</documentation>
+    </element>
+    <element identifier="id-n_erp" xsi:type="Node">
+      <name xml:lang="en">ERP vendor tenant</name>
+      <documentation xml:lang="en">Run by the vendor, outside our own platforms.</documentation>
+    </element>
+    <element identifier="id-n_hr" xsi:type="Node">
+      <name xml:lang="en">HR vendor tenant</name>
+      <documentation xml:lang="en">Run by the vendor, outside our own platforms.</documentation>
+    </element>
+    <element identifier="id-z_own" xsi:type="Grouping">
+      <name xml:lang="en">Inside our boundary</name>
+      <documentation xml:lang="en">Systems the force runs and authorizes itself.</documentation>
+    </element>
+    <element identifier="id-z_vend" xsi:type="Grouping">
+      <name xml:lang="en">Run by vendors</name>
+      <documentation xml:lang="en">Outside our boundary. Reached only through named data flows.</documentation>
+    </element>
+    <element identifier="id-br_hr" xsi:type="BusinessRole">
+      <name xml:lang="en">HR officer</name>
+      <documentation xml:lang="en">Keeps the worker record right.</documentation>
+    </element>
+    <element identifier="id-br_fin" xsi:type="BusinessRole">
+      <name xml:lang="en">Finance officer</name>
+      <documentation xml:lang="en">Approves payments and closes the books.</documentation>
+    </element>
+    <element identifier="id-be_move" xsi:type="BusinessEvent">
+      <name xml:lang="en">Person joins, moves or leaves</name>
+      <documentation xml:lang="en">Also covers a change of post or rank.</documentation>
+    </element>
+    <element identifier="id-bp_people" xsi:type="BusinessProcess">
+      <name xml:lang="en">Act on a change to a person</name>
+      <documentation xml:lang="en">One change to the worker record starts everything else.</documentation>
+    </element>
+    <element identifier="id-bp_worker" xsi:type="BusinessProcess">
+      <name xml:lang="en">Update the worker record</name>
+      <documentation xml:lang="en">Changed once, in the HR system.</documentation>
+    </element>
+    <element identifier="id-bp_access" xsi:type="BusinessProcess">
+      <name xml:lang="en">Change access</name>
+      <documentation xml:lang="en">Open, change or close accounts to match the new post.</documentation>
+    </element>
+    <element identifier="id-bp_avail" xsi:type="BusinessProcess">
+      <name xml:lang="en">Refresh unit readiness</name>
+      <documentation xml:lang="en">The unit rating uses the new posts and availability.</documentation>
+    </element>
+    <element identifier="id-bp_payw" xsi:type="BusinessProcess">
+      <name xml:lang="en">Pay &amp; charge costs</name>
+      <documentation xml:lang="en">Pay the person and charge the right unit.</documentation>
+    </element>
+    <element identifier="id-as_hr" xsi:type="ApplicationService">
+      <name xml:lang="en">Worker record service</name>
+      <documentation xml:lang="en">Read and change the one worker record.</documentation>
+    </element>
+    <element identifier="id-as_acct" xsi:type="ApplicationService">
+      <name xml:lang="en">Account changes</name>
+      <documentation xml:lang="en">Opens, changes and closes accounts from worker events.</documentation>
+    </element>
+    <element identifier="id-as_fin" xsi:type="ApplicationService">
+      <name xml:lang="en">Finance &amp; purchasing</name>
+      <documentation xml:lang="en">Orders, receipts, payments and accounts.</documentation>
+    </element>
+    <element identifier="id-do_worker" xsi:type="DataObject">
+      <name xml:lang="en">Worker record</name>
+      <documentation xml:lang="en">Identity, post, rank, leave and pay inputs. Holds no readiness rating.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-4">
+          <value xml:lang="en">Sample label: Personal, protected</value>
+        </property>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Corporate services lead</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Set by personnel records rules</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_lock" xsi:type="Assessment">
+      <name xml:lang="en">Leaving a vendor is too hard</name>
+      <documentation xml:lang="en">Data and rules are trapped in one product.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Risk</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">Products store data in their own formats</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_upg" xsi:type="Assessment">
+      <name xml:lang="en">Custom code blocks upgrades</name>
+      <documentation xml:lang="en">Security fixes wait because changes to the product must be redone.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Risk</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">Every team wants its own change</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_vout" xsi:type="Assessment">
+      <name xml:lang="en">A vendor outage stops relief work</name>
+      <documentation xml:lang="en">The force cannot repair a service that it does not run.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Risk</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">The force does not control the vendor’s service</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_vdata" xsi:type="Assessment">
+      <name xml:lang="en">Worker data is exposed at a vendor</name>
+      <documentation xml:lang="en">Pay, address and family details could be used against people.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Risk</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">Vendor staff may be able to reach the data</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Medium</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_exit" xsi:type="Requirement">
+      <name xml:lang="en">Leave with our data in an open format</name>
+      <documentation xml:lang="en">A full export is tested every year.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Vendor-neutral choice</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_std" xsi:type="Requirement">
+      <name xml:lang="en">Keep the products standard</name>
+      <documentation xml:lang="en">Settings only. Anything else goes in the extension layer.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Extension decision</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_alone" xsi:type="Requirement">
+      <name xml:lang="en">Relief work runs without the vendors</name>
+      <documentation xml:lang="en">Supply and readiness use the last data they received.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Disconnection principle</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_home" xsi:type="Requirement">
+      <name xml:lang="en">Keep worker data in approved national regions</name>
+      <documentation xml:lang="en">Covers backups and support access as well.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Data residency rule</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_worker" xsi:type="Requirement">
+      <name xml:lang="en">Core HR owns the worker record</name>
+      <documentation xml:lang="en">Other systems receive a copy and never change it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Corporate records goal</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_leaver" xsi:type="Requirement">
+      <name xml:lang="en">Close access when a person leaves</name>
+      <documentation xml:lang="en">Starts from the HR event, not from an email.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">NIST SP 800-53 Rev. 5, PS-4 and PS-5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-c_clause" xsi:type="Constraint">
+      <name xml:lang="en">Recommended cloud contract clauses (ITSM.50.104)</name>
+      <documentation xml:lang="en">Canadian Centre for Cyber Security, October 2024. Covers residency, incident notice, monitoring and migration.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Should</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">ITSM.50.104, October 2024</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-c_resid" xsi:type="Constraint">
+      <name xml:lang="en">Data residency rule (Directive on Service and Digital, 4.3.24)</name>
+      <documentation xml:lang="en">Canadian rule used as a public reference. Storage inside the country must be identified and evaluated as a principal option for sensitive data. This model goes further and requires it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Directive on Service and Digital, 4.3.24</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-loc_area" xsi:type="Location">
       <name xml:lang="en">Relief area</name>
       <documentation xml:lang="en">Damaged infrastructure and unreliable links.</documentation>
@@ -1882,7 +2272,7 @@
           <value xml:lang="en">Small increments, each authorized on its own</value>
         </property>
         <property propertyDefinitionRef="propid-24">
-          <value xml:lang="en">wp1, wp2, wp3, wp4</value>
+          <value xml:lang="en">wp1, wp2, wp3, wp4, wp5</value>
         </property>
       </properties>
     </element>
@@ -2110,6 +2500,129 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-adr_010" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-010 Compete ERP and HR against building blocks</name>
+      <documentation xml:lang="en">Context: one suite fits finance and HR together, while separate products give more choice and more integration to own. Decision: describe both as generic building blocks and let suites and single products compete on the same terms. Rejected: naming a product first. Consequence: the choice takes longer, but the capabilities do not change with the vendor.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Proposed</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Corporate systems</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Corporate services lead</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Before the competition opens</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Generic requirements, open to suites and single products</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">wp5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_011" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-011 Core HR owns the worker record</name>
+      <documentation xml:lang="en">Context: each system keeps its own list of people. Decision: HR changes the record once and every other system receives it. Rejected: letting the identity service or units keep their own lists. Consequence: a late HR entry delays access, so HR needs a same-day target.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Proposed</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Corporate systems</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Corporate services lead</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">After the first year in use</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Core HR as system of record</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">wp5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_012" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-012 Keep products standard, extend outside them</name>
+      <documentation xml:lang="en">Context: custom code inside a product blocks upgrades. Decision: settings only, with special rules in our own extension layer. Rejected: changing the product. Consequence: some processes must change to fit the product.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Proposed</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Corporate systems</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Enterprise architect</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">At each product upgrade</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Extension layer outside the products</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">wp5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_013" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-013 Keep vendor systems out of relief work</name>
+      <documentation xml:lang="en">Context: vendor services run outside our boundary and need a link. Decision: relief sites use local data, and readiness is rated only on the national network. Rejected: deployed users working in the vendor systems. Consequence: corporate records from the field arrive late.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Proposed</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Deployed technology</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Enterprise architect</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Before any deployed use of a vendor system</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Local data for relief, vendors for corporate work</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">wp5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-pl_4" xsi:type="Plateau">
+      <name xml:lang="en">Increment 4, 2031: ERP and HR</name>
+      <documentation xml:lang="en">New products replace the finance and personnel systems.</documentation>
+    </element>
+    <element identifier="id-gap_corp" xsi:type="Gap">
+      <name xml:lang="en">No single record of people and spending</name>
+      <documentation xml:lang="en">Closed by increment 4.</documentation>
+    </element>
+    <element identifier="id-wp5" xsi:type="WorkPackage">
+      <name xml:lang="en">WP5 ERP and core HR</name>
+      <documentation xml:lang="en">Competition, contracts, data cleaning, integrations and extension layer.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">18.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">3.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">Approve the competition first, then the contract</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dl4" xsi:type="Deliverable">
+      <name xml:lang="en">Authorized ERP and HR in use</name>
+      <documentation xml:lang="en">Existing systems are switched off after one full year-end.</documentation>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-stk_board" target="id-drv_ops" xsi:type="Association"/>
@@ -2195,6 +2708,14 @@
     <relationship identifier="id-rel-083" source="id-cap_prot" target="id-cap_ot" xsi:type="Composition"/>
     <relationship identifier="id-rel-084" source="id-drv_threat" target="id-g_resil" xsi:type="Association"/>
     <relationship identifier="id-rel-085" source="id-drv_threat" target="id-ba_attacker" xsi:type="Association"/>
+    <relationship identifier="id-rel-086" source="id-stk_corp" target="id-as_corp" xsi:type="Association"/>
+    <relationship identifier="id-rel-087" source="id-as_corp" target="id-g_corp" xsi:type="Influence"/>
+    <relationship identifier="id-rel-088" source="id-o_leave" target="id-g_corp" xsi:type="Realization"/>
+    <relationship identifier="id-rel-089" source="id-cap_corp" target="id-cap_r2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-090" source="id-cap_corp" target="id-cap_p2p" xsi:type="Composition"/>
+    <relationship identifier="id-rel-091" source="id-cap_corp" target="id-cap_h2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-092" source="id-cap_h2r" target="id-cap_people" xsi:type="Serving"/>
+    <relationship identifier="id-rel-093" source="id-cap_h2r" target="id-o_leave" xsi:type="Realization"/>
     <relationship identifier="id-rel-101" source="id-br_sponsor" target="id-bp_specify" xsi:type="Assignment"/>
     <relationship identifier="id-rel-102" source="id-ba_team" target="id-bp_build" xsi:type="Assignment"/>
     <relationship identifier="id-rel-103" source="id-ba_supplier" target="id-bp_build" xsi:type="Assignment"/>
@@ -2267,6 +2788,9 @@
     <relationship identifier="id-rel-242" source="id-ac_picture" target="id-ac_ready" xsi:type="Flow">
       <name xml:lang="en">supplies held</name>
     </relationship>
+    <relationship identifier="id-rel-243" source="id-ac_nls" target="id-sb_erp" xsi:type="Flow">
+      <name xml:lang="en">goods received and stock value</name>
+    </relationship>
     <relationship identifier="id-rel-701" source="id-ba_rcell" target="id-br_analyst" xsi:type="Assignment"/>
     <relationship identifier="id-rel-702" source="id-br_analyst" target="id-bp_collect" xsi:type="Assignment"/>
     <relationship identifier="id-rel-703" source="id-br_analyst" target="id-bp_rate" xsi:type="Assignment"/>
@@ -2316,6 +2840,11 @@
     <relationship identifier="id-rel-741" source="id-rq_over" target="id-p_judge" xsi:type="Realization"/>
     <relationship identifier="id-rel-742" source="id-rq_agg" target="id-p_data" xsi:type="Realization"/>
     <relationship identifier="id-rel-743" source="id-stk_ready" target="id-c_pets" xsi:type="Association"/>
+    <relationship identifier="id-rel-744" source="id-ac_hr" target="id-abb_hr" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-745" source="id-ac_maint" target="id-sb_erp" xsi:type="Flow">
+      <name xml:lang="en">parts and labour costs</name>
+    </relationship>
+    <relationship identifier="id-rel-746" source="id-as_rate" target="id-bp_avail" xsi:type="Serving"/>
     <relationship identifier="id-rel-301" source="id-bc_coalition" target="id-ba_partner" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-302" source="id-bc_coalition" target="id-ba_lcc" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-303" source="id-bc_coalition" target="id-ct_share" xsi:type="Association"/>
@@ -2393,6 +2922,7 @@
     <relationship identifier="id-rel-448" source="id-ac_audit" target="id-ac_orch" xsi:type="Flow">
       <name xml:lang="en">confirmed alerts</name>
     </relationship>
+    <relationship identifier="id-rel-449" source="id-ac_iam" target="id-as_acct" xsi:type="Realization"/>
     <relationship identifier="id-rel-801" source="id-ba_attacker" target="id-te_supply" xsi:type="Association"/>
     <relationship identifier="id-rel-802" source="id-ba_attacker" target="id-te_partner" xsi:type="Association"/>
     <relationship identifier="id-rel-803" source="id-ba_attacker" target="id-te_data" xsi:type="Association"/>
@@ -2498,6 +3028,74 @@
     <relationship identifier="id-rel-948" source="id-ac_util" target="id-ac_picture" xsi:type="Flow">
       <name xml:lang="en">water, fuel and temperature</name>
     </relationship>
+    <relationship identifier="id-rel-1202" source="id-abb_erp" target="id-cap_r2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1203" source="id-abb_erp" target="id-cap_p2p" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1204" source="id-abb_hr" target="id-cap_h2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1205" source="id-ac_fin" target="id-abb_erp" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1206" source="id-sb_erp" target="id-abb_erp" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1207" source="id-sb_hr" target="id-abb_hr" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1208" source="id-ba_erpv" target="id-ct_erp" xsi:type="Association"/>
+    <relationship identifier="id-rel-1209" source="id-ba_hrv" target="id-ct_hr" xsi:type="Association"/>
+    <relationship identifier="id-rel-1210" source="id-ct_erp" target="id-sb_erp" xsi:type="Association"/>
+    <relationship identifier="id-rel-1211" source="id-ct_hr" target="id-sb_hr" xsi:type="Association"/>
+    <relationship identifier="id-rel-1212" source="id-ba_erpv" target="id-n_erp" xsi:type="Association">
+      <name xml:lang="en">runs</name>
+    </relationship>
+    <relationship identifier="id-rel-1213" source="id-ba_hrv" target="id-n_hr" xsi:type="Association">
+      <name xml:lang="en">runs</name>
+    </relationship>
+    <relationship identifier="id-rel-1214" source="id-n_erp" target="id-sb_erp" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1215" source="id-n_hr" target="id-sb_hr" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1216" source="id-z_own" target="id-ac_maint" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1217" source="id-z_own" target="id-ac_nls" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1218" source="id-z_own" target="id-ac_ext" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1219" source="id-z_own" target="id-ac_iam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1220" source="id-z_own" target="id-ac_ready" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1221" source="id-z_vend" target="id-sb_erp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1222" source="id-z_vend" target="id-sb_hr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1223" source="id-z_vend" target="id-n_erp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1224" source="id-z_vend" target="id-n_hr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1225" source="id-sb_hr" target="id-sb_erp" xsi:type="Flow">
+      <name xml:lang="en">pay costs</name>
+    </relationship>
+    <relationship identifier="id-rel-1226" source="id-sb_hr" target="id-ac_iam" xsi:type="Flow">
+      <name xml:lang="en">joiners, movers and leavers</name>
+    </relationship>
+    <relationship identifier="id-rel-1227" source="id-sb_hr" target="id-ac_ready" xsi:type="Flow">
+      <name xml:lang="en">posts and availability</name>
+    </relationship>
+    <relationship identifier="id-rel-1228" source="id-sb_erp" target="id-ac_ext" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1229" source="id-sb_hr" target="id-ac_ext" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1230" source="id-br_hr" target="id-bp_worker" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1231" source="id-br_fin" target="id-bp_payw" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1232" source="id-bp_people" target="id-bp_worker" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1233" source="id-bp_people" target="id-bp_access" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1234" source="id-bp_people" target="id-bp_avail" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1235" source="id-bp_people" target="id-bp_payw" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1236" source="id-be_move" target="id-bp_worker" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1237" source="id-bp_worker" target="id-bp_access" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1238" source="id-bp_access" target="id-bp_avail" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1239" source="id-bp_avail" target="id-bp_payw" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1240" source="id-bp_people" target="id-cap_h2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1241" source="id-sb_hr" target="id-as_hr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1242" source="id-sb_erp" target="id-as_fin" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1243" source="id-as_hr" target="id-bp_worker" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1244" source="id-as_acct" target="id-bp_access" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1245" source="id-as_fin" target="id-bp_payw" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1246" source="id-sb_hr" target="id-do_worker" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-rel-1247" source="id-sb_hr" target="id-rq_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1248" source="id-as_acct" target="id-rq_leaver" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1249" source="id-rk_lock" target="id-rq_exit" xsi:type="Association"/>
+    <relationship identifier="id-rel-1250" source="id-rk_upg" target="id-rq_std" xsi:type="Association"/>
+    <relationship identifier="id-rel-1251" source="id-rk_vout" target="id-rq_alone" xsi:type="Association"/>
+    <relationship identifier="id-rel-1252" source="id-rk_vdata" target="id-rq_home" xsi:type="Association"/>
+    <relationship identifier="id-rel-1253" source="id-ct_erp" target="id-rq_exit" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1254" source="id-ct_hr" target="id-rq_home" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1255" source="id-n_hr" target="id-rq_home" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1256" source="id-ac_ext" target="id-rq_std" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1257" source="id-ct_erp" target="id-c_clause" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1258" source="id-ct_hr" target="id-c_clause" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1259" source="id-rq_home" target="id-c_resid" xsi:type="Association"/>
     <relationship identifier="id-rel-501" source="id-loc_area" target="id-n_edge" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-502" source="id-loc_area" target="id-dv_tablet" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-503" source="id-loc_home" target="id-n_nat" xsi:type="Aggregation"/>
@@ -2550,6 +3148,7 @@
     <relationship identifier="id-rel-550" source="id-ts_local" target="id-ac_util" xsi:type="Serving"/>
     <relationship identifier="id-rel-551" source="id-ts_nat" target="id-ac_orch" xsi:type="Serving"/>
     <relationship identifier="id-rel-552" source="id-n_edge" target="id-n_diode" xsi:type="Association"/>
+    <relationship identifier="id-rel-553" source="id-ts_local" target="id-rq_alone" xsi:type="Realization"/>
     <relationship identifier="id-rel-601" source="id-ba_da" target="id-bo_reg" xsi:type="Association"/>
     <relationship identifier="id-rel-602" source="id-bo_reg" target="id-adr_001" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-603" source="id-bo_reg" target="id-adr_002" xsi:type="Aggregation"/>
@@ -2663,6 +3262,54 @@
     <relationship identifier="id-rel-1011" source="id-pl_3" target="id-ac_sign" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1012" source="id-pl_3" target="id-ac_util" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1013" source="id-pl_3" target="id-n_diode" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1014" source="id-bo_reg" target="id-adr_010" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1015" source="id-bo_reg" target="id-adr_011" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1016" source="id-bo_reg" target="id-adr_012" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1017" source="id-bo_reg" target="id-adr_013" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1018" source="id-adr_010" target="id-rq_exit" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1019" source="id-adr_011" target="id-rq_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1020" source="id-adr_012" target="id-rq_std" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1021" source="id-adr_013" target="id-rq_alone" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1022" source="id-adr_010" target="id-abb_erp" xsi:type="Association"/>
+    <relationship identifier="id-rel-1023" source="id-adr_010" target="id-abb_hr" xsi:type="Association"/>
+    <relationship identifier="id-rel-1024" source="id-adr_011" target="id-do_worker" xsi:type="Association"/>
+    <relationship identifier="id-rel-1025" source="id-adr_012" target="id-ac_ext" xsi:type="Association"/>
+    <relationship identifier="id-rel-1026" source="id-adr_010" target="id-wp5" xsi:type="Association"/>
+    <relationship identifier="id-rel-1027" source="id-adr_011" target="id-wp5" xsi:type="Association"/>
+    <relationship identifier="id-rel-1028" source="id-adr_012" target="id-wp5" xsi:type="Association"/>
+    <relationship identifier="id-rel-1029" source="id-adr_013" target="id-wp5" xsi:type="Association"/>
+    <relationship identifier="id-rel-1030" source="id-pl_3" target="id-pl_4" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1031" source="id-gap_corp" target="id-pl_3" xsi:type="Association"/>
+    <relationship identifier="id-rel-1032" source="id-gap_corp" target="id-pl_4" xsi:type="Association"/>
+    <relationship identifier="id-rel-1033" source="id-wp3" target="id-wp5" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1034" source="id-wp5" target="id-dl4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1035" source="id-dl4" target="id-pl_4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1036" source="id-wp5" target="id-coa_incr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1037" source="id-pl_base" target="id-ac_fin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1038" source="id-pl_1" target="id-ac_fin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1039" source="id-pl_2" target="id-ac_fin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1040" source="id-pl_3" target="id-ac_fin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1041" source="id-pl_4" target="id-ac_nls" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1042" source="id-pl_4" target="id-ac_maint" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1043" source="id-pl_4" target="id-ac_train" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1044" source="id-pl_4" target="id-ac_field" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1045" source="id-pl_4" target="id-ac_picture" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1046" source="id-pl_4" target="id-ac_label" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1047" source="id-pl_4" target="id-ac_pdp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1048" source="id-pl_4" target="id-ac_audit" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1049" source="id-pl_4" target="id-n_edge" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1050" source="id-pl_4" target="id-ac_guard" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1051" source="id-pl_4" target="id-ac_gateway" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1052" source="id-pl_4" target="id-ac_iam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1053" source="id-pl_4" target="id-ac_ready" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1054" source="id-pl_4" target="id-ac_sense" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1055" source="id-pl_4" target="id-ac_orch" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1056" source="id-pl_4" target="id-ac_sign" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1057" source="id-pl_4" target="id-ac_util" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1058" source="id-pl_4" target="id-n_diode" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1059" source="id-pl_4" target="id-sb_erp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1060" source="id-pl_4" target="id-sb_hr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1061" source="id-pl_4" target="id-ac_ext" xsi:type="Aggregation"/>
   </relationships>
   <organizations>
     <item>
@@ -2704,6 +3351,10 @@
         <item identifierRef="id-cap_train"/>
         <item identifierRef="id-cap_cyber"/>
         <item identifierRef="id-cap_ot"/>
+        <item identifierRef="id-cap_corp"/>
+        <item identifierRef="id-cap_r2r"/>
+        <item identifierRef="id-cap_p2p"/>
+        <item identifierRef="id-cap_h2r"/>
       </item>
     </item>
     <item>
@@ -2806,6 +3457,21 @@
         <item identifierRef="id-te_bridge"/>
       </item>
       <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-ba_erpv"/>
+        <item identifierRef="id-ba_hrv"/>
+        <item identifierRef="id-ct_erp"/>
+        <item identifierRef="id-ct_hr"/>
+        <item identifierRef="id-br_hr"/>
+        <item identifierRef="id-br_fin"/>
+        <item identifierRef="id-be_move"/>
+        <item identifierRef="id-bp_people"/>
+        <item identifierRef="id-bp_worker"/>
+        <item identifierRef="id-bp_access"/>
+        <item identifierRef="id-bp_avail"/>
+        <item identifierRef="id-bp_payw"/>
+      </item>
+      <item>
         <label xml:lang="en">Architecture &amp; transformation</label>
         <item identifierRef="id-ba_da"/>
         <item identifierRef="id-bo_reg"/>
@@ -2818,6 +3484,10 @@
         <item identifierRef="id-adr_007"/>
         <item identifierRef="id-adr_008"/>
         <item identifierRef="id-adr_009"/>
+        <item identifierRef="id-adr_010"/>
+        <item identifierRef="id-adr_011"/>
+        <item identifierRef="id-adr_012"/>
+        <item identifierRef="id-adr_013"/>
       </item>
     </item>
     <item>
@@ -2876,6 +3546,19 @@
         <item identifierRef="id-ac_util"/>
         <item identifierRef="id-as_util"/>
       </item>
+      <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-abb_erp"/>
+        <item identifierRef="id-abb_hr"/>
+        <item identifierRef="id-ac_fin"/>
+        <item identifierRef="id-sb_erp"/>
+        <item identifierRef="id-sb_hr"/>
+        <item identifierRef="id-ac_ext"/>
+        <item identifierRef="id-as_hr"/>
+        <item identifierRef="id-as_acct"/>
+        <item identifierRef="id-as_fin"/>
+        <item identifierRef="id-do_worker"/>
+      </item>
     </item>
     <item>
       <label xml:lang="en">Technology &amp; Physical</label>
@@ -2889,6 +3572,11 @@
         <item identifierRef="id-cn_ot"/>
         <item identifierRef="id-n_diode"/>
         <item identifierRef="id-n_jump"/>
+      </item>
+      <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-n_erp"/>
+        <item identifierRef="id-n_hr"/>
       </item>
       <item>
         <label xml:lang="en">Deployed &amp; national technology</label>
@@ -2946,6 +3634,10 @@
         <item identifierRef="id-g_ready"/>
         <item identifierRef="id-o_ready"/>
         <item identifierRef="id-p_judge"/>
+        <item identifierRef="id-stk_corp"/>
+        <item identifierRef="id-as_corp"/>
+        <item identifierRef="id-g_corp"/>
+        <item identifierRef="id-o_leave"/>
       </item>
       <item>
         <label xml:lang="en">Force readiness</label>
@@ -2998,6 +3690,21 @@
         <item identifierRef="id-c_ot"/>
       </item>
       <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-rk_lock"/>
+        <item identifierRef="id-rk_upg"/>
+        <item identifierRef="id-rk_vout"/>
+        <item identifierRef="id-rk_vdata"/>
+        <item identifierRef="id-rq_exit"/>
+        <item identifierRef="id-rq_std"/>
+        <item identifierRef="id-rq_alone"/>
+        <item identifierRef="id-rq_home"/>
+        <item identifierRef="id-rq_worker"/>
+        <item identifierRef="id-rq_leaver"/>
+        <item identifierRef="id-c_clause"/>
+        <item identifierRef="id-c_resid"/>
+      </item>
+      <item>
         <label xml:lang="en">Deployed &amp; national technology</label>
         <item identifierRef="id-rq_sync"/>
       </item>
@@ -3021,6 +3728,10 @@
         <item identifierRef="id-wp3"/>
         <item identifierRef="id-dl3"/>
         <item identifierRef="id-wp4"/>
+        <item identifierRef="id-pl_4"/>
+        <item identifierRef="id-gap_corp"/>
+        <item identifierRef="id-wp5"/>
+        <item identifierRef="id-dl4"/>
       </item>
     </item>
     <item>
@@ -3030,6 +3741,11 @@
         <item identifierRef="id-z_ot"/>
         <item identifierRef="id-z_dmz"/>
         <item identifierRef="id-z_site"/>
+      </item>
+      <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-z_own"/>
+        <item identifierRef="id-z_vend"/>
       </item>
       <item>
         <label xml:lang="en">Deployed &amp; national technology</label>
@@ -3125,6 +3841,14 @@
         <item identifierRef="id-rel-083"/>
         <item identifierRef="id-rel-084"/>
         <item identifierRef="id-rel-085"/>
+        <item identifierRef="id-rel-086"/>
+        <item identifierRef="id-rel-087"/>
+        <item identifierRef="id-rel-088"/>
+        <item identifierRef="id-rel-089"/>
+        <item identifierRef="id-rel-090"/>
+        <item identifierRef="id-rel-091"/>
+        <item identifierRef="id-rel-092"/>
+        <item identifierRef="id-rel-093"/>
         <item identifierRef="id-rel-743"/>
         <item identifierRef="id-rel-408"/>
         <item identifierRef="id-rel-409"/>
@@ -3202,6 +3926,7 @@
         <item identifierRef="id-rel-240"/>
         <item identifierRef="id-rel-241"/>
         <item identifierRef="id-rel-242"/>
+        <item identifierRef="id-rel-243"/>
         <item identifierRef="id-rel-305"/>
         <item identifierRef="id-rel-423"/>
         <item identifierRef="id-rel-436"/>
@@ -3251,6 +3976,9 @@
         <item identifierRef="id-rel-740"/>
         <item identifierRef="id-rel-741"/>
         <item identifierRef="id-rel-742"/>
+        <item identifierRef="id-rel-744"/>
+        <item identifierRef="id-rel-745"/>
+        <item identifierRef="id-rel-746"/>
       </item>
       <item>
         <label xml:lang="en">Coalition sharing</label>
@@ -3314,6 +4042,7 @@
         <item identifierRef="id-rel-446"/>
         <item identifierRef="id-rel-447"/>
         <item identifierRef="id-rel-448"/>
+        <item identifierRef="id-rel-449"/>
       </item>
       <item>
         <label xml:lang="en">Cyber defence</label>
@@ -3421,6 +4150,67 @@
         <item identifierRef="id-rel-948"/>
       </item>
       <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-rel-1202"/>
+        <item identifierRef="id-rel-1203"/>
+        <item identifierRef="id-rel-1204"/>
+        <item identifierRef="id-rel-1205"/>
+        <item identifierRef="id-rel-1206"/>
+        <item identifierRef="id-rel-1207"/>
+        <item identifierRef="id-rel-1208"/>
+        <item identifierRef="id-rel-1209"/>
+        <item identifierRef="id-rel-1210"/>
+        <item identifierRef="id-rel-1211"/>
+        <item identifierRef="id-rel-1212"/>
+        <item identifierRef="id-rel-1213"/>
+        <item identifierRef="id-rel-1214"/>
+        <item identifierRef="id-rel-1215"/>
+        <item identifierRef="id-rel-1216"/>
+        <item identifierRef="id-rel-1217"/>
+        <item identifierRef="id-rel-1218"/>
+        <item identifierRef="id-rel-1219"/>
+        <item identifierRef="id-rel-1220"/>
+        <item identifierRef="id-rel-1221"/>
+        <item identifierRef="id-rel-1222"/>
+        <item identifierRef="id-rel-1223"/>
+        <item identifierRef="id-rel-1224"/>
+        <item identifierRef="id-rel-1225"/>
+        <item identifierRef="id-rel-1226"/>
+        <item identifierRef="id-rel-1227"/>
+        <item identifierRef="id-rel-1228"/>
+        <item identifierRef="id-rel-1229"/>
+        <item identifierRef="id-rel-1230"/>
+        <item identifierRef="id-rel-1231"/>
+        <item identifierRef="id-rel-1232"/>
+        <item identifierRef="id-rel-1233"/>
+        <item identifierRef="id-rel-1234"/>
+        <item identifierRef="id-rel-1235"/>
+        <item identifierRef="id-rel-1236"/>
+        <item identifierRef="id-rel-1237"/>
+        <item identifierRef="id-rel-1238"/>
+        <item identifierRef="id-rel-1239"/>
+        <item identifierRef="id-rel-1240"/>
+        <item identifierRef="id-rel-1241"/>
+        <item identifierRef="id-rel-1242"/>
+        <item identifierRef="id-rel-1243"/>
+        <item identifierRef="id-rel-1244"/>
+        <item identifierRef="id-rel-1245"/>
+        <item identifierRef="id-rel-1246"/>
+        <item identifierRef="id-rel-1247"/>
+        <item identifierRef="id-rel-1248"/>
+        <item identifierRef="id-rel-1249"/>
+        <item identifierRef="id-rel-1250"/>
+        <item identifierRef="id-rel-1251"/>
+        <item identifierRef="id-rel-1252"/>
+        <item identifierRef="id-rel-1253"/>
+        <item identifierRef="id-rel-1254"/>
+        <item identifierRef="id-rel-1255"/>
+        <item identifierRef="id-rel-1256"/>
+        <item identifierRef="id-rel-1257"/>
+        <item identifierRef="id-rel-1258"/>
+        <item identifierRef="id-rel-1259"/>
+      </item>
+      <item>
         <label xml:lang="en">Deployed &amp; national technology</label>
         <item identifierRef="id-rel-501"/>
         <item identifierRef="id-rel-502"/>
@@ -3474,6 +4264,7 @@
         <item identifierRef="id-rel-550"/>
         <item identifierRef="id-rel-551"/>
         <item identifierRef="id-rel-552"/>
+        <item identifierRef="id-rel-553"/>
       </item>
       <item>
         <label xml:lang="en">Architecture &amp; transformation</label>
@@ -3590,6 +4381,54 @@
         <item identifierRef="id-rel-1011"/>
         <item identifierRef="id-rel-1012"/>
         <item identifierRef="id-rel-1013"/>
+        <item identifierRef="id-rel-1014"/>
+        <item identifierRef="id-rel-1015"/>
+        <item identifierRef="id-rel-1016"/>
+        <item identifierRef="id-rel-1017"/>
+        <item identifierRef="id-rel-1018"/>
+        <item identifierRef="id-rel-1019"/>
+        <item identifierRef="id-rel-1020"/>
+        <item identifierRef="id-rel-1021"/>
+        <item identifierRef="id-rel-1022"/>
+        <item identifierRef="id-rel-1023"/>
+        <item identifierRef="id-rel-1024"/>
+        <item identifierRef="id-rel-1025"/>
+        <item identifierRef="id-rel-1026"/>
+        <item identifierRef="id-rel-1027"/>
+        <item identifierRef="id-rel-1028"/>
+        <item identifierRef="id-rel-1029"/>
+        <item identifierRef="id-rel-1030"/>
+        <item identifierRef="id-rel-1031"/>
+        <item identifierRef="id-rel-1032"/>
+        <item identifierRef="id-rel-1033"/>
+        <item identifierRef="id-rel-1034"/>
+        <item identifierRef="id-rel-1035"/>
+        <item identifierRef="id-rel-1036"/>
+        <item identifierRef="id-rel-1037"/>
+        <item identifierRef="id-rel-1038"/>
+        <item identifierRef="id-rel-1039"/>
+        <item identifierRef="id-rel-1040"/>
+        <item identifierRef="id-rel-1041"/>
+        <item identifierRef="id-rel-1042"/>
+        <item identifierRef="id-rel-1043"/>
+        <item identifierRef="id-rel-1044"/>
+        <item identifierRef="id-rel-1045"/>
+        <item identifierRef="id-rel-1046"/>
+        <item identifierRef="id-rel-1047"/>
+        <item identifierRef="id-rel-1048"/>
+        <item identifierRef="id-rel-1049"/>
+        <item identifierRef="id-rel-1050"/>
+        <item identifierRef="id-rel-1051"/>
+        <item identifierRef="id-rel-1052"/>
+        <item identifierRef="id-rel-1053"/>
+        <item identifierRef="id-rel-1054"/>
+        <item identifierRef="id-rel-1055"/>
+        <item identifierRef="id-rel-1056"/>
+        <item identifierRef="id-rel-1057"/>
+        <item identifierRef="id-rel-1058"/>
+        <item identifierRef="id-rel-1059"/>
+        <item identifierRef="id-rel-1060"/>
+        <item identifierRef="id-rel-1061"/>
       </item>
     </item>
     <item>
@@ -3629,6 +4468,13 @@
         <label xml:lang="en">Operational technology security</label>
         <item identifierRef="id-view-ot-zones"/>
         <item identifierRef="id-view-ot-safety"/>
+      </item>
+      <item>
+        <label xml:lang="en">Corporate systems</label>
+        <item identifierRef="id-view-corporate-blocks"/>
+        <item identifierRef="id-view-worker-record"/>
+        <item identifierRef="id-view-vendor-risks"/>
+        <item identifierRef="id-view-vendor-boundary"/>
       </item>
       <item>
         <label xml:lang="en">Deployed &amp; national technology</label>
@@ -3956,7 +4802,7 @@
       </view>
       <view identifier="id-view-capabilities" xsi:type="Diagram" viewpoint="Capability Map">
         <name xml:lang="en">Capability map with maturity heat map</name>
-        <documentation xml:lang="en">Capability map viewpoint. TOGAF ADM: Phase B: Business Architecture. What the force must be able to do. The deeper the colour, the bigger the gap between current and target maturity. The six deepest are what the three increments deliver.</documentation>
+        <documentation xml:lang="en">Capability map viewpoint. TOGAF ADM: Phase B: Business Architecture. What the force must be able to do. The deeper the colour, the bigger the gap between current and target maturity. The seven deepest are what the four increments deliver.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-18">
             <value xml:lang="en">Capability map viewpoint</value>
@@ -4127,6 +4973,30 @@
             </style>
           </node>
         </node>
+        <node identifier="id-node-capabilities-026" elementRef="id-cap_corp" xsi:type="Element" x="20" y="630" w="1160" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="247" b="230"/>
+          </style>
+          <node identifier="id-node-capabilities-027" elementRef="id-cap_h2r" xsi:type="Element" x="340" y="670" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-capabilities-028" elementRef="id-cap_p2p" xsi:type="Element" x="620" y="670" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-capabilities-029" elementRef="id-cap_r2r" xsi:type="Element" x="900" y="670" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+        </node>
         <connection identifier="id-conn-capabilities-001" relationshipRef="id-rel-035" xsi:type="Relationship" source="id-node-capabilities-011" target="id-node-capabilities-002"/>
         <connection identifier="id-conn-capabilities-002" relationshipRef="id-rel-036" xsi:type="Relationship" source="id-node-capabilities-015" target="id-node-capabilities-007"/>
         <connection identifier="id-conn-capabilities-003" relationshipRef="id-rel-037" xsi:type="Relationship" source="id-node-capabilities-002" target="id-node-capabilities-003"/>
@@ -4137,6 +5007,7 @@
         <connection identifier="id-conn-capabilities-008" relationshipRef="id-rel-077" xsi:type="Relationship" source="id-node-capabilities-023" target="id-node-capabilities-022"/>
         <connection identifier="id-conn-capabilities-009" relationshipRef="id-rel-078" xsi:type="Relationship" source="id-node-capabilities-024" target="id-node-capabilities-022"/>
         <connection identifier="id-conn-capabilities-010" relationshipRef="id-rel-079" xsi:type="Relationship" source="id-node-capabilities-025" target="id-node-capabilities-022"/>
+        <connection identifier="id-conn-capabilities-011" relationshipRef="id-rel-092" xsi:type="Relationship" source="id-node-capabilities-027" target="id-node-capabilities-023"/>
       </view>
       <view identifier="id-view-value-stream" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">From mission need to fielded capability</name>
@@ -6007,6 +6878,553 @@
         <connection identifier="id-conn-ot-safety-019" relationshipRef="id-rel-946" xsi:type="Relationship" source="id-node-ot-safety-014" target="id-node-ot-safety-009"/>
         <connection identifier="id-conn-ot-safety-020" relationshipRef="id-rel-947" xsi:type="Relationship" source="id-node-ot-safety-009" target="id-node-ot-safety-004"/>
       </view>
+      <view identifier="id-view-corporate-blocks" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">What the force needs, apart from who supplies it</name>
+        <documentation xml:lang="en">Layered viewpoint. TOGAF ADM: Phases B, C and E: from capability to solution building blocks. Read from top to bottom: capability, generic application (architecture building block), product (solution building block), contract, then vendor and hosting. No product is named. The existing systems and the new products specialize the same two blocks, so replacing one leaves the capabilities untouched.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Layered viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases B, C and E: from capability to solution building blocks</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Corporate services lead; defence board; buyers</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">What stays the same when a vendor changes</value>
+          </property>
+          <property propertyDefinitionRef="propid-25">
+            <value xml:lang="en">P1 Resource Types</value>
+          </property>
+          <property propertyDefinitionRef="propid-26">
+            <value xml:lang="en">None (fit-for-purpose view)</value>
+          </property>
+        </properties>
+        <node identifier="id-node-corporate-blocks-001" elementRef="id-cap_r2r" xsi:type="Element" x="40" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="245" g="208" b="138"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-002" elementRef="id-cap_p2p" xsi:type="Element" x="300" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="245" g="208" b="138"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-003" elementRef="id-cap_h2r" xsi:type="Element" x="670" y="20" w="490" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-004" elementRef="id-abb_erp" xsi:type="Element" x="40" y="140" w="490" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-005" elementRef="id-abb_hr" xsi:type="Element" x="670" y="140" w="490" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-006" elementRef="id-ac_fin" xsi:type="Element" x="40" y="260" w="210" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-007" elementRef="id-sb_erp" xsi:type="Element" x="300" y="260" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-008" elementRef="id-sb_hr" xsi:type="Element" x="670" y="260" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-009" elementRef="id-ac_hr" xsi:type="Element" x="950" y="260" w="210" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-010" elementRef="id-ct_erp" xsi:type="Element" x="335" y="385" w="195" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-011" elementRef="id-ct_hr" xsi:type="Element" x="670" y="385" w="195" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-012" elementRef="id-n_erp" xsi:type="Element" x="40" y="510" w="190" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-013" elementRef="id-ba_erpv" xsi:type="Element" x="300" y="510" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-014" elementRef="id-ba_hrv" xsi:type="Element" x="670" y="510" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-corporate-blocks-015" elementRef="id-n_hr" xsi:type="Element" x="970" y="510" w="190" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-corporate-blocks-001" relationshipRef="id-rel-744" xsi:type="Relationship" source="id-node-corporate-blocks-009" target="id-node-corporate-blocks-005"/>
+        <connection identifier="id-conn-corporate-blocks-002" relationshipRef="id-rel-1202" xsi:type="Relationship" source="id-node-corporate-blocks-004" target="id-node-corporate-blocks-001"/>
+        <connection identifier="id-conn-corporate-blocks-003" relationshipRef="id-rel-1203" xsi:type="Relationship" source="id-node-corporate-blocks-004" target="id-node-corporate-blocks-002"/>
+        <connection identifier="id-conn-corporate-blocks-004" relationshipRef="id-rel-1204" xsi:type="Relationship" source="id-node-corporate-blocks-005" target="id-node-corporate-blocks-003"/>
+        <connection identifier="id-conn-corporate-blocks-005" relationshipRef="id-rel-1205" xsi:type="Relationship" source="id-node-corporate-blocks-006" target="id-node-corporate-blocks-004"/>
+        <connection identifier="id-conn-corporate-blocks-006" relationshipRef="id-rel-1206" xsi:type="Relationship" source="id-node-corporate-blocks-007" target="id-node-corporate-blocks-004"/>
+        <connection identifier="id-conn-corporate-blocks-007" relationshipRef="id-rel-1207" xsi:type="Relationship" source="id-node-corporate-blocks-008" target="id-node-corporate-blocks-005"/>
+        <connection identifier="id-conn-corporate-blocks-008" relationshipRef="id-rel-1208" xsi:type="Relationship" source="id-node-corporate-blocks-013" target="id-node-corporate-blocks-010"/>
+        <connection identifier="id-conn-corporate-blocks-009" relationshipRef="id-rel-1209" xsi:type="Relationship" source="id-node-corporate-blocks-014" target="id-node-corporate-blocks-011"/>
+        <connection identifier="id-conn-corporate-blocks-010" relationshipRef="id-rel-1210" xsi:type="Relationship" source="id-node-corporate-blocks-010" target="id-node-corporate-blocks-007"/>
+        <connection identifier="id-conn-corporate-blocks-011" relationshipRef="id-rel-1211" xsi:type="Relationship" source="id-node-corporate-blocks-011" target="id-node-corporate-blocks-008"/>
+        <connection identifier="id-conn-corporate-blocks-012" relationshipRef="id-rel-1212" xsi:type="Relationship" source="id-node-corporate-blocks-013" target="id-node-corporate-blocks-012"/>
+        <connection identifier="id-conn-corporate-blocks-013" relationshipRef="id-rel-1213" xsi:type="Relationship" source="id-node-corporate-blocks-014" target="id-node-corporate-blocks-015"/>
+        <connection identifier="id-conn-corporate-blocks-014" relationshipRef="id-rel-1214" xsi:type="Relationship" source="id-node-corporate-blocks-012" target="id-node-corporate-blocks-007"/>
+        <connection identifier="id-conn-corporate-blocks-015" relationshipRef="id-rel-1215" xsi:type="Relationship" source="id-node-corporate-blocks-015" target="id-node-corporate-blocks-008"/>
+        <connection identifier="id-conn-corporate-blocks-016" relationshipRef="id-rel-1225" xsi:type="Relationship" source="id-node-corporate-blocks-008" target="id-node-corporate-blocks-007"/>
+      </view>
+      <view identifier="id-view-worker-record" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">One change to a person, passed to every system that needs it</name>
+        <documentation xml:lang="en">Layered viewpoint. TOGAF ADM: Phases B and C: Business and Information Systems Architecture. HR changes the worker record once. That change opens or closes access, refreshes the unit's readiness and charges the right budget. Other systems receive a copy and never change it. The vendor's system holds no readiness rating.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Layered viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases B and C: Business and Information Systems Architecture</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Corporate services lead; HR officers; security authority</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Who owns data about people, and what happens when someone joins, moves or leaves</value>
+          </property>
+          <property propertyDefinitionRef="propid-25">
+            <value xml:lang="en">L4 Logical Activities</value>
+          </property>
+          <property propertyDefinitionRef="propid-26">
+            <value xml:lang="en">OV-5b Operational Activity Model</value>
+          </property>
+        </properties>
+        <node identifier="id-node-worker-record-001" elementRef="id-br_hr" xsi:type="Element" x="230" y="20" w="200" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-002" elementRef="id-br_fin" xsi:type="Element" x="935" y="20" w="200" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-003" elementRef="id-be_move" xsi:type="Element" x="15" y="170" w="150" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-004" elementRef="id-bp_people" xsi:type="Element" x="195" y="130" w="985" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+          <node identifier="id-node-worker-record-005" elementRef="id-bp_worker" xsi:type="Element" x="230" y="170" w="200" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-record-006" elementRef="id-bp_access" xsi:type="Element" x="465" y="170" w="200" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-record-007" elementRef="id-bp_avail" xsi:type="Element" x="700" y="170" w="200" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-record-008" elementRef="id-bp_payw" xsi:type="Element" x="935" y="170" w="200" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-worker-record-009" elementRef="id-as_hr" xsi:type="Element" x="230" y="310" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-010" elementRef="id-as_acct" xsi:type="Element" x="465" y="310" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-011" elementRef="id-as_rate" xsi:type="Element" x="700" y="310" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-012" elementRef="id-as_fin" xsi:type="Element" x="935" y="310" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-013" elementRef="id-ac_iam" xsi:type="Element" x="465" y="420" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-014" elementRef="id-ac_ready" xsi:type="Element" x="700" y="420" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-015" elementRef="id-sb_erp" xsi:type="Element" x="935" y="420" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-016" elementRef="id-rq_leaver" xsi:type="Element" x="15" y="455" w="170" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-017" elementRef="id-sb_hr" xsi:type="Element" x="230" y="550" w="905" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-018" elementRef="id-do_worker" xsi:type="Element" x="230" y="665" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-019" elementRef="id-adr_011" xsi:type="Element" x="465" y="660" w="200" h="75">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-record-020" elementRef="id-rq_worker" xsi:type="Element" x="700" y="665" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-worker-record-001" relationshipRef="id-rel-728" xsi:type="Relationship" source="id-node-worker-record-014" target="id-node-worker-record-011"/>
+        <connection identifier="id-conn-worker-record-002" relationshipRef="id-rel-746" xsi:type="Relationship" source="id-node-worker-record-011" target="id-node-worker-record-007"/>
+        <connection identifier="id-conn-worker-record-003" relationshipRef="id-rel-449" xsi:type="Relationship" source="id-node-worker-record-013" target="id-node-worker-record-010"/>
+        <connection identifier="id-conn-worker-record-004" relationshipRef="id-rel-1225" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-015"/>
+        <connection identifier="id-conn-worker-record-005" relationshipRef="id-rel-1226" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-013"/>
+        <connection identifier="id-conn-worker-record-006" relationshipRef="id-rel-1227" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-014"/>
+        <connection identifier="id-conn-worker-record-007" relationshipRef="id-rel-1230" xsi:type="Relationship" source="id-node-worker-record-001" target="id-node-worker-record-005"/>
+        <connection identifier="id-conn-worker-record-008" relationshipRef="id-rel-1231" xsi:type="Relationship" source="id-node-worker-record-002" target="id-node-worker-record-008"/>
+        <connection identifier="id-conn-worker-record-009" relationshipRef="id-rel-1236" xsi:type="Relationship" source="id-node-worker-record-003" target="id-node-worker-record-005"/>
+        <connection identifier="id-conn-worker-record-010" relationshipRef="id-rel-1237" xsi:type="Relationship" source="id-node-worker-record-005" target="id-node-worker-record-006"/>
+        <connection identifier="id-conn-worker-record-011" relationshipRef="id-rel-1238" xsi:type="Relationship" source="id-node-worker-record-006" target="id-node-worker-record-007"/>
+        <connection identifier="id-conn-worker-record-012" relationshipRef="id-rel-1239" xsi:type="Relationship" source="id-node-worker-record-007" target="id-node-worker-record-008"/>
+        <connection identifier="id-conn-worker-record-013" relationshipRef="id-rel-1241" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-009"/>
+        <connection identifier="id-conn-worker-record-014" relationshipRef="id-rel-1242" xsi:type="Relationship" source="id-node-worker-record-015" target="id-node-worker-record-012"/>
+        <connection identifier="id-conn-worker-record-015" relationshipRef="id-rel-1243" xsi:type="Relationship" source="id-node-worker-record-009" target="id-node-worker-record-005"/>
+        <connection identifier="id-conn-worker-record-016" relationshipRef="id-rel-1244" xsi:type="Relationship" source="id-node-worker-record-010" target="id-node-worker-record-006"/>
+        <connection identifier="id-conn-worker-record-017" relationshipRef="id-rel-1245" xsi:type="Relationship" source="id-node-worker-record-012" target="id-node-worker-record-008"/>
+        <connection identifier="id-conn-worker-record-018" relationshipRef="id-rel-1246" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-018"/>
+        <connection identifier="id-conn-worker-record-019" relationshipRef="id-rel-1247" xsi:type="Relationship" source="id-node-worker-record-017" target="id-node-worker-record-020"/>
+        <connection identifier="id-conn-worker-record-020" relationshipRef="id-rel-1248" xsi:type="Relationship" source="id-node-worker-record-010" target="id-node-worker-record-016"/>
+        <connection identifier="id-conn-worker-record-021" relationshipRef="id-rel-1019" xsi:type="Relationship" source="id-node-worker-record-019" target="id-node-worker-record-020"/>
+        <connection identifier="id-conn-worker-record-022" relationshipRef="id-rel-1024" xsi:type="Relationship" source="id-node-worker-record-019" target="id-node-worker-record-018"/>
+      </view>
+      <view identifier="id-view-vendor-risks" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Four vendor risks, and what limits each one</name>
+        <documentation xml:lang="en">Risk and security overlay (Open Group W172). TOGAF ADM: Phases A, C and G, with Requirements Management. Read each column downwards: risk, requirement and what meets it. Contracts cover exit and data location. Our own extension layer keeps the products easy to upgrade, and local hosting keeps relief work going when a vendor is down.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Risk and security overlay (Open Group W172)</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases A, C and G, with Requirements Management</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Corporate services lead; security authority; buyers</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">What happens if a vendor fails, is attacked or has to be replaced</value>
+          </property>
+          <property propertyDefinitionRef="propid-25">
+            <value xml:lang="en">L8 Logical Constraints</value>
+          </property>
+          <property propertyDefinitionRef="propid-26">
+            <value xml:lang="en">None (fit-for-purpose view)</value>
+          </property>
+        </properties>
+        <node identifier="id-node-vendor-risks-001" elementRef="id-stk_corp" xsi:type="Element" x="50" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-002" elementRef="id-as_corp" xsi:type="Element" x="340" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-003" elementRef="id-g_corp" xsi:type="Element" x="630" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-004" elementRef="id-o_leave" xsi:type="Element" x="920" y="20" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-005" elementRef="id-rk_lock" xsi:type="Element" x="50" y="140" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-006" elementRef="id-rk_upg" xsi:type="Element" x="340" y="140" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-007" elementRef="id-rk_vout" xsi:type="Element" x="630" y="140" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-008" elementRef="id-rk_vdata" xsi:type="Element" x="920" y="140" w="230" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-009" elementRef="id-rq_exit" xsi:type="Element" x="50" y="250" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-010" elementRef="id-rq_std" xsi:type="Element" x="340" y="250" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-011" elementRef="id-rq_alone" xsi:type="Element" x="630" y="250" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-012" elementRef="id-rq_home" xsi:type="Element" x="920" y="250" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-013" elementRef="id-ct_erp" xsi:type="Element" x="50" y="370" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-014" elementRef="id-ac_ext" xsi:type="Element" x="340" y="370" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-015" elementRef="id-ts_local" xsi:type="Element" x="630" y="370" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-016" elementRef="id-ct_hr" xsi:type="Element" x="920" y="370" w="230" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risks-017" elementRef="id-c_clause" xsi:type="Element" x="50" y="485" w="1100" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-vendor-risks-001" relationshipRef="id-rel-086" xsi:type="Relationship" source="id-node-vendor-risks-001" target="id-node-vendor-risks-002"/>
+        <connection identifier="id-conn-vendor-risks-002" relationshipRef="id-rel-087" xsi:type="Relationship" source="id-node-vendor-risks-002" target="id-node-vendor-risks-003"/>
+        <connection identifier="id-conn-vendor-risks-003" relationshipRef="id-rel-088" xsi:type="Relationship" source="id-node-vendor-risks-004" target="id-node-vendor-risks-003"/>
+        <connection identifier="id-conn-vendor-risks-004" relationshipRef="id-rel-1249" xsi:type="Relationship" source="id-node-vendor-risks-005" target="id-node-vendor-risks-009"/>
+        <connection identifier="id-conn-vendor-risks-005" relationshipRef="id-rel-1250" xsi:type="Relationship" source="id-node-vendor-risks-006" target="id-node-vendor-risks-010"/>
+        <connection identifier="id-conn-vendor-risks-006" relationshipRef="id-rel-1251" xsi:type="Relationship" source="id-node-vendor-risks-007" target="id-node-vendor-risks-011"/>
+        <connection identifier="id-conn-vendor-risks-007" relationshipRef="id-rel-1252" xsi:type="Relationship" source="id-node-vendor-risks-008" target="id-node-vendor-risks-012"/>
+        <connection identifier="id-conn-vendor-risks-008" relationshipRef="id-rel-1253" xsi:type="Relationship" source="id-node-vendor-risks-013" target="id-node-vendor-risks-009"/>
+        <connection identifier="id-conn-vendor-risks-009" relationshipRef="id-rel-1254" xsi:type="Relationship" source="id-node-vendor-risks-016" target="id-node-vendor-risks-012"/>
+        <connection identifier="id-conn-vendor-risks-010" relationshipRef="id-rel-1256" xsi:type="Relationship" source="id-node-vendor-risks-014" target="id-node-vendor-risks-010"/>
+        <connection identifier="id-conn-vendor-risks-011" relationshipRef="id-rel-1257" xsi:type="Relationship" source="id-node-vendor-risks-013" target="id-node-vendor-risks-017"/>
+        <connection identifier="id-conn-vendor-risks-012" relationshipRef="id-rel-1258" xsi:type="Relationship" source="id-node-vendor-risks-016" target="id-node-vendor-risks-017"/>
+        <connection identifier="id-conn-vendor-risks-013" relationshipRef="id-rel-553" xsi:type="Relationship" source="id-node-vendor-risks-015" target="id-node-vendor-risks-011"/>
+      </view>
+      <view identifier="id-view-vendor-boundary" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">What crosses to the vendors, and what stays home</name>
+        <documentation xml:lang="en">Layered viewpoint. TOGAF ADM: Phases C and D: Information Systems and Technology Architecture. The vendors run their products in their own hosting, so every crossing is a named data flow. Goods received and repair costs go out. Changes to people come back and drive access and readiness. Worker data stays in approved national regions.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Layered viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases C and D: Information Systems and Technology Architecture</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Security authority; platform leads; corporate services lead</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Which data leaves our boundary, and where it is kept</value>
+          </property>
+          <property propertyDefinitionRef="propid-25">
+            <value xml:lang="en">P2 Resource Structure</value>
+          </property>
+          <property propertyDefinitionRef="propid-26">
+            <value xml:lang="en">SV-1 Systems Interface Description</value>
+          </property>
+        </properties>
+        <node identifier="id-node-vendor-boundary-001" elementRef="id-z_own" xsi:type="Element" x="20" y="20" w="380" h="545">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+          </style>
+          <node identifier="id-node-vendor-boundary-002" elementRef="id-ac_maint" xsi:type="Element" x="50" y="65" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-003" elementRef="id-ac_nls" xsi:type="Element" x="50" y="150" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-004" elementRef="id-ac_ext" xsi:type="Element" x="50" y="235" w="240" h="140">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-005" elementRef="id-ac_iam" xsi:type="Element" x="50" y="400" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-006" elementRef="id-ac_ready" xsi:type="Element" x="50" y="485" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-vendor-boundary-007" elementRef="id-z_vend" xsi:type="Element" x="700" y="20" w="480" h="545">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+          </style>
+          <node identifier="id-node-vendor-boundary-008" elementRef="id-sb_erp" xsi:type="Element" x="730" y="65" w="200" h="220">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-009" elementRef="id-n_erp" xsi:type="Element" x="980" y="65" w="170" h="220">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-010" elementRef="id-sb_hr" xsi:type="Element" x="730" y="325" w="200" h="220">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-vendor-boundary-011" elementRef="id-n_hr" xsi:type="Element" x="980" y="325" w="170" h="220">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-vendor-boundary-012" elementRef="id-c_resid" xsi:type="Element" x="560" y="620" w="330" h="75">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-boundary-013" elementRef="id-rq_home" xsi:type="Element" x="960" y="620" w="220" h="75">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-vendor-boundary-001" relationshipRef="id-rel-243" xsi:type="Relationship" source="id-node-vendor-boundary-003" target="id-node-vendor-boundary-008"/>
+        <connection identifier="id-conn-vendor-boundary-002" relationshipRef="id-rel-733" xsi:type="Relationship" source="id-node-vendor-boundary-002" target="id-node-vendor-boundary-006"/>
+        <connection identifier="id-conn-vendor-boundary-003" relationshipRef="id-rel-745" xsi:type="Relationship" source="id-node-vendor-boundary-002" target="id-node-vendor-boundary-008"/>
+        <connection identifier="id-conn-vendor-boundary-004" relationshipRef="id-rel-1214" xsi:type="Relationship" source="id-node-vendor-boundary-009" target="id-node-vendor-boundary-008"/>
+        <connection identifier="id-conn-vendor-boundary-005" relationshipRef="id-rel-1215" xsi:type="Relationship" source="id-node-vendor-boundary-011" target="id-node-vendor-boundary-010"/>
+        <connection identifier="id-conn-vendor-boundary-006" relationshipRef="id-rel-1225" xsi:type="Relationship" source="id-node-vendor-boundary-010" target="id-node-vendor-boundary-008"/>
+        <connection identifier="id-conn-vendor-boundary-007" relationshipRef="id-rel-1226" xsi:type="Relationship" source="id-node-vendor-boundary-010" target="id-node-vendor-boundary-005"/>
+        <connection identifier="id-conn-vendor-boundary-008" relationshipRef="id-rel-1227" xsi:type="Relationship" source="id-node-vendor-boundary-010" target="id-node-vendor-boundary-006"/>
+        <connection identifier="id-conn-vendor-boundary-009" relationshipRef="id-rel-1228" xsi:type="Relationship" source="id-node-vendor-boundary-008" target="id-node-vendor-boundary-004"/>
+        <connection identifier="id-conn-vendor-boundary-010" relationshipRef="id-rel-1229" xsi:type="Relationship" source="id-node-vendor-boundary-010" target="id-node-vendor-boundary-004"/>
+        <connection identifier="id-conn-vendor-boundary-011" relationshipRef="id-rel-1255" xsi:type="Relationship" source="id-node-vendor-boundary-011" target="id-node-vendor-boundary-013"/>
+        <connection identifier="id-conn-vendor-boundary-012" relationshipRef="id-rel-1259" xsi:type="Relationship" source="id-node-vendor-boundary-013" target="id-node-vendor-boundary-012"/>
+      </view>
       <view identifier="id-view-deployment" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Where the slice runs, with and without a link</name>
         <documentation xml:lang="en">Technology and physical viewpoints. TOGAF ADM: Phase D: Technology Architecture. Three places and two networks that meet only at the guard. The edge node keeps a relief site working when the satellite link drops, and the sync service reconciles when it returns.</documentation>
@@ -6219,8 +7637,8 @@
         <connection identifier="id-conn-deployment-025" relationshipRef="id-rel-542" xsi:type="Relationship" source="id-node-deployment-020" target="id-node-deployment-017"/>
       </view>
       <view identifier="id-view-roadmap" xsi:type="Diagram" viewpoint="Implementation and Migration">
-        <name xml:lang="en">Three increments, each useful on its own</name>
-        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Phases E and F: Opportunities, Solutions and Migration Planning. The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in daily use. The readiness view needs the supply picture as one of its four inputs, so it comes last. Cyber defence and OT security start with the first increment, because no site is authorized without them. Dates and costs are sample values.</documentation>
+        <name xml:lang="en">Four increments, each useful on its own</name>
+        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Phases E and F: Opportunities, Solutions and Migration Planning. The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in daily use. The readiness view needs the supply picture as one of its four inputs, so it follows. ERP and HR come last, because relief work does not wait for them. Cyber defence and OT security start with the first increment, because no site is authorized without them. Dates and costs are sample values.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-18">
             <value xml:lang="en">Implementation and migration viewpoint</value>
@@ -6241,91 +7659,115 @@
             <value xml:lang="en">PV-2 Project Timelines</value>
           </property>
         </properties>
-        <node identifier="id-node-roadmap-001" elementRef="id-pl_base" xsi:type="Element" x="30" y="20" w="240" h="70">
+        <node identifier="id-node-roadmap-001" elementRef="id-pl_base" xsi:type="Element" x="20" y="20" w="212" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-002" elementRef="id-pl_1" xsi:type="Element" x="330" y="20" w="240" h="70">
+        <node identifier="id-node-roadmap-002" elementRef="id-pl_1" xsi:type="Element" x="257" y="20" w="212" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-003" elementRef="id-pl_2" xsi:type="Element" x="630" y="20" w="240" h="70">
+        <node identifier="id-node-roadmap-003" elementRef="id-pl_2" xsi:type="Element" x="494" y="20" w="212" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-004" elementRef="id-pl_3" xsi:type="Element" x="930" y="20" w="240" h="70">
+        <node identifier="id-node-roadmap-004" elementRef="id-pl_3" xsi:type="Element" x="731" y="20" w="212" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-005" elementRef="id-gap_off" xsi:type="Element" x="195" y="145" w="210" h="60">
+        <node identifier="id-node-roadmap-005" elementRef="id-pl_4" xsi:type="Element" x="968" y="20" w="212" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-006" elementRef="id-gap_share" xsi:type="Element" x="495" y="145" w="210" h="60">
+        <node identifier="id-node-roadmap-006" elementRef="id-gap_off" xsi:type="Element" x="153" y="145" w="180" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-007" elementRef="id-gap_ready" xsi:type="Element" x="795" y="145" w="210" h="60">
+        <node identifier="id-node-roadmap-007" elementRef="id-gap_share" xsi:type="Element" x="390" y="145" w="180" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-008" elementRef="id-dl1" xsi:type="Element" x="330" y="250" w="240" h="60">
+        <node identifier="id-node-roadmap-008" elementRef="id-gap_ready" xsi:type="Element" x="627" y="145" w="180" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-009" elementRef="id-gap_corp" xsi:type="Element" x="864" y="145" w="180" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-010" elementRef="id-ie_fund" xsi:type="Element" x="20" y="240" w="212" h="80">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-009" elementRef="id-dl2" xsi:type="Element" x="630" y="250" w="240" h="60">
+        <node identifier="id-node-roadmap-011" elementRef="id-dl1" xsi:type="Element" x="257" y="240" w="212" h="80">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-010" elementRef="id-dl3" xsi:type="Element" x="930" y="250" w="240" h="60">
+        <node identifier="id-node-roadmap-012" elementRef="id-dl2" xsi:type="Element" x="494" y="240" w="212" h="80">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-011" elementRef="id-ie_fund" xsi:type="Element" x="30" y="250" w="240" h="60">
+        <node identifier="id-node-roadmap-013" elementRef="id-dl3" xsi:type="Element" x="731" y="240" w="212" h="80">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-012" elementRef="id-wp4" xsi:type="Element" x="30" y="365" w="240" h="60">
+        <node identifier="id-node-roadmap-014" elementRef="id-dl4" xsi:type="Element" x="968" y="240" w="212" h="80">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-013" elementRef="id-wp1" xsi:type="Element" x="330" y="365" w="240" h="60">
+        <node identifier="id-node-roadmap-015" elementRef="id-wp4" xsi:type="Element" x="20" y="365" w="212" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-014" elementRef="id-wp2" xsi:type="Element" x="630" y="365" w="240" h="60">
+        <node identifier="id-node-roadmap-016" elementRef="id-wp1" xsi:type="Element" x="257" y="365" w="212" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-015" elementRef="id-wp3" xsi:type="Element" x="930" y="365" w="240" h="60">
+        <node identifier="id-node-roadmap-017" elementRef="id-wp2" xsi:type="Element" x="494" y="365" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-018" elementRef="id-wp3" xsi:type="Element" x="731" y="365" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-019" elementRef="id-wp5" xsi:type="Element" x="968" y="365" w="212" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
@@ -6333,28 +7775,34 @@
         </node>
         <connection identifier="id-conn-roadmap-001" relationshipRef="id-rel-619" xsi:type="Relationship" source="id-node-roadmap-001" target="id-node-roadmap-002"/>
         <connection identifier="id-conn-roadmap-002" relationshipRef="id-rel-620" xsi:type="Relationship" source="id-node-roadmap-002" target="id-node-roadmap-003"/>
-        <connection identifier="id-conn-roadmap-003" relationshipRef="id-rel-621" xsi:type="Relationship" source="id-node-roadmap-005" target="id-node-roadmap-001"/>
-        <connection identifier="id-conn-roadmap-004" relationshipRef="id-rel-622" xsi:type="Relationship" source="id-node-roadmap-005" target="id-node-roadmap-002"/>
-        <connection identifier="id-conn-roadmap-005" relationshipRef="id-rel-623" xsi:type="Relationship" source="id-node-roadmap-006" target="id-node-roadmap-002"/>
-        <connection identifier="id-conn-roadmap-006" relationshipRef="id-rel-624" xsi:type="Relationship" source="id-node-roadmap-006" target="id-node-roadmap-003"/>
-        <connection identifier="id-conn-roadmap-007" relationshipRef="id-rel-625" xsi:type="Relationship" source="id-node-roadmap-011" target="id-node-roadmap-013"/>
-        <connection identifier="id-conn-roadmap-008" relationshipRef="id-rel-626" xsi:type="Relationship" source="id-node-roadmap-013" target="id-node-roadmap-014"/>
-        <connection identifier="id-conn-roadmap-009" relationshipRef="id-rel-627" xsi:type="Relationship" source="id-node-roadmap-013" target="id-node-roadmap-008"/>
-        <connection identifier="id-conn-roadmap-010" relationshipRef="id-rel-628" xsi:type="Relationship" source="id-node-roadmap-014" target="id-node-roadmap-009"/>
-        <connection identifier="id-conn-roadmap-011" relationshipRef="id-rel-629" xsi:type="Relationship" source="id-node-roadmap-008" target="id-node-roadmap-002"/>
-        <connection identifier="id-conn-roadmap-012" relationshipRef="id-rel-630" xsi:type="Relationship" source="id-node-roadmap-009" target="id-node-roadmap-003"/>
+        <connection identifier="id-conn-roadmap-003" relationshipRef="id-rel-621" xsi:type="Relationship" source="id-node-roadmap-006" target="id-node-roadmap-001"/>
+        <connection identifier="id-conn-roadmap-004" relationshipRef="id-rel-622" xsi:type="Relationship" source="id-node-roadmap-006" target="id-node-roadmap-002"/>
+        <connection identifier="id-conn-roadmap-005" relationshipRef="id-rel-623" xsi:type="Relationship" source="id-node-roadmap-007" target="id-node-roadmap-002"/>
+        <connection identifier="id-conn-roadmap-006" relationshipRef="id-rel-624" xsi:type="Relationship" source="id-node-roadmap-007" target="id-node-roadmap-003"/>
+        <connection identifier="id-conn-roadmap-007" relationshipRef="id-rel-625" xsi:type="Relationship" source="id-node-roadmap-010" target="id-node-roadmap-016"/>
+        <connection identifier="id-conn-roadmap-008" relationshipRef="id-rel-626" xsi:type="Relationship" source="id-node-roadmap-016" target="id-node-roadmap-017"/>
+        <connection identifier="id-conn-roadmap-009" relationshipRef="id-rel-627" xsi:type="Relationship" source="id-node-roadmap-016" target="id-node-roadmap-011"/>
+        <connection identifier="id-conn-roadmap-010" relationshipRef="id-rel-628" xsi:type="Relationship" source="id-node-roadmap-017" target="id-node-roadmap-012"/>
+        <connection identifier="id-conn-roadmap-011" relationshipRef="id-rel-629" xsi:type="Relationship" source="id-node-roadmap-011" target="id-node-roadmap-002"/>
+        <connection identifier="id-conn-roadmap-012" relationshipRef="id-rel-630" xsi:type="Relationship" source="id-node-roadmap-012" target="id-node-roadmap-003"/>
         <connection identifier="id-conn-roadmap-013" relationshipRef="id-rel-659" xsi:type="Relationship" source="id-node-roadmap-003" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-014" relationshipRef="id-rel-660" xsi:type="Relationship" source="id-node-roadmap-007" target="id-node-roadmap-003"/>
-        <connection identifier="id-conn-roadmap-015" relationshipRef="id-rel-661" xsi:type="Relationship" source="id-node-roadmap-007" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-016" relationshipRef="id-rel-662" xsi:type="Relationship" source="id-node-roadmap-013" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-017" relationshipRef="id-rel-663" xsi:type="Relationship" source="id-node-roadmap-015" target="id-node-roadmap-010"/>
-        <connection identifier="id-conn-roadmap-018" relationshipRef="id-rel-664" xsi:type="Relationship" source="id-node-roadmap-010" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-019" relationshipRef="id-rel-697" xsi:type="Relationship" source="id-node-roadmap-011" target="id-node-roadmap-012"/>
-        <connection identifier="id-conn-roadmap-020" relationshipRef="id-rel-698" xsi:type="Relationship" source="id-node-roadmap-012" target="id-node-roadmap-008"/>
+        <connection identifier="id-conn-roadmap-014" relationshipRef="id-rel-660" xsi:type="Relationship" source="id-node-roadmap-008" target="id-node-roadmap-003"/>
+        <connection identifier="id-conn-roadmap-015" relationshipRef="id-rel-661" xsi:type="Relationship" source="id-node-roadmap-008" target="id-node-roadmap-004"/>
+        <connection identifier="id-conn-roadmap-016" relationshipRef="id-rel-662" xsi:type="Relationship" source="id-node-roadmap-016" target="id-node-roadmap-018"/>
+        <connection identifier="id-conn-roadmap-017" relationshipRef="id-rel-663" xsi:type="Relationship" source="id-node-roadmap-018" target="id-node-roadmap-013"/>
+        <connection identifier="id-conn-roadmap-018" relationshipRef="id-rel-664" xsi:type="Relationship" source="id-node-roadmap-013" target="id-node-roadmap-004"/>
+        <connection identifier="id-conn-roadmap-019" relationshipRef="id-rel-697" xsi:type="Relationship" source="id-node-roadmap-010" target="id-node-roadmap-015"/>
+        <connection identifier="id-conn-roadmap-020" relationshipRef="id-rel-698" xsi:type="Relationship" source="id-node-roadmap-015" target="id-node-roadmap-011"/>
+        <connection identifier="id-conn-roadmap-021" relationshipRef="id-rel-1030" xsi:type="Relationship" source="id-node-roadmap-004" target="id-node-roadmap-005"/>
+        <connection identifier="id-conn-roadmap-022" relationshipRef="id-rel-1031" xsi:type="Relationship" source="id-node-roadmap-009" target="id-node-roadmap-004"/>
+        <connection identifier="id-conn-roadmap-023" relationshipRef="id-rel-1032" xsi:type="Relationship" source="id-node-roadmap-009" target="id-node-roadmap-005"/>
+        <connection identifier="id-conn-roadmap-024" relationshipRef="id-rel-1033" xsi:type="Relationship" source="id-node-roadmap-018" target="id-node-roadmap-019"/>
+        <connection identifier="id-conn-roadmap-025" relationshipRef="id-rel-1034" xsi:type="Relationship" source="id-node-roadmap-019" target="id-node-roadmap-014"/>
+        <connection identifier="id-conn-roadmap-026" relationshipRef="id-rel-1035" xsi:type="Relationship" source="id-node-roadmap-014" target="id-node-roadmap-005"/>
       </view>
       <view identifier="id-view-decisions" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Architecture decisions</name>
-        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance. Nine proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read its context, the rejected option and the consequence.</documentation>
+        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance. Thirteen proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read its context, the rejected option and the consequence.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-18">
             <value xml:lang="en">Architecture governance viewpoint</value>
@@ -6375,136 +7823,188 @@
             <value xml:lang="en">None (fit-for-purpose view)</value>
           </property>
         </properties>
-        <node identifier="id-node-decisions-001" elementRef="id-rq_offline" xsi:type="Element" x="37" y="20" w="205" h="65">
+        <node identifier="id-node-decisions-001" elementRef="id-rq_offline" xsi:type="Element" x="27" y="20" w="155" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-002" elementRef="id-coa_label" xsi:type="Element" x="267" y="20" w="205" h="65">
+        <node identifier="id-node-decisions-002" elementRef="id-coa_label" xsi:type="Element" x="192" y="20" w="155" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="245" g="222" b="170"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-003" elementRef="id-rq_auto" xsi:type="Element" x="497" y="20" w="205" h="65">
+        <node identifier="id-node-decisions-003" elementRef="id-rq_auto" xsi:type="Element" x="357" y="20" w="155" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-004" elementRef="id-coa_incr" xsi:type="Element" x="727" y="20" w="205" h="65">
+        <node identifier="id-node-decisions-004" elementRef="id-coa_incr" xsi:type="Element" x="522" y="20" w="155" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="245" g="222" b="170"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-005" elementRef="id-c_ctrl" xsi:type="Element" x="957" y="20" w="205" h="65">
+        <node identifier="id-node-decisions-005" elementRef="id-c_ctrl" xsi:type="Element" x="687" y="20" w="155" h="70">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-006" elementRef="id-bo_reg" xsi:type="Element" x="15" y="135" w="1170" h="275">
+        <node identifier="id-node-decisions-006" elementRef="id-rq_over" xsi:type="Element" x="852" y="20" w="155" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-decisions-007" elementRef="id-rq_agg" xsi:type="Element" x="1017" y="20" w="155" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-decisions-008" elementRef="id-bo_reg" xsi:type="Element" x="15" y="135" w="1170" h="290">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="255" b="181"/>
           </style>
-          <node identifier="id-node-decisions-007" elementRef="id-adr_001" xsi:type="Element" x="37" y="175" w="205" h="100">
+          <node identifier="id-node-decisions-009" elementRef="id-adr_001" xsi:type="Element" x="27" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-008" elementRef="id-adr_002" xsi:type="Element" x="267" y="175" w="205" h="100">
+          <node identifier="id-node-decisions-010" elementRef="id-adr_002" xsi:type="Element" x="192" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-009" elementRef="id-adr_003" xsi:type="Element" x="497" y="175" w="205" h="100">
+          <node identifier="id-node-decisions-011" elementRef="id-adr_003" xsi:type="Element" x="357" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-010" elementRef="id-adr_004" xsi:type="Element" x="727" y="175" w="205" h="100">
+          <node identifier="id-node-decisions-012" elementRef="id-adr_004" xsi:type="Element" x="522" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-011" elementRef="id-adr_005" xsi:type="Element" x="957" y="175" w="205" h="100">
+          <node identifier="id-node-decisions-013" elementRef="id-adr_005" xsi:type="Element" x="687" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-012" elementRef="id-adr_006" xsi:type="Element" x="37" y="295" w="205" h="100">
+          <node identifier="id-node-decisions-014" elementRef="id-adr_006" xsi:type="Element" x="852" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-013" elementRef="id-adr_007" xsi:type="Element" x="267" y="295" w="205" h="100">
+          <node identifier="id-node-decisions-015" elementRef="id-adr_007" xsi:type="Element" x="1017" y="175" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-014" elementRef="id-adr_008" xsi:type="Element" x="497" y="295" w="205" h="100">
+          <node identifier="id-node-decisions-016" elementRef="id-adr_008" xsi:type="Element" x="27" y="300" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-015" elementRef="id-adr_009" xsi:type="Element" x="727" y="295" w="205" h="100">
+          <node identifier="id-node-decisions-017" elementRef="id-adr_009" xsi:type="Element" x="192" y="300" w="155" h="112">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-018" elementRef="id-adr_010" xsi:type="Element" x="357" y="300" w="155" h="112">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-019" elementRef="id-adr_011" xsi:type="Element" x="522" y="300" w="155" h="112">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-020" elementRef="id-adr_012" xsi:type="Element" x="687" y="300" w="155" h="112">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-021" elementRef="id-adr_013" xsi:type="Element" x="852" y="300" w="155" h="112">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-decisions-016" elementRef="id-rq_over" xsi:type="Element" x="37" y="470" w="205" h="65">
+        <node identifier="id-node-decisions-022" elementRef="id-rq_isolate" xsi:type="Element" x="27" y="490" w="155" h="75">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-017" elementRef="id-rq_agg" xsi:type="Element" x="267" y="470" w="205" h="65">
+        <node identifier="id-node-decisions-023" elementRef="id-rq_zone" xsi:type="Element" x="192" y="490" w="155" h="75">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-018" elementRef="id-rq_isolate" xsi:type="Element" x="497" y="470" w="205" h="65">
+        <node identifier="id-node-decisions-024" elementRef="id-rq_exit" xsi:type="Element" x="357" y="490" w="155" h="75">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-019" elementRef="id-rq_zone" xsi:type="Element" x="727" y="470" w="205" h="65">
+        <node identifier="id-node-decisions-025" elementRef="id-rq_worker" xsi:type="Element" x="522" y="490" w="155" h="75">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="204" g="204" b="255"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-020" elementRef="id-ba_da" xsi:type="Element" x="957" y="470" w="205" h="65">
+        <node identifier="id-node-decisions-026" elementRef="id-rq_std" xsi:type="Element" x="687" y="490" w="155" h="75">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-decisions-027" elementRef="id-rq_alone" xsi:type="Element" x="852" y="490" w="155" h="75">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-decisions-028" elementRef="id-ba_da" xsi:type="Element" x="1017" y="490" w="155" h="75">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="255" b="181"/>
           </style>
         </node>
-        <connection identifier="id-conn-decisions-001" relationshipRef="id-rel-601" xsi:type="Relationship" source="id-node-decisions-020" target="id-node-decisions-006"/>
-        <connection identifier="id-conn-decisions-002" relationshipRef="id-rel-607" xsi:type="Relationship" source="id-node-decisions-007" target="id-node-decisions-001"/>
-        <connection identifier="id-conn-decisions-003" relationshipRef="id-rel-609" xsi:type="Relationship" source="id-node-decisions-009" target="id-node-decisions-003"/>
-        <connection identifier="id-conn-decisions-004" relationshipRef="id-rel-610" xsi:type="Relationship" source="id-node-decisions-011" target="id-node-decisions-005"/>
-        <connection identifier="id-conn-decisions-005" relationshipRef="id-rel-611" xsi:type="Relationship" source="id-node-decisions-010" target="id-node-decisions-004"/>
-        <connection identifier="id-conn-decisions-006" relationshipRef="id-rel-612" xsi:type="Relationship" source="id-node-decisions-008" target="id-node-decisions-002"/>
-        <connection identifier="id-conn-decisions-007" relationshipRef="id-rel-653" xsi:type="Relationship" source="id-node-decisions-012" target="id-node-decisions-016"/>
-        <connection identifier="id-conn-decisions-008" relationshipRef="id-rel-654" xsi:type="Relationship" source="id-node-decisions-013" target="id-node-decisions-017"/>
-        <connection identifier="id-conn-decisions-009" relationshipRef="id-rel-691" xsi:type="Relationship" source="id-node-decisions-014" target="id-node-decisions-018"/>
-        <connection identifier="id-conn-decisions-010" relationshipRef="id-rel-692" xsi:type="Relationship" source="id-node-decisions-015" target="id-node-decisions-019"/>
+        <connection identifier="id-conn-decisions-001" relationshipRef="id-rel-601" xsi:type="Relationship" source="id-node-decisions-028" target="id-node-decisions-008"/>
+        <connection identifier="id-conn-decisions-002" relationshipRef="id-rel-607" xsi:type="Relationship" source="id-node-decisions-009" target="id-node-decisions-001"/>
+        <connection identifier="id-conn-decisions-003" relationshipRef="id-rel-609" xsi:type="Relationship" source="id-node-decisions-011" target="id-node-decisions-003"/>
+        <connection identifier="id-conn-decisions-004" relationshipRef="id-rel-610" xsi:type="Relationship" source="id-node-decisions-013" target="id-node-decisions-005"/>
+        <connection identifier="id-conn-decisions-005" relationshipRef="id-rel-611" xsi:type="Relationship" source="id-node-decisions-012" target="id-node-decisions-004"/>
+        <connection identifier="id-conn-decisions-006" relationshipRef="id-rel-612" xsi:type="Relationship" source="id-node-decisions-010" target="id-node-decisions-002"/>
+        <connection identifier="id-conn-decisions-007" relationshipRef="id-rel-653" xsi:type="Relationship" source="id-node-decisions-014" target="id-node-decisions-006"/>
+        <connection identifier="id-conn-decisions-008" relationshipRef="id-rel-654" xsi:type="Relationship" source="id-node-decisions-015" target="id-node-decisions-007"/>
+        <connection identifier="id-conn-decisions-009" relationshipRef="id-rel-691" xsi:type="Relationship" source="id-node-decisions-016" target="id-node-decisions-022"/>
+        <connection identifier="id-conn-decisions-010" relationshipRef="id-rel-692" xsi:type="Relationship" source="id-node-decisions-017" target="id-node-decisions-023"/>
+        <connection identifier="id-conn-decisions-011" relationshipRef="id-rel-1018" xsi:type="Relationship" source="id-node-decisions-018" target="id-node-decisions-024"/>
+        <connection identifier="id-conn-decisions-012" relationshipRef="id-rel-1019" xsi:type="Relationship" source="id-node-decisions-019" target="id-node-decisions-025"/>
+        <connection identifier="id-conn-decisions-013" relationshipRef="id-rel-1020" xsi:type="Relationship" source="id-node-decisions-020" target="id-node-decisions-026"/>
+        <connection identifier="id-conn-decisions-014" relationshipRef="id-rel-1021" xsi:type="Relationship" source="id-node-decisions-021" target="id-node-decisions-027"/>
       </view>
     </diagrams>
   </views>

@@ -97,4 +97,5 @@ RELATIONSHIPS = [
     R('id-rel-550', 'ts_local', 'Serving', 'ac_util'),
     R('id-rel-551', 'ts_nat', 'Serving', 'ac_orch'),
     R('id-rel-552', 'n_edge', 'Association', 'n_diode'),
+    R('id-rel-553', 'ts_local', 'Realization', 'rq_alone'),
 ]
