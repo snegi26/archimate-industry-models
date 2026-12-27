@@ -36,7 +36,7 @@ two to three times too high.
 | Input | Ours | Benchmark | Verdict |
 | --- | --- | --- | --- |
 | Revenue per passenger | CAD 350 | Air Canada about CAD 494, Alaska about CAD 350 (same reports as above) | Holds |
-| Size of the programme | CAD 127m in 2028, or 3.0% of revenue | Airlines spend [3.6% of revenue](https://www.sita.aero/resources/surveys-reports/air-transport-it-insights-2025/airlines/) on all their IT | Optimistic pace: the peak year nearly doubles a normal IT budget. Spreading the packages would be more realistic |
+| Size of the programme | CAD 93m in 2028, or 2.2% of revenue | Airlines spend [3.6% of revenue](https://www.sita.aero/resources/surveys-reports/air-transport-it-insights-2025/airlines/) on all their IT | Holds, on the high side. It was CAD 127m, or 3.0%, before WP7, WP8 and WP12 were spread to 2030. Most of what is left in 2028 follows deal and contract dates |
 | Extras sold | CAD 40 a passenger | Air Canada about [CAD 88](https://www.bnnbloomberg.ca/business/2026/12/18/fee-revenues-hit-record-levels-at-air-canada-report-finds/), including loyalty income | Careful |
 | Continuous pricing | 0.6% more revenue | [1% to 2%](https://www.iata.org/contentassets/0688c780d9ad4a4fadb461b479d64e0d/creating-value-in-airline-retailing_final.pdf) in studies quoted by IATA | Careful |
 | Delay minute | CAD 90 | [USD 98](https://airlines.org/dataset/u-s-passenger-carrier-delay-costs/), about CAD 142, of which part cannot be avoided | Careful |
@@ -65,7 +65,7 @@ two to three times too high.
 
 | Model | Ours, per employee | Verdict |
 | --- | --- | --- |
-| Airline WP12 | about CAD 6,600 | No good private-sector benchmark |
+| Airline WP12 | about CAD 6,800 | No good private-sector benchmark |
 | Bank WP9 and WP10 | about CAD 4,700 | No good private-sector benchmark |
 | Defense WP5 | about CAD 5,800 | Optimistic |
 
