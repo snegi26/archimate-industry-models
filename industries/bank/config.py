@@ -1,15 +1,16 @@
 """Settings for the Larkwater Bank model."""
 
 IDENTIFIER = "id-larkwater-bank-model"
-NAME = "Larkwater Bank: ArchiMate 3.2 first slice"
+NAME = "Larkwater Bank: ArchiMate 3.2 model"
 FILENAME = "larkwater-bank-archimate.xml"
 DOCUMENTATION = (
-    "A fictional Canadian bank. This first slice follows one value stream, application to funded loan, from driver "
-    "to technology for an unsecured personal loan. Service boundaries follow BIAN service domains, and views are "
-    "mapped to TOGAF ADM phases. Financial figures are sample values in CAD."
+    "A fictional Canadian bank. The model follows two value streams from driver to technology: application to funded "
+    "loan, and instruction to confirmed payment, with fraud prevention and response around the second. Service "
+    "boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample "
+    "values in CAD."
 )
 
-SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "technology", "governance"]
+SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "fraud", "technology", "governance"]
 
 # Property names in this list keep their exchange-file IDs between versions. Append only.
 PINNED_PROPS = [
@@ -21,17 +22,17 @@ PINNED_PROPS = [
 
 PAGE = {
     "title": "Larkwater Bank in ArchiMate",
-    "description": "An ArchiMate 3.2 model of a fictional Canadian bank, from loan application to funded loan.",
-    "heading": "A bank loan, from application to funds, in ArchiMate 3.2",
+    "description": "An ArchiMate 3.2 model of a fictional Canadian bank: lending, instant payments and fraud.",
+    "heading": "A bank that lends, pays and stops fraud, in ArchiMate 3.2",
     "lede": (
-        "Larkwater Bank is a fictional Canadian bank that wants to decide personal loans in minutes and fund them the "
-        "same day, while replacing its core and proving every credit decision."
+        "Larkwater Bank is a fictional Canadian bank. It wants to fund loans the same day and offer instant payments at "
+        "any hour, while stopping fraud before the money leaves and proving every decision."
     ),
     "cards": [
-        ("The problem", "Applications are re-keyed, the core posts overnight, and credit decisions are hard to reproduce."),
-        ("The approach", "One value stream, traced from driver to cloud region. Services follow BIAN service domains."),
-        ("The tension", "Speed against proof: every automated decision must be explainable, capped and replayable."),
-        ("The outcome", "Four work packages and three plateaus, CAD 32m for CAD 12.4m a year in sample benefits."),
+        ("The problem", "The core posts overnight, but instant payments run all day and cannot be reversed."),
+        ("The approach", "Two value streams, traced from driver to cloud region. Services follow BIAN service domains."),
+        ("The tension", "Speed against proof: each automated decision must be fast, explainable and replayable."),
+        ("The outcome", "Six work packages and three plateaus, CAD 49m for CAD 20.7m a year in sample benefits."),
     ],
     "note": "Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.",
     "footer": (
@@ -66,6 +67,17 @@ PAGE = {
         ("Quebec Law 25, section 12.1, explained", "https://secureprivacy.ai/blog/quebec-law-25-automated-decision-making"),
         ("Draft Consumer-Driven Banking Regulations, summary by DLA Piper",
          "https://www.dlapiper.com/en-ie/insights/publications/2026/08/preparing-for-open-banking-key-takeaways-from-canadas-draft-consumer-driven-banking-regulations"),
+        ("Payments Canada: Real-Time Rail fraud services",
+         "https://www.payments.ca/systems-services/payment-systems/real-time-rail-payment-system/rtr-fraud"),
+        ("Payments Canada: RTR Rule 13, Fraud Management", "https://www.payments.ca/sites/default/files/rtr_rule13.pdf"),
+        ("How one Real-Time Rail payment moves, DEV Community",
+         "https://dev.to/roni_das_b1b76c5ee6583027/how-canadas-new-real-time-rail-moves-one-payment-and-what-it-teaches-about-backend-design-1479"),
+        ("Bill C-15 changes to the Bank Act, Legal 500",
+         "https://www.legal500.com/developments/press-releases/changes-under-bill-c-15-affecting-the-bank-act/"),
+        ("Proposed consumer-targeted fraud regulations, summary by McCarthy Tétrault",
+         "https://www.mccarthy.ca/en/insights/blogs/techlex/consumer-targeted-fraud-what-banks-need-to-know-about-proposed-amendments-to-the-financial-consumer-protection-framework-regulations"),
+        ("FINTRAC: reporting suspicious transactions",
+         "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/str-dod/str-dod-eng"),
         ("Real-Time Rail launch, PaymentsJournal", "https://www.paymentsjournal.com/canadas-real-time-payments-system-goes-live/"),
     ],
 }

@@ -1,0 +1,140 @@
+"""Fraud prevention and response segment of the Larkwater Bank model."""
+from archikit import R
+
+LABEL = "Fraud prevention and response"
+DESCRIPTION = "Scoring payments before they are sent, customer controls, victim support and reporting."
+
+# key -> (ArchiMate type, name, documentation)
+ELEMENTS = {
+    "br_fraud": ("BusinessRole", "Fraud analyst", "Reviews held payments and works fraud cases."),
+    "be_alert": ("BusinessEvent", "High-risk payment held", "The engine holds a payment for review."),
+    "be_claim": ("BusinessEvent", "Customer reports a scam", "A customer says a payment was fraudulent."),
+    "be_closed": ("BusinessEvent", "Fraud case closed", "The outcome is recorded and explained."),
+    "bp_respond": ("BusinessProcess", "Respond to fraud", "Handles held payments and reported scams."),
+    "bp_hold": ("BusinessProcess", "Review held payment", "An analyst releases or refuses the payment."),
+    "bp_contact": ("BusinessProcess", "Talk to the customer",
+        "Find out what happened, protect the account and explain the options."),
+    "bp_recover": ("BusinessProcess", "Try to recover the money",
+        "Ask the receiving institution to return the funds. Success is not certain."),
+    "bp_report": ("BusinessProcess", "Report and learn",
+        "Send the reports required and label the case for model training."),
+    "bs_help": ("BusinessService", "Fraud help service", "One place for customers to report a scam and get help."),
+    "as_fraud": ("ApplicationService", "Payment risk service", "Return send, hold or refuse with reasons."),
+    "as_alert": ("ApplicationService", "Alerts and controls service", "Send alerts and change limits and features."),
+    "as_case": ("ApplicationService", "Fraud case service", "Open, assign and track a case."),
+    "as_report": ("ApplicationService", "Fraud reporting service",
+        "Prepare reports for Payments Canada, FCAC and FINTRAC."),
+    "ac_fraud": ("ApplicationComponent", "Fraud decision engine",
+        "Combines rules, the bank's score and the central score. Used by every payment channel and rail."),
+    "ac_fmodel": ("ApplicationComponent", "Fraud scoring model", "Estimates how likely a payment is to be fraudulent."),
+    "ac_profile": ("ApplicationComponent", "Customer behaviour profile",
+        "Usual devices, payees, amounts and times for each customer."),
+    "ac_alert": ("ApplicationComponent", "Alerts and controls platform",
+        "Customer alerts, limits and feature switches."),
+    "ac_case": ("ApplicationComponent", "Fraud case manager", "Cases, evidence, remedies and outcomes."),
+    "ac_report": ("ApplicationComponent", "Fraud reporting hub",
+        "Builds each report from case data. Suspicious transaction reports are kept apart and restricted."),
+    "as_score": ("ApplicationService", "Central fraud analytics",
+        "External Payments Canada service that scores each Real-Time Rail payment."),
+    "as_risklist": ("ApplicationService", "Central risk list",
+        "External shared list of accounts linked to confirmed fraud."),
+    "do_signal": ("DataObject", "Fraud signal", "Device, session, payee and payment events."),
+    "do_case": ("DataObject", "Fraud case record", "What happened, evidence, contact, remedies and outcome."),
+    "sd_fraudeval": ("BusinessFunction", "Fraud Evaluation",
+        "BIAN service domain. Modelled here as assessing transactions for fraud."),
+    "sd_fraudmodel": ("BusinessFunction", "Fraud Model",
+        "BIAN service domain. Modelled here as building and maintaining fraud models."),
+    "sd_fraudres": ("BusinessFunction", "Fraud Resolution",
+        "BIAN service domain. Modelled here as resolving confirmed fraud."),
+    "sd_case": ("BusinessFunction", "Customer Case Management",
+        "BIAN service domain. Modelled here as handling a customer's case."),
+}
+
+PROPERTIES = {
+    "do_signal": {
+        "Classification": "Personal",
+        "Data owner": "Head of fraud",
+        "Retention": "13 months (sample)",
+    },
+    "do_case": {
+        "Classification": "Personal",
+        "Data owner": "Head of fraud",
+        "Retention": "7 years (sample)",
+    },
+    "ac_fraud": {
+        "Building block": "ABB",
+    },
+    "ac_profile": {
+        "Building block": "ABB",
+    },
+    "ac_alert": {
+        "Building block": "SBB",
+    },
+    "ac_case": {
+        "Building block": "SBB",
+    },
+    "ac_report": {
+        "Building block": "ABB",
+    },
+    "sd_fraudeval": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
+    "sd_fraudmodel": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
+    "sd_fraudres": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
+    "sd_case": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
+}
+
+# Each relationship sits in the segment of its source element.
+RELATIONSHIPS = [
+    R("id-rel-765", "br_fraud", "Assignment", "bp_hold"),
+    R("id-rel-766", "be_alert", "Triggering", "bp_hold"),
+    R("id-rel-767", "be_claim", "Triggering", "bp_contact"),
+    R("id-rel-768", "bp_respond", "Composition", "bp_hold"),
+    R("id-rel-769", "bp_respond", "Composition", "bp_contact"),
+    R("id-rel-770", "bp_respond", "Composition", "bp_recover"),
+    R("id-rel-771", "bp_respond", "Composition", "bp_report"),
+    R("id-rel-772", "bp_respond", "Realization", "bs_help"),
+    R("id-rel-773", "bs_help", "Serving", "ba_payer"),
+    R("id-rel-774", "bp_hold", "Triggering", "bp_contact"),
+    R("id-rel-775", "bp_contact", "Triggering", "bp_recover"),
+    R("id-rel-776", "bp_recover", "Triggering", "bp_report"),
+    R("id-rel-777", "bp_report", "Triggering", "be_closed"),
+    R("id-rel-778", "ac_fraud", "Realization", "as_fraud"),
+    R("id-rel-779", "as_fraud", "Serving", "bp_assess"),
+    R("id-rel-780", "ac_fraud", "Realization", "rq_score"),
+    R("id-rel-781", "ac_fraud", "Realization", "rq_fast"),
+    R("id-rel-782", "ac_fraud", "Flow", "ac_case", name="held payment"),
+    R("id-rel-783", "ac_fraud", "Flow", "ac_audit", name="risk decision"),
+    R("id-rel-784", "ac_fraud", "Serving", "sd_fraudeval"),
+    R("id-rel-785", "ac_fmodel", "Serving", "ac_fraud"),
+    R("id-rel-786", "ac_profile", "Serving", "ac_fraud"),
+    R("id-rel-787", "ac_profile", "Access", "do_signal", access="Read"),
+    R("id-rel-788", "as_score", "Serving", "ac_fraud"),
+    R("id-rel-789", "as_risklist", "Serving", "ac_fraud"),
+    R("id-rel-790", "ac_alert", "Realization", "as_alert"),
+    R("id-rel-791", "as_alert", "Serving", "bp_confirm"),
+    R("id-rel-792", "as_alert", "Serving", "bp_contact"),
+    R("id-rel-793", "ac_alert", "Realization", "rq_controls"),
+    R("id-rel-794", "ac_alert", "Serving", "sd_entitle"),
+    R("id-rel-795", "ac_case", "Realization", "as_case"),
+    R("id-rel-796", "as_case", "Serving", "bp_hold"),
+    R("id-rel-797", "ac_case", "Access", "do_case", access="ReadWrite"),
+    R("id-rel-798", "ac_case", "Realization", "rq_victim"),
+    R("id-rel-799", "ac_case", "Flow", "ac_report", name="case data"),
+    R("id-rel-800", "ac_case", "Serving", "sd_fraudres"),
+    R("id-rel-801", "ac_case", "Serving", "sd_case"),
+    R("id-rel-802", "ac_report", "Realization", "as_report"),
+    R("id-rel-803", "as_report", "Serving", "bp_report"),
+    R("id-rel-804", "ac_report", "Realization", "rq_share"),
+    R("id-rel-805", "ac_report", "Realization", "rq_str"),
+    R("id-rel-806", "sd_fraudeval", "Realization", "cap_fraud"),
+    R("id-rel-807", "sd_fraudmodel", "Realization", "cap_mrm"),
+    R("id-rel-808", "sd_fraudres", "Realization", "cap_recover"),
+    R("id-rel-809", "sd_case", "Realization", "cap_recover"),
+]

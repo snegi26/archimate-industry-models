@@ -53,8 +53,8 @@ All 26 views are in [docs/views](docs/views).
 The exporter, checks and page builder live in [`framework`](framework/README.md), so the same method can be
 applied to a new industry. Each one is a thin first slice, not a full enterprise model.
 
-- [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank, from loan application to funded loan,
-  with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
+- [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank covering lending, instant
+  payments and fraud, with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
 - [Valmere Defence Force](industries/defense/README.md): a fictional, unclassified defence force, from mission need to
   fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/defense/)
 

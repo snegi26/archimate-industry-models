@@ -2,7 +2,7 @@
 from archikit import R
 
 LABEL = "Risk and compliance"
-DESCRIPTION = "Rules, requirements, credit decisions, model risk and financial crime."
+DESCRIPTION = "Rules, requirements, credit decisions, model risk and identity checks."
 
 # key -> (ArchiMate type, name, documentation)
 ELEMENTS = {
@@ -36,7 +36,7 @@ ELEMENTS = {
         "Every decline carries its main reasons and a route to an underwriter."),
     "rq_consent": ("Requirement", "Share data only with consent", "Record, honour and expire each consent."),
     "rq_inventory": ("Requirement", "Register and validate models",
-        "No credit model runs without an inventory entry, a risk rating and an independent review."),
+        "No credit or fraud model runs without an inventory entry, a risk rating and an independent review."),
     "rq_tolerance": ("Requirement", "Restore lending in 2 hours",
         "Sample disruption tolerance for the origination service."),
     "rq_cyber": ("Requirement", "Protect customer data",
@@ -50,7 +50,7 @@ ELEMENTS = {
     "br_mrm": ("BusinessRole", "Model risk team", "Reviews models independently of the people who build them."),
     "bp_review": ("BusinessProcess", "Review referred case",
         "A person decides when policy refers the case or the borrower contests it."),
-    "bp_validate": ("BusinessProcess", "Validate credit model",
+    "bp_validate": ("BusinessProcess", "Validate model",
         "Independent review of soundness, performance and explainability."),
     "ac_kyc": ("ApplicationComponent", "Identity and AML screening",
         "Verifies identity and screens names against lists."),
@@ -78,6 +78,34 @@ ELEMENTS = {
         "BIAN service domain. Builds and maintains credit risk models."),
     "sd_archive": ("BusinessFunction", "Archive Services",
         "BIAN service domain. Keeps and retrieves archived records."),
+    "c_rtr13": ("Constraint", "RTR Rule 13 on fraud management",
+        "Payments Canada rule, effective 24 August 2026: confirmation of payee, a fraud assessment before "
+        "each payment is sent, monitoring, and sharing of fraud data."),
+    "c_fraudact": ("Constraint", "Bank Act rules on consumer-targeted fraud",
+        "Added by Bill C-15, which received royal assent on 26 March 2026. In force on a date set by order. "
+        "Supporting regulations, proposed in June 2026, would apply from 1 July 2027."),
+    "c_str": ("Constraint", "Suspicious transaction reports",
+        "Proceeds of Crime (Money Laundering) and Terrorist Financing Act: report to FINTRAC as soon as "
+        "practicable once there are reasonable grounds to suspect. There is no monetary threshold, and "
+        "attempted transactions count."),
+    "rq_anyhour": ("Requirement", "Reserve funds at any hour",
+        "Confirm and reserve the balance without waiting for the core."),
+    "rq_once": ("Requirement", "Never pay twice",
+        "One instruction leads to at most one payment, even when a reply is lost."),
+    "rq_payee": ("Requirement", "Show who will be paid",
+        "Run confirmation of payee and explain the risk of a mismatch before the payer decides."),
+    "rq_score": ("Requirement", "Assess fraud before sending",
+        "Get a real-time assessment for each payment, then decide to send, hold or refuse."),
+    "rq_fast": ("Requirement", "Assess risk within half a second",
+        "Sample limit, so that checks do not slow ordinary payments."),
+    "rq_share": ("Requirement", "Share confirmed fraud data",
+        "Feed the central risk list and send fraud statistics to Payments Canada each month."),
+    "rq_str": ("Requirement", "Report suspicious transactions",
+        "Send each report promptly and do not reveal it to the customer."),
+    "rq_controls": ("Requirement", "Let customers control payment features",
+        "Ask for consent before enabling a feature, and let customers lower limits or switch it off."),
+    "rq_victim": ("Requirement", "Help victims and explain remedies",
+        "Decide whether the customer is a victim, offer the remedies available and record the result."),
 }
 
 PROPERTIES = {
@@ -162,6 +190,42 @@ PROPERTIES = {
     "sd_archive": {
         "BIAN evidence": "Listed in Service Landscape v10.0",
     },
+    "rq_anyhour": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_once": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_payee": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 7 and 11",
+    },
+    "rq_score": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 13 and 14",
+    },
+    "rq_fast": {
+        "Priority": "Should",
+        "Source": "Programme (sample)",
+    },
+    "rq_share": {
+        "Priority": "Must",
+        "Source": "RTR Rule 13, sections 5, 12 and 15",
+    },
+    "rq_str": {
+        "Priority": "Must",
+        "Source": "PCMLTFA and FINTRAC guidance",
+    },
+    "rq_controls": {
+        "Priority": "Must",
+        "Source": "Bank Act, as amended by Bill C-15",
+    },
+    "rq_victim": {
+        "Priority": "Must",
+        "Source": "Bank Act, as amended by Bill C-15",
+    },
 }
 
 # Each relationship sits in the segment of its source element.
@@ -210,4 +274,17 @@ RELATIONSHIPS = [
     R("id-rel-342", "sd_rating", "Realization", "cap_decide"),
     R("id-rel-343", "sd_models", "Realization", "cap_mrm"),
     R("id-rel-344", "sd_archive", "Realization", "cap_data"),
+    R("id-rel-704", "c_rtr13", "Influence", "rq_payee", influence="+"),
+    R("id-rel-705", "c_rtr13", "Influence", "rq_score", influence="+"),
+    R("id-rel-706", "c_rtr13", "Influence", "rq_share", influence="+"),
+    R("id-rel-707", "c_str", "Influence", "rq_str", influence="+"),
+    R("id-rel-708", "c_fraudact", "Influence", "rq_controls", influence="+"),
+    R("id-rel-709", "c_fraudact", "Influence", "rq_victim", influence="+"),
+    R("id-rel-710", "rq_anyhour", "Realization", "o_pay"),
+    R("id-rel-711", "rq_once", "Realization", "o_pay"),
+    R("id-rel-712", "rq_payee", "Realization", "o_fraud"),
+    R("id-rel-713", "rq_score", "Realization", "o_fraud"),
+    R("id-rel-714", "rq_fast", "Realization", "o_friction"),
+    R("id-rel-715", "ac_registry", "Flow", "ac_fmodel", name="approved version"),
+    R("id-rel-716", "ac_registry", "Serving", "sd_fraudmodel"),
 ]

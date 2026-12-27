@@ -77,4 +77,13 @@ RELATIONSHIPS = [
     R("id-rel-529", "fac_dc", "Composition", "n_main"),
     R("id-rel-530", "cn_link", "Association", "n_main"),
     R("id-rel-531", "cn_link", "Association", "n_region_a"),
+    R("id-rel-810", "ts_run", "Serving", "ac_party"),
+    R("id-rel-811", "ts_run", "Serving", "ac_rtrgw"),
+    R("id-rel-812", "ts_run", "Serving", "ac_fraud"),
+    R("id-rel-813", "ts_run", "Serving", "ac_alert"),
+    R("id-rel-814", "ts_run", "Serving", "ac_liq"),
+    R("id-rel-815", "ts_run", "Serving", "ac_bal"),
+    R("id-rel-816", "ts_run", "Serving", "ac_case"),
+    R("id-rel-817", "ts_event", "Serving", "ac_profile"),
+    R("id-rel-818", "ts_db", "Serving", "ac_bal"),
 ]

@@ -2,7 +2,7 @@
 from archikit import R
 
 LABEL = "Customer and channels"
-DESCRIPTION = "The borrower, the channels and the party record."
+DESCRIPTION = "Customers, the channels and the party record."
 
 # key -> (ArchiMate type, name, documentation)
 ELEMENTS = {
@@ -19,6 +19,12 @@ ELEMENTS = {
         "BIAN service domain. Maintains reference data about each party."),
     "sd_offer": ("BusinessFunction", "Customer Offer",
         "BIAN service domain. Orchestrates an offer from application to acceptance."),
+    "ba_payer": ("BusinessActor", "Payer", "A customer sending money from their account."),
+    "bs_pay": ("BusinessService", "Instant payment service",
+        "Send money to another account at any hour and know the result."),
+    "ac_payui": ("ApplicationComponent", "Digital payments app", "Payment journey inside mobile and web banking."),
+    "sd_entitle": ("BusinessFunction", "Customer Access Entitlement",
+        "BIAN service domain. Maintains what a customer may do through each channel."),
 }
 
 PROPERTIES = {
@@ -39,6 +45,12 @@ PROPERTIES = {
     "sd_offer": {
         "BIAN evidence": "Listed in Service Landscape v10.0",
     },
+    "ac_payui": {
+        "Building block": "SBB",
+    },
+    "sd_entitle": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
 }
 
 # Each relationship sits in the segment of its source element.
@@ -56,4 +68,14 @@ RELATIONSHIPS = [
     R("id-rel-111", "ac_party", "Serving", "sd_party"),
     R("id-rel-112", "sd_party", "Realization", "cap_party"),
     R("id-rel-113", "sd_offer", "Realization", "cap_orig"),
+    R("id-rel-694", "bs_pay", "Serving", "ba_payer"),
+    R("id-rel-695", "bi_app", "Assignment", "bs_pay"),
+    R("id-rel-696", "bi_app", "Serving", "ba_payer"),
+    R("id-rel-697", "ac_payui", "Serving", "bi_app"),
+    R("id-rel-698", "ac_payui", "Flow", "ac_payhub", name="instruction"),
+    R("id-rel-699", "ac_party", "Realization", "as_payee"),
+    R("id-rel-700", "ac_party", "Realization", "rq_payee"),
+    R("id-rel-701", "ac_party", "Serving", "ac_payhub"),
+    R("id-rel-702", "ac_party", "Serving", "sd_payee"),
+    R("id-rel-703", "sd_entitle", "Realization", "cap_control"),
 ]
