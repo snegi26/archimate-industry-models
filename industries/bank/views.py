@@ -28,7 +28,7 @@ def bian_lane(triples, x):
 
 
 def plateau(key, x, w, components):
-    return box(key, x, 30, w, 465, [
+    return box(key, x, 30, w, 600, [
         box(c, x + 15 + (i % 2) * 165, 70 + (i // 2) * 69, 155, 62) for i, c in enumerate(components)])
 
 
@@ -67,14 +67,17 @@ VIEWS = [
         phases=["B"], segment="strategy", stakeholders="Board; investment committee",
         concerns="Where to invest first",
         blurb="The deeper the colour, the bigger the gap between current and target maturity. Origination, decisioning, "
-              "fulfilment, loan accounting, model risk, decision evidence and both fraud capabilities need the most work.",
-        height=500,
+              "fulfilment, model risk, evidence, fraud, data sharing and most of cyber security need the most work.",
+        height=660,
         nodes=[
             box("cap_lend", 20, 20, 1160, 140, row(["cap_orig", "cap_decide", "cap_agree", "cap_fulfil"], 60, w=200, h=75, x0=20, x1=1180)),
             box("cap_trust", 20, 180, 1160, 140,
                 row(["cap_party", "cap_kyc", "cap_fraud", "cap_control", "cap_recover"], 220, w=200, h=75, x0=20, x1=1180)),
             box("cap_enable", 20, 340, 1160, 140,
                 row(["cap_core", "cap_pay", "cap_liq", "cap_mrm", "cap_data", "cap_res"], 380, w=170, h=75, x0=20, x1=1180)),
+            box("cap_open", 20, 500, 400, 140, row(["cap_share", "cap_partner"], 540, w=170, h=75, x0=20, x1=420)),
+            box("cap_secure", 440, 500, 740, 140,
+                row(["cap_access", "cap_crypto", "cap_detect", "cap_respond"], 540, w=160, h=75, x0=440, x1=1180)),
         ],
     ),
     make_view(
@@ -190,17 +193,19 @@ VIEWS = [
         viewpoint="Implementation and migration viewpoint", std="Layered",
         adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
         stakeholders="Investment committee; programme director", concerns="What is delivered when, and which gap it closes",
-        blurb="Credit and fraud decisions go digital first, on the legacy core. The new ledger, round-the-clock balances "
-              "and instant payments follow, once the fraud engine is live.",
-        height=820, hide={"Flow", "Serving", "Realization"},
+        blurb="Credit decisions, fraud decisions and the security base come first. The new ledger, instant payments and "
+              "open banking follow, because each of them depends on that base.",
+        height=1010, hide={"Flow", "Serving", "Realization"},
         nodes=[plateau("pl_base", 20, 350, ["ac_branch", "ac_core"]),
                plateau("pl_t1", 425, 350, ["ac_core", "ac_los", "ac_docs", "ac_decide", "ac_registry", "ac_audit", "ac_fraud",
-                                          "ac_case"]),
+                                          "ac_case", "ac_ciam", "ac_siem"]),
                plateau("pl_tgt", 830, 350, ["ac_core", "ac_los", "ac_docs", "ac_decide", "ac_registry", "ac_audit",
-                                            "ac_fraud", "ac_case", "ac_ledger", "ac_payhub", "ac_bal", "ac_rtrgw"])]
-        + columns(["gap_rekey", "gap_dec", "gap_fraud"], 540, 110, 100, 10, 425)
-        + columns(["gap_ledger", "gap_pay", "gap_hours"], 540, 110, 100, 10, 830)
-        + columns(["wp1", "wp2", "wp6"], 690, 110, 110, 10, 425) + columns(["wp3", "wp4", "wp5"], 690, 110, 110, 10, 830),
+                                            "ac_fraud", "ac_case", "ac_ciam", "ac_siem", "ac_ledger", "ac_payhub", "ac_bal", "ac_rtrgw",
+                                            "ac_apigw", "ac_datasvc"])]
+        + columns(["gap_rekey", "gap_dec"], 665, 170, 60, 10, 425) + columns(["gap_fraud", "gap_trust"], 735, 170, 60, 10, 425)
+        + columns(["gap_ledger", "gap_pay"], 665, 170, 60, 10, 830) + columns(["gap_hours", "gap_share"], 735, 170, 60, 10, 830)
+        + columns(["wp1", "wp2"], 850, 170, 65, 10, 425) + columns(["wp6", "wp8"], 925, 170, 65, 10, 425)
+        + columns(["wp3", "wp4"], 850, 170, 65, 10, 830) + columns(["wp5", "wp7"], 925, 170, 65, 10, 830),
     ),
     make_view(
         "payments-motivation", "Motivation: payments", "Why Larkwater is changing payments and fraud control",
@@ -332,5 +337,170 @@ VIEWS = [
         + columns(["adr_006", "adr_007", "adr_008", "adr_009"], 145, 240, 95, 45, 35)
         + columns(["ac_bal", "ac_rtrgw", "ac_fraud", "ac_party"], 300, 240, 60, 45, 35)
         + [box("wp5", 35, 415, 525, 55), box("wp6", 605, 415, 525, 55)],
+    ),
+    make_view(
+        "open-motivation", "Motivation: data and security", "Why Larkwater is opening its data and raising its defences",
+        viewpoint="Motivation viewpoint", std="Motivation", adm="Preliminary and Phase A: Architecture Vision",
+        phases=["P/A", "RM"], segment="strategy", stakeholders="Board; CISO; Bank of Canada; account holders",
+        concerns="Why open banking and security are one programme",
+        blurb="Sharing data with partners opens a new way in, so the security base has to come first. The customer keeps "
+              "control of the data throughout.",
+        height=660,
+        nodes=[box("stk_open", 45, 20, 160, 55), box("stk_boc", 235, 20, 160, 55), box("stk_ciso", 435, 20, 720, 55),
+               box("drv_data", 45, 125, 350, 60), box("drv_attack", 435, 125, 450, 60), box("drv_quantum", 925, 125, 230, 60),
+               box("as_scrape", 45, 235, 350, 60), box("as_flat", 435, 235, 210, 60), box("as_apart", 675, 235, 210, 60),
+               box("as_crypto", 925, 235, 230, 60), box("g_open", 45, 345, 350, 60), box("g_secure", 435, 345, 720, 60),
+               box("o_scrape", 45, 455, 160, 60), box("o_revoke", 235, 455, 160, 60), box("o_detect", 435, 455, 450, 60),
+               box("o_crypto", 925, 455, 230, 60), box("rq_token", 45, 565, 160, 65), box("rq_revoke", 235, 565, 160, 65),
+               box("rq_detect", 435, 565, 450, 65), box("rq_agile", 925, 565, 230, 65)],
+    ),
+    make_view(
+        "sharing-stream", "Value stream: data", "Value stream: request to shared data",
+        viewpoint="Value stream viewpoint", std="Layered", adm="Phase B: Business Architecture",
+        phases=["P/A", "B"], segment="strategy", stakeholders="Head of open banking; account holders",
+        concerns="Which capabilities each stage depends on",
+        blurb="The customer agrees with the partner first, then proves who they are and confirms at the bank. They can "
+              "withdraw at any time.",
+        height=570,
+        nodes=columns(["cap_partner", "cap_access", "cap_party", "cap_share", "cap_control"], 20, 170, 60, 60, 45)
+        + [box("vs_share", 20, 150, 1160, 115, columns(["vd1", "vd2", "vd3", "vd4", "vd5"], 185, 170, 64, 60, 45))]
+        + [box("cap_crypto", 620, 335, 170, 60), box("cap_detect", 850, 335, 170, 60)]
+        + columns(["stk_open", "val_choice"], 470, 170, 65, 60, 45),
+    ),
+    make_view(
+        "sharing-journey", "Data sharing (layered)", "Layered view: share account data with a partner",
+        viewpoint="Layered viewpoint", std="Layered", adm="Phases B, C and D", phases=["B", "C", "D"],
+        segment="openbanking", stakeholders="Product owner; solution architects; Bank of Canada",
+        concerns="How consent is given, used and withdrawn through every layer",
+        blurb="The customer signs in at the bank, so the partner never sees a password. Withdrawing consent also cancels "
+              "the partner's tokens.",
+        height=790, hide={"Flow", "Association"},
+        nodes=columns(["ba_partner", "bs_share", "ba_holder", "bi_app"], 20, 200, 60, 105, 45)
+        + columns(["be_dreq", None, None, "be_shared"], 130, 200, 60, 105, 45)
+        + [box("bp_shareflow", 30, 235, 1140, 125,
+               columns(["bp_checkpartner", "bp_signin", "bp_confirmshare", "bp_release", "bp_manage"], 275, 190, 60, 40, 45))]
+        + columns(["as_partner", "as_authz", "as_consent", "as_dataapi", "as_revoke"], 410, 190, 60, 40, 45)
+        + columns(["ac_partnerdir", "ac_ciam", "ac_party", "ac_apigw"], 520, 190, 60, 40, 45)
+        + [box("ts_run", 45, 630, 1110, 50), box("n_k8s", 45, 720, 1110, 50)],
+    ),
+    make_view(
+        "partner-access", "Partner access", "Application cooperation for partner access",
+        viewpoint="Application cooperation viewpoint", std="Layered", adm="Phase C: Information Systems Architecture",
+        phases=["C"], segment="openbanking", stakeholders="Solution architects; CISO",
+        concerns="What is checked before a partner receives any data",
+        blurb="On every call, the gateway checks the partner, the token and the consent. It reads from a copy, so partner "
+              "traffic never reaches the ledgers or the core.",
+        height=640,
+        nodes=columns(["as_registry", "do_partner", "do_consent", "ac_consentui"], 30, 200, 65, 110, 35)
+        + columns([None, "ac_partnerdir", "ac_party"], 160, 200, 65, 110, 35)
+        + columns(["ba_partner", None, "ac_apigw", "ac_siem"], 300, 200, 65, 110, 35)
+        + columns([None, "as_dataapi", "ac_datasvc", "ac_ciam"], 430, 200, 65, 110, 35)
+        + columns([None, "ac_core", "do_shared", "do_token"], 560, 200, 65, 110, 35),
+    ),
+    make_view(
+        "threats", "Threats and controls", "From threat to requirement to control to what it protects",
+        viewpoint="Risk and security viewpoint", std="Layered", adm="Phase C and D, with Requirements Management",
+        phases=["C", "D", "RM"], segment="security", stakeholders="CISO; chief risk officer; OSFI",
+        concerns="Whether each main threat has a control, and what that control protects",
+        blurb="Each column starts with a threat and ends with the part of the bank it aims at. Threats are modelled as "
+              "assessments and controls as components or services.",
+        height=560, hide={"Flow", "Access"},
+        nodes=columns(["th_ato", "th_partner", "th_message", "th_ransom", "th_admin", "th_supply"], 30, 170, 100, 24, 30)
+        + columns(["rq_mfa", "rq_token", "rq_sign", "rq_vault", "rq_priv", "rq_build"], 185, 170, 85, 24, 30)
+        + [box("ac_ciam", 30, 325, 364, 65)]
+        + columns([None, None, "ts_hsm", "ts_vault", "ac_pam", "ac_pipeline"], 325, 170, 65, 24, 30)
+        + columns(["ac_payui", "ac_apigw", "ac_rtrgw", "ac_ledger", "ac_core", "n_k8s"], 455, 170, 65, 24, 30),
+    ),
+    make_view(
+        "trust-zones", "Trust zones", "Trust zones and the services that guard them",
+        viewpoint="Trust boundary viewpoint", std="Layered", adm="Phases C and D: Application and Technology Architecture",
+        phases=["C", "D"], segment="security", stakeholders="CISO; head of infrastructure",
+        concerns="Where callers are identified and which path reaches the money",
+        blurb="Outside parties reach only the edge zone. Being inside a zone earns no trust, because each call still has "
+              "to prove who is making it.",
+        height=640,
+        nodes=[box("z_out", 20, 20, 230, 380, [box("as_rtr", 40, 65, 190, 65), box("as_registry", 40, 185, 190, 65),
+                                               box("ba_partner", 40, 305, 190, 65)]),
+               box("z_edge", 315, 20, 230, 380, [box("ac_rtrgw", 335, 65, 190, 65), box("ac_ciam", 335, 185, 190, 65),
+                                                 box("ac_apigw", 335, 305, 190, 65)]),
+               box("z_service", 610, 20, 230, 380, [box("ac_payhub", 630, 65, 190, 65), box("ac_partnerdir", 630, 185, 190, 65),
+                                                    box("ac_datasvc", 630, 305, 190, 65)]),
+               box("z_core", 905, 20, 230, 380, [box("ac_bal", 925, 65, 190, 65), box("ac_ledger", 925, 185, 190, 65),
+                                                 box("ac_core", 925, 305, 190, 65)]),
+               box("z_sec", 20, 480, 1115, 130, [box("n_hsm", 40, 525, 190, 65), box("ac_siem", 335, 525, 190, 65),
+                                                 box("n_vault", 630, 525, 190, 65), box("ac_pam", 925, 525, 190, 65)])],
+    ),
+    make_view(
+        "incident-response", "Incident response", "Layered view: respond to a cyber incident",
+        viewpoint="Layered viewpoint", std="Layered", adm="Phases B, C and D", phases=["B", "C", "D"],
+        segment="security", stakeholders="CISO; head of fraud; OSFI",
+        concerns="How the bank contains an attack, meets its deadlines and helps the customers affected",
+        blurb="Security and fraud share signals both ways. When customers are affected, the incident opens fraud cases, so "
+              "nobody has to report the same problem twice.",
+        height=620,
+        nodes=columns(["be_secalert", "br_soc", None, "be_restored"], 20, 255, 60, 30, 45)
+        + [box("bp_incident", 30, 130, 1140, 120,
+               columns(["bp_triage", "bp_contain", "bp_notify", "bp_restore"], 170, 255, 60, 30, 45))]
+        + columns(["as_detect", "as_revoke", "as_incident", "ts_vault"], 300, 255, 60, 30, 45)
+        + columns(["ac_siem", "ac_ciam", "ac_incident", "n_vault"], 410, 255, 60, 30, 45)
+        + columns(["ac_fraud", "ac_profile", "ac_case", "do_incident"], 530, 255, 60, 30, 45),
+    ),
+    make_view(
+        "security-compliance", "Data and security rules", "Open banking and security: from rule to requirement to control",
+        viewpoint="Compliance viewpoint", std="Layered", adm="Phase A, with Requirements Management and Phase G",
+        phases=["P/A", "G/H", "RM"], segment="risk", stakeholders="Chief compliance officer; CISO; Bank of Canada; OSFI",
+        concerns="Which rule applies and what meets it",
+        blurb="Two of these sources bind the bank today: the incident advisory and Guideline B-13. The open banking "
+              "regulations are a draft, and the critical systems act is not in force.",
+        height=500, hide={"Flow", "Serving"},
+        nodes=[box("stk_boc", 20, 20, 575, 55), box("stk_osfi", 615, 20, 425, 55), box("c_cdb", 20, 120, 425, 105),
+               box("c_fapi", 465, 120, 130, 105), box("c_b13", 615, 120, 130, 105), box("c_incident", 763, 120, 130, 105),
+               box("c_pqc", 911, 120, 130, 105), box("c_ccspa", 1059, 120, 130, 105),
+               box("rq_partner", 20, 250, 130, 90), box("rq_renew", 168, 250, 130, 90), box("rq_avail", 315, 250, 130, 90),
+               box("rq_token", 465, 250, 130, 90), box("rq_detect", 615, 250, 130, 90), box("rq_report", 763, 250, 130, 90),
+               box("rq_agile", 911, 250, 130, 90), box("rq_build", 1059, 250, 130, 90),
+               box("ac_partnerdir", 20, 395, 130, 75), box("ac_party", 168, 395, 130, 75), box("ac_apigw", 315, 395, 130, 75),
+               box("ac_ciam", 465, 395, 130, 75), box("ac_siem", 615, 395, 130, 75), box("ac_incident", 763, 395, 130, 75),
+               box("ac_cryptoinv", 911, 395, 130, 75), box("ac_pipeline", 1059, 395, 130, 75)],
+    ),
+    make_view(
+        "crypto", "Encryption", "Replaceable encryption",
+        viewpoint="Technology and security viewpoint", std="Layered", adm="Phase D: Technology Architecture",
+        phases=["D"], segment="security", stakeholders="CISO; head of infrastructure; OSFI",
+        concerns="How the bank can change algorithms without redesigning its systems",
+        blurb="Applications ask one service to sign or protect, and never choose the algorithm. The inventory shows what "
+              "has to move to quantum-safe algorithms, and in which order.",
+        height=440, hide={"Flow"},
+        nodes=columns(["c_pqc", "rq_agile", "ac_cryptoinv", "do_crypto"], 30, 200, 65, 110, 35)
+        + columns([None, "rq_cyber", "ts_key", "n_region_a"], 185, 200, 65, 110, 35)
+        + columns(["ac_rtrgw", "ac_ciam", "ts_hsm", "n_hsm"], 340, 200, 65, 110, 35),
+    ),
+    make_view(
+        "security-bian", "BIAN: data and security", "Open banking and security: capabilities, BIAN service domains and components",
+        viewpoint="Reference model mapping", std="Layered", adm="Phases B and C: Business and Application Architecture",
+        phases=["B", "C"], segment="security", stakeholders="Enterprise and solution architects",
+        concerns="Whether service boundaries follow the industry reference model",
+        blurb="Customer Consent and Partner Management were added to the BIAN landscape in version 14.0. The public "
+              "BIAN list shows few security domains, so two of them cover most of this area.",
+        height=420, hide={"Flow", "Access"},
+        nodes=bian_lane([
+            ("cap_share", "sd_consent", "ac_party"), ("cap_partner", "sd_partner", "ac_partnerdir"),
+            ("cap_access", "sd_partyauth", "ac_ciam"), ("cap_access", "sd_empaccess", "ac_pam")], 25)
+        + bian_lane([
+            ("cap_crypto", "sd_secadvise", "ac_cryptoinv"), ("cap_detect", "sd_secassure", "ac_siem"),
+            ("cap_respond", "sd_secassure", "ac_siem")], 625),
+    ),
+    make_view(
+        "security-decisions", "Data and security decisions", "Architecture decisions for open banking and security",
+        viewpoint="Decision register viewpoint", std="Layered", adm="Phase G: Implementation Governance",
+        phases=["G/H"], segment="governance", stakeholders="Architecture board; CISO; head of open banking",
+        concerns="Which decisions are binding, why, and who pays for them",
+        blurb="Open banking stays read-only until the law allows partner payments. When it does, partners use the same "
+              "payment path and fraud decision as the bank's own app.",
+        height=500, hide={"Flow", "Serving", "Realization"},
+        nodes=columns(["as_scrape", "p_read", "c_fapi", "p_verify", "as_apart", "rq_agile"], 20, 165, 65, 27, 35)
+        + columns(["adr_010", "adr_012", "adr_011", "adr_013", "adr_014", "adr_015"], 145, 165, 115, 27, 35)
+        + columns(["ac_apigw", "as_init", "ac_ciam", "ts_iam", "ac_siem", "ac_cryptoinv"], 315, 165, 60, 27, 35)
+        + [box("wp7", 35, 425, 357, 50), box("wp8", 419, 425, 741, 50)],
     ),
 ]

@@ -25,6 +25,16 @@ ELEMENTS = {
     "ac_payui": ("ApplicationComponent", "Digital payments app", "Payment journey inside mobile and web banking."),
     "sd_entitle": ("BusinessFunction", "Customer Access Entitlement",
         "BIAN service domain. Maintains what a customer may do through each channel."),
+    "ba_holder": ("BusinessActor", "Account holder", "A customer who shares account data with a company they choose."),
+    "ac_consentui": ("ApplicationComponent", "Sharing dashboard",
+        "Shows who has access, to what and until when. One button stops it."),
+    "as_consent": ("ApplicationService", "Consent service", "Record, check, renew and withdraw a consent."),
+    "do_consent": ("DataObject", "Consent record",
+        "Partner, accounts, data types, purpose, start, expiry and withdrawal."),
+    "sd_consent": ("BusinessFunction", "Customer Consent",
+        "BIAN service domain. Modelled here as keeping what a customer has agreed to."),
+    "sd_partyauth": ("BusinessFunction", "Party Authentication",
+        "BIAN service domain. Modelled here as proving who a customer is."),
 }
 
 PROPERTIES = {
@@ -49,6 +59,20 @@ PROPERTIES = {
         "Building block": "SBB",
     },
     "sd_entitle": {
+        "BIAN evidence": "Listed in Service Landscape v10.0",
+    },
+    "do_consent": {
+        "Classification": "Personal",
+        "Data owner": "Chief customer officer",
+        "Retention": "5 years, as proposed in the draft regulations",
+    },
+    "ac_consentui": {
+        "Building block": "ABB",
+    },
+    "sd_consent": {
+        "BIAN evidence": "Added in v14.0",
+    },
+    "sd_partyauth": {
         "BIAN evidence": "Listed in Service Landscape v10.0",
     },
 }
@@ -78,4 +102,16 @@ RELATIONSHIPS = [
     R("id-rel-701", "ac_party", "Serving", "ac_payhub"),
     R("id-rel-702", "ac_party", "Serving", "sd_payee"),
     R("id-rel-703", "sd_entitle", "Realization", "cap_control"),
+    R("id-rel-896", "ac_consentui", "Serving", "bi_app"),
+    R("id-rel-897", "ac_consentui", "Flow", "ac_party", name="renew or withdraw"),
+    R("id-rel-898", "ac_party", "Realization", "as_consent"),
+    R("id-rel-899", "as_consent", "Serving", "bp_confirmshare"),
+    R("id-rel-900", "as_consent", "Serving", "bp_manage"),
+    R("id-rel-901", "ac_party", "Access", "do_consent", access="ReadWrite"),
+    R("id-rel-902", "ac_party", "Realization", "rq_renew"),
+    R("id-rel-903", "ac_party", "Serving", "ac_apigw"),
+    R("id-rel-904", "ac_party", "Serving", "sd_consent"),
+    R("id-rel-905", "sd_consent", "Realization", "cap_share"),
+    R("id-rel-906", "sd_partyauth", "Realization", "cap_access"),
+    R("id-rel-907", "bi_app", "Assignment", "bs_share"),
 ]

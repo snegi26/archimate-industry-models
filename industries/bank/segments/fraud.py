@@ -137,4 +137,5 @@ RELATIONSHIPS = [
     R("id-rel-807", "sd_fraudmodel", "Realization", "cap_mrm"),
     R("id-rel-808", "sd_fraudres", "Realization", "cap_recover"),
     R("id-rel-809", "sd_case", "Realization", "cap_recover"),
+    R("id-rel-925", "ac_fraud", "Flow", "ac_siem", name="fraud alert"),
 ]

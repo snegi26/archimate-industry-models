@@ -108,4 +108,6 @@ RELATIONSHIPS = [
     R("id-rel-238", "sd_loan", "Realization", "cap_core"),
     R("id-rel-239", "sd_position", "Realization", "cap_core"),
     R("id-rel-240", "bp_decide", "Triggering", "bp_review", name="referred"),
+    R("id-rel-908", "ac_ledger", "Flow", "ac_datasvc", name="loan accounts"),
+    R("id-rel-909", "ac_core", "Flow", "ac_datasvc", name="transactions"),
 ]

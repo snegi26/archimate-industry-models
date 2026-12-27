@@ -4,13 +4,13 @@ IDENTIFIER = "id-larkwater-bank-model"
 NAME = "Larkwater Bank: ArchiMate 3.2 model"
 FILENAME = "larkwater-bank-archimate.xml"
 DOCUMENTATION = (
-    "A fictional Canadian bank. The model follows two value streams from driver to technology: application to funded "
-    "loan, and instruction to confirmed payment, with fraud prevention and response around the second. Service "
-    "boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample "
+    "A fictional Canadian bank. The model follows three value streams from driver to technology: application to "
+    "funded loan, instruction to confirmed payment, and request to shared data. Fraud control and cyber security run "
+    "across all three. Service boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample "
     "values in CAD."
 )
 
-SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "fraud", "technology", "governance"]
+SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "fraud", "openbanking", "security", "technology", "governance"]
 
 # Property names in this list keep their exchange-file IDs between versions. Append only.
 PINNED_PROPS = [
@@ -22,17 +22,17 @@ PINNED_PROPS = [
 
 PAGE = {
     "title": "Larkwater Bank in ArchiMate",
-    "description": "An ArchiMate 3.2 model of a fictional Canadian bank: lending, instant payments and fraud.",
-    "heading": "A bank that lends, pays and stops fraud, in ArchiMate 3.2",
+    "description": "An ArchiMate 3.2 model of a fictional Canadian bank: lending, payments, fraud, open banking and security.",
+    "heading": "A bank that lends, pays and shares data safely, in ArchiMate 3.2",
     "lede": (
-        "Larkwater Bank is a fictional Canadian bank. It wants to fund loans the same day and offer instant payments at "
-        "any hour, while stopping fraud before the money leaves and proving every decision."
+        "Larkwater Bank is a fictional Canadian bank. It wants to fund loans the same day, offer instant "
+        "payments at any hour and open its data to partners, while stopping fraud and attacks before customers feel them."
     ),
     "cards": [
         ("The problem", "The core posts overnight, but instant payments run all day and cannot be reversed."),
-        ("The approach", "Two value streams, traced from driver to cloud region. Services follow BIAN service domains."),
-        ("The tension", "Speed against proof: each automated decision must be fast, explainable and replayable."),
-        ("The outcome", "Six work packages and three plateaus, CAD 49m for CAD 20.7m a year in sample benefits."),
+        ("The approach", "Three value streams, traced from driver to cloud region. Services follow BIAN service domains."),
+        ("The tension", "Openness against control: each new way in needs a fast check that the bank can prove."),
+        ("The outcome", "Eight work packages and three plateaus, CAD 65.5m for CAD 25.1m a year in sample benefits."),
     ],
     "note": "Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.",
     "footer": (
@@ -67,6 +67,16 @@ PAGE = {
         ("Quebec Law 25, section 12.1, explained", "https://secureprivacy.ai/blog/quebec-law-25-automated-decision-making"),
         ("Draft Consumer-Driven Banking Regulations, summary by DLA Piper",
          "https://www.dlapiper.com/en-ie/insights/publications/2026/08/preparing-for-open-banking-key-takeaways-from-canadas-draft-consumer-driven-banking-regulations"),
+        ("Consumer-Driven Banking Act explained, DLA Piper",
+         "https://www.dlapiper.com/en-us/insights/publications/2026/04/the-new-consumer-driven-banking-act-explained"),
+        ("Bank of Canada: FAPI 2.0 chosen for consumer-driven banking",
+         "https://www.bankofcanada.ca/2026/12/the-bank-of-canada-has-chosen-fapi-2-0-as-the-security-profile-for-the-consumer-driven-banking-framework/"),
+        ("OpenID Foundation: FAPI 2.0 Security Profile", "https://openid.net/specs/fapi-security-profile-2_0-final.html"),
+        ("OSFI: technology and cyber security incident reporting",
+         "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-security-incident-reporting"),
+        ("OSFI: post-quantum cryptography migration",
+         "https://www.osfi-bsif.gc.ca/index%2Ephp/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration"),
+        ("Critical Cyber Systems Protection Act", "https://laws-lois.justice.gc.ca/eng/acts/C-47.4/page-1.html"),
         ("Payments Canada: Real-Time Rail fraud services",
          "https://www.payments.ca/systems-services/payment-systems/real-time-rail-payment-system/rtr-fraud"),
         ("Payments Canada: RTR Rule 13, Fraud Management", "https://www.payments.ca/sites/default/files/rtr_rule13.pdf"),

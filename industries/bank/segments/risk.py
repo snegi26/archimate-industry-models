@@ -19,8 +19,9 @@ ELEMENTS = {
         "Section 12.1: tell people when a decision is fully automated, explain it on request and let them put "
         "their case to staff."),
     "c_cdb": ("Constraint", "Open banking rules (draft)",
-        "Consumer-Driven Banking Regulations, proposed in June 2026. Lending accounts are in the proposed "
-        "data scope. Watch for the final text."),
+        "Consumer-Driven Banking Regulations, proposed in June 2026. They cover consent, availability, "
+        "records and breach reports. Deposit and payment accounts come first, then lending. No final text was "
+        "found in December 2026."),
     "c_e23": ("Constraint", "OSFI E-23 model risk",
         "Guideline E-23 (2027), effective 1 May 2027. Covers AI and machine-learning models."),
     "c_e21": ("Constraint", "OSFI E-21 resilience",
@@ -106,6 +107,41 @@ ELEMENTS = {
         "Ask for consent before enabling a feature, and let customers lower limits or switch it off."),
     "rq_victim": ("Requirement", "Help victims and explain remedies",
         "Decide whether the customer is a victim, offer the remedies available and record the result."),
+    "c_fapi": ("Constraint", "FAPI 2.0 security profile",
+        "OpenID Foundation profile for high-value APIs. The Bank of Canada chose it for open banking in "
+        "December 2026, and its guidance is still to come."),
+    "c_incident": ("Constraint", "OSFI incident reporting advisory",
+        "Report a technology or cyber incident to OSFI within 24 hours, or sooner if possible."),
+    "c_pqc": ("Constraint", "OSFI letter on post-quantum migration",
+        "December 2026 letter: speed up the move to quantum-safe cryptography, and choose solutions that can "
+        "be replaced quickly."),
+    "c_ccspa": ("Constraint", "Critical Cyber Systems Protection Act",
+        "Passed in June 2026 and not in force. It would add a cyber security program, supply chain duties and "
+        "incident reports to the Communications Security Establishment within 72 hours at most."),
+    "rq_renew": ("Requirement", "Renew each consent every 12 months",
+        "Ask again, with a fresh sign-in, or stop sharing."),
+    "rq_revoke": ("Requirement", "Stop sharing on request", "Withdrawal cancels the tokens as well as the record."),
+    "rq_partner": ("Requirement", "Share only with listed partners",
+        "Check the public registry before each release of data."),
+    "rq_token": ("Requirement", "Tie each token to one partner",
+        "A stolen access token is useless without the partner's private key."),
+    "rq_avail": ("Requirement", "Stay 99.5% available", "Measured each month, as the draft regulations propose."),
+    "rq_mfa": ("Requirement", "Use phishing-resistant sign-in",
+        "Passkeys for sign-in, with a second check for risky steps."),
+    "rq_sign": ("Requirement", "Sign and check every rail message",
+        "A message changed or created outside the gateway is rejected."),
+    "rq_vault": ("Requirement", "Restore from clean, isolated copies",
+        "Copies that an attacker on the network cannot change or delete."),
+    "rq_priv": ("Requirement", "Grant privileged access per task",
+        "Short, approved and recorded sessions. No standing administrator rights."),
+    "rq_build": ("Requirement", "Run only checked and signed builds",
+        "Scan each dependency, list the parts and refuse unsigned software."),
+    "rq_detect": ("Requirement", "Detect attacks across teams",
+        "Join sign-in, partner, payment and administrator events."),
+    "rq_report": ("Requirement", "Report incidents within 24 hours",
+        "Tell OSFI first, then the Bank of Canada and customers where their rules apply."),
+    "rq_agile": ("Requirement", "Replace encryption without redesign",
+        "Applications ask for protection by purpose, not by algorithm."),
 }
 
 PROPERTIES = {
@@ -226,6 +262,58 @@ PROPERTIES = {
         "Priority": "Must",
         "Source": "Bank Act, as amended by Bill C-15",
     },
+    "rq_renew": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_revoke": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_partner": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_token": {
+        "Priority": "Must",
+        "Source": "FAPI 2.0 Security Profile",
+    },
+    "rq_avail": {
+        "Priority": "Should",
+        "Source": "Proposed Consumer-Driven Banking Regulations",
+    },
+    "rq_mfa": {
+        "Priority": "Must",
+        "Source": "Proposed Consumer-Driven Banking Regulations and OSFI Guideline B-13",
+    },
+    "rq_sign": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_vault": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_priv": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_build": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_detect": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-13",
+    },
+    "rq_report": {
+        "Priority": "Must",
+        "Source": "OSFI incident reporting advisory",
+    },
+    "rq_agile": {
+        "Priority": "Should",
+        "Source": "OSFI letter, December 2026",
+    },
 }
 
 # Each relationship sits in the segment of its source element.
@@ -287,4 +375,17 @@ RELATIONSHIPS = [
     R("id-rel-714", "rq_fast", "Realization", "o_friction"),
     R("id-rel-715", "ac_registry", "Flow", "ac_fmodel", name="approved version"),
     R("id-rel-716", "ac_registry", "Serving", "sd_fraudmodel"),
+    R("id-rel-910", "c_cdb", "Influence", "rq_renew", influence="+"),
+    R("id-rel-911", "c_cdb", "Influence", "rq_partner", influence="+"),
+    R("id-rel-912", "c_cdb", "Influence", "rq_avail", influence="+"),
+    R("id-rel-913", "c_cdb", "Influence", "rq_mfa", influence="+"),
+    R("id-rel-914", "c_fapi", "Influence", "rq_token", influence="+"),
+    R("id-rel-915", "c_b13", "Influence", "rq_detect", influence="+"),
+    R("id-rel-916", "c_incident", "Influence", "rq_report", influence="+"),
+    R("id-rel-917", "c_pqc", "Influence", "rq_agile", influence="+"),
+    R("id-rel-918", "c_ccspa", "Influence", "rq_build", influence="+"),
+    R("id-rel-919", "rq_revoke", "Realization", "o_revoke"),
+    R("id-rel-920", "rq_token", "Realization", "o_scrape"),
+    R("id-rel-921", "rq_detect", "Realization", "o_detect"),
+    R("id-rel-922", "rq_agile", "Realization", "o_crypto"),
 ]

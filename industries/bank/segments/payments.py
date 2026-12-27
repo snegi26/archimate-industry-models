@@ -176,4 +176,6 @@ RELATIONSHIPS = [
     R("id-rel-762", "sd_rail", "Realization", "cap_pay"),
     R("id-rel-763", "sd_paysettle", "Realization", "cap_liq"),
     R("id-rel-764", "sd_payee", "Realization", "cap_party"),
+    R("id-rel-923", "ac_rtrgw", "Flow", "ac_siem", name="message events"),
+    R("id-rel-924", "ac_bal", "Flow", "ac_datasvc", name="balances"),
 ]
