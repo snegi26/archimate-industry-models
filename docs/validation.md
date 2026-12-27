@@ -1,13 +1,12 @@
 # Validation results
 
-Run on 27 December 2026 against version 8 of the model.
+Run on 27 December 2026 against the published version of each model.
 
-```
-Schema: valid
-Relationship rules: 1385 checked
-Diagrams: 28 views checked
-595 elements, 1385 relationships, 0 problems
-```
+| Model | Schema | Elements | Relationships checked | Views checked | Problems |
+| --- | --- | --- | --- | --- | --- |
+| [SkyArc Airways](../model/skyarc-airways-archimate.xml) | Valid | 595 | 1,385 | 28 | 0 |
+| [Larkwater Bank](../industries/bank/dist/larkwater-bank-archimate.xml) | Valid | 384 | 677 | 31 | 0 |
+| [Valmere Defence Force](../industries/defense/dist/valmere-defence-archimate.xml) | Valid | 271 | 521 | 15 | 0 |
 
 The schema, relationship rules, diagram direction and coverage are now checked on every pull request, for all
 models in this repository. Viewpoints are still checked by hand.
@@ -29,4 +28,5 @@ The schema imports the W3C `xml.xsd` for `xml:lang`. To validate offline, place 
 
     pip install -r requirements.txt
     python tools/validate.py model/skyarc-airways-archimate.xml --xsd path/to/xsd --rules path/to/relationships.xml
-    cd src && python build_model.py --xsd path/to/xsd
+    python tools/validate.py industries/bank/dist/larkwater-bank-archimate.xml --xsd path/to/xsd --rules path/to/relationships.xml
+    python tools/validate.py industries/defense/dist/valmere-defence-archimate.xml --xsd path/to/xsd --rules path/to/relationships.xml
