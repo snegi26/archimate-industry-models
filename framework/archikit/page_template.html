@@ -100,6 +100,7 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
 footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.lv{text-align:center}.lv1{background:color-mix(in srgb,var(--acc) 5%,transparent)}.lv2{background:color-mix(in srgb,var(--acc) 12%,transparent)}.lv3{background:color-mix(in srgb,var(--acc) 22%,transparent)}.lv4{background:color-mix(in srgb,var(--acc) 34%,transparent)}.lv5{background:color-mix(in srgb,var(--acc) 48%,transparent)}
 .case tbody small{color:var(--mute)}.case td{font-variant-numeric:tabular-nums}.case tr.wp td{border-bottom:0}.case .why td{padding-top:0}.case summary{cursor:pointer;color:var(--acc);padding:4px 0}.basis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 28px;padding:6px 0 10px}.basis ul{margin:4px 0;padding-left:18px}.basis p{margin:4px 0}.casenote{color:var(--mute);font-size:14px}
 @media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -182,6 +183,14 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
       <p>Each decision is an object in the model, linked to the elements it decides about and the work packages that fund it. Select an element to open it in its diagram.</p>
       <div class="filt" id="adrf" role="group" aria-label="Filter decisions by status"></div>
       <div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Decision</th><th style="width:11%">Status</th><th style="width:15%">Owner and review</th><th style="width:15%">Selected option</th><th style="width:7%">Work packages</th><th>Decides about</th></tr></thead><tbody id="adrtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Architecture maturity</h2>
+      <p>How well the architecture practice itself works, scored on nine characteristics, and how far each one should go. See the <a href="#maturity-scorecard">scorecard view</a> for the evidence behind each score and the <a href="#maturity-roadmap">roadmap view</a> for the funded stages.</p>
+      <div id="maturity"></div>
     </div>
   </section>
 
@@ -561,6 +570,9 @@ $('adrf').innerHTML = [['', 'All'], ['Approved', 'Approved'], ['Proposed', 'Prop
 $('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; adrSt = b.dataset.s; for (const x of $('adrf').children) x.setAttribute('aria-pressed', x === b); renderAdr(); });
 $('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
 renderAdr();
+
+/*MATURITY_JS*/
+renderMaturity($('maturity'));
 
 /*CASE_JS*/
 renderCase(PG.case, $('case'));

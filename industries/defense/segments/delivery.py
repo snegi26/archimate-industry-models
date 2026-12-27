@@ -57,4 +57,6 @@ RELATIONSHIPS = [
     R('id-rel-122', 'ba_supplier', 'Association', 'ct_supply'),
     R('id-rel-123', 'ct_supply', 'Realization', 'c_supplier'),
     R('id-rel-124', 'bo_evidence', 'Realization', 'c_ctrl'),
+    R('id-rel-1345', 'bo_ato', 'Association', 'am_govern', name='evidence for'),
+    R('id-rel-1346', 'ct_supply', 'Association', 'am_invest', name='evidence for'),
 ]

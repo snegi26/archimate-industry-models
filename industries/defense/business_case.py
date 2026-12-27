@@ -74,6 +74,22 @@ PACKAGES = {
             benefit("cash", "Better buying", cad(160e6, "spend a year"), pct((0.005, 0.01, 0.015), "saved"))),
         not_counted="Benefits after 2036. The package ends in 2031, so the window holds only about five years of use.",
         recommendation="Approve the competition first, then the contract, because old systems must be replaced"),
+    "wp6": WorkPackage(
+        start="2027-Q3", months=54, staff=2, partners=0.5,
+        costs=(cost("Architecture repository licence during the build", n(4.5, "years"), cad(60_000, "a year")),
+               cost("Independent maturity assessments", n(5, "assessments"), cad(50_000, "each")),
+               cost("Training for architects and unit contacts", n(15, "people"), cad(4_000, "each"))),
+        contingency=0.20, support=1,
+        running=(cost("Architecture repository licence", cad(60_000)),
+                 cost("Independent maturity assessment", cad(50_000))),
+        benefits=(
+            benefit("cash", "Authorization evidence reused", n(3, "authorizations or renewals a year"), cad(500_000, "each"),
+                    pct((0.10, 0.20, 0.30), "less work"), after=24),
+            benefit("cash", "Fewer special interfaces", n(2, "interfaces a year"), cad(250_000, "each"),
+                    pct((0.2, 0.4, 0.5), "avoided"), after=24)),
+        not_counted="Partners and new units that connect sooner, and a design that survives staff rotation.",
+        recommendation="Fund stage 1 with increment 1 and stage 2 only if level 2 is confirmed. The reason is dependable "
+                       "authorization evidence, not savings"),
 }
 
 CASE = BusinessCase("Valmere Defence Force", FACTS, PACKAGES,

@@ -29,7 +29,8 @@ DOCUMENTATION = (
     "Content is partitioned into thirteen domain segments (see the organizations folders). "
     "Financial figures are sample values in CAD, built from the assumptions in src/business_case.py."
 )
-VIEW_HIDE = {"roadmap": {"Serving", "Flow", "Access", "Aggregation"}, "technology": {"Flow"}}
+VIEW_HIDE = {"roadmap": {"Serving", "Flow", "Access", "Aggregation"}, "technology": {"Flow"},
+             "maturity-scorecard": {"Realization", "Serving"}}
 PINNED_PROPS = [
     "Maturity (current)", "Maturity (target)", "Investment focus", "Sourcing (v6)", "Classification", "Data owner",
     "Retention", "Investment (EUR m)", "Expected annual benefit (EUR m)", "Recommendation", "Status", "Domain",
@@ -41,6 +42,11 @@ PINNED_PROPS = [
     "Investment (CAD m)", "Investment range (CAD m)", "Expected annual benefit (CAD m)", "Annual benefit range (CAD m)",
     "Annual running cost (CAD m)", "Net present value (CAD m)", "Net present value range (CAD m)", "Payback",
     "Build period", "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
+    "ACMM level, end of 2026", "ACMM level, end of 2027", "ACMM level, end of 2028",
+    "ACMM level, end of 2029", "ACMM level, end of 2030",
+    "Holding it back today", "Evidence for the target level", "Why this target",
+    "ACMM result, end of 2026", "ACMM result, end of 2027", "ACMM result, end of 2028",
+    "ACMM result, end of 2029", "ACMM result, end of 2030",
 ]
 
 

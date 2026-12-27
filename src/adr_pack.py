@@ -1,7 +1,7 @@
-"""Writes the ADR pack (v9.2) as HTML from the model, for printing to PDF.
+"""Writes the ADR pack (v9.3) as HTML from the model, for printing to PDF.
 
-    python adr_pack.py             # writes out/skyarc-adr-pack-v9.2.html
-    chromium --headless --no-pdf-header-footer --print-to-pdf=../docs/skyarc-adr-pack-v9.2.pdf out/skyarc-adr-pack-v9.2.html
+    python adr_pack.py             # writes out/skyarc-adr-pack-v9.3.html
+    chromium --headless --no-pdf-header-footer --print-to-pdf=../docs/skyarc-adr-pack-v9.3.pdf out/skyarc-adr-pack-v9.3.html
 """
 from html import escape as esc
 from pathlib import Path
@@ -14,7 +14,7 @@ from views import VIEWS
 
 FIGURES = ["Investment (CAD m)", "Expected annual benefit (CAD m)", "Annual running cost (CAD m)", "Net present value (CAD m)",
            "Payback"]
-NEW_WPS = {"wp9": "v6", "wp10": "v6", "wp11": "v8", "wp12": "v9"}
+NEW_WPS = {"wp9": "v6", "wp10": "v6", "wp11": "v8", "wp12": "v9", "wp13": "v10"}
 NEW_IN = {k: v for v, adrs in (("v6", ADRS_V6), ("v8", ADRS_V8), ("v9", ADRS_V9)) for k, *_ in adrs}
 LIVE = sum(1 for r in RELATIONSHIPS if not r[3].get("retired"))
 
@@ -91,7 +91,7 @@ def main():
 <p><b>Decision &amp; NFRs:</b> {refs(t['decision'])}</p>
 <p><b>Failure modes &amp; degraded operations:</b> {refs(t['failure'])}</p>
 <p><b>Fitness functions:</b> {refs(t['fitness'])}</p></section>""")
-    html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SkyArc Airways ADR pack v9.2</title>
+    html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SkyArc Airways ADR pack v9.3</title>
 <style>
 @page{{size:A4;margin:16mm 15mm 18mm}}
 body{{font:10pt/1.45 Inter,Helvetica,Arial,sans-serif;color:#17202b}}
@@ -107,11 +107,11 @@ h2,h3{{break-after:avoid}}tr,.opt{{break-inside:avoid}}.box{{background:#f6f8fb;
 .figs{{display:flex;gap:10px;margin:10px 0}}.figs div{{border:1px solid #d3dae3;padding:6px 10px;flex:1}}.figs b{{display:block;font-size:15pt;color:#0f2f57}}
 </style></head><body>
 <div class="kicker">SkyArc Airways · Architecture Review Board (<code>id-ba_arb</code>) · TOGAF 10 Phase G and H</div>
-<h1>Architecture Decision Record Package v9.2</h1>
+<h1>Architecture Decision Record Package v9.3</h1>
 <p><b>ERP and HR on SAP added to the cyber and OT security, loyalty spin-off (ArcPoints) and Tamarack Air scenarios.</b> December 27, 2026. Model source:
 <code>skyarc-airways-archimate.xml</code> ({len(ELEMENTS)} elements, {LIVE} relationships, {len(VIEWS)} views). Repository: <code>id-ac_ea</code>.
 SkyArc Airways, ArcPoints and Tamarack Air are fictional; figures are sample values.</p>
-<div class="box">This pack replaces v9.1. Version 9.2 changes the schedule and no selected option: change request CR-006 spreads the build over 2027 to 2030, so WP7 starts in 2029, WP8 runs to the end of 2029, and WP12 runs from 2029 to the end of 2030 with core HR first. Version 9.1 rebuilt the investment figures in Canadian dollars from stated assumptions. Version 8 added ADR-021 on cyber and OT security, work package 11 and a change to ADR-011. Version 9 adds ADR-022 to ADR-024 on ERP and HR, work package 12 and changes to ADR-006 and ADR-012. The full text of ADR-001 to ADR-015 stays in ADR pack v5.1; this pack records how each of them is affected and gives the full text of ADR-016 to ADR-024. ADR-002 is superseded by ADR-018.</div>
+<div class="box">This pack replaces v9.2. Version 9.3 follows model version 10 and changes no decision: change request CR-007 adds work package 13, which raises the architecture practice from level 2 to level 4 and starts automated checks of the decisions in this pack. Version 9.2 changed the schedule and no selected option: change request CR-006 spreads the build over 2027 to 2030, so WP7 starts in 2029, WP8 runs to the end of 2029, and WP12 runs from 2029 to the end of 2030 with core HR first. Version 9.1 rebuilt the investment figures in Canadian dollars from stated assumptions. Version 8 added ADR-021 on cyber and OT security, work package 11 and a change to ADR-011. Version 9 adds ADR-022 to ADR-024 on ERP and HR, work package 12 and changes to ADR-006 and ADR-012. The full text of ADR-001 to ADR-015 stays in ADR pack v5.1; this pack records how each of them is affected and gives the full text of ADR-016 to ADR-024. ADR-002 is superseded by ADR-018.</div>
 <div class="figs"><div><b>{len(allr)}</b>ADRs</div><div><b>{len(ADRS_V6 + ADRS_V8 + ADRS_V9)}</b>new since v5.1</div><div><b>{counts.get('Amended', 0)}</b>amended</div><div><b>{counts.get('Superseded', 0)}</b>superseded</div><div><b>{counts.get('No change', 0)}</b>unchanged</div><div><b>CAD {millions(CASE.investment())}m</b>total investment</div><div><b>CAD {millions(CASE.npv())}m</b>net present value</div></div>
 
 <h2>1. What changed</h2>
@@ -143,8 +143,8 @@ SkyArc Airways, ArcPoints and Tamarack Air are fictional; figures are sample val
 </body></html>"""
     out = Path("out")
     out.mkdir(exist_ok=True)
-    (out / "skyarc-adr-pack-v9.2.html").write_text(html, encoding="utf-8")
-    print("wrote out/skyarc-adr-pack-v9.2.html")
+    (out / "skyarc-adr-pack-v9.3.html").write_text(html, encoding="utf-8")
+    print("wrote out/skyarc-adr-pack-v9.3.html")
 
 
 if __name__ == "__main__":

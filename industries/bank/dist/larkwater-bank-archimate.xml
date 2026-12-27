@@ -770,6 +770,10 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-o_matur" xsi:type="Outcome">
+      <name xml:lang="en">Architecture practice at level 4 by 2029</name>
+      <documentation xml:lang="en">Measured every year on the nine characteristics of the Architecture Capability Maturity Model (ACMM), with level 5 for IT security only.</documentation>
+    </element>
     <element identifier="id-ba_cust" xsi:type="BusinessActor">
       <name xml:lang="en">Borrower</name>
       <documentation xml:lang="en">An individual applying for a personal loan.</documentation>
@@ -3875,6 +3879,391 @@
       <name xml:lang="en">Finance core losing support</name>
       <documentation xml:lang="en">Closed by the 2028 plateau. The bank needs extended maintenance for the months in between.</documentation>
     </element>
+    <element identifier="id-wp11" xsi:type="WorkPackage">
+      <name xml:lang="en">WP11 Architecture practice</name>
+      <documentation xml:lang="en">Raise the architecture practice from level 2 to level 4 in three stages, with level 5 for IT security only. Each stage is funded after an independent assessment of the one before.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">4.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">3.6 to 5.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">1.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">0.7 to 1.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">0.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">-0.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-4.9 to 2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">8.9 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2029 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 3 people × 36 months × CAD 14,000 a month = CAD 1.51m; Partner team: 1 person × 36 months × CAD 32,000 a month = CAD 1.15m; Architecture repository licence during the build: 3 years × CAD 120,000 a year = CAD 0.36m; Independent maturity assessments: 4 assessments × CAD 80,000 each = CAD 0.32m; Training for architects and domain architects: 25 people × CAD 6,000 each = CAD 0.15m; Contingency: 15% × CAD 3.494m of build cost = CAD 0.52m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Architecture repository licence: CAD 120,000; Independent maturity assessment: CAD 80,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Manual design checks replaced by automated ones: 160 reviews a year × 50 hours each × 35% (20% to 50%) automated × CAD 100 an hour = CAD 0.28m [staff time]; Less rework from late design changes: CAD 25m change spend a year after the programme × 10% lost to rework × 20% (10% to 30%) avoided = CAD 0.50m [cash]; Evidence for OSFI and auditors taken from the repository: 8 people × 30% (20% to 40%) of their time × CAD 150,000 a year each = CAD 0.36m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Better buying, which WP10 counts, and a lower chance of findings by OSFI. Rework avoided before 2030 is not claimed.</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">Fund stage 1 now and each later stage after an independent assessment. It roughly pays for itself, and OSFI expects the framework anyway</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-st_1" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 1 (2027): one board, one repository</name>
+      <documentation xml:lang="en">Assess the starting level, set up the architecture board and the repository, record baselines and start simple automated checks.</documentation>
+    </element>
+    <element identifier="id-st_2" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 2 (2028): part of delivery</name>
+      <documentation xml:lang="en">Domain architects in every unit, checks that can stop a release, and a review of each vendor contract.</documentation>
+    </element>
+    <element identifier="id-st_3" xsi:type="WorkPackage">
+      <name xml:lang="en">Stage 3 (2029): results steer funding</name>
+      <documentation xml:lang="en">Use a year of actual results to change standards and funding.</documentation>
+    </element>
+    <element identifier="id-dl_st1" xsi:type="Deliverable">
+      <name xml:lang="en">Baseline scorecard, repository and first checks live</name>
+      <documentation xml:lang="en">Checks for registered models, agreed data locations and extensions outside the core run in the pipeline.</documentation>
+    </element>
+    <element identifier="id-dl_st2" xsi:type="Deliverable">
+      <name xml:lang="en">Every IT investment reviewed, with metrics</name>
+      <documentation xml:lang="en">The board sees all investments, and each exception has an end date.</documentation>
+    </element>
+    <element identifier="id-dl_st3" xsi:type="Deliverable">
+      <name xml:lang="en">One year of actual results used in funding</name>
+      <documentation xml:lang="en">The outcome ledger holds a year of results after the 2028 plateau.</documentation>
+    </element>
+    <element identifier="id-gap_prac" xsi:type="Gap">
+      <name xml:lang="en">Architecture practice gap: good decisions, but no shared board, checks or record of results</name>
+      <documentation xml:lang="en">Closed in three stages by the end of 2029.</documentation>
+    </element>
+    <element identifier="id-ie_acmm0" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Baseline assessed, Q1 2027</name>
+      <documentation xml:lang="en">The independent assessor replaces the estimated 2026 levels. If the baseline differs, the targets of stage 1 are reset.</documentation>
+    </element>
+    <element identifier="id-ie_acmm3" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Level 3 confirmed, end of 2027</name>
+      <documentation xml:lang="en">Every characteristic is at level 3 or above. Gate for funding stage 2.</documentation>
+    </element>
+    <element identifier="id-ie_acmm4" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Level 4 confirmed, end of 2029</name>
+      <documentation xml:lang="en">Every characteristic is at level 4 or above, with IT security at level 5.</documentation>
+    </element>
+    <element identifier="id-ba_arch" xsi:type="BusinessActor">
+      <name xml:lang="en">Architecture board</name>
+      <documentation xml:lang="en">Approves decisions and exceptions for all units. Led by the chief architect.</documentation>
+    </element>
+    <element identifier="id-bp_archgov" xsi:type="BusinessProcess">
+      <name xml:lang="en">Review architecture</name>
+      <documentation xml:lang="en">Check each IT investment and design against the decisions and standards.</documentation>
+    </element>
+    <element identifier="id-bp_matur" xsi:type="BusinessProcess">
+      <name xml:lang="en">Assess architecture maturity</name>
+      <documentation xml:lang="en">Yearly scoring of the nine characteristics against evidence.</documentation>
+    </element>
+    <element identifier="id-br_matur" xsi:type="BusinessRole">
+      <name xml:lang="en">Independent maturity assessor</name>
+      <documentation xml:lang="en">Internal audit, with an outside firm for the baseline and the two gates. Does not report to the chief architect.</documentation>
+    </element>
+    <element identifier="id-br_domarch" xsi:type="BusinessRole">
+      <name xml:lang="en">Domain architect</name>
+      <documentation xml:lang="en">Sits in a business unit, takes part in reviews and co-owns its standards.</documentation>
+    </element>
+    <element identifier="id-bo_outled" xsi:type="BusinessObject">
+      <name xml:lang="en">Outcome ledger</name>
+      <documentation xml:lang="en">Baseline, target and actual result for each outcome, reviewed every quarter.</documentation>
+    </element>
+    <element identifier="id-ac_repo" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Architecture repository</name>
+      <documentation xml:lang="en">Decisions, standards, views and exceptions in one place, with alerts for the teams they affect.</documentation>
+    </element>
+    <element identifier="id-ac_archchk" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Automated architecture checks</name>
+      <documentation xml:lang="en">Rules in the delivery pipeline. They warn first and stop a release once a standard has settled.</documentation>
+    </element>
+    <element identifier="id-bo_acmm" xsi:type="BusinessObject">
+      <name xml:lang="en">Architecture maturity scorecard (ACMM)</name>
+      <documentation xml:lang="en">Nine characteristics, scored separately every year. The claimed level is the one that all nine have reached. ACMM comes from the US Department of Commerce, and The Open Group presents it as an example. The levels for 2026 are estimates until the independent baseline assessment.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">Level 2 claimed; mean 2.4; 100% at level 2 or above, 44% at level 3 or above, 0% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Level 3 claimed; mean 3.0; 100% at level 2 or above, 100% at level 3 or above, 0% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Level 3 claimed; mean 3.7; 100% at level 2 or above, 100% at level 3 or above, 67% at level 4 or above</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Level 4 claimed; mean 4.1; 100% at level 2 or above, 100% at level 3 or above, 100% at level 4 or above</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as_practice" xsi:type="Assessment">
+      <name xml:lang="en">Architecture practice: level 2, aiming for level 4</name>
+      <documentation xml:lang="en">The nine characteristics together. Mean 2.4 at the end of 2026 and 4.1 at the end of 2029.</documentation>
+    </element>
+    <element identifier="id-am_process" xsi:type="Assessment">
+      <name xml:lang="en">Architecture process: level 2 to 4</name>
+      <documentation xml:lang="en">Decisions are written down, but each project runs its own review. Level 4 is enough: a bank needs a process that repeats and can be shown, not one that keeps changing.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Decisions are written down, but each project runs its own review.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">One review process is part of delivery, and its quality is measured.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 4 is enough: a bank needs a process that repeats and can be shown, not one that keeps changing.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_develop" xsi:type="Assessment">
+      <name xml:lang="en">Architecture development: level 3 to 4</name>
+      <documentation xml:lang="en">BIAN gives one reference model, but views are not updated after go-live. BIAN is improved by the industry, so the bank gains little from Level 5 here.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">BIAN gives one reference model, but views are not updated after go-live.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Views and standards are updated on a fixed cycle after each plateau.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">BIAN is improved by the industry, so the bank gains little from Level 5 here.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_business" xsi:type="Assessment">
+      <name xml:lang="en">Business linkage: level 3 to 4</name>
+      <documentation xml:lang="en">Outcomes have targets, but nobody records the actual results. Level 4 needs a year of results after the 2028 plateau, so it cannot come sooner.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Outcomes have targets, but nobody records the actual results.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Actual results against targets change the next funding round.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 4 needs a year of results after the 2028 plateau, so it cannot come sooner.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_senior" xsi:type="Assessment">
+      <name xml:lang="en">Senior management involvement: level 3 to 4</name>
+      <documentation xml:lang="en">Executives own most decisions, but do not see how mature the practice is. Level 4 is direct involvement. More would take executive time from running the bank.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Executives own most decisions, but do not see how mature the practice is.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Executives take part in reviews and see the scorecard every quarter.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 4 is direct involvement. More would take executive time from running the bank.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_units" xsi:type="Assessment">
+      <name xml:lang="en">Operating unit participation: level 2 to 4</name>
+      <documentation xml:lang="en">Lending, payments and security take part. Finance and HR have only just joined. Level 4 waits until the finance core is live in 2028.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Lending, payments and security take part. Finance and HR have only just joined.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Every unit has a named domain architect who takes part in reviews.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 4 waits until the finance core is live in 2028.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_comms" xsi:type="Assessment">
+      <name xml:lang="en">Architecture communication: level 2 to 4</name>
+      <documentation xml:lang="en">Views are published, but teams have to look for them. Level 5 would need every decision-maker to use the documents for every IT decision.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Views are published, but teams have to look for them.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Teams affected by a decision hear of it, and the repository is current.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 5 would need every decision-maker to use the documents for every IT decision.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_security" xsi:type="Assessment">
+      <name xml:lang="en">IT security: level 3 to 5</name>
+      <documentation xml:lang="en">Security standards are defined, but their effect is not yet measured. Level 5 pays here: OSFI B-13 already asks for risk indicators and regular improvement of the framework.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">5</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Security standards are defined, but their effect is not yet measured.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Security metrics lead to recorded changes in the architecture process.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 5 pays here: OSFI B-13 already asks for risk indicators and regular improvement of the framework.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_govern" xsi:type="Assessment">
+      <name xml:lang="en">Architecture governance: level 2 to 4</name>
+      <documentation xml:lang="en">Decisions name an owner, but no board or contract covers all IT investments. Level 5 would need trends from years of exceptions, and the bank only starts to record them in 2027.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Decisions name an owner, but no board or contract covers all IT investments.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Every IT investment is reviewed, and each exception has an end date.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 5 would need trends from years of exceptions, and the bank only starts to record them in 2027.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-am_invest" xsi:type="Assessment">
+      <name xml:lang="en">IT investment and acquisition: level 2 to 4</name>
+      <documentation xml:lang="en">Vendor checks are defined, but purchases can still skip the architects. Level 5 means no unplanned IT spending at all, which would block urgent fraud and security fixes.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Vendor checks are defined, but purchases can still skip the architects.</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Architecture guides every planned IT purchase, through the vendor register.</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Level 5 means no unplanned IT spending at all, which would block urgent fraud and security fixes.</value>
+        </property>
+      </properties>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-stk_cust" target="id-drv_speed" xsi:type="Association"/>
@@ -4063,6 +4452,16 @@
     <relationship identifier="id-rel-1099" source="id-cap_run" target="id-cap_h2r" xsi:type="Composition"/>
     <relationship identifier="id-rel-1100" source="id-cap_run" target="id-cap_vendor" xsi:type="Composition"/>
     <relationship identifier="id-rel-1101" source="id-stk_osfi" target="id-c_b10" xsi:type="Association"/>
+    <relationship identifier="id-rel-1350" source="id-o_matur" target="id-g_trust" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1351" source="id-p_bian" target="id-am_develop" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1352" source="id-stk_board" target="id-am_senior" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1353" source="id-cap_secure" target="id-am_security" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
     <relationship identifier="id-rel-101" source="id-bs_loan" target="id-ba_cust" xsi:type="Serving"/>
     <relationship identifier="id-rel-102" source="id-bi_app" target="id-bs_loan" xsi:type="Assignment"/>
     <relationship identifier="id-rel-103" source="id-bi_app" target="id-ba_cust" xsi:type="Serving"/>
@@ -4505,6 +4904,9 @@
     <relationship identifier="id-rel-1080" source="id-z_sec" target="id-ac_pam" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1081" source="id-z_sec" target="id-n_hsm" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1082" source="id-z_sec" target="id-n_vault" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1355" source="id-ac_pipeline" target="id-ac_archchk" xsi:type="Serving">
+      <name xml:lang="en">runs</name>
+    </relationship>
     <relationship identifier="id-rel-1153" source="id-ac_s4" target="id-ac_erp" xsi:type="Specialization"/>
     <relationship identifier="id-rel-1154" source="id-ac_wd" target="id-ac_corehr" xsi:type="Specialization"/>
     <relationship identifier="id-rel-1155" source="id-ac_btp" target="id-ac_extplat" xsi:type="Specialization"/>
@@ -4590,6 +4992,9 @@
     <relationship identifier="id-rel-1219" source="id-as_access" target="id-bp_setaccess" xsi:type="Serving"/>
     <relationship identifier="id-rel-1220" source="id-as_payroll" target="id-bp_paystaff" xsi:type="Serving"/>
     <relationship identifier="id-rel-1221" source="id-as_gl" target="id-bp_postcost" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1354" source="id-ac_vendorreg" target="id-am_invest" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
     <relationship identifier="id-rel-501" source="id-n_region_a" target="id-n_k8s" xsi:type="Composition"/>
     <relationship identifier="id-rel-502" source="id-n_region_a" target="id-ss_kafka" xsi:type="Composition"/>
     <relationship identifier="id-rel-503" source="id-n_region_a" target="id-ss_db" xsi:type="Composition"/>
@@ -4811,6 +5216,75 @@
     <relationship identifier="id-rel-1150" source="id-gap_fin" target="id-pl_tgt" xsi:type="Association"/>
     <relationship identifier="id-rel-1151" source="id-wp9" target="id-gap_leaver" xsi:type="Association"/>
     <relationship identifier="id-rel-1152" source="id-wp10" target="id-gap_fin" xsi:type="Association"/>
+    <relationship identifier="id-rel-1300" source="id-wp11" target="id-st_1" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1301" source="id-wp11" target="id-st_2" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1302" source="id-wp11" target="id-st_3" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1303" source="id-st_1" target="id-dl_st1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1304" source="id-st_2" target="id-dl_st2" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1305" source="id-st_3" target="id-dl_st3" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1306" source="id-ie_acmm0" target="id-st_1" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1307" source="id-st_1" target="id-ie_acmm3" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1308" source="id-ie_acmm3" target="id-st_2" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1309" source="id-st_2" target="id-st_3" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1310" source="id-st_3" target="id-ie_acmm4" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1311" source="id-dl_st1" target="id-pl_t1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1312" source="id-dl_st2" target="id-pl_tgt" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1313" source="id-dl_st3" target="id-o_matur" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1315" source="id-gap_prac" target="id-pl_base" xsi:type="Association"/>
+    <relationship identifier="id-rel-1316" source="id-gap_prac" target="id-pl_tgt" xsi:type="Association"/>
+    <relationship identifier="id-rel-1317" source="id-st_1" target="id-ac_repo" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1318" source="id-st_1" target="id-ac_archchk" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1319" source="id-st_1" target="id-bo_outled" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1320" source="id-st_1" target="id-ba_arch" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1321" source="id-st_2" target="id-br_domarch" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1322" source="id-ba_arch" target="id-bp_archgov" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1323" source="id-br_domarch" target="id-bp_archgov" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1324" source="id-ac_repo" target="id-bp_archgov" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1325" source="id-ac_archchk" target="id-bp_archgov" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1326" source="id-ac_archchk" target="id-rq_inventory" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1327" source="id-ac_archchk" target="id-rq_where" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1328" source="id-ac_archchk" target="id-rq_ext" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1329" source="id-br_matur" target="id-bp_matur" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1330" source="id-bp_matur" target="id-bo_acmm" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="id-rel-1331" source="id-bp_matur" target="id-o_matur" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1332" source="id-bo_outled" target="id-o_sameday" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1333" source="id-bo_outled" target="id-o_minutes" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1334" source="id-bo_outled" target="id-o_loss" xsi:type="Association">
+      <name xml:lang="en">measures</name>
+    </relationship>
+    <relationship identifier="id-rel-1335" source="id-wp11" target="id-c_b13" xsi:type="Association">
+      <name xml:lang="en">supports</name>
+    </relationship>
+    <relationship identifier="id-rel-1336" source="id-as_practice" target="id-am_process" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1337" source="id-as_practice" target="id-am_develop" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1338" source="id-as_practice" target="id-am_business" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1339" source="id-as_practice" target="id-am_senior" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1340" source="id-as_practice" target="id-am_units" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1341" source="id-as_practice" target="id-am_comms" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1342" source="id-as_practice" target="id-am_security" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1343" source="id-as_practice" target="id-am_govern" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1344" source="id-as_practice" target="id-am_invest" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1345" source="id-bp_archgov" target="id-am_process" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1346" source="id-bo_outled" target="id-am_business" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1347" source="id-br_domarch" target="id-am_units" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1348" source="id-ac_repo" target="id-am_comms" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
+    <relationship identifier="id-rel-1349" source="id-ac_archchk" target="id-am_govern" xsi:type="Association">
+      <name xml:lang="en">evidence for</name>
+    </relationship>
   </relationships>
   <organizations>
     <item>
@@ -5024,6 +5498,13 @@
         <item identifierRef="id-adr_017"/>
         <item identifierRef="id-adr_018"/>
         <item identifierRef="id-adr_019"/>
+        <item identifierRef="id-ba_arch"/>
+        <item identifierRef="id-bp_archgov"/>
+        <item identifierRef="id-bp_matur"/>
+        <item identifierRef="id-br_matur"/>
+        <item identifierRef="id-br_domarch"/>
+        <item identifierRef="id-bo_outled"/>
+        <item identifierRef="id-bo_acmm"/>
       </item>
     </item>
     <item>
@@ -5150,6 +5631,11 @@
         <item identifierRef="id-do_costc"/>
         <item identifierRef="id-do_vendor"/>
       </item>
+      <item>
+        <label xml:lang="en">Architecture and change</label>
+        <item identifierRef="id-ac_repo"/>
+        <item identifierRef="id-ac_archchk"/>
+      </item>
     </item>
     <item>
       <label xml:lang="en">Technology &amp; Physical</label>
@@ -5261,6 +5747,7 @@
         <item identifierRef="id-o_exit"/>
         <item identifierRef="id-p_need"/>
         <item identifierRef="id-p_clean"/>
+        <item identifierRef="id-o_matur"/>
       </item>
       <item>
         <label xml:lang="en">Risk and compliance</label>
@@ -5331,6 +5818,19 @@
         <item identifierRef="id-th_ransom"/>
         <item identifierRef="id-th_supply"/>
       </item>
+      <item>
+        <label xml:lang="en">Architecture and change</label>
+        <item identifierRef="id-as_practice"/>
+        <item identifierRef="id-am_process"/>
+        <item identifierRef="id-am_develop"/>
+        <item identifierRef="id-am_business"/>
+        <item identifierRef="id-am_senior"/>
+        <item identifierRef="id-am_units"/>
+        <item identifierRef="id-am_comms"/>
+        <item identifierRef="id-am_security"/>
+        <item identifierRef="id-am_govern"/>
+        <item identifierRef="id-am_invest"/>
+      </item>
     </item>
     <item>
       <label xml:lang="en">Implementation &amp; Migration</label>
@@ -5359,6 +5859,17 @@
         <item identifierRef="id-wp10"/>
         <item identifierRef="id-gap_leaver"/>
         <item identifierRef="id-gap_fin"/>
+        <item identifierRef="id-wp11"/>
+        <item identifierRef="id-st_1"/>
+        <item identifierRef="id-st_2"/>
+        <item identifierRef="id-st_3"/>
+        <item identifierRef="id-dl_st1"/>
+        <item identifierRef="id-dl_st2"/>
+        <item identifierRef="id-dl_st3"/>
+        <item identifierRef="id-gap_prac"/>
+        <item identifierRef="id-ie_acmm0"/>
+        <item identifierRef="id-ie_acmm3"/>
+        <item identifierRef="id-ie_acmm4"/>
       </item>
     </item>
     <item>
@@ -5542,6 +6053,10 @@
         <item identifierRef="id-rel-1099"/>
         <item identifierRef="id-rel-1100"/>
         <item identifierRef="id-rel-1101"/>
+        <item identifierRef="id-rel-1350"/>
+        <item identifierRef="id-rel-1351"/>
+        <item identifierRef="id-rel-1352"/>
+        <item identifierRef="id-rel-1353"/>
       </item>
       <item>
         <label xml:lang="en">Customer and channels</label>
@@ -5929,6 +6444,7 @@
         <item identifierRef="id-rel-1080"/>
         <item identifierRef="id-rel-1081"/>
         <item identifierRef="id-rel-1082"/>
+        <item identifierRef="id-rel-1355"/>
       </item>
       <item>
         <label xml:lang="en">Finance, people and vendors</label>
@@ -6001,6 +6517,7 @@
         <item identifierRef="id-rel-1219"/>
         <item identifierRef="id-rel-1220"/>
         <item identifierRef="id-rel-1221"/>
+        <item identifierRef="id-rel-1354"/>
       </item>
       <item>
         <label xml:lang="en">Technology and resilience</label>
@@ -6226,6 +6743,55 @@
         <item identifierRef="id-rel-1150"/>
         <item identifierRef="id-rel-1151"/>
         <item identifierRef="id-rel-1152"/>
+        <item identifierRef="id-rel-1300"/>
+        <item identifierRef="id-rel-1301"/>
+        <item identifierRef="id-rel-1302"/>
+        <item identifierRef="id-rel-1303"/>
+        <item identifierRef="id-rel-1304"/>
+        <item identifierRef="id-rel-1305"/>
+        <item identifierRef="id-rel-1306"/>
+        <item identifierRef="id-rel-1307"/>
+        <item identifierRef="id-rel-1308"/>
+        <item identifierRef="id-rel-1309"/>
+        <item identifierRef="id-rel-1310"/>
+        <item identifierRef="id-rel-1311"/>
+        <item identifierRef="id-rel-1312"/>
+        <item identifierRef="id-rel-1313"/>
+        <item identifierRef="id-rel-1315"/>
+        <item identifierRef="id-rel-1316"/>
+        <item identifierRef="id-rel-1317"/>
+        <item identifierRef="id-rel-1318"/>
+        <item identifierRef="id-rel-1319"/>
+        <item identifierRef="id-rel-1320"/>
+        <item identifierRef="id-rel-1321"/>
+        <item identifierRef="id-rel-1322"/>
+        <item identifierRef="id-rel-1323"/>
+        <item identifierRef="id-rel-1324"/>
+        <item identifierRef="id-rel-1325"/>
+        <item identifierRef="id-rel-1326"/>
+        <item identifierRef="id-rel-1327"/>
+        <item identifierRef="id-rel-1328"/>
+        <item identifierRef="id-rel-1329"/>
+        <item identifierRef="id-rel-1330"/>
+        <item identifierRef="id-rel-1331"/>
+        <item identifierRef="id-rel-1332"/>
+        <item identifierRef="id-rel-1333"/>
+        <item identifierRef="id-rel-1334"/>
+        <item identifierRef="id-rel-1335"/>
+        <item identifierRef="id-rel-1336"/>
+        <item identifierRef="id-rel-1337"/>
+        <item identifierRef="id-rel-1338"/>
+        <item identifierRef="id-rel-1339"/>
+        <item identifierRef="id-rel-1340"/>
+        <item identifierRef="id-rel-1341"/>
+        <item identifierRef="id-rel-1342"/>
+        <item identifierRef="id-rel-1343"/>
+        <item identifierRef="id-rel-1344"/>
+        <item identifierRef="id-rel-1345"/>
+        <item identifierRef="id-rel-1346"/>
+        <item identifierRef="id-rel-1347"/>
+        <item identifierRef="id-rel-1348"/>
+        <item identifierRef="id-rel-1349"/>
       </item>
     </item>
     <item>
@@ -6297,6 +6863,8 @@
         <item identifierRef="id-view-payment-decisions"/>
         <item identifierRef="id-view-security-decisions"/>
         <item identifierRef="id-view-enterprise-decisions"/>
+        <item identifierRef="id-view-maturity-scorecard"/>
+        <item identifierRef="id-view-maturity-roadmap"/>
       </item>
     </item>
   </organizations>
@@ -6414,6 +6982,39 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-38" type="string">
       <name xml:lang="en">Not counted</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-39" type="string">
+      <name xml:lang="en">ACMM level, end of 2026</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-40" type="string">
+      <name xml:lang="en">ACMM level, end of 2027</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-41" type="string">
+      <name xml:lang="en">ACMM level, end of 2028</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-42" type="string">
+      <name xml:lang="en">ACMM level, end of 2029</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-43" type="string">
+      <name xml:lang="en">Holding it back today</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-44" type="string">
+      <name xml:lang="en">Evidence for the target level</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-45" type="string">
+      <name xml:lang="en">Why this target</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-46" type="string">
+      <name xml:lang="en">ACMM result, end of 2026</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-47" type="string">
+      <name xml:lang="en">ACMM result, end of 2027</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-48" type="string">
+      <name xml:lang="en">ACMM result, end of 2028</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-49" type="string">
+      <name xml:lang="en">ACMM result, end of 2029</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>
@@ -12543,6 +13144,359 @@
         <connection identifier="id-conn-enterprise-decisions-014" relationshipRef="id-rel-1128" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-012"/>
         <connection identifier="id-conn-enterprise-decisions-015" relationshipRef="id-rel-1129" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-015"/>
         <connection identifier="id-conn-enterprise-decisions-016" relationshipRef="id-rel-1130" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-017"/>
+      </view>
+      <view identifier="id-view-maturity-scorecard" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Architecture maturity scorecard: nine characteristics</name>
+        <documentation xml:lang="en">Architecture capability assessment. TOGAF ADM: Preliminary phase and Phase G: Implementation Governance. Each characteristic is scored on its own, beside the element that supplies its evidence. The bank starts at level 2, with four characteristics already at level 3, and aims for level 4. Only IT security goes to level 5, because OSFI already expects it to be measured and improved.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Architecture capability assessment</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Preliminary phase and Phase G: Implementation Governance</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Board and executives; internal audit; chief architect</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">How mature the architecture practice is, on what evidence, and where it should stop</value>
+          </property>
+        </properties>
+        <node identifier="id-node-maturity-scorecard-001" elementRef="id-bp_archgov" xsi:type="Element" x="30" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-002" elementRef="id-p_bian" xsi:type="Element" x="262" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-003" elementRef="id-bo_outled" xsi:type="Element" x="494" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-004" elementRef="id-stk_board" xsi:type="Element" x="726" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-005" elementRef="id-br_domarch" xsi:type="Element" x="958" y="20" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-006" elementRef="id-as_practice" xsi:type="Element" x="10" y="115" w="1180" h="265">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+          <node identifier="id-node-maturity-scorecard-007" elementRef="id-am_process" xsi:type="Element" x="30" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-008" elementRef="id-am_develop" xsi:type="Element" x="262" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-009" elementRef="id-am_business" xsi:type="Element" x="494" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-010" elementRef="id-am_senior" xsi:type="Element" x="726" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-011" elementRef="id-am_units" xsi:type="Element" x="958" y="155" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-012" elementRef="id-am_comms" xsi:type="Element" x="30" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-013" elementRef="id-am_security" xsi:type="Element" x="262" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-014" elementRef="id-am_govern" xsi:type="Element" x="494" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-scorecard-015" elementRef="id-am_invest" xsi:type="Element" x="726" y="270" w="212" h="90">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="204" g="204" b="255"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-maturity-scorecard-016" elementRef="id-ac_repo" xsi:type="Element" x="30" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-017" elementRef="id-cap_secure" xsi:type="Element" x="262" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="247" b="230"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-018" elementRef="id-ac_archchk" xsi:type="Element" x="494" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-019" elementRef="id-ac_vendorreg" xsi:type="Element" x="726" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-020" elementRef="id-bo_acmm" xsi:type="Element" x="958" y="415" w="212" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-021" elementRef="id-bp_matur" xsi:type="Element" x="958" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-022" elementRef="id-br_matur" xsi:type="Element" x="726" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-scorecard-023" elementRef="id-o_matur" xsi:type="Element" x="494" y="535" w="212" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-maturity-scorecard-001" relationshipRef="id-rel-1351" xsi:type="Relationship" source="id-node-maturity-scorecard-002" target="id-node-maturity-scorecard-008"/>
+        <connection identifier="id-conn-maturity-scorecard-002" relationshipRef="id-rel-1352" xsi:type="Relationship" source="id-node-maturity-scorecard-004" target="id-node-maturity-scorecard-010"/>
+        <connection identifier="id-conn-maturity-scorecard-003" relationshipRef="id-rel-1353" xsi:type="Relationship" source="id-node-maturity-scorecard-017" target="id-node-maturity-scorecard-013"/>
+        <connection identifier="id-conn-maturity-scorecard-004" relationshipRef="id-rel-1354" xsi:type="Relationship" source="id-node-maturity-scorecard-019" target="id-node-maturity-scorecard-015"/>
+        <connection identifier="id-conn-maturity-scorecard-005" relationshipRef="id-rel-1330" xsi:type="Relationship" source="id-node-maturity-scorecard-021" target="id-node-maturity-scorecard-020"/>
+        <connection identifier="id-conn-maturity-scorecard-006" relationshipRef="id-rel-1331" xsi:type="Relationship" source="id-node-maturity-scorecard-021" target="id-node-maturity-scorecard-023"/>
+        <connection identifier="id-conn-maturity-scorecard-007" relationshipRef="id-rel-1345" xsi:type="Relationship" source="id-node-maturity-scorecard-001" target="id-node-maturity-scorecard-007"/>
+        <connection identifier="id-conn-maturity-scorecard-008" relationshipRef="id-rel-1346" xsi:type="Relationship" source="id-node-maturity-scorecard-003" target="id-node-maturity-scorecard-009"/>
+        <connection identifier="id-conn-maturity-scorecard-009" relationshipRef="id-rel-1347" xsi:type="Relationship" source="id-node-maturity-scorecard-005" target="id-node-maturity-scorecard-011"/>
+        <connection identifier="id-conn-maturity-scorecard-010" relationshipRef="id-rel-1348" xsi:type="Relationship" source="id-node-maturity-scorecard-016" target="id-node-maturity-scorecard-012"/>
+        <connection identifier="id-conn-maturity-scorecard-011" relationshipRef="id-rel-1349" xsi:type="Relationship" source="id-node-maturity-scorecard-018" target="id-node-maturity-scorecard-014"/>
+      </view>
+      <view identifier="id-view-maturity-roadmap" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Architecture maturity roadmap 2026 to 2029</name>
+        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Phases E and F: Opportunities, Solutions and Migration Planning. WP11 has three stages, and an independent assessment comes before the money for each next step. Stage 3 follows the last plateau, because level 4 needs a year of actual results.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Implementation and migration viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases E and F: Opportunities, Solutions and Migration Planning</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Board and executives; chief architect</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Which steps raise the practice, when each is funded and what proves it worked</value>
+          </property>
+        </properties>
+        <node identifier="id-node-maturity-roadmap-001" elementRef="id-gap_prac" xsi:type="Element" x="15" y="15" w="1170" h="45">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-002" elementRef="id-pl_base" xsi:type="Element" x="15" y="95" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-003" elementRef="id-pl_t1" xsi:type="Element" x="315" y="95" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-004" elementRef="id-pl_tgt" xsi:type="Element" x="615" y="95" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-005" elementRef="id-o_matur" xsi:type="Element" x="915" y="95" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-006" elementRef="id-dl_st1" xsi:type="Element" x="315" y="195" w="270" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-007" elementRef="id-dl_st2" xsi:type="Element" x="615" y="195" w="270" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-008" elementRef="id-dl_st3" xsi:type="Element" x="915" y="195" w="270" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-009" elementRef="id-c_b13" xsi:type="Element" x="15" y="200" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-010" elementRef="id-ie_acmm0" xsi:type="Element" x="15" y="350" w="230" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-011" elementRef="id-wp11" xsi:type="Element" x="300" y="310" w="890" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+          <node identifier="id-node-maturity-roadmap-012" elementRef="id-st_1" xsi:type="Element" x="315" y="345" w="255" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-roadmap-013" elementRef="id-st_2" xsi:type="Element" x="615" y="345" w="255" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+          <node identifier="id-node-maturity-roadmap-014" elementRef="id-st_3" xsi:type="Element" x="915" y="345" w="255" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="224" b="224"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-maturity-roadmap-015" elementRef="id-ie_acmm3" xsi:type="Element" x="550" y="480" w="215" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-016" elementRef="id-ie_acmm4" xsi:type="Element" x="915" y="480" w="255" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-017" elementRef="id-ba_arch" xsi:type="Element" x="15" y="605" w="140" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-018" elementRef="id-bo_outled" xsi:type="Element" x="170" y="605" w="140" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-019" elementRef="id-ac_repo" xsi:type="Element" x="325" y="605" w="135" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-020" elementRef="id-ac_archchk" xsi:type="Element" x="475" y="605" w="150" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-021" elementRef="id-br_domarch" xsi:type="Element" x="780" y="605" w="170" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-022" elementRef="id-rq_inventory" xsi:type="Element" x="170" y="720" w="240" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-023" elementRef="id-rq_where" xsi:type="Element" x="430" y="720" w="240" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-maturity-roadmap-024" elementRef="id-rq_ext" xsi:type="Element" x="690" y="720" w="240" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-maturity-roadmap-001" relationshipRef="id-rel-629" xsi:type="Relationship" source="id-node-maturity-roadmap-002" target="id-node-maturity-roadmap-003"/>
+        <connection identifier="id-conn-maturity-roadmap-002" relationshipRef="id-rel-630" xsi:type="Relationship" source="id-node-maturity-roadmap-003" target="id-node-maturity-roadmap-004"/>
+        <connection identifier="id-conn-maturity-roadmap-003" relationshipRef="id-rel-1303" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-006"/>
+        <connection identifier="id-conn-maturity-roadmap-004" relationshipRef="id-rel-1304" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-007"/>
+        <connection identifier="id-conn-maturity-roadmap-005" relationshipRef="id-rel-1305" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-008"/>
+        <connection identifier="id-conn-maturity-roadmap-006" relationshipRef="id-rel-1306" xsi:type="Relationship" source="id-node-maturity-roadmap-010" target="id-node-maturity-roadmap-012"/>
+        <connection identifier="id-conn-maturity-roadmap-007" relationshipRef="id-rel-1307" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-015"/>
+        <connection identifier="id-conn-maturity-roadmap-008" relationshipRef="id-rel-1308" xsi:type="Relationship" source="id-node-maturity-roadmap-015" target="id-node-maturity-roadmap-013"/>
+        <connection identifier="id-conn-maturity-roadmap-009" relationshipRef="id-rel-1309" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-014"/>
+        <connection identifier="id-conn-maturity-roadmap-010" relationshipRef="id-rel-1310" xsi:type="Relationship" source="id-node-maturity-roadmap-014" target="id-node-maturity-roadmap-016"/>
+        <connection identifier="id-conn-maturity-roadmap-011" relationshipRef="id-rel-1311" xsi:type="Relationship" source="id-node-maturity-roadmap-006" target="id-node-maturity-roadmap-003"/>
+        <connection identifier="id-conn-maturity-roadmap-012" relationshipRef="id-rel-1312" xsi:type="Relationship" source="id-node-maturity-roadmap-007" target="id-node-maturity-roadmap-004"/>
+        <connection identifier="id-conn-maturity-roadmap-013" relationshipRef="id-rel-1313" xsi:type="Relationship" source="id-node-maturity-roadmap-008" target="id-node-maturity-roadmap-005"/>
+        <connection identifier="id-conn-maturity-roadmap-014" relationshipRef="id-rel-1315" xsi:type="Relationship" source="id-node-maturity-roadmap-001" target="id-node-maturity-roadmap-002"/>
+        <connection identifier="id-conn-maturity-roadmap-015" relationshipRef="id-rel-1316" xsi:type="Relationship" source="id-node-maturity-roadmap-001" target="id-node-maturity-roadmap-004"/>
+        <connection identifier="id-conn-maturity-roadmap-016" relationshipRef="id-rel-1317" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-019"/>
+        <connection identifier="id-conn-maturity-roadmap-017" relationshipRef="id-rel-1318" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-020"/>
+        <connection identifier="id-conn-maturity-roadmap-018" relationshipRef="id-rel-1319" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-018"/>
+        <connection identifier="id-conn-maturity-roadmap-019" relationshipRef="id-rel-1320" xsi:type="Relationship" source="id-node-maturity-roadmap-012" target="id-node-maturity-roadmap-017"/>
+        <connection identifier="id-conn-maturity-roadmap-020" relationshipRef="id-rel-1321" xsi:type="Relationship" source="id-node-maturity-roadmap-013" target="id-node-maturity-roadmap-021"/>
+        <connection identifier="id-conn-maturity-roadmap-021" relationshipRef="id-rel-1326" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-022"/>
+        <connection identifier="id-conn-maturity-roadmap-022" relationshipRef="id-rel-1327" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-023"/>
+        <connection identifier="id-conn-maturity-roadmap-023" relationshipRef="id-rel-1328" xsi:type="Relationship" source="id-node-maturity-roadmap-020" target="id-node-maturity-roadmap-024"/>
+        <connection identifier="id-conn-maturity-roadmap-024" relationshipRef="id-rel-1335" xsi:type="Relationship" source="id-node-maturity-roadmap-011" target="id-node-maturity-roadmap-009"/>
       </view>
     </diagrams>
   </views>

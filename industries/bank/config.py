@@ -24,6 +24,11 @@ PINNED_PROPS = [
     "Investment range (CAD m)", "Annual benefit range (CAD m)", "Annual running cost (CAD m)",
     "Net present value (CAD m)", "Net present value range (CAD m)", "Payback", "Build period",
     "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
+    "ACMM level, end of 2026", "ACMM level, end of 2027", "ACMM level, end of 2028",
+    "ACMM level, end of 2029",
+    "Holding it back today", "Evidence for the target level", "Why this target",
+    "ACMM result, end of 2026", "ACMM result, end of 2027", "ACMM result, end of 2028",
+    "ACMM result, end of 2029",
 ]
 
 PAGE = {
@@ -39,7 +44,7 @@ PAGE = {
         ("The problem", "The core posts overnight, but instant payments run all day and cannot be reversed."),
         ("The approach", "Three value streams, traced from driver to cloud region. Services follow BIAN service domains."),
         ("The tension", "Openness against control: each new way in needs a fast check that the bank can prove."),
-        ("The outcome", f"Ten work packages and three plateaus. {CASE.headline()}."),
+        ("The outcome", f"Eleven work packages and three plateaus. {CASE.headline()}."),
     ],
     "note": "Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.",
     "footer": (
@@ -64,6 +69,8 @@ PAGE = {
          "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027"),
         ("OSFI Guideline E-21 backgrounder",
          "https://www.osfi-bsif.gc.ca/en/news/backgrounder-guideline-e-21-operational-risk-resilience"),
+        ("OSFI Guideline B-13, Technology and Cyber Risk Management",
+         "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management"),
         ("OSFI Guideline B-13, summary by Torys",
          "https://www.torys.com/en/our-latest-thinking/publications/2024/03/osfis-guidance-on-technology-and-cyber-risk-management"),
         ("FINTRAC: when to verify identity, financial entities",

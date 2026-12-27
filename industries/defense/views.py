@@ -4,6 +4,7 @@ Each view names its closest NAF v4.1 viewpoint and DoDAF 2.02 model, so a defenc
 the equivalent. The match is by purpose; the views do not claim conformance to either framework.
 """
 from archikit import box, make_view, row
+from archikit.maturity import scorecard_nodes
 
 
 def frameworks(naf, dodaf):
@@ -377,5 +378,41 @@ VIEWS = [
                row([f"adr_00{i}" for i in range(1, 8)], 175, w=155, h=112, gap=10, x0=15, x1=1185)
                + [box(f"adr_{i + 8:03d}", 27 + i * 165, 300, 155, 112) for i in range(6)])]
         + row(["rq_isolate", "rq_zone", "rq_exit", "rq_worker", "rq_std", "rq_alone", "ba_da"], 490, w=155, h=75, gap=10, x0=15, x1=1185),
+    ),
+    make_view(
+        "maturity-scorecard", "Maturity scorecard", "Architecture maturity scorecard: nine characteristics",
+        viewpoint="Architecture capability assessment", std="Layered",
+        adm="Preliminary phase and Phase G: Implementation Governance", phases=["P/A", "G/H"], segment="governance",
+        stakeholders="Defence board; design authority",
+        concerns="How mature the architecture practice is, on what evidence, and where it should stop",
+        props=frameworks("None (project-specific view)", "None (fit-for-purpose view)"),
+        blurb="Each characteristic is scored on its own, beside the element that supplies its evidence. The force starts at level 1, "
+              "because its decisions are still proposals, and aims for level 3. IT security and architecture governance go to "
+              "level 4, because every increment needs that evidence to be authorized. Nothing goes to level 5.",
+        height=615, hide={"Realization", "Serving", "Aggregation"},
+        nodes=scorecard_nodes({
+            "am_process": "ba_da", "am_develop": "bo_reg", "am_business": "bo_outled", "am_senior": "stk_board",
+            "am_units": "br_contact", "am_comms": "bo_notes", "am_security": "cap_assure", "am_govern": "bo_ato",
+            "am_invest": "ct_supply"}, assessor="br_matur", process="bp_matur", outcome="o_matur"),
+    ),
+    make_view(
+        "maturity-roadmap", "Maturity roadmap", "Architecture maturity roadmap 2027 to 2031",
+        viewpoint="Implementation and migration viewpoint", std="Layered",
+        adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
+        stakeholders="Defence board; design authority; delivery team",
+        concerns="Which steps raise the practice, when each is funded and what proves it worked",
+        props=frameworks("Cr Capability Roadmap", "PV-2 Project Timelines"),
+        blurb="WP6 has two stages beside the four increments. An independent assessment at the end of 2028 decides whether stage 2 is "
+              "funded. The checks test labels and controls, so their results can be reused for each authorization.",
+        height=800, hide={"Flow", "Serving", "Aggregation"},
+        nodes=[box("gap_prac", 15, 15, 1170, 45)]
+        + row(["pl_base", "pl_1", "pl_2", "pl_3", "pl_4"], 95, w=212, h=70, gap=25)
+        + [box("dl_st1", 250, 205, 270, 75), box("dl_st2", 900, 205, 285, 75),
+           box("ie_acmm0", 15, 355, 210, 70),
+           box("wp6", 250, 315, 940, 120, [box("st_1", 265, 350, 355, 70), box("st_2", 660, 350, 515, 70)]),
+           box("ie_acmm2", 645, 485, 205, 80), box("ie_acmm3", 965, 485, 210, 80)]
+        + [box(k, 15 + i * 142, 605, 132, 80)
+           for i, k in enumerate(["bo_reg", "bo_notes", "bo_outled", "br_contact", "ac_archchk"])]
+        + [box("rq_label", 335, 725, 230, 60), box("c_ctrl", 580, 725, 230, 60), box("o_matur", 825, 725, 270, 60)],
     ),
 ]

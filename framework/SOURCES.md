@@ -62,6 +62,16 @@ verdicts. The model inputs themselves are sample assumptions and not taken from 
 | Federal HR and pay system | CAD 4.2bn preliminary, about 430,000 people | [Auditor General of Canada](https://www.canada.ca/content/dam/oag-bvg/audit-reports/documents/ag-202603-modernizing-pay-system.pdf) | Mar 2026 | 2026-12-27 | [defense](../industries/defense/business_case.py): WP5 cost; [airline](../src/business_case.py): WP12; [bank](../industries/bank/business_case.py): WP9, WP10 |
 | Australian defence ERP | AUD 3.5bn, about 80,000 users | [The Canberra Times](https://www.canberratimes.com.au/story/8762823/defence-erp-overhaul-blows-out-to-35b-in-latest-it-bungle/) | Not recorded | 2026-12-27 | [defense](../industries/defense/business_case.py): WP5 cost |
 
+## Architecture practice
+
+| Benchmark | Value | Source | Date of figure | Checked | Used by |
+| --- | --- | --- | --- | --- | --- |
+| Price of one architecture repository | USD 26,669 to 114,859 a year, median 58,456, from six purchases | [Vendr, LeanIX](https://www.vendr.com/marketplace/leanix) | Not recorded | 2026-12-27 | [airline](../src/business_case.py): WP13; [bank](../industries/bank/business_case.py): WP11; [defense](../industries/defense/business_case.py): WP6 |
+| Architecture tool cost by company size | USD 50,000 to 200,000 a year with 200 to 500 applications | [Ardoq (vendor)](https://www.ardoq.com/blog/enterprise-architecture-cost-in-2025) | 2022 to 2024 | 2026-12-27 | Same three packages |
+| Maturity scale | Nine characteristics, levels 0 to 5 | [The Open Group, architecture maturity models](https://pubs.opengroup.org/togaf-standard/architecture-maturity-models) | Current edition | 2026-12-27 | [Maturity method](archikit/maturity.py) |
+| Duty to measure security maturity | Part-IS, IS.I.OR.260(a) | [EUR-Lex, Regulation (EU) 2023/203](https://eur-lex.europa.eu/eli/reg_impl/2023/203/oj/eng) | In force | 2026-12-27 | [airline](../src/maturity.py): IT security at level 5 |
+| Architecture framework and risk indicators | Guideline B-13, sections 1.2.1, 1.3.1 and 2.1 | [OSFI](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management) | In effect since 1 Jan 2024 | 2026-12-27 | [bank](../industries/bank/maturity.py): IT security at level 5 |
+
 ## Without a public source
 
 The inputs that rest on judgement are listed in [BENCHMARKS.md](BENCHMARKS.md#no-good-public-benchmark). Add a row here when a

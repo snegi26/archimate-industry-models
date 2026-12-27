@@ -10,11 +10,12 @@ of the TOGAF ADM.
 | **The change** | From tickets to offers and orders, with a loyalty spin-off and an acquisition | Same-day loans, instant payments and open banking | A relief supply picture that works offline and is shared in part with partner nations |
 | **Scope** | Full enterprise | Lending, payments, fraud, open banking, cyber security, finance and HR | Supply, unit readiness, coalition sharing, cyber defence, OT security, and vendor-neutral ERP and HR |
 | **Industry references** | IATA NDC, ONE Order and ONE Record; EASA Part-IS | BIAN, OSFI guidelines, FAPI 2.0, Real-Time Rail | NAF v4.1, DoDAF 2.02, ITSP.10.033, NIST SP 800-82 |
-| **Elements** | 632 | 464 | 325 |
-| **Relationships** | 1,509 | 816 | 641 |
-| **Views** | 29 | 38 | 19 |
+| **Elements** | 661 | 495 | 352 |
+| **Relationships** | 1,573 | 871 | 688 |
+| **Views** | 31 | 40 | 21 |
 | **Decisions (ADRs)** | 24 | 19 | 13 |
-| **Work packages** | 12 | 10 | 5 |
+| **Work packages** | 13 | 11 | 6 |
+| **Architecture maturity** | Level 2 to 4 by 2030 | Level 2 to 4 by 2029 | Level 1 to 3 by 2031 |
 | **Explore** | [Interactive page](https://snegi26.github.io/archimate-industry-models/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/bank/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) |
 | **Model file** | [Open Exchange XML](model/skyarc-airways-archimate.xml) | [Open Exchange XML](industries/bank/dist/larkwater-bank-archimate.xml) | [Open Exchange XML](industries/defense/dist/valmere-defence-archimate.xml) |
 | **Business case** | [Report](model/business-case.md) | [Report](industries/bank/dist/business-case.md) | [Report](industries/defense/dist/business-case.md) |
@@ -28,6 +29,9 @@ All three pass the Open Group exchange-format schema and the ArchiMate 3.2 relat
 Every investment figure is in Canadian dollars and built from stated assumptions, with a range, a net present value and a
 break-even point ([method](framework/BUSINESS-CASE.md), [comparison with published
 benchmarks](framework/BENCHMARKS.md), [sources](framework/SOURCES.md)).
+
+Each model also scores its own architecture practice on nine characteristics, with a funded roadmap and a reason for where it
+stops ([method, and why the targets differ](framework/MATURITY.md)).
 
 > All three organisations are fictional, and all figures are sample values.
 
@@ -81,6 +85,7 @@ schema and the ArchiMate relationship rules, and fails if the committed files do
 | `industries/bank/`, `industries/defense/` | Bank and defence: settings, segments, views and built output (`dist/`) |
 | `compare/` | Builds the page that compares the models; `content.py` holds the patterns, vendor trade-off and questions |
 | `src/business_case.py`, `industries/*/business_case.py` | The assumptions behind every investment figure |
+| `src/maturity.py`, `industries/*/maturity.py` | The architecture maturity levels, with evidence and reasons |
 | `src/adr_pack.py` | Airline: builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
 | `tools/rebuild.py` | Rebuilds every model and page in one step |

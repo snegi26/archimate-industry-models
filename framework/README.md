@@ -29,6 +29,7 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
 | --- | --- |
 | `config.py` | `IDENTIFIER`, `NAME`, `DOCUMENTATION`, `FILENAME`, `SEGMENTS`, `PINNED_PROPS`, `PAGE` |
 | `business_case.py` | `CASE`, with one `WorkPackage` per work package in the model |
+| `maturity.py` (optional) | `SCORECARD`, the architecture maturity levels ([method](MATURITY.md)) |
 | `segments/<key>.py` | `LABEL`, `DESCRIPTION`, `ELEMENTS`, `PROPERTIES`, `RELATIONSHIPS` (same format as `src/domains`) |
 | `views.py` | `VIEWS`, a list built with `make_view(...)`. `props={...}` adds extra view properties, such as a NAF viewpoint |
 

@@ -134,7 +134,7 @@ class WorkPackage:
     @property
     def cost_lines(self):
         people = (("Own team", self.staff, STAFF_MONTH), ("Partner team", self.partners, PARTNER_MONTH))
-        lines = [cost(label, n(count, "people"), n(self.months, "months"), cad(rate, "a month"))
+        lines = [cost(label, n(count, "person" if count == 1 else "people"), n(self.months, "months"), cad(rate, "a month"))
                  for label, count, rate in people if count]
         lines += self.costs
         subtotal = sum(line.at(EXPECTED) for line in lines)
@@ -142,7 +142,7 @@ class WorkPackage:
 
     @property
     def running_lines(self):
-        team = cost("Support team", n(self.support, "people"), n(12, "months"), cad(STAFF_MONTH, "a month"))
+        team = cost("Support team", n(self.support, "person" if self.support == 1 else "people"), n(12, "months"), cad(STAFF_MONTH, "a month"))
         return [*([team] if self.support else []), *self.running]
 
     @property

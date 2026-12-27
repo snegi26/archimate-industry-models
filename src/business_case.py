@@ -25,6 +25,7 @@ FACTS = [
     "WP5 counts only the contacts left after WP2 has removed 15%.",
     "Building is spread over 2027 to 2030, so that no year costs much more than 2% of revenue. Dates set by law, by the "
     "two deals or by the booking-system contract do not move.",
+    "WP13 counts software outside the cloud only, because WP7 already counts cloud waste.",
     "Each package is costed in full from 2027. Money spent in 2026 is not shown.",
 ]
 
@@ -191,6 +192,25 @@ PACKAGES = {
             benefit("cash", "Better buying", cad(900e6, "spend a year"), pct((0.003, 0.006, 0.008), "saved"))),
         not_counted="The risk of running finance on software without support.",
         recommendation="Fund for a 2029 start, HR first, because the old systems lose support (not for the return)"),
+    "wp13": WorkPackage(
+        start="2027-Q1", months=48, staff=5, partners=1,
+        costs=(cost("Architecture repository and dashboard licence during the build", n(4, "years"), cad(150_000, "a year")),
+               cost("Independent maturity assessments", n(5, "assessments"), cad(80_000, "each")),
+               cost("Training for architects and domain architects", n(40, "people"), cad(6_000, "each"))),
+        contingency=0.15, support=3,
+        running=(cost("Architecture repository and dashboard licence", cad(150_000)),
+                 cost("Independent maturity assessment", cad(80_000))),
+        benefits=(
+            benefit("staff time", "Manual design checks replaced by automated ones", n(300, "reviews a year"),
+                    n(50, "hours each"), pct((0.2, 0.35, 0.5), "automated"), cad(100, "an hour"), after=12),
+            benefit("cash", "Less rework from late design changes", cad(40e6, "change spend a year after the programme"),
+                    pct(0.10, "lost to rework"), pct((0.10, 0.20, 0.30), "avoided")),
+            benefit("cash", "Duplicate software not bought or renewed", cad(45e6, "software spend outside the cloud a year"),
+                    pct((0.005, 0.015, 0.02), "avoided"), after=24)),
+        not_counted="Fewer failed cutovers and earlier warning when an outcome falls short, which protect the benefits of "
+                    "the other packages. Rework avoided before 2031 is not claimed.",
+        recommendation="Fund stage 1 now and each later stage after an independent assessment, to protect the other "
+                       "packages (it only just pays for itself)"),
 }
 
 CASE = BusinessCase("SkyArc Airways", FACTS, PACKAGES,

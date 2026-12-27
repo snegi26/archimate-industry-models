@@ -1,5 +1,6 @@
 """Diagram layouts for the Larkwater Bank model."""
 from archikit import box, make_view, row
+from archikit.maturity import scorecard_nodes
 
 
 def columns(keys, y, w, h, gap, x0):
@@ -608,5 +609,38 @@ VIEWS = [
         + columns(["ac_corehr", "ac_s4", "ac_extplat", "ac_int"], 285, 250, 60, 40, 35)
         + columns([None, "ac_wd", "rq_ext", "ac_vendorreg"], 375, 250, 60, 40, 35)
         + [box("wp9", 35, 490, 540, 50), box("wp10", 615, 490, 540, 50)],
+    ),
+    make_view(
+        "maturity-scorecard", "Maturity scorecard", "Architecture maturity scorecard: nine characteristics",
+        viewpoint="Architecture capability assessment", std="Layered", adm="Preliminary phase and Phase G: Implementation Governance",
+        phases=["P/A", "G/H"], segment="governance", stakeholders="Board and executives; internal audit; chief architect",
+        concerns="How mature the architecture practice is, on what evidence, and where it should stop",
+        blurb="Each characteristic is scored on its own, beside the element that supplies its evidence. The bank starts at level 2, "
+              "with four characteristics already at level 3, and aims for level 4. Only IT security goes to level 5, because OSFI "
+              "already expects it to be measured and improved.",
+        height=615, hide={"Realization", "Serving", "Assignment"},
+        nodes=scorecard_nodes({
+            "am_process": "bp_archgov", "am_develop": "p_bian", "am_business": "bo_outled", "am_senior": "stk_board",
+            "am_units": "br_domarch", "am_comms": "ac_repo", "am_security": "cap_secure", "am_govern": "ac_archchk",
+            "am_invest": "ac_vendorreg"}, assessor="br_matur", process="bp_matur", outcome="o_matur"),
+    ),
+    make_view(
+        "maturity-roadmap", "Maturity roadmap", "Architecture maturity roadmap 2026 to 2029",
+        viewpoint="Implementation and migration viewpoint", std="Layered",
+        adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
+        stakeholders="Board and executives; chief architect",
+        concerns="Which steps raise the practice, when each is funded and what proves it worked",
+        blurb="WP11 has three stages, and an independent assessment comes before the money for each next step. Stage 3 follows the "
+              "last plateau, because level 4 needs a year of actual results.",
+        height=790, hide={"Flow", "Serving", "Assignment"},
+        nodes=[box("gap_prac", 15, 15, 1170, 45)]
+        + columns(["pl_base", "pl_t1", "pl_tgt", "o_matur"], 95, 270, 60, 30, 15)
+        + columns([None, "dl_st1", "dl_st2", "dl_st3"], 195, 270, 70, 30, 15)
+        + [box("c_b13", 15, 200, 255, 60), box("ie_acmm0", 15, 350, 230, 70),
+           box("wp11", 300, 310, 890, 120, columns(["st_1", "st_2", "st_3"], 345, 255, 70, 45, 315)),
+           box("ie_acmm3", 550, 480, 215, 80), box("ie_acmm4", 915, 480, 255, 80)]
+        + [box("ba_arch", 15, 605, 140, 70), box("bo_outled", 170, 605, 140, 70), box("ac_repo", 325, 605, 135, 70),
+           box("ac_archchk", 475, 605, 150, 70), box("br_domarch", 780, 605, 170, 70)]
+        + columns(["rq_inventory", "rq_where", "rq_ext"], 720, 240, 60, 20, 170),
     ),
 ]

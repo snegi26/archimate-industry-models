@@ -2,6 +2,7 @@
 from archikit import R
 
 from ..business_case import CASE
+from ..maturity import SCORECARD
 
 LABEL = "Architecture and change"
 DESCRIPTION = "Decisions, work packages, plateaus and gaps."
@@ -94,6 +95,46 @@ ELEMENTS = {
     "gap_leaver": ("Gap", "Leaver access removed by hand", "Closed by the 2027 plateau."),
     "gap_fin": ("Gap", "Finance core losing support",
         "Closed by the 2028 plateau. The bank needs extended maintenance for the months in between."),
+    "wp11": ("WorkPackage", "WP11 Architecture practice",
+        "Raise the architecture practice from level 2 to level 4 in three stages, with level 5 for IT "
+        "security only. Each stage is funded after an independent assessment of the one before."),
+    "st_1": ("WorkPackage", "Stage 1 (2027): one board, one repository",
+        "Assess the starting level, set up the architecture board and the repository, record baselines "
+        "and start simple automated checks."),
+    "st_2": ("WorkPackage", "Stage 2 (2028): part of delivery",
+        "Domain architects in every unit, checks that can stop a release, and a review of each vendor "
+        "contract."),
+    "st_3": ("WorkPackage", "Stage 3 (2029): results steer funding", "Use a year of actual results to change standards and funding."),
+    "dl_st1": ("Deliverable", "Baseline scorecard, repository and first checks live",
+        "Checks for registered models, agreed data locations and extensions outside the core run in the "
+        "pipeline."),
+    "dl_st2": ("Deliverable", "Every IT investment reviewed, with metrics", "The board sees all investments, and each exception has an end date."),
+    "dl_st3": ("Deliverable", "One year of actual results used in funding", "The outcome ledger holds a year of results after the 2028 plateau."),
+    "gap_prac": ("Gap", "Architecture practice gap: good decisions, but no shared board, checks or record of results", "Closed in three stages by the end of 2029."),
+    "ie_acmm0": ("ImplementationEvent", "Baseline assessed, Q1 2027",
+        "The independent assessor replaces the estimated 2026 levels. If the baseline differs, the "
+        "targets of stage 1 are reset."),
+    "ie_acmm3": ("ImplementationEvent", "Level 3 confirmed, end of 2027",
+        "Every characteristic is at level 3 or above. Gate for funding stage 2."),
+    "ie_acmm4": ("ImplementationEvent", "Level 4 confirmed, end of 2029",
+        "Every characteristic is at level 4 or above, with IT security at level 5."),
+    "ba_arch": ("BusinessActor", "Architecture board",
+        "Approves decisions and exceptions for all units. Led by the chief architect."),
+    "bp_archgov": ("BusinessProcess", "Review architecture",
+        "Check each IT investment and design against the decisions and standards."),
+    "bp_matur": ("BusinessProcess", "Assess architecture maturity", "Yearly scoring of the nine characteristics against evidence."),
+    "br_matur": ("BusinessRole", "Independent maturity assessor",
+        "Internal audit, with an outside firm for the baseline and the two gates. Does not report to the "
+        "chief architect."),
+    "br_domarch": ("BusinessRole", "Domain architect",
+        "Sits in a business unit, takes part in reviews and co-owns its standards."),
+    "bo_outled": ("BusinessObject", "Outcome ledger",
+        "Baseline, target and actual result for each outcome, reviewed every quarter."),
+    "ac_repo": ("ApplicationComponent", "Architecture repository",
+        "Decisions, standards, views and exceptions in one place, with alerts for the teams they affect."),
+    "ac_archchk": ("ApplicationComponent", "Automated architecture checks",
+        "Rules in the delivery pipeline. They warn first and stop a release once a standard has settled."),
+    **SCORECARD.elements(),
 }
 
 PROPERTIES = {
@@ -233,6 +274,7 @@ PROPERTIES = {
 }
 # Work-package figures and recommendations come from business_case.py.
 PROPERTIES.update(CASE.properties())
+PROPERTIES.update(SCORECARD.properties())
 
 # Each relationship sits in the segment of its source element.
 RELATIONSHIPS = [
@@ -400,4 +442,53 @@ RELATIONSHIPS = [
     R("id-rel-1150", "gap_fin", "Association", "pl_tgt"),
     R("id-rel-1151", "wp9", "Association", "gap_leaver"),
     R("id-rel-1152", "wp10", "Association", "gap_fin"),
+    R("id-rel-1300", "wp11", "Composition", "st_1"),
+    R("id-rel-1301", "wp11", "Composition", "st_2"),
+    R("id-rel-1302", "wp11", "Composition", "st_3"),
+    R("id-rel-1303", "st_1", "Realization", "dl_st1"),
+    R("id-rel-1304", "st_2", "Realization", "dl_st2"),
+    R("id-rel-1305", "st_3", "Realization", "dl_st3"),
+    R("id-rel-1306", "ie_acmm0", "Triggering", "st_1"),
+    R("id-rel-1307", "st_1", "Triggering", "ie_acmm3"),
+    R("id-rel-1308", "ie_acmm3", "Triggering", "st_2"),
+    R("id-rel-1309", "st_2", "Triggering", "st_3"),
+    R("id-rel-1310", "st_3", "Triggering", "ie_acmm4"),
+    R("id-rel-1311", "dl_st1", "Realization", "pl_t1"),
+    R("id-rel-1312", "dl_st2", "Realization", "pl_tgt"),
+    R("id-rel-1313", "dl_st3", "Realization", "o_matur"),
+    R("id-rel-1315", "gap_prac", "Association", "pl_base"),
+    R("id-rel-1316", "gap_prac", "Association", "pl_tgt"),
+    R("id-rel-1317", "st_1", "Realization", "ac_repo"),
+    R("id-rel-1318", "st_1", "Realization", "ac_archchk"),
+    R("id-rel-1319", "st_1", "Realization", "bo_outled"),
+    R("id-rel-1320", "st_1", "Realization", "ba_arch"),
+    R("id-rel-1321", "st_2", "Realization", "br_domarch"),
+    R("id-rel-1322", "ba_arch", "Assignment", "bp_archgov"),
+    R("id-rel-1323", "br_domarch", "Assignment", "bp_archgov"),
+    R("id-rel-1324", "ac_repo", "Serving", "bp_archgov"),
+    R("id-rel-1325", "ac_archchk", "Serving", "bp_archgov"),
+    R("id-rel-1326", "ac_archchk", "Realization", "rq_inventory"),
+    R("id-rel-1327", "ac_archchk", "Realization", "rq_where"),
+    R("id-rel-1328", "ac_archchk", "Realization", "rq_ext"),
+    R("id-rel-1329", "br_matur", "Assignment", "bp_matur"),
+    R("id-rel-1330", "bp_matur", "Access", "bo_acmm", access="Write"),
+    R("id-rel-1331", "bp_matur", "Association", "o_matur", name="measures"),
+    R("id-rel-1332", "bo_outled", "Association", "o_sameday", name="measures"),
+    R("id-rel-1333", "bo_outled", "Association", "o_minutes", name="measures"),
+    R("id-rel-1334", "bo_outled", "Association", "o_loss", name="measures"),
+    R("id-rel-1335", "wp11", "Association", "c_b13", name="supports"),
+    R("id-rel-1336", "as_practice", "Aggregation", "am_process"),
+    R("id-rel-1337", "as_practice", "Aggregation", "am_develop"),
+    R("id-rel-1338", "as_practice", "Aggregation", "am_business"),
+    R("id-rel-1339", "as_practice", "Aggregation", "am_senior"),
+    R("id-rel-1340", "as_practice", "Aggregation", "am_units"),
+    R("id-rel-1341", "as_practice", "Aggregation", "am_comms"),
+    R("id-rel-1342", "as_practice", "Aggregation", "am_security"),
+    R("id-rel-1343", "as_practice", "Aggregation", "am_govern"),
+    R("id-rel-1344", "as_practice", "Aggregation", "am_invest"),
+    R("id-rel-1345", "bp_archgov", "Association", "am_process", name="evidence for"),
+    R("id-rel-1346", "bo_outled", "Association", "am_business", name="evidence for"),
+    R("id-rel-1347", "br_domarch", "Association", "am_units", name="evidence for"),
+    R("id-rel-1348", "ac_repo", "Association", "am_comms", name="evidence for"),
+    R("id-rel-1349", "ac_archchk", "Association", "am_govern", name="evidence for"),
 ]
