@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valmere Defence Force in ArchiMate</title>
+<meta name="description" content="An interactive ArchiMate 3.2 first slice of a fictional, unclassified defence organisation: relief supplies, disconnected working and sharing with partner nations.">
+<meta name="claude:search" content="An interactive ArchiMate 3.2 first slice of a fictional, unclassified defence organisation: relief supplies, disconnected working and sharing with partner nations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#a3abc2);--pale:light-dark(#eef2ff,#131a2e);--rule:light-dark(#d5dbec,#26304a);--cobalt:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--line:light-dark(#3b3f4a,#b7bfd6);--sheet:light-dark(#ffffff,#0e1322);
+--str:light-dark(#f5deaa,#4d3f1f);--bus:light-dark(#ffffb5,#46461c);--app:light-dark(#b5ffff,#1a4447);--tec:light-dark(#c9e7b7,#25402a);--mot:light-dark(#ccccff,#302f5c);--imp:light-dark(#ffe0e0,#4d2a2e);--mig:light-dark(#e0ffe0,#1f3d27);
+--h-t:light-dark(#f0a868,#8a4a17);--h-i:light-dark(#f5d08a,#6b5220);--h-s:light-dark(#faebcb,#3a3222);--h-p:light-dark(#fff7e6,#1c1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--cobalt);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:28px 24px}
+header p{color:#dbe3ff;margin:12px 0 0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font:600 32px/1 "Space Grotesk",sans-serif}
+.figs span{display:block;font:500 13px/1.3 Inter,sans-serif;color:#dbe3ff;margin-top:6px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hbtns button,.hbtns a{background:#fff;color:#0b1a66;border:0;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hbtns a{background:transparent;color:#fff;border:1px solid #9fb3ff}
+nav.tabs{background:var(--pale);border-bottom:1px solid var(--rule);position:relative}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=true]{background:var(--cobalt);color:#fff}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;padding-block:20px}
+.vhead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.vhead .meta{font-size:14px;color:var(--mute)}
+.vhead .meta b{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;overflow:auto;max-height:78vh}
+.sheet svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.nd{cursor:pointer}
+.nd .sh{stroke:var(--line);stroke-width:1}
+.nd:hover .sh,.nd.sel .sh{stroke:var(--acc);stroke-width:2.5}
+.nd .ic{fill:none;stroke:var(--ink);stroke-width:1.2}
+.nd .icf{fill:var(--ink);stroke:none}
+.cn{fill:none;stroke:var(--line);stroke-width:1.2}
+.cn.hl{stroke:var(--acc);stroke-width:2.4}
+.cl{font-size:10.5px;fill:var(--mute);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dim{opacity:.25}
+.L-Strategy{fill:var(--str)}.L-Business{fill:var(--bus)}.L-Application{fill:var(--app)}.L-Technology,.L-Physical{fill:var(--tec)}.L-Motivation{fill:var(--mot)}.L-Implementation{fill:var(--imp)}.L-Migration{fill:var(--mig)}.L-Other{fill:none}
+.H-Transform{fill:var(--h-t)}.H-Improve{fill:var(--h-i)}.H-Sustain{fill:var(--h-s)}.H-Parent{fill:var(--h-p)}
+aside{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--pale);align-self:start;position:sticky;top:12px;max-height:78vh;overflow:auto}
+aside .ty{font-size:13px;color:var(--mute)}
+aside h3{margin:4px 0 8px;font-size:20px}
+aside ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+aside li{padding:6px 0;border-top:1px solid var(--rule)}
+aside li button,.chip{background:none;border:0;padding:0;color:var(--acc);text-align:left;min-height:0;text-decoration:underline;text-underline-offset:2px}
+aside .rt{color:var(--mute);font-size:12.5px;display:block}
+.pv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pv button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;min-height:36px;font-size:13px}
+.props{font-size:14px;margin:8px 0}
+section{padding-block:40px;border-top:1px solid var(--rule)}
+section.band{background:var(--pale)}
+.adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.adm div{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.adm b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;color:var(--acc)}
+.adm small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.adm a{display:block;font-size:14px;padding:3px 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:16px}
+.chain button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:left;font-size:14px;color:var(--ink);max-width:220px;background:var(--bus)}
+.chain button small{display:block;font-size:12px;color:var(--mute)}
+.chain .ar{align-self:center;color:var(--mute);font-size:13px}
+.start{padding:34px 0 8px}.start h2{margin-bottom:16px}.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.sgrid>div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--sheet)}.sgrid small{display:block;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.sgrid p{margin:0;font-size:15px;line-height:1.5}.snote{color:var(--mute);font-size:13px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{height:18px;border:1px solid var(--line);border-radius:3px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.find input,.find select{font-size:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);min-height:44px}
+.find input{flex:1 1 260px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--pale)}
+td i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);margin-right:6px}
+.tbl{max-height:520px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:12px}
+.notes div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.notes svg{width:90px;height:24px}
+ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars div{grid-template-columns:110px minmax(0,1fr) 34px}}
+#adrtab td:nth-child(5) .chip,#adrtab td:nth-child(6) .chip{display:block;margin:0 0 4px}.filt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.filt button[aria-pressed=true]{background:var(--acc);color:var(--sheet);border-color:var(--acc)}.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;border:1px solid currentColor}.st.ok{color:light-dark(#2e7d4f,#86d6a3)}.st.pr{color:light-dark(#8a5a00,#e8b866)}.filt button{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;min-height:36px;font-size:14px}
+.v6{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 16px}.v6 div{border:1px solid var(--rule);border-radius:8px;padding:8px 14px;background:var(--sheet);min-width:110px}.v6 b{display:block;font-size:22px;font-family:"Space Grotesk",sans-serif}.v6 small{color:var(--mute)}.v6l{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:3px 0}.v6l>span:first-child{color:var(--mute);font-size:14px}.v6t{display:inline-block;margin-top:6px;font-size:12px;padding:1px 7px;border-radius:10px}.v6t.new{background:var(--acc);color:var(--sheet)}.v6t.am{border:1px dashed currentColor;color:var(--mute)}.v6t.nc{color:var(--mute)}.st.sx{color:var(--mute);text-decoration:line-through}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1 id="phead"></h1>
+      <p id="plede"></p>
+      <div class="hbtns"><button id="copyxml" type="button">Copy model XML</button><a id="openxml" target="_blank" rel="noopener">Open model file</a></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+  <section class="start" aria-labelledby="starth">
+    <div class="wrap">
+      <h2 id="starth">Start here: the case in two minutes</h2>
+      <div class="sgrid" id="cards"></div>
+      <p class="snote" id="pnote"></p>
+      <p class="snote" id="related" hidden></p>
+    </div>
+  </section>
+  <div class="wrap viewer">
+    <div class="vhead">
+      <div>
+        <h2 id="vname">Views</h2>
+        <p id="vblurb"></p>
+        <div class="vhead meta"><span><b id="vvp"></b> · TOGAF ADM <span id="vadm"></span></span></div>
+      </div>
+      <div class="legend" id="vlegend"></div>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <aside id="info" aria-live="polite">
+      <div class="ty">Select an element</div>
+      <h3>Click any box in the diagram</h3>
+      <p>You will see its ArchiMate type, what it means here, and every relationship it has across the whole model, including the other views it appears on.</p>
+    </aside>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Every view answers a TOGAF ADM phase</h2>
+      <p>ArchiMate is the modelling language; the ADM is the method. Each phase produces the views a stakeholder needs, and the same model elements are reused across them, so a change in one phase is visible in every other.</p>
+      <div class="adm" id="adm"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>One thread from driver to technology</h2>
+      <p>The point of a single connected model: you can walk from why the organisation is changing to what gets built, where it runs and which work package delivers it. Click a step to open it in the diagram.</p>
+      <div class="chain" id="chain"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Segments and gap analysis</h2>
+      <p>The content is partitioned into segments. Each one is a source module and a folder in the model file.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:26%">Segment</th><th>What it holds</th><th style="width:10%">Elements</th><th style="width:12%">Relationships</th></tr></thead><tbody id="segtab"></tbody></table></div>
+      <h3 style="margin-top:26px">Gap analysis between plateaus</h3>
+      <p>Derived from what each plateau contains: kept, added and retired building blocks for every transition, and the gaps that the target plateau closes.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:22%">Transition</th><th>Kept</th><th>Added</th><th>Retired</th><th style="width:16%">Gaps closed</th></tr></thead><tbody id="gaptab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Architecture decision register</h2>
+      <p>Each decision is an object in the model, linked to the elements it decides about and the work packages that fund it. Select an element to open it in its diagram.</p>
+      <div class="filt" id="adrf" role="group" aria-label="Filter decisions by status"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Decision</th><th style="width:11%">Status</th><th style="width:15%">Owner and review</th><th style="width:15%">Selected option</th><th style="width:7%">Work packages</th><th>Decides about</th></tr></thead><tbody id="adrtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Investment by work package</h2>
+      <p>Investment and expected benefit are properties of each work package. All figures are sample values.</p>
+      <div class="scroll"><table class="stack"><thead id="invhead"></thead><tbody id="invtab"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <h2>Elements by layer</h2>
+        <div class="bars" id="layers"></div>
+      </div>
+      <div>
+        <h2>Relationships by type</h2>
+        <div class="bars" id="reltypes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Element catalogue</h2>
+      <p>Every element in the model with its type, layer and the views it appears on. Select a row to open it.</p>
+      <div class="find">
+        <label class="sr" for="q" hidden>Search elements</label>
+        <input id="q" type="search" placeholder="Search names and descriptions" aria-label="Search elements">
+        <select id="lf" aria-label="Filter by layer"><option value="">All layers</option></select>
+      </div>
+      <div class="tbl"><table class="stack"><thead><tr><th>Name</th><th>Type</th><th>Layer</th><th>Views</th></tr></thead><tbody id="cat"></tbody></table></div>
+      <p id="catn" style="margin-top:8px;color:var(--mute);font-size:14px"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Reading the notation</h2>
+      <p>Colours mark the layer: strategy in tan, business yellow, application turquoise, technology and physical green, motivation lilac, implementation pink and migration pale green. Shapes mark the aspect: rounded boxes for behaviour, square boxes for structure, pills for services. Lines carry meaning too:</p>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Open the model in Archi</h2>
+      <p>The file is in the Open Group ArchiMate Model Exchange File Format, so any compliant tool can import it with diagrams, colours and properties.</p>
+      <ol class="steps">
+        <li>Open the model file with the button at the top and save it as <code id="fname"></code>, or use Copy model XML and paste it into a new file.</li>
+        <li>In Archi choose File, Import, Open Exchange XML Model, and pick the file.</li>
+        <li>The model tree is organised by layer, then by segment. Each view carries its viewpoint, ADM phase, stakeholders and concerns as properties.</li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ul id="sources"></ul>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="pfoot"></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="model" type="application/json">{"elements":{"stk_board":{"t":"Stakeholder","n":"Defence board","d":"Sets priorities and approves investment.","l":"Motivation","p":{}},"stk_cmd":{"t":"Stakeholder","n":"Relief force commander","d":"Needs to know what supplies exist, where they are and when they arrive.","l":"Motivation","p":{}},"stk_partner":{"t":"Stakeholder","n":"Partner nations","d":"Work beside the force in a relief operation and need part of its supply picture.","l":"Motivation","p":{}},"stk_sec":{"t":"Stakeholder","n":"Security authority","d":"Accepts the residual security risk before a system goes into use.","l":"Motivation","p":{}},"drv_ops":{"t":"Driver","n":"More frequent relief operations","d":"Floods, fires and earthquakes call on the same small force more often.","l":"Motivation","p":{}},"drv_coal":{"t":"Driver","n":"Operations are run with partners","d":"No relief operation is run by one nation alone.","l":"Motivation","p":{}},"drv_threat":{"t":"Driver","n":"Cyber threat to supply data","d":"Supply data shows where people and stocks are, so it needs protection.","l":"Motivation","p":{}},"as_stale":{"t":"Assessment","n":"Supply status is 36 hours old","d":"Units report by spreadsheet when a link is available (sample figure).","l":"Motivation","p":{}},"as_manual":{"t":"Assessment","n":"Partner sharing is retyped by hand","d":"A release officer reads and retypes each report; one takes about 4 hours (sample figure).","l":"Motivation","p":{}},"as_slow":{"t":"Assessment","n":"A new system takes five years to field","d":"Requirements are fixed at the start and security evidence is gathered at the end (sample figure).","l":"Motivation","p":{}},"g_picture":{"t":"Goal","n":"One trusted supply picture","d":"Every level works from the same supply status, and can see how old it is.","l":"Motivation","p":{}},"g_share":{"t":"Goal","n":"Share the right data with partners","d":"Partners see what they may see, quickly, and nothing else.","l":"Motivation","p":{}},"g_field":{"t":"Goal","n":"Field useful increments early","d":"Put a working capability in the hands of units and improve it from use.","l":"Motivation","p":{}},"o_fresh":{"t":"Outcome","n":"Supply status under 1 hour old when connected","d":"Down from 36 hours (sample target).","l":"Motivation","p":{}},"o_release":{"t":"Outcome","n":"Partner release in under 5 minutes","d":"Down from 4 hours (sample target).","l":"Motivation","p":{}},"o_18m":{"t":"Outcome","n":"First increment fielded within 18 months","d":"Down from five years (sample target).","l":"Motivation","p":{}},"p_data":{"t":"Principle","n":"Protect the data, not only the network","d":"Protection travels with each record as a label that every system can check.","l":"Motivation","p":{"Rationale":"Partners and networks change with each operation.","Implications":"Every record carries a label; access checks read it."}},"p_offline":{"t":"Principle","n":"Design for disconnection first","d":"A lost link is the normal case in a relief area.","l":"Motivation","p":{"Rationale":"Links in a relief area fail without warning.","Implications":"Each site holds its own data and reconciles later."}},"p_open":{"t":"Principle","n":"Open standards before bespoke interfaces","d":"Partners join through published standards.","l":"Motivation","p":{"Rationale":"Each operation has different partners.","Implications":"Bespoke interfaces need a recorded exception."}},"coa_incr":{"t":"CourseOfAction","n":"Field in increments","d":"Each increment is specified, assured and fielded on its own.","l":"Strategy","p":{}},"coa_label":{"t":"CourseOfAction","n":"Label data at the source","d":"Attach the label when a record is created, so release can be automated.","l":"Strategy","p":{}},"cap_log":{"t":"Capability","n":"Logistics & sustainment","d":"Keep a deployed force supplied.","l":"Strategy","p":{}},"cap_vis":{"t":"Capability","n":"Supply visibility","d":"Know what is held, where, and how recent the report is.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_demand":{"t":"Capability","n":"Demand & resupply planning","d":"Match requests to stock and transport.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"3","Investment focus":"Improve"}},"cap_dist":{"t":"Capability","n":"Distribution","d":"Move supplies to the units that need them.","l":"Strategy","p":{"Maturity (current)":"3","Maturity (target)":"3","Investment focus":"Sustain"}},"cap_c2":{"t":"Capability","n":"Command & information sharing","d":"Decide with partners from shared information.","l":"Strategy","p":{}},"cap_coord":{"t":"Capability","n":"Relief coordination","d":"Set priorities across units and partners.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"3","Investment focus":"Improve"}},"cap_share":{"t":"Capability","n":"Coalition information sharing","d":"Release information to partners at the right level.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_cis":{"t":"Capability","n":"Deployed information systems","d":"Computing and communications away from home.","l":"Strategy","p":{}},"cap_edge":{"t":"Capability","n":"Disconnected computing","d":"Keep working without a link and reconcile later.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_conn":{"t":"Capability","n":"Deployed connectivity","d":"Provide links to and inside the relief area.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"3","Investment focus":"Improve"}},"cap_prot":{"t":"Capability","n":"Security & assurance","d":"Protect information and show that it is protected.","l":"Strategy","p":{}},"cap_dcs":{"t":"Capability","n":"Data-centric security","d":"Label, control and audit access to each record.","l":"Strategy","p":{"Maturity (current)":"1","Maturity (target)":"4","Investment focus":"Transform"}},"cap_assure":{"t":"Capability","n":"Continuous assurance","d":"Gather security evidence while building, not afterwards.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"4","Investment focus":"Improve"}},"cap_dev":{"t":"Capability","n":"Capability development","d":"Turn a mission need into something units can use.","l":"Strategy","p":{}},"cap_req":{"t":"Capability","n":"Requirements & options analysis","d":"State the need and compare ways to meet it.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"3","Investment focus":"Improve"}},"cap_acq":{"t":"Capability","n":"Acquisition & integration","d":"Buy, build and integrate increments.","l":"Strategy","p":{"Maturity (current)":"2","Maturity (target)":"3","Investment focus":"Improve"}},"res_people":{"t":"Resource","n":"Logistics specialists","d":"Supply clerks and planners.","l":"Strategy","p":{}},"res_stock":{"t":"Resource","n":"Relief stock","d":"Shelter, water, food and medical supplies.","l":"Strategy","p":{}},"vs_need":{"t":"ValueStream","n":"Mission need to fielded capability","d":"From a need seen on operations to a capability in use, and back to the next need.","l":"Strategy","p":{}},"vs1":{"t":"ValueStream","n":"Identify need","d":"Record a gap seen on operations or exercise.","l":"Strategy","p":{}},"vs2":{"t":"ValueStream","n":"Define outcomes","d":"Agree measurable outcomes and requirements.","l":"Strategy","p":{}},"vs3":{"t":"ValueStream","n":"Choose an option","d":"Compare options and decide.","l":"Strategy","p":{}},"vs4":{"t":"ValueStream","n":"Build & integrate","d":"Buy, build and integrate the increment.","l":"Strategy","p":{}},"vs5":{"t":"ValueStream","n":"Assure & authorize","d":"Show the controls work and accept the risk.","l":"Strategy","p":{}},"vs6":{"t":"ValueStream","n":"Field & train","d":"Put it in use with trained people.","l":"Strategy","p":{}},"vs7":{"t":"ValueStream","n":"Sustain & learn","d":"Support it and feed lessons into the next need.","l":"Strategy","p":{}},"val_ready":{"t":"Value","n":"A relief force that arrives supplied","d":"What the value stream gives the commander and the people helped.","l":"Motivation","p":{}},"br_sponsor":{"t":"BusinessRole","n":"Capability sponsor","d":"Owns the need and accepts that the increment meets it.","l":"Business","p":{}},"ba_team":{"t":"BusinessActor","n":"Integrated delivery team","d":"Users, engineers, security assessors and buyers in one team.","l":"Business","p":{}},"ba_supplier":{"t":"BusinessActor","n":"Industry suppliers","d":"Provide the field app, edge node and integration work.","l":"Business","p":{}},"br_assessor":{"t":"BusinessRole","n":"Security assessor","d":"Checks evidence during the build.","l":"Business","p":{}},"br_ao":{"t":"BusinessRole","n":"Authorizing officer","d":"Accepts the residual risk for the security authority.","l":"Business","p":{}},"bp_incr":{"t":"BusinessProcess","n":"Deliver a capability increment","d":"One pass through the value stream.","l":"Business","p":{}},"bp_specify":{"t":"BusinessProcess","n":"Specify the increment","d":"Outcomes, requirements and measures.","l":"Business","p":{}},"bp_build":{"t":"BusinessProcess","n":"Build & integrate","d":"Short iterations tested with a relief unit.","l":"Business","p":{}},"bp_assess":{"t":"BusinessProcess","n":"Assess controls","d":"Automated and manual checks against the control profile.","l":"Business","p":{}},"bp_authorize":{"t":"BusinessProcess","n":"Authorize for use","d":"A time-limited decision with conditions.","l":"Business","p":{}},"bp_field":{"t":"BusinessProcess","n":"Field & train","d":"Issue equipment, train units and hand over support.","l":"Business","p":{}},"bo_need":{"t":"BusinessObject","n":"Statement of need","d":"The gap, the outcomes and how they are measured.","l":"Business","p":{}},"bo_evidence":{"t":"BusinessObject","n":"Assurance evidence pack","d":"Control results, test reports and open risks.","l":"Business","p":{}},"bo_ato":{"t":"BusinessObject","n":"Authorization decision","d":"Scope, conditions and expiry of the approval to operate.","l":"Business","p":{}},"ct_supply":{"t":"Contract","n":"Supplier agreement with cyber clauses","d":"Sets the supplier cyber assessment level and incident reporting duties.","l":"Business","p":{}},"ba_unit":{"t":"BusinessActor","n":"Relief unit","d":"A deployed team running a distribution point.","l":"Business","p":{}},"ba_lcc":{"t":"BusinessActor","n":"Logistics coordination centre","d":"Runs the supply picture and assigns stock and transport.","l":"Business","p":{}},"br_clerk":{"t":"BusinessRole","n":"Supply clerk","d":"Counts stock and raises requests.","l":"Business","p":{}},"br_planner":{"t":"BusinessRole","n":"Supply planner","d":"Matches requests to stock and transport.","l":"Business","p":{}},"be_low":{"t":"BusinessEvent","n":"Stock falls below its threshold","d":"Starts a resupply.","l":"Business","p":{}},"bp_resupply":{"t":"BusinessProcess","n":"Resupply a relief unit","d":"The operational activity thread the first slice supports.","l":"Business","p":{}},"bp_request":{"t":"BusinessProcess","n":"Request supplies","d":"Works on the tablet without a link.","l":"Business","p":{}},"bp_update":{"t":"BusinessProcess","n":"Update the supply picture","d":"Merge reports from every site and show how old each one is.","l":"Business","p":{}},"bp_decide":{"t":"BusinessProcess","n":"Prioritize & allocate","d":"Choose the stock, transport and priority.","l":"Business","p":{}},"bp_move":{"t":"BusinessProcess","n":"Move supplies","d":"Load, move and hand over.","l":"Business","p":{}},"bp_confirm":{"t":"BusinessProcess","n":"Confirm receipt","d":"Close the request and correct the stock count.","l":"Business","p":{}},"bs_picture":{"t":"BusinessService","n":"Supply picture","d":"Current supply status with its age and confidence.","l":"Business","p":{}},"bo_request":{"t":"BusinessObject","n":"Supply request","d":"What is needed, where, how many and by when.","l":"Business","p":{}},"bo_status":{"t":"BusinessObject","n":"Supply status","d":"Stock held and on the way, by site.","l":"Business","p":{}},"as_request":{"t":"ApplicationService","n":"Request & stock reporting","d":"Create requests and counts on or off line.","l":"Application","p":{}},"as_picture":{"t":"ApplicationService","n":"Supply picture query","d":"Search and map supply status.","l":"Application","p":{}},"ac_field":{"t":"ApplicationComponent","n":"Field supply app","d":"Tablet app that keeps its own data and works without a link.","l":"Application","p":{"Building block":"SBB"}},"ac_picture":{"t":"ApplicationComponent","n":"Supply picture service","d":"Merges reports, keeps their history and flags old data.","l":"Application","p":{"Building block":"SBB"}},"ac_nls":{"t":"ApplicationComponent","n":"National logistics system","d":"Existing system of record for stock and transport.","l":"Application","p":{"Building block":"SBB"}},"do_request":{"t":"DataObject","n":"Labelled supply request","d":"Supply request with its confidentiality label.","l":"Application","p":{"Classification":"Sample label: Mission","Data owner":"Logistics coordination centre","Retention":"2 years"}},"do_status":{"t":"DataObject","n":"Labelled supply status","d":"Supply status with its label, source and time of report.","l":"Application","p":{"Classification":"Sample label: Mission or National","Data owner":"Logistics coordination centre","Retention":"2 years"}},"ba_partner":{"t":"BusinessActor","n":"Partner nation relief cell","d":"Plans its own supplies using what the force releases.","l":"Business","p":{}},"bc_coalition":{"t":"BusinessCollaboration","n":"Relief coalition","d":"The nations working together in one relief operation.","l":"Business","p":{}},"br_release":{"t":"BusinessRole","n":"Release officer","d":"Owns the release rules and decides the cases the rules cannot.","l":"Business","p":{}},"bp_release":{"t":"BusinessProcess","n":"Release information to partners","d":"Automatic when label and policy agree, by a person when they do not.","l":"Business","p":{}},"ct_share":{"t":"Contract","n":"Information sharing arrangement","d":"What may be shared, with whom, for how long and how it is handled.","l":"Business","p":{}},"bo_release":{"t":"BusinessObject","n":"Releasable supply summary","d":"Stock and arrivals by area, without unit names or exact positions.","l":"Business","p":{}},"as_share":{"t":"ApplicationService","n":"Partner supply feed","d":"Published interface to the releasable summary.","l":"Application","p":{}},"ac_gateway":{"t":"ApplicationComponent","n":"Partner gateway","d":"Serves the feed on the mission network to authorized partner systems.","l":"Application","p":{"Building block":"SBB"}},"ac_psys":{"t":"ApplicationComponent","n":"Partner logistics system","d":"Owned and run by a partner nation.","l":"Application","p":{}},"do_release":{"t":"DataObject","n":"Labelled supply summary","d":"Releasable summary with its label bound to it.","l":"Application","p":{"Classification":"Sample label: Mission, releasable to partners","Data owner":"Release officer","Retention":"Duration of the operation"}},"rq_auto":{"t":"Requirement","n":"Release by rule within 5 minutes","d":"A record whose label meets the policy is released without retyping.","l":"Motivation","p":{"Priority":"Must","Source":"Partner release outcome"}},"rq_partner":{"t":"Requirement","n":"Partners join through a published interface","d":"A new partner is connected without new code.","l":"Motivation","p":{"Priority":"Must","Source":"Open standards principle; FMN"}},"c_ctrl":{"t":"Constraint","n":"Control baseline from ITSP.10.033","d":"Canadian Centre for Cyber Security control catalogue, in effect 31 March 2026. It replaced ITSG-33 Annex 3A and is adapted from NIST SP 800-53 Rev. 5. Valmere is fictional and adopts it as a public reference.","l":"Motivation","p":{"Priority":"Must","Source":"Cyber Centre ITSP.10.033; NIST SP 800-53 Rev. 5 (Release 5.2.0)"}},"c_supplier":{"t":"Constraint","n":"Supplier cyber assessment (CMMC and CPCSC)","d":"US CMMC: Level 1 and Level 2 self-assessments may be required, against NIST SP 800-171 Rev. 2. The move to third-party certification (Phase 2) has been suspended since 13 July 2026. Canada CPCSC: Level 1 self-assessment since April 2026; Level 2 external assessment planned for spring 2027. Recheck before use.","l":"Motivation","p":{"Priority":"Must","Source":"32 CFR 170; Class Deviation 2026-O0025 Rev. 3; CPCSC; ITSP.10.171"}},"c_fmn":{"t":"Constraint","n":"Federated Mission Networking (FMN) profiles","d":"Coalition partners connect through agreed FMN service profiles.","l":"Motivation","p":{"Priority":"Should","Source":"NATO FMN"}},"rq_label":{"t":"Requirement","n":"Label every record at creation","d":"Confidentiality label format per STANAG 4774, bound to the data per STANAG 4778.","l":"Motivation","p":{"Priority":"Must","Source":"STANAG 4774; STANAG 4778"}},"rq_access":{"t":"Requirement","n":"Check label against clearance on every request","d":"Access is decided per request, not by network location, following NIST SP 800-207 zero trust tenets.","l":"Motivation","p":{"Priority":"Must","Source":"NIST SP 800-207"}},"rq_audit":{"t":"Requirement","n":"Record every release and access decision","d":"Audit records survive disconnection and are merged later.","l":"Motivation","p":{"Priority":"Must","Source":"ITSP.10.033 and NIST SP 800-53, AU family"}},"rq_offline":{"t":"Requirement","n":"Work 72 hours without a link","d":"Requests, counts, labelling and access checks all continue (sample target).","l":"Motivation","p":{"Priority":"Must","Source":"Disconnection principle"}},"rq_age":{"t":"Requirement","n":"Show the age of every report","d":"Users can tell old data from current data.","l":"Motivation","p":{"Priority":"Must","Source":"Supply status outcome"}},"bo_policy":{"t":"BusinessObject","n":"Security policy","d":"Label values, clearances and release rules agreed for the operation.","l":"Business","p":{}},"as_label":{"t":"ApplicationService","n":"Label & bind","d":"Add a label to a record and bind the two together.","l":"Application","p":{}},"as_decide":{"t":"ApplicationService","n":"Access decision","d":"Allow or refuse a request from its label, clearance and policy.","l":"Application","p":{}},"ac_label":{"t":"ApplicationComponent","n":"Labelling service","d":"Suggests a label, lets the user confirm it and binds it to the record.","l":"Application","p":{"Building block":"ABB"}},"ac_pdp":{"t":"ApplicationComponent","n":"Policy decision service","d":"Evaluates the security policy; a copy runs on each edge node.","l":"Application","p":{"Building block":"ABB"}},"ac_guard":{"t":"ApplicationComponent","n":"Cross-domain guard","d":"The only route between the national and mission networks. Checks the label, removes fields that may not be released, and passes or holds the record.","l":"Application","p":{"Building block":"ABB"}},"ac_iam":{"t":"ApplicationComponent","n":"Federated identity service","d":"Trusts identities issued by each partner nation.","l":"Application","p":{"Building block":"ABB"}},"ac_audit":{"t":"ApplicationComponent","n":"Security monitoring","d":"Collects audit records and alerts on unusual access.","l":"Application","p":{"Building block":"SBB"}},"do_label":{"t":"DataObject","n":"Confidentiality label","d":"Policy, level and release categories. The values in this model are samples.","l":"Application","p":{}},"do_policy":{"t":"DataObject","n":"Machine-readable policy","d":"The security policy as rules that services can evaluate.","l":"Application","p":{}},"do_audit":{"t":"DataObject","n":"Audit record","d":"Who asked for what, the decision and the reason.","l":"Application","p":{"Classification":"Sample label: National","Data owner":"Security authority","Retention":"5 years"}},"loc_area":{"t":"Location","n":"Relief area","d":"Damaged infrastructure and unreliable links.","l":"Other","p":{}},"loc_home":{"t":"Location","n":"National data centre region","d":"Permanent national hosting.","l":"Other","p":{}},"loc_msn":{"t":"Location","n":"Coalition mission region","d":"Hosting agreed by the coalition for one operation.","l":"Other","p":{}},"dv_tablet":{"t":"Device","n":"Rugged tablet","d":"Issued to supply clerks; storage is encrypted.","l":"Technology","p":{}},"n_edge":{"t":"Node","n":"Deployed edge node","d":"Small server that serves a site on its own when the link is down.","l":"Technology","p":{}},"n_nat":{"t":"Node","n":"National platform","d":"Container platform for national services.","l":"Technology","p":{}},"n_msn":{"t":"Node","n":"Mission platform","d":"Separate platform that partners can reach.","l":"Technology","p":{}},"n_guard":{"t":"Node","n":"Guard appliance","d":"Dedicated host with one connection to each network.","l":"Technology","p":{}},"ss_sync":{"t":"SystemSoftware","n":"Store-and-forward sync","d":"Queues changes, resumes after a break and sends the most urgent first.","l":"Technology","p":{}},"ss_edgedb":{"t":"SystemSoftware","n":"Edge database","d":"Local copy of the data for one site.","l":"Technology","p":{}},"ss_k8s":{"t":"SystemSoftware","n":"Container platform","d":"Runs the national services.","l":"Technology","p":{}},"ss_k8sm":{"t":"SystemSoftware","n":"Mission containers","d":"Runs the partner-facing services.","l":"Technology","p":{}},"ts_sync":{"t":"TechnologyService","n":"Resilient synchronization","d":"Delivers changes once a link returns and keeps both versions of a conflict.","l":"Technology","p":{}},"ts_local":{"t":"TechnologyService","n":"Local hosting","d":"Runs services and data at the site.","l":"Technology","p":{}},"ts_nat":{"t":"TechnologyService","n":"National hosting","d":"Runs national services.","l":"Technology","p":{}},"ts_msn":{"t":"TechnologyService","n":"Mission hosting","d":"Runs partner-facing services.","l":"Technology","p":{}},"cn_field":{"t":"CommunicationNetwork","n":"Site wireless network","d":"Links tablets to the edge node.","l":"Technology","p":{}},"cn_sat":{"t":"CommunicationNetwork","n":"Satellite link","d":"Low bandwidth and often lost.","l":"Technology","p":{}},"cn_msn":{"t":"CommunicationNetwork","n":"Coalition mission network","d":"Shared by the partner nations for one operation.","l":"Technology","p":{}},"art_field":{"t":"Artifact","n":"Field app package","d":"Signed install package.","l":"Technology","p":{}},"art_picture":{"t":"Artifact","n":"Supply picture container","d":"Signed container image.","l":"Technology","p":{}},"art_gateway":{"t":"Artifact","n":"Partner gateway container","d":"Signed container image.","l":"Technology","p":{}},"rq_sync":{"t":"Requirement","n":"Resume and reconcile after a break","d":"No report is lost, and conflicts are shown to a planner.","l":"Motivation","p":{"Priority":"Must","Source":"Disconnection principle"}},"ba_da":{"t":"BusinessActor","n":"Design authority","d":"Architects, users and security staff who approve decisions.","l":"Business","p":{}},"bo_reg":{"t":"BusinessObject","n":"Decision register","d":"The binding architecture decisions for this slice.","l":"Business","p":{}},"adr_001":{"t":"BusinessObject","n":"ADR-001 Offline-first with store-and-forward sync","d":"Context: links fail for days. Decision: each site keeps its own data and syncs later. Rejected: a central web app, which stops with the link. Consequence: conflicts will happen, and a planner resolves them.","l":"Business","p":{"Status":"Proposed","Domain":"Deployed technology","Owner":"Enterprise architect","Review":"After the first field trial","Selected option":"Local data and sync","Work packages":"wp1"}},"adr_002":{"t":"BusinessObject","n":"ADR-002 Labels bound to data, checked on every request","d":"Context: partners change with each operation. Decision: STANAG 4774 labels bound per STANAG 4778. Rejected: relying on separate networks alone. Consequence: clerks must confirm a label, so the app suggests one.","l":"Business","p":{"Status":"Proposed","Domain":"Security","Owner":"Security authority","Review":"When the coalition label policy changes","Selected option":"Data-centric security","Work packages":"wp1, wp2"}},"adr_003":{"t":"BusinessObject","n":"ADR-003 One guard between national and mission networks","d":"Context: national data must not leak to the mission network. Decision: one-way release through a guard with a human fallback. Rejected: partner accounts on the national network. Consequence: the guard is a single point of failure for sharing, but not for national work.","l":"Business","p":{"Status":"Proposed","Domain":"Coalition sharing","Owner":"Security authority","Review":"Before increment 2","Selected option":"Guarded one-way release","Work packages":"wp2"}},"adr_004":{"t":"BusinessObject","n":"ADR-004 Field in two increments","d":"Context: single large programmes take five years. Decision: supply picture first, partner release second. Rejected: one release with everything. Consequence: partners wait for the second increment.","l":"Business","p":{"Status":"Proposed","Domain":"Capability delivery","Owner":"Capability sponsor","Review":"At each authorization","Selected option":"Two increments","Work packages":"wp1, wp2"}},"adr_005":{"t":"BusinessObject","n":"ADR-005 One control baseline, mapped once","d":"Context: Canadian and US catalogues overlap. Decision: assess against ITSP.10.033 and map to NIST SP 800-53 Rev. 5, its source. Rejected: two separate assessments. Consequence: Canadian-specific controls are tracked apart.","l":"Business","p":{"Status":"Proposed","Domain":"Security","Owner":"Security authority","Review":"When either catalogue is updated","Selected option":"ITSP.10.033 with a NIST mapping","Work packages":"wp1, wp2"}},"pl_base":{"t":"Plateau","n":"Baseline 2027: spreadsheets and retyping","d":"Reports by spreadsheet and manual release.","l":"Implementation & Migration","p":{}},"pl_1":{"t":"Plateau","n":"Increment 1, 2028: national supply picture","d":"Units report on or off line; planners see one picture.","l":"Implementation & Migration","p":{}},"pl_2":{"t":"Plateau","n":"Increment 2, 2029: shared with partners","d":"Releasable summary reaches partners in minutes.","l":"Implementation & Migration","p":{}},"gap_off":{"t":"Gap","n":"No way to report without a link","d":"Closed by increment 1.","l":"Implementation & Migration","p":{}},"gap_share":{"t":"Gap","n":"No automated partner release","d":"Closed by increment 2.","l":"Implementation & Migration","p":{}},"ie_fund":{"t":"ImplementationEvent","n":"Increment 1 funded","d":"Defence board approval.","l":"Implementation & Migration","p":{}},"wp1":{"t":"WorkPackage","n":"WP1 Supply picture and edge node","d":"Field app, sync, labelling and the national picture.","l":"Implementation & Migration","p":{"Investment (CAD m)":"9.0","Expected annual benefit (CAD m)":"3.0","Recommendation":"Approve"}},"wp2":{"t":"WorkPackage","n":"WP2 Guard and partner gateway","d":"Release rules, guard, gateway and partner onboarding.","l":"Implementation & Migration","p":{"Investment (CAD m)":"6.0","Expected annual benefit (CAD m)":"1.5","Recommendation":"Approve after the first field trial"}},"dl1":{"t":"Deliverable","n":"Authorized supply picture in use with one unit","d":"Includes training and support.","l":"Implementation & Migration","p":{}},"dl2":{"t":"Deliverable","n":"Authorized partner feed in use","d":"First partner connected.","l":"Implementation & Migration","p":{}}},"rels":[{"id":"id-rel-001","s":"stk_board","t":"drv_ops","type":"Association"},{"id":"id-rel-002","s":"stk_cmd","t":"drv_ops","type":"Association"},{"id":"id-rel-003","s":"stk_partner","t":"drv_coal","type":"Association"},{"id":"id-rel-004","s":"stk_sec","t":"drv_threat","type":"Association"},{"id":"id-rel-005","s":"as_stale","t":"drv_ops","type":"Association"},{"id":"id-rel-006","s":"as_slow","t":"drv_ops","type":"Association"},{"id":"id-rel-007","s":"as_manual","t":"drv_coal","type":"Association"},{"id":"id-rel-008","s":"drv_threat","t":"as_manual","type":"Association"},{"id":"id-rel-009","s":"as_stale","t":"g_picture","type":"Influence"},{"id":"id-rel-010","s":"as_manual","t":"g_share","type":"Influence"},{"id":"id-rel-011","s":"as_slow","t":"g_field","type":"Influence"},{"id":"id-rel-012","s":"o_fresh","t":"g_picture","type":"Realization"},{"id":"id-rel-013","s":"o_release","t":"g_share","type":"Realization"},{"id":"id-rel-014","s":"o_18m","t":"g_field","type":"Realization"},{"id":"id-rel-015","s":"p_offline","t":"g_picture","type":"Realization"},{"id":"id-rel-016","s":"p_data","t":"g_share","type":"Realization"},{"id":"id-rel-017","s":"p_open","t":"g_share","type":"Realization"},{"id":"id-rel-018","s":"cap_log","t":"cap_vis","type":"Composition"},{"id":"id-rel-019","s":"cap_log","t":"cap_demand","type":"Composition"},{"id":"id-rel-020","s":"cap_log","t":"cap_dist","type":"Composition"},{"id":"id-rel-021","s":"cap_c2","t":"cap_coord","type":"Composition"},{"id":"id-rel-022","s":"cap_c2","t":"cap_share","type":"Composition"},{"id":"id-rel-023","s":"cap_cis","t":"cap_edge","type":"Composition"},{"id":"id-rel-024","s":"cap_cis","t":"cap_conn","type":"Composition"},{"id":"id-rel-025","s":"cap_prot","t":"cap_dcs","type":"Composition"},{"id":"id-rel-026","s":"cap_prot","t":"cap_assure","type":"Composition"},{"id":"id-rel-027","s":"cap_dev","t":"cap_req","type":"Composition"},{"id":"id-rel-028","s":"cap_dev","t":"cap_acq","type":"Composition"},{"id":"id-rel-029","s":"cap_vis","t":"o_fresh","type":"Realization"},{"id":"id-rel-030","s":"cap_edge","t":"o_fresh","type":"Realization"},{"id":"id-rel-031","s":"cap_share","t":"o_release","type":"Realization"},{"id":"id-rel-032","s":"cap_dcs","t":"o_release","type":"Realization"},{"id":"id-rel-033","s":"cap_acq","t":"o_18m","type":"Realization"},{"id":"id-rel-034","s":"cap_assure","t":"o_18m","type":"Realization"},{"id":"id-rel-035","s":"cap_edge","t":"cap_vis","type":"Serving"},{"id":"id-rel-036","s":"cap_dcs","t":"cap_share","type":"Serving"},{"id":"id-rel-037","s":"cap_vis","t":"cap_demand","type":"Serving"},{"id":"id-rel-038","s":"cap_conn","t":"cap_edge","type":"Serving"},{"id":"id-rel-039","s":"coa_incr","t":"o_18m","type":"Realization"},{"id":"id-rel-040","s":"coa_label","t":"o_release","type":"Realization"},{"id":"id-rel-041","s":"res_people","t":"cap_demand","type":"Assignment"},{"id":"id-rel-042","s":"res_stock","t":"cap_dist","type":"Assignment"},{"id":"id-rel-043","s":"vs_need","t":"vs1","type":"Composition"},{"id":"id-rel-044","s":"vs_need","t":"vs2","type":"Composition"},{"id":"id-rel-045","s":"vs_need","t":"vs3","type":"Composition"},{"id":"id-rel-046","s":"vs_need","t":"vs4","type":"Composition"},{"id":"id-rel-047","s":"vs_need","t":"vs5","type":"Composition"},{"id":"id-rel-048","s":"vs_need","t":"vs6","type":"Composition"},{"id":"id-rel-049","s":"vs_need","t":"vs7","type":"Composition"},{"id":"id-rel-050","s":"vs1","t":"vs2","type":"Triggering"},{"id":"id-rel-051","s":"vs2","t":"vs3","type":"Triggering"},{"id":"id-rel-052","s":"vs3","t":"vs4","type":"Triggering"},{"id":"id-rel-053","s":"vs4","t":"vs5","type":"Triggering"},{"id":"id-rel-054","s":"vs5","t":"vs6","type":"Triggering"},{"id":"id-rel-055","s":"vs6","t":"vs7","type":"Triggering"},{"id":"id-rel-056","s":"vs_need","t":"val_ready","type":"Association"},{"id":"id-rel-057","s":"val_ready","t":"stk_cmd","type":"Association"},{"id":"id-rel-058","s":"cap_coord","t":"vs1","type":"Serving"},{"id":"id-rel-059","s":"cap_req","t":"vs2","type":"Serving"},{"id":"id-rel-060","s":"cap_req","t":"vs3","type":"Serving"},{"id":"id-rel-061","s":"cap_acq","t":"vs4","type":"Serving"},{"id":"id-rel-062","s":"cap_dcs","t":"vs4","type":"Serving"},{"id":"id-rel-063","s":"cap_assure","t":"vs5","type":"Serving"},{"id":"id-rel-064","s":"cap_edge","t":"vs6","type":"Serving"},{"id":"id-rel-065","s":"cap_vis","t":"vs7","type":"Serving"},{"id":"id-rel-101","s":"br_sponsor","t":"bp_specify","type":"Assignment"},{"id":"id-rel-102","s":"ba_team","t":"bp_build","type":"Assignment"},{"id":"id-rel-103","s":"ba_supplier","t":"bp_build","type":"Assignment"},{"id":"id-rel-104","s":"br_assessor","t":"bp_assess","type":"Assignment"},{"id":"id-rel-105","s":"br_ao","t":"bp_authorize","type":"Assignment"},{"id":"id-rel-106","s":"ba_team","t":"bp_field","type":"Assignment"},{"id":"id-rel-107","s":"bp_incr","t":"bp_specify","type":"Composition"},{"id":"id-rel-108","s":"bp_incr","t":"bp_build","type":"Composition"},{"id":"id-rel-109","s":"bp_incr","t":"bp_assess","type":"Composition"},{"id":"id-rel-110","s":"bp_incr","t":"bp_authorize","type":"Composition"},{"id":"id-rel-111","s":"bp_incr","t":"bp_field","type":"Composition"},{"id":"id-rel-112","s":"bp_specify","t":"bp_build","type":"Triggering"},{"id":"id-rel-113","s":"bp_build","t":"bp_assess","type":"Triggering"},{"id":"id-rel-114","s":"bp_assess","t":"bp_authorize","type":"Triggering"},{"id":"id-rel-115","s":"bp_authorize","t":"bp_field","type":"Triggering"},{"id":"id-rel-116","s":"bp_incr","t":"vs_need","type":"Realization"},{"id":"id-rel-117","s":"bp_specify","t":"bo_need","type":"Access","access":"Write"},{"id":"id-rel-118","s":"bp_build","t":"bo_need","type":"Access","access":"Read"},{"id":"id-rel-119","s":"bp_assess","t":"bo_evidence","type":"Access","access":"Write"},{"id":"id-rel-120","s":"bp_authorize","t":"bo_evidence","type":"Access","access":"Read"},{"id":"id-rel-121","s":"bp_authorize","t":"bo_ato","type":"Access","access":"Write"},{"id":"id-rel-122","s":"ba_supplier","t":"ct_supply","type":"Association"},{"id":"id-rel-123","s":"ct_supply","t":"c_supplier","type":"Realization"},{"id":"id-rel-124","s":"bo_evidence","t":"c_ctrl","type":"Realization"},{"id":"id-rel-201","s":"br_clerk","t":"bp_request","type":"Assignment"},{"id":"id-rel-202","s":"br_clerk","t":"bp_confirm","type":"Assignment"},{"id":"id-rel-203","s":"ba_unit","t":"br_clerk","type":"Assignment"},{"id":"id-rel-204","s":"ba_lcc","t":"br_planner","type":"Assignment"},{"id":"id-rel-205","s":"br_planner","t":"bp_update","type":"Assignment"},{"id":"id-rel-206","s":"br_planner","t":"bp_decide","type":"Assignment"},{"id":"id-rel-207","s":"ba_lcc","t":"bp_move","type":"Assignment"},{"id":"id-rel-208","s":"bp_resupply","t":"bp_request","type":"Composition"},{"id":"id-rel-209","s":"bp_resupply","t":"bp_update","type":"Composition"},{"id":"id-rel-210","s":"bp_resupply","t":"bp_decide","type":"Composition"},{"id":"id-rel-211","s":"bp_resupply","t":"bp_move","type":"Composition"},{"id":"id-rel-212","s":"bp_resupply","t":"bp_confirm","type":"Composition"},{"id":"id-rel-213","s":"be_low","t":"bp_request","type":"Triggering"},{"id":"id-rel-214","s":"bp_request","t":"bp_update","type":"Triggering"},{"id":"id-rel-215","s":"bp_update","t":"bp_decide","type":"Triggering"},{"id":"id-rel-216","s":"bp_decide","t":"bp_move","type":"Triggering"},{"id":"id-rel-217","s":"bp_move","t":"bp_confirm","type":"Triggering"},{"id":"id-rel-218","s":"bp_resupply","t":"bs_picture","type":"Realization"},{"id":"id-rel-219","s":"bp_resupply","t":"cap_demand","type":"Realization"},{"id":"id-rel-220","s":"bp_move","t":"cap_dist","type":"Realization"},{"id":"id-rel-221","s":"bs_picture","t":"ba_unit","type":"Serving"},{"id":"id-rel-222","s":"bs_picture","t":"ba_partner","type":"Serving"},{"id":"id-rel-223","s":"bp_request","t":"bo_request","type":"Access","access":"Write"},{"id":"id-rel-224","s":"bp_update","t":"bo_status","type":"Access","access":"ReadWrite"},{"id":"id-rel-225","s":"bp_decide","t":"bo_status","type":"Access","access":"Read"},{"id":"id-rel-226","s":"bp_confirm","t":"bo_status","type":"Access","access":"Write"},{"id":"id-rel-227","s":"do_request","t":"bo_request","type":"Realization"},{"id":"id-rel-228","s":"do_status","t":"bo_status","type":"Realization"},{"id":"id-rel-229","s":"as_request","t":"bp_request","type":"Serving"},{"id":"id-rel-230","s":"as_request","t":"bp_confirm","type":"Serving"},{"id":"id-rel-231","s":"as_picture","t":"bp_update","type":"Serving"},{"id":"id-rel-232","s":"as_picture","t":"bp_decide","type":"Serving"},{"id":"id-rel-233","s":"ac_field","t":"as_request","type":"Realization"},{"id":"id-rel-234","s":"ac_picture","t":"as_picture","type":"Realization"},{"id":"id-rel-235","s":"ac_field","t":"do_request","type":"Access","access":"ReadWrite"},{"id":"id-rel-236","s":"ac_picture","t":"do_status","type":"Access","access":"ReadWrite"},{"id":"id-rel-237","s":"ac_field","t":"ac_picture","type":"Flow","name":"requests and counts, when a link is up"},{"id":"id-rel-238","s":"ac_nls","t":"ac_picture","type":"Flow","name":"stock and transport records"},{"id":"id-rel-239","s":"ac_picture","t":"cap_vis","type":"Realization"},{"id":"id-rel-240","s":"ac_field","t":"rq_offline","type":"Realization"},{"id":"id-rel-241","s":"ac_picture","t":"rq_age","type":"Realization"},{"id":"id-rel-301","s":"bc_coalition","t":"ba_partner","type":"Aggregation"},{"id":"id-rel-302","s":"bc_coalition","t":"ba_lcc","type":"Aggregation"},{"id":"id-rel-303","s":"bc_coalition","t":"ct_share","type":"Association"},{"id":"id-rel-304","s":"br_release","t":"bp_release","type":"Assignment"},{"id":"id-rel-305","s":"bp_update","t":"bp_release","type":"Triggering"},{"id":"id-rel-306","s":"bp_release","t":"bo_release","type":"Access","access":"Write"},{"id":"id-rel-307","s":"bp_release","t":"bo_status","type":"Access","access":"Read"},{"id":"id-rel-308","s":"bp_release","t":"cap_share","type":"Realization"},{"id":"id-rel-309","s":"do_release","t":"bo_release","type":"Realization"},{"id":"id-rel-310","s":"as_share","t":"ba_partner","type":"Serving"},{"id":"id-rel-311","s":"ac_gateway","t":"as_share","type":"Realization"},{"id":"id-rel-312","s":"as_share","t":"ac_psys","type":"Serving"},{"id":"id-rel-313","s":"ac_gateway","t":"do_release","type":"Access","access":"Read"},{"id":"id-rel-314","s":"ac_gateway","t":"rq_partner","type":"Realization"},{"id":"id-rel-315","s":"rq_auto","t":"o_release","type":"Realization"},{"id":"id-rel-316","s":"rq_partner","t":"p_open","type":"Realization"},{"id":"id-rel-317","s":"ct_share","t":"bp_release","type":"Association"},{"id":"id-rel-318","s":"rq_partner","t":"c_fmn","type":"Association"},{"id":"id-rel-401","s":"rq_label","t":"p_data","type":"Realization"},{"id":"id-rel-402","s":"rq_access","t":"p_data","type":"Realization"},{"id":"id-rel-403","s":"rq_audit","t":"c_ctrl","type":"Association"},{"id":"id-rel-404","s":"rq_access","t":"c_ctrl","type":"Association"},{"id":"id-rel-405","s":"rq_offline","t":"p_offline","type":"Realization"},{"id":"id-rel-406","s":"rq_age","t":"o_fresh","type":"Realization"},{"id":"id-rel-407","s":"rq_label","t":"rq_auto","type":"Influence","influence":"+"},{"id":"id-rel-408","s":"drv_threat","t":"c_ctrl","type":"Association"},{"id":"id-rel-409","s":"drv_threat","t":"c_supplier","type":"Association"},{"id":"id-rel-410","s":"stk_sec","t":"c_ctrl","type":"Association"},{"id":"id-rel-411","s":"ac_label","t":"as_label","type":"Realization"},{"id":"id-rel-412","s":"ac_pdp","t":"as_decide","type":"Realization"},{"id":"id-rel-413","s":"as_label","t":"ac_field","type":"Serving"},{"id":"id-rel-414","s":"as_label","t":"ac_picture","type":"Serving"},{"id":"id-rel-415","s":"as_decide","t":"ac_picture","type":"Serving"},{"id":"id-rel-416","s":"as_decide","t":"ac_guard","type":"Serving"},{"id":"id-rel-417","s":"as_decide","t":"ac_gateway","type":"Serving"},{"id":"id-rel-419","s":"ac_label","t":"rq_label","type":"Realization"},{"id":"id-rel-420","s":"ac_pdp","t":"rq_access","type":"Realization"},{"id":"id-rel-421","s":"ac_guard","t":"rq_auto","type":"Realization"},{"id":"id-rel-422","s":"ac_audit","t":"rq_audit","type":"Realization"},{"id":"id-rel-423","s":"ac_picture","t":"ac_guard","type":"Flow","name":"labelled supply status"},{"id":"id-rel-424","s":"ac_guard","t":"ac_gateway","type":"Flow","name":"releasable summary"},{"id":"id-rel-425","s":"ac_guard","t":"do_release","type":"Access","access":"Write"},{"id":"id-rel-426","s":"ac_guard","t":"do_status","type":"Access","access":"Read"},{"id":"id-rel-427","s":"ac_label","t":"do_label","type":"Access","access":"Write"},{"id":"id-rel-428","s":"ac_pdp","t":"do_label","type":"Access","access":"Read"},{"id":"id-rel-429","s":"ac_pdp","t":"do_policy","type":"Access","access":"Read"},{"id":"id-rel-430","s":"do_policy","t":"bo_policy","type":"Realization"},{"id":"id-rel-431","s":"ac_iam","t":"ac_pdp","type":"Flow","name":"identity and clearance"},{"id":"id-rel-432","s":"ac_guard","t":"ac_audit","type":"Flow","name":"release decisions"},{"id":"id-rel-433","s":"ac_pdp","t":"ac_audit","type":"Flow","name":"access decisions"},{"id":"id-rel-434","s":"ac_audit","t":"do_audit","type":"Access","access":"ReadWrite"},{"id":"id-rel-435","s":"do_release","t":"do_label","type":"Aggregation"},{"id":"id-rel-436","s":"do_status","t":"do_label","type":"Aggregation"},{"id":"id-rel-437","s":"do_request","t":"do_label","type":"Aggregation"},{"id":"id-rel-438","s":"ac_pdp","t":"cap_dcs","type":"Realization"},{"id":"id-rel-439","s":"as_decide","t":"bp_release","type":"Serving"},{"id":"id-rel-501","s":"loc_area","t":"n_edge","type":"Aggregation"},{"id":"id-rel-502","s":"loc_area","t":"dv_tablet","type":"Aggregation"},{"id":"id-rel-503","s":"loc_home","t":"n_nat","type":"Aggregation"},{"id":"id-rel-504","s":"loc_home","t":"n_guard","type":"Aggregation"},{"id":"id-rel-505","s":"loc_msn","t":"n_msn","type":"Aggregation"},{"id":"id-rel-506","s":"n_edge","t":"ss_sync","type":"Composition"},{"id":"id-rel-507","s":"n_edge","t":"ss_edgedb","type":"Composition"},{"id":"id-rel-508","s":"n_nat","t":"ss_k8s","type":"Composition"},{"id":"id-rel-509","s":"n_msn","t":"ss_k8sm","type":"Composition"},{"id":"id-rel-510","s":"ss_sync","t":"ts_sync","type":"Realization"},{"id":"id-rel-511","s":"ss_edgedb","t":"ts_local","type":"Realization"},{"id":"id-rel-512","s":"ss_k8s","t":"ts_nat","type":"Realization"},{"id":"id-rel-513","s":"ss_k8sm","t":"ts_msn","type":"Realization"},{"id":"id-rel-514","s":"ts_sync","t":"ac_field","type":"Serving"},{"id":"id-rel-515","s":"ts_local","t":"ac_field","type":"Serving"},{"id":"id-rel-516","s":"ts_sync","t":"ac_picture","type":"Serving"},{"id":"id-rel-517","s":"ts_nat","t":"ac_picture","type":"Serving"},{"id":"id-rel-518","s":"ts_nat","t":"ac_label","type":"Serving"},{"id":"id-rel-519","s":"ts_nat","t":"ac_iam","type":"Serving"},{"id":"id-rel-520","s":"ts_nat","t":"ac_audit","type":"Serving"},{"id":"id-rel-521","s":"ts_local","t":"ac_pdp","type":"Serving"},{"id":"id-rel-522","s":"ts_msn","t":"ac_gateway","type":"Serving"},{"id":"id-rel-523","s":"n_guard","t":"ac_guard","type":"Serving"},{"id":"id-rel-524","s":"dv_tablet","t":"art_field","type":"Assignment"},{"id":"id-rel-525","s":"ss_k8s","t":"art_picture","type":"Assignment"},{"id":"id-rel-526","s":"ss_k8sm","t":"art_gateway","type":"Assignment"},{"id":"id-rel-527","s":"art_field","t":"ac_field","type":"Realization"},{"id":"id-rel-528","s":"art_picture","t":"ac_picture","type":"Realization"},{"id":"id-rel-529","s":"art_gateway","t":"ac_gateway","type":"Realization"},{"id":"id-rel-530","s":"cn_field","t":"dv_tablet","type":"Association"},{"id":"id-rel-531","s":"cn_field","t":"n_edge","type":"Association"},{"id":"id-rel-532","s":"cn_sat","t":"n_edge","type":"Association"},{"id":"id-rel-533","s":"cn_sat","t":"n_nat","type":"Association"},{"id":"id-rel-534","s":"cn_msn","t":"n_msn","type":"Association"},{"id":"id-rel-535","s":"cn_msn","t":"n_guard","type":"Association"},{"id":"id-rel-536","s":"ts_sync","t":"rq_sync","type":"Realization"},{"id":"id-rel-537","s":"rq_sync","t":"p_offline","type":"Realization"},{"id":"id-rel-538","s":"ts_local","t":"rq_offline","type":"Realization"},{"id":"id-rel-539","s":"ts_sync","t":"cap_edge","type":"Realization"},{"id":"id-rel-540","s":"cn_sat","t":"cap_conn","type":"Realization"},{"id":"id-rel-541","s":"ts_nat","t":"ac_pdp","type":"Serving"},{"id":"id-rel-542","s":"n_guard","t":"n_nat","type":"Association"},{"id":"id-rel-601","s":"ba_da","t":"bo_reg","type":"Association"},{"id":"id-rel-602","s":"bo_reg","t":"adr_001","type":"Aggregation"},{"id":"id-rel-603","s":"bo_reg","t":"adr_002","type":"Aggregation"},{"id":"id-rel-604","s":"bo_reg","t":"adr_003","type":"Aggregation"},{"id":"id-rel-605","s":"bo_reg","t":"adr_004","type":"Aggregation"},{"id":"id-rel-606","s":"bo_reg","t":"adr_005","type":"Aggregation"},{"id":"id-rel-607","s":"adr_001","t":"rq_offline","type":"Realization"},{"id":"id-rel-608","s":"adr_002","t":"rq_label","type":"Realization"},{"id":"id-rel-609","s":"adr_003","t":"rq_auto","type":"Realization"},{"id":"id-rel-610","s":"adr_005","t":"c_ctrl","type":"Realization"},{"id":"id-rel-611","s":"adr_004","t":"coa_incr","type":"Association"},{"id":"id-rel-612","s":"adr_002","t":"coa_label","type":"Association"},{"id":"id-rel-613","s":"adr_001","t":"ac_field","type":"Association"},{"id":"id-rel-614","s":"adr_002","t":"ac_label","type":"Association"},{"id":"id-rel-615","s":"adr_003","t":"ac_guard","type":"Association"},{"id":"id-rel-616","s":"adr_004","t":"wp1","type":"Association"},{"id":"id-rel-617","s":"adr_004","t":"wp2","type":"Association"},{"id":"id-rel-618","s":"adr_005","t":"bo_evidence","type":"Association"},{"id":"id-rel-619","s":"pl_base","t":"pl_1","type":"Triggering"},{"id":"id-rel-620","s":"pl_1","t":"pl_2","type":"Triggering"},{"id":"id-rel-621","s":"gap_off","t":"pl_base","type":"Association"},{"id":"id-rel-622","s":"gap_off","t":"pl_1","type":"Association"},{"id":"id-rel-623","s":"gap_share","t":"pl_1","type":"Association"},{"id":"id-rel-624","s":"gap_share","t":"pl_2","type":"Association"},{"id":"id-rel-625","s":"ie_fund","t":"wp1","type":"Triggering"},{"id":"id-rel-626","s":"wp1","t":"wp2","type":"Triggering"},{"id":"id-rel-627","s":"wp1","t":"dl1","type":"Realization"},{"id":"id-rel-628","s":"wp2","t":"dl2","type":"Realization"},{"id":"id-rel-629","s":"dl1","t":"pl_1","type":"Realization"},{"id":"id-rel-630","s":"dl2","t":"pl_2","type":"Realization"},{"id":"id-rel-631","s":"wp1","t":"coa_incr","type":"Realization"},{"id":"id-rel-632","s":"wp2","t":"coa_incr","type":"Realization"},{"id":"id-rel-633","s":"pl_base","t":"ac_nls","type":"Aggregation"},{"id":"id-rel-634","s":"pl_1","t":"ac_nls","type":"Aggregation"},{"id":"id-rel-635","s":"pl_1","t":"ac_field","type":"Aggregation"},{"id":"id-rel-636","s":"pl_1","t":"ac_picture","type":"Aggregation"},{"id":"id-rel-637","s":"pl_1","t":"ac_label","type":"Aggregation"},{"id":"id-rel-638","s":"pl_1","t":"ac_pdp","type":"Aggregation"},{"id":"id-rel-639","s":"pl_1","t":"ac_audit","type":"Aggregation"},{"id":"id-rel-640","s":"pl_1","t":"n_edge","type":"Aggregation"},{"id":"id-rel-641","s":"pl_2","t":"ac_nls","type":"Aggregation"},{"id":"id-rel-642","s":"pl_2","t":"ac_field","type":"Aggregation"},{"id":"id-rel-643","s":"pl_2","t":"ac_picture","type":"Aggregation"},{"id":"id-rel-644","s":"pl_2","t":"ac_label","type":"Aggregation"},{"id":"id-rel-645","s":"pl_2","t":"ac_pdp","type":"Aggregation"},{"id":"id-rel-646","s":"pl_2","t":"ac_audit","type":"Aggregation"},{"id":"id-rel-647","s":"pl_2","t":"n_edge","type":"Aggregation"},{"id":"id-rel-648","s":"pl_2","t":"ac_guard","type":"Aggregation"},{"id":"id-rel-649","s":"pl_2","t":"ac_gateway","type":"Aggregation"},{"id":"id-rel-650","s":"pl_2","t":"ac_iam","type":"Aggregation"}],"views":[{"key":"motivation","tab":"Motivation","name":"Why the relief force is changing","viewpoint":"Motivation viewpoint","adm":"Preliminary and Phase A: Architecture Vision","std":"Motivation","stk":"Defence board; relief force commander","con":"Why change, and how success is measured","blurb":"Three drivers and what today's way of working costs, the goals that answer them, and the measurable outcomes and principles every later view must honour.","phases":["P/A"],"props":{"NAF v4.1 viewpoint":"C2 Enterprise Vision","DoDAF 2.02 model":"CV-1 Vision"},"w":1200,"h":690,"nodes":[{"el":"stk_board","x":80,"y":20,"w":200,"h":60,"p":null,"d":0},{"el":"stk_cmd","x":360,"y":20,"w":200,"h":60,"p":null,"d":0},{"el":"stk_partner","x":640,"y":20,"w":200,"h":60,"p":null,"d":0},{"el":"stk_sec","x":920,"y":20,"w":200,"h":60,"p":null,"d":0},{"el":"drv_ops","x":145,"y":130,"w":230,"h":60,"p":null,"d":0},{"el":"drv_coal","x":485,"y":130,"w":230,"h":60,"p":null,"d":0},{"el":"drv_threat","x":825,"y":130,"w":230,"h":60,"p":null,"d":0},{"el":"as_slow","x":145,"y":245,"w":230,"h":60,"p":null,"d":0},{"el":"as_stale","x":485,"y":245,"w":230,"h":60,"p":null,"d":0},{"el":"as_manual","x":825,"y":245,"w":230,"h":60,"p":null,"d":0},{"el":"g_field","x":145,"y":360,"w":230,"h":60,"p":null,"d":0},{"el":"g_picture","x":485,"y":360,"w":230,"h":60,"p":null,"d":0},{"el":"g_share","x":825,"y":360,"w":230,"h":60,"p":null,"d":0},{"el":"o_18m","x":145,"y":475,"w":230,"h":60,"p":null,"d":0},{"el":"o_fresh","x":485,"y":475,"w":230,"h":60,"p":null,"d":0},{"el":"o_release","x":825,"y":475,"w":230,"h":60,"p":null,"d":0},{"el":"p_offline","x":145,"y":600,"w":230,"h":60,"p":null,"d":0},{"el":"p_data","x":485,"y":600,"w":230,"h":60,"p":null,"d":0},{"el":"p_open","x":825,"y":600,"w":230,"h":60,"p":null,"d":0}],"conns":[{"r":0,"s":0,"t":4},{"r":1,"s":1,"t":4},{"r":2,"s":2,"t":5},{"r":3,"s":3,"t":6},{"r":4,"s":8,"t":4},{"r":5,"s":7,"t":4},{"r":6,"s":9,"t":5},{"r":7,"s":6,"t":9},{"r":8,"s":8,"t":11},{"r":9,"s":9,"t":12},{"r":10,"s":7,"t":10},{"r":11,"s":14,"t":11},{"r":12,"s":15,"t":12},{"r":13,"s":13,"t":10},{"r":14,"s":16,"t":11},{"r":15,"s":17,"t":12},{"r":16,"s":18,"t":12}]},{"key":"capabilities","tab":"Capability map","name":"Capability map with maturity heat map","viewpoint":"Capability map viewpoint","adm":"Phase B: Business Architecture","std":"Capability Map","stk":"Defence board; capability sponsor","con":"Which capabilities need investment","blurb":"What the force must be able to do. The deeper the colour, the bigger the gap between current and target maturity. The four deepest are what this slice delivers.","phases":["B"],"props":{"NAF v4.1 viewpoint":"C1 Capability Taxonomy","DoDAF 2.02 model":"CV-2 Capability Taxonomy"},"w":1200,"h":400,"nodes":[{"el":"cap_log","x":20,"y":20,"w":560,"h":120,"p":null,"d":0},{"el":"cap_vis","x":37,"y":60,"w":165,"h":60,"p":0,"d":1},{"el":"cap_demand","x":217,"y":60,"w":165,"h":60,"p":0,"d":1},{"el":"cap_dist","x":397,"y":60,"w":165,"h":60,"p":0,"d":1},{"el":"cap_c2","x":620,"y":20,"w":560,"h":120,"p":null,"d":0},{"el":"cap_coord","x":645,"y":60,"w":240,"h":60,"p":4,"d":1},{"el":"cap_share","x":915,"y":60,"w":240,"h":60,"p":4,"d":1},{"el":"cap_cis","x":20,"y":260,"w":360,"h":120,"p":null,"d":0},{"el":"cap_edge","x":37,"y":300,"w":155,"h":60,"p":7,"d":1},{"el":"cap_conn","x":207,"y":300,"w":155,"h":60,"p":7,"d":1},{"el":"cap_prot","x":420,"y":260,"w":360,"h":120,"p":null,"d":0},{"el":"cap_dcs","x":437,"y":300,"w":155,"h":60,"p":10,"d":1},{"el":"cap_assure","x":607,"y":300,"w":155,"h":60,"p":10,"d":1},{"el":"cap_dev","x":820,"y":260,"w":360,"h":120,"p":null,"d":0},{"el":"cap_req","x":837,"y":300,"w":155,"h":60,"p":13,"d":1},{"el":"cap_acq","x":1007,"y":300,"w":155,"h":60,"p":13,"d":1},{"el":"res_people","x":217,"y":170,"w":165,"h":60,"p":null,"d":0},{"el":"res_stock","x":397,"y":170,"w":165,"h":60,"p":null,"d":0}],"conns":[{"r":34,"s":8,"t":1},{"r":35,"s":11,"t":6},{"r":36,"s":1,"t":2},{"r":37,"s":9,"t":8},{"r":40,"s":16,"t":2},{"r":41,"s":17,"t":3}]},{"key":"value-stream","tab":"Value stream","name":"From mission need to fielded capability","viewpoint":"Value stream viewpoint","adm":"Phases B and G: Business Architecture and Implementation Governance","std":"Layered","stk":"Capability sponsor; authorizing officer; delivery team","con":"How a need becomes something units can use, and who decides","blurb":"Seven stages from a need seen on operations to a capability in use, the capabilities that serve each stage, and the delivery process. Security evidence is gathered during the build, so authorization is a decision, not a surprise.","phases":["B","G/H"],"props":{"NAF v4.1 viewpoint":"C4 Standard Processes","DoDAF 2.02 model":"CV-6 Capability to Operational Activities Mapping"},"w":1200,"h":860,"nodes":[{"el":"stk_cmd","x":310,"y":20,"w":230,"h":60,"p":null,"d":0},{"el":"val_ready","x":660,"y":20,"w":230,"h":60,"p":null,"d":0},{"el":"vs_need","x":15,"y":115,"w":1150,"h":115,"p":null,"d":0},{"el":"vs1","x":37,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs2","x":197,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs3","x":357,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs4","x":517,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs5","x":677,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs6","x":837,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"vs7","x":997,"y":155,"w":146,"h":60,"p":2,"d":1},{"el":"cap_coord","x":37,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_req","x":197,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_dcs","x":357,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_acq","x":517,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_assure","x":677,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_edge","x":837,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"cap_vis","x":997,"y":280,"w":146,"h":60,"p":null,"d":0},{"el":"br_sponsor","x":38,"y":400,"w":195,"h":55,"p":null,"d":0},{"el":"ba_team","x":265,"y":400,"w":195,"h":55,"p":null,"d":0},{"el":"br_assessor","x":492,"y":400,"w":195,"h":55,"p":null,"d":0},{"el":"br_ao","x":719,"y":400,"w":195,"h":55,"p":null,"d":0},{"el":"bp_incr","x":15,"y":510,"w":1150,"h":110,"p":null,"d":0},{"el":"bp_specify","x":38,"y":548,"w":195,"h":55,"p":21,"d":1},{"el":"bp_build","x":265,"y":548,"w":195,"h":55,"p":21,"d":1},{"el":"bp_assess","x":492,"y":548,"w":195,"h":55,"p":21,"d":1},{"el":"bp_authorize","x":719,"y":548,"w":195,"h":55,"p":21,"d":1},{"el":"bp_field","x":946,"y":548,"w":195,"h":55,"p":21,"d":1},{"el":"bo_need","x":38,"y":670,"w":195,"h":60,"p":null,"d":0},{"el":"ba_supplier","x":265,"y":670,"w":195,"h":60,"p":null,"d":0},{"el":"bo_evidence","x":492,"y":670,"w":195,"h":60,"p":null,"d":0},{"el":"bo_ato","x":719,"y":670,"w":195,"h":60,"p":null,"d":0},{"el":"ct_supply","x":265,"y":765,"w":195,"h":80,"p":null,"d":0}],"conns":[{"r":34,"s":15,"t":16},{"r":49,"s":3,"t":4},{"r":50,"s":4,"t":5},{"r":51,"s":5,"t":6},{"r":52,"s":6,"t":7},{"r":53,"s":7,"t":8},{"r":54,"s":8,"t":9},{"r":55,"s":2,"t":1},{"r":56,"s":1,"t":0},{"r":57,"s":10,"t":3},{"r":58,"s":11,"t":4},{"r":59,"s":11,"t":5},{"r":60,"s":13,"t":6},{"r":61,"s":12,"t":6},{"r":62,"s":14,"t":7},{"r":63,"s":15,"t":8},{"r":64,"s":16,"t":9},{"r":65,"s":17,"t":22},{"r":66,"s":18,"t":23},{"r":67,"s":28,"t":23},{"r":68,"s":19,"t":24},{"r":69,"s":20,"t":25},{"r":70,"s":18,"t":26},{"r":76,"s":22,"t":23},{"r":77,"s":23,"t":24},{"r":78,"s":24,"t":25},{"r":79,"s":25,"t":26},{"r":80,"s":21,"t":2},{"r":81,"s":22,"t":27},{"r":82,"s":23,"t":27},{"r":83,"s":24,"t":29},{"r":84,"s":25,"t":29},{"r":85,"s":25,"t":30},{"r":86,"s":28,"t":31}]},{"key":"resupply","tab":"Resupply thread","name":"Resupply a relief unit, from request to receipt","viewpoint":"Layered viewpoint","adm":"Phases B and C: Business and Information Systems Architecture","std":"Layered","stk":"Relief force commander; supply clerks; planners","con":"How a unit gets supplies when the link is down","blurb":"The operational thread. A clerk records a request on a tablet with or without a link; the coordination centre sees one picture, with the age of each report, and allocates stock.","phases":["B","C"],"props":{"NAF v4.1 viewpoint":"L4 Logical Activities","DoDAF 2.02 model":"OV-5b Operational Activity Model"},"w":1200,"h":720,"nodes":[{"el":"ba_unit","x":35,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"br_clerk","x":270,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"bs_picture","x":505,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"br_planner","x":740,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ba_lcc","x":975,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"be_low","x":20,"y":210,"w":140,"h":60,"p":null,"d":0},{"el":"bp_resupply","x":185,"y":170,"w":995,"h":120,"p":null,"d":0},{"el":"bp_request","x":220,"y":210,"w":165,"h":60,"p":6,"d":1},{"el":"bp_update","x":410,"y":210,"w":165,"h":60,"p":6,"d":1},{"el":"bp_decide","x":600,"y":210,"w":165,"h":60,"p":6,"d":1},{"el":"bp_move","x":790,"y":210,"w":165,"h":60,"p":6,"d":1},{"el":"bp_confirm","x":980,"y":210,"w":165,"h":60,"p":6,"d":1},{"el":"bo_request","x":20,"y":340,"w":170,"h":60,"p":null,"d":0},{"el":"bo_status","x":790,"y":340,"w":170,"h":60,"p":null,"d":0},{"el":"do_request","x":20,"y":455,"w":170,"h":60,"p":null,"d":0},{"el":"as_request","x":215,"y":455,"w":180,"h":60,"p":null,"d":0},{"el":"as_picture","x":490,"y":455,"w":200,"h":60,"p":null,"d":0},{"el":"do_status","x":790,"y":455,"w":170,"h":60,"p":null,"d":0},{"el":"ac_field","x":215,"y":560,"w":180,"h":60,"p":null,"d":0},{"el":"ac_picture","x":490,"y":560,"w":200,"h":60,"p":null,"d":0},{"el":"ac_nls","x":790,"y":560,"w":170,"h":60,"p":null,"d":0},{"el":"ac_label","x":20,"y":650,"w":150,"h":60,"p":null,"d":0},{"el":"as_label","x":215,"y":650,"w":180,"h":60,"p":null,"d":0},{"el":"ts_sync","x":490,"y":650,"w":200,"h":60,"p":null,"d":0}],"conns":[{"r":89,"s":1,"t":7},{"r":90,"s":1,"t":11},{"r":91,"s":0,"t":1},{"r":92,"s":4,"t":3},{"r":93,"s":3,"t":8},{"r":94,"s":3,"t":9},{"r":95,"s":4,"t":10},{"r":101,"s":5,"t":7},{"r":102,"s":7,"t":8},{"r":103,"s":8,"t":9},{"r":104,"s":9,"t":10},{"r":105,"s":10,"t":11},{"r":106,"s":6,"t":2},{"r":109,"s":2,"t":0},{"r":111,"s":7,"t":12},{"r":112,"s":8,"t":13},{"r":113,"s":9,"t":13},{"r":114,"s":11,"t":13},{"r":115,"s":14,"t":12},{"r":116,"s":17,"t":13},{"r":117,"s":15,"t":7},{"r":118,"s":15,"t":11},{"r":119,"s":16,"t":8},{"r":120,"s":16,"t":9},{"r":121,"s":18,"t":15},{"r":122,"s":19,"t":16},{"r":123,"s":18,"t":14},{"r":124,"s":19,"t":17},{"r":125,"s":18,"t":19},{"r":126,"s":20,"t":19},{"r":158,"s":21,"t":22},{"r":160,"s":22,"t":18},{"r":161,"s":22,"t":19},{"r":199,"s":23,"t":18},{"r":201,"s":23,"t":19}]},{"key":"sharing","tab":"Coalition sharing","name":"Release part of the picture to partners","viewpoint":"Layered viewpoint","adm":"Phases B and C: Business and Information Systems Architecture","std":"Layered","stk":"Partner nations; release officer; security authority","con":"What partners can see, and what stops everything else","blurb":"Records leave the national network by one route. The guard asks for an access decision, removes fields that may not be released, and passes the summary to the partner gateway. A release officer handles what the rules cannot.","phases":["B","C"],"props":{"NAF v4.1 viewpoint":"L3 Logical Interactions","DoDAF 2.02 model":"OV-2 Operational Resource Flow Description"},"w":1200,"h":880,"nodes":[{"el":"bc_coalition","x":640,"y":20,"w":540,"h":115,"p":null,"d":0},{"el":"ba_lcc","x":670,"y":58,"w":220,"h":60,"p":0,"d":1},{"el":"ba_partner","x":930,"y":58,"w":220,"h":60,"p":0,"d":1},{"el":"ct_share","x":370,"y":35,"w":200,"h":80,"p":null,"d":0},{"el":"br_release","x":20,"y":45,"w":190,"h":60,"p":null,"d":0},{"el":"bp_release","x":20,"y":185,"w":190,"h":60,"p":null,"d":0},{"el":"bo_release","x":530,"y":185,"w":190,"h":60,"p":null,"d":0},{"el":"as_share","x":960,"y":185,"w":190,"h":60,"p":null,"d":0},{"el":"as_decide","x":210,"y":320,"w":190,"h":60,"p":null,"d":0},{"el":"ac_picture","x":20,"y":450,"w":190,"h":60,"p":null,"d":0},{"el":"ac_guard","x":400,"y":450,"w":190,"h":60,"p":null,"d":0},{"el":"ac_gateway","x":750,"y":450,"w":190,"h":60,"p":null,"d":0},{"el":"ac_psys","x":990,"y":450,"w":190,"h":60,"p":null,"d":0},{"el":"do_status","x":20,"y":580,"w":170,"h":60,"p":null,"d":0},{"el":"do_label","x":345,"y":580,"w":150,"h":60,"p":null,"d":0},{"el":"do_release","x":530,"y":580,"w":190,"h":60,"p":null,"d":0},{"el":"rq_partner","x":750,"y":580,"w":200,"h":65,"p":null,"d":0},{"el":"c_fmn","x":980,"y":580,"w":200,"h":65,"p":null,"d":0},{"el":"ac_iam","x":20,"y":700,"w":170,"h":60,"p":null,"d":0},{"el":"ac_pdp","x":230,"y":700,"w":170,"h":60,"p":null,"d":0},{"el":"do_policy","x":640,"y":700,"w":190,"h":60,"p":null,"d":0},{"el":"bo_policy","x":880,"y":700,"w":170,"h":60,"p":null,"d":0},{"el":"ac_audit","x":420,"y":805,"w":170,"h":60,"p":null,"d":0},{"el":"do_audit","x":640,"y":805,"w":190,"h":60,"p":null,"d":0}],"conns":[{"r":124,"s":9,"t":13},{"r":132,"s":0,"t":3},{"r":133,"s":4,"t":5},{"r":135,"s":5,"t":6},{"r":138,"s":15,"t":6},{"r":139,"s":7,"t":2},{"r":140,"s":11,"t":7},{"r":141,"s":7,"t":12},{"r":142,"s":11,"t":15},{"r":143,"s":11,"t":16},{"r":146,"s":3,"t":5},{"r":147,"s":16,"t":17},{"r":159,"s":19,"t":8},{"r":162,"s":8,"t":9},{"r":163,"s":8,"t":10},{"r":164,"s":8,"t":11},{"r":169,"s":9,"t":10},{"r":170,"s":10,"t":11},{"r":171,"s":10,"t":15},{"r":172,"s":10,"t":13},{"r":174,"s":19,"t":14},{"r":175,"s":19,"t":20},{"r":176,"s":20,"t":21},{"r":177,"s":18,"t":19},{"r":178,"s":10,"t":22},{"r":179,"s":19,"t":22},{"r":180,"s":22,"t":23},{"r":181,"s":15,"t":14},{"r":182,"s":13,"t":14},{"r":185,"s":8,"t":5}]},{"key":"assurance","tab":"Security & standards","name":"Security requirements and the public standards behind them","viewpoint":"Requirements realization viewpoint (motivation to application)","adm":"Phases A, C and G, with Requirements Management","std":"Layered","stk":"Security authority; assessors; suppliers","con":"Which standards apply and what meets each requirement","blurb":"The threat, the public standards adopted as constraints, the requirements drawn from them and the components that meet them. Standards were checked in December 2026; the supplier rules are changing and need rechecking.","phases":["P/A","C","G/H","RM"],"props":{"NAF v4.1 viewpoint":"A8 Architecture Standards","DoDAF 2.02 model":"StdV-1 Standards Profile"},"w":1200,"h":700,"nodes":[{"el":"drv_threat","x":590,"y":20,"w":220,"h":60,"p":null,"d":0},{"el":"stk_sec","x":930,"y":20,"w":220,"h":60,"p":null,"d":0},{"el":"ct_supply","x":30,"y":130,"w":210,"h":80,"p":null,"d":0},{"el":"c_supplier","x":300,"y":130,"w":230,"h":80,"p":null,"d":0},{"el":"bo_evidence","x":640,"y":135,"w":190,"h":70,"p":null,"d":0},{"el":"c_ctrl","x":930,"y":135,"w":220,"h":70,"p":null,"d":0},{"el":"p_offline","x":170,"y":270,"w":220,"h":60,"p":null,"d":0},{"el":"p_data","x":590,"y":270,"w":200,"h":60,"p":null,"d":0},{"el":"rq_offline","x":40,"y":390,"w":200,"h":65,"p":null,"d":0},{"el":"rq_sync","x":270,"y":390,"w":200,"h":65,"p":null,"d":0},{"el":"rq_label","x":500,"y":390,"w":200,"h":65,"p":null,"d":0},{"el":"rq_access","x":730,"y":390,"w":200,"h":65,"p":null,"d":0},{"el":"rq_audit","x":960,"y":390,"w":200,"h":65,"p":null,"d":0},{"el":"ac_field","x":40,"y":505,"w":200,"h":60,"p":null,"d":0},{"el":"ts_sync","x":270,"y":505,"w":200,"h":60,"p":null,"d":0},{"el":"ac_label","x":500,"y":505,"w":200,"h":60,"p":null,"d":0},{"el":"ac_pdp","x":730,"y":505,"w":200,"h":60,"p":null,"d":0},{"el":"ac_audit","x":960,"y":505,"w":200,"h":60,"p":null,"d":0},{"el":"ac_picture","x":270,"y":615,"w":200,"h":60,"p":null,"d":0},{"el":"rq_age","x":500,"y":615,"w":200,"h":60,"p":null,"d":0},{"el":"o_fresh","x":730,"y":615,"w":200,"h":60,"p":null,"d":0}],"conns":[{"r":3,"s":1,"t":0},{"r":87,"s":2,"t":3},{"r":88,"s":4,"t":5},{"r":125,"s":13,"t":18},{"r":128,"s":13,"t":8},{"r":129,"s":18,"t":19},{"r":148,"s":10,"t":7},{"r":149,"s":11,"t":7},{"r":150,"s":12,"t":5},{"r":151,"s":11,"t":5},{"r":152,"s":8,"t":6},{"r":153,"s":19,"t":20},{"r":155,"s":0,"t":5},{"r":156,"s":0,"t":3},{"r":157,"s":1,"t":5},{"r":165,"s":15,"t":10},{"r":166,"s":16,"t":11},{"r":168,"s":17,"t":12},{"r":179,"s":16,"t":17},{"r":199,"s":14,"t":13},{"r":201,"s":14,"t":18},{"r":221,"s":14,"t":9},{"r":222,"s":9,"t":6}]},{"key":"deployment","tab":"Deployment","name":"Where the slice runs, with and without a link","viewpoint":"Technology and physical viewpoints","adm":"Phase D: Technology Architecture","std":"Layered","stk":"Deployed support staff; platform leads; security authority","con":"Where systems run and what still works without a link","blurb":"Three places and two networks that meet only at the guard. The edge node keeps a relief site working when the satellite link drops, and the sync service reconciles when it returns.","phases":["D"],"props":{"NAF v4.1 viewpoint":"P2 Resource Structure","DoDAF 2.02 model":"SV-1 Systems Interface Description"},"w":1200,"h":710,"nodes":[{"el":"ac_field","x":35,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ac_pdp","x":270,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ac_picture","x":505,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ac_guard","x":740,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ac_gateway","x":975,"y":20,"w":190,"h":60,"p":null,"d":0},{"el":"ts_local","x":80,"y":145,"w":160,"h":60,"p":null,"d":0},{"el":"ts_sync","x":270,"y":145,"w":170,"h":60,"p":null,"d":0},{"el":"ts_nat","x":630,"y":145,"w":150,"h":60,"p":null,"d":0},{"el":"ts_msn","x":975,"y":145,"w":190,"h":60,"p":null,"d":0},{"el":"loc_area","x":20,"y":260,"w":400,"h":280,"p":null,"d":0},{"el":"dv_tablet","x":32,"y":300,"w":150,"h":215,"p":9,"d":1},{"el":"art_field","x":42,"y":380,"w":130,"h":60,"p":10,"d":2},{"el":"n_edge","x":197,"y":300,"w":211,"h":215,"p":9,"d":1},{"el":"ss_edgedb","x":207,"y":345,"w":180,"h":60,"p":12,"d":2},{"el":"ss_sync","x":207,"y":435,"w":180,"h":60,"p":12,"d":2},{"el":"loc_home","x":450,"y":260,"w":420,"h":280,"p":null,"d":0},{"el":"n_nat","x":462,"y":300,"w":235,"h":215,"p":15,"d":1},{"el":"ss_k8s","x":472,"y":340,"w":210,"h":160,"p":16,"d":2},{"el":"art_picture","x":487,"y":405,"w":170,"h":60,"p":17,"d":3},{"el":"n_guard","x":712,"y":300,"w":145,"h":215,"p":15,"d":1},{"el":"loc_msn","x":900,"y":260,"w":280,"h":280,"p":null,"d":0},{"el":"n_msn","x":915,"y":300,"w":250,"h":215,"p":20,"d":1},{"el":"ss_k8sm","x":930,"y":340,"w":210,"h":160,"p":21,"d":2},{"el":"art_gateway","x":945,"y":405,"w":180,"h":60,"p":22,"d":3},{"el":"cn_field","x":40,"y":620,"w":320,"h":60,"p":null,"d":0},{"el":"cn_sat","x":390,"y":620,"w":300,"h":60,"p":null,"d":0},{"el":"cn_msn","x":730,"y":620,"w":430,"h":60,"p":null,"d":0}],"conns":[{"r":125,"s":0,"t":2},{"r":169,"s":2,"t":3},{"r":170,"s":3,"t":4},{"r":195,"s":14,"t":6},{"r":196,"s":13,"t":5},{"r":197,"s":17,"t":7},{"r":198,"s":22,"t":8},{"r":199,"s":6,"t":0},{"r":200,"s":5,"t":0},{"r":201,"s":6,"t":2},{"r":202,"s":7,"t":2},{"r":206,"s":5,"t":1},{"r":207,"s":8,"t":4},{"r":208,"s":19,"t":3},{"r":212,"s":11,"t":0},{"r":213,"s":18,"t":2},{"r":214,"s":23,"t":4},{"r":215,"s":24,"t":10},{"r":216,"s":24,"t":12},{"r":217,"s":25,"t":12},{"r":218,"s":25,"t":16},{"r":219,"s":26,"t":21},{"r":220,"s":26,"t":19},{"r":226,"s":7,"t":1},{"r":227,"s":19,"t":16}]},{"key":"roadmap","tab":"Roadmap","name":"Two increments to a shared picture","viewpoint":"Implementation and migration viewpoint","adm":"Phases E and F: Opportunities, Solutions and Migration Planning","std":"Implementation and Migration","stk":"Defence board; delivery team","con":"What arrives when, and which gap it closes","blurb":"The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in daily use. Dates and costs are sample values.","phases":["E/F"],"props":{"NAF v4.1 viewpoint":"Cr Capability Roadmap","DoDAF 2.02 model":"PV-2 Project Timelines"},"w":1200,"h":450,"nodes":[{"el":"pl_base","x":55,"y":20,"w":290,"h":70,"p":null,"d":0},{"el":"pl_1","x":455,"y":20,"w":290,"h":70,"p":null,"d":0},{"el":"pl_2","x":855,"y":20,"w":290,"h":70,"p":null,"d":0},{"el":"gap_off","x":285,"y":145,"w":230,"h":60,"p":null,"d":0},{"el":"gap_share","x":685,"y":145,"w":230,"h":60,"p":null,"d":0},{"el":"dl1","x":455,"y":250,"w":290,"h":60,"p":null,"d":0},{"el":"dl2","x":855,"y":250,"w":290,"h":60,"p":null,"d":0},{"el":"ie_fund","x":55,"y":365,"w":290,"h":60,"p":null,"d":0},{"el":"wp1","x":455,"y":365,"w":290,"h":60,"p":null,"d":0},{"el":"wp2","x":855,"y":365,"w":290,"h":60,"p":null,"d":0}],"conns":[{"r":246,"s":0,"t":1},{"r":247,"s":1,"t":2},{"r":248,"s":3,"t":0},{"r":249,"s":3,"t":1},{"r":250,"s":4,"t":1},{"r":251,"s":4,"t":2},{"r":252,"s":7,"t":8},{"r":253,"s":8,"t":9},{"r":254,"s":8,"t":5},{"r":255,"s":9,"t":6},{"r":256,"s":5,"t":1},{"r":257,"s":6,"t":2}]},{"key":"decisions","tab":"Decisions","name":"Architecture decisions for the slice","viewpoint":"Architecture governance viewpoint","adm":"Phase G: Implementation Governance","std":"Layered","stk":"Design authority; security authority","con":"Which decisions bind the design, and why","blurb":"Five proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read its context, the rejected option and the consequence.","phases":["G/H"],"props":{"NAF v4.1 viewpoint":"None (project-specific view)","DoDAF 2.02 model":"None (fit-for-purpose view)"},"w":1200,"h":460,"nodes":[{"el":"ba_da","x":485,"y":20,"w":230,"h":60,"p":null,"d":0},{"el":"bo_reg","x":15,"y":130,"w":1170,"h":165,"p":null,"d":0},{"el":"adr_001","x":32,"y":170,"w":215,"h":110,"p":1,"d":1},{"el":"adr_002","x":262,"y":170,"w":215,"h":110,"p":1,"d":1},{"el":"adr_003","x":492,"y":170,"w":215,"h":110,"p":1,"d":1},{"el":"adr_004","x":722,"y":170,"w":215,"h":110,"p":1,"d":1},{"el":"adr_005","x":952,"y":170,"w":215,"h":110,"p":1,"d":1},{"el":"rq_offline","x":20,"y":365,"w":180,"h":65,"p":null,"d":0},{"el":"coa_label","x":216,"y":365,"w":180,"h":65,"p":null,"d":0},{"el":"rq_label","x":412,"y":365,"w":180,"h":65,"p":null,"d":0},{"el":"rq_auto","x":608,"y":365,"w":180,"h":65,"p":null,"d":0},{"el":"coa_incr","x":804,"y":365,"w":180,"h":65,"p":null,"d":0},{"el":"c_ctrl","x":1000,"y":365,"w":180,"h":65,"p":null,"d":0}],"conns":[{"r":154,"s":9,"t":10},{"r":228,"s":0,"t":1},{"r":234,"s":2,"t":7},{"r":235,"s":3,"t":9},{"r":236,"s":4,"t":10},{"r":237,"s":6,"t":12},{"r":238,"s":5,"t":11},{"r":239,"s":3,"t":8}]}],"domains":[{"key":"strategy","label":"Defence strategy","desc":"Why the force is changing, the capabilities it needs and the mission-need-to-fielded-capability value stream.","elements":48,"rels":68},{"key":"delivery","label":"Capability delivery","desc":"The people, evidence and agreements that turn a mission need into a fielded increment.","elements":15,"rels":24},{"key":"logistics","label":"Relief logistics","desc":"The operational thread: a relief unit asks for supplies, with or without a link, and gets them.","elements":21,"rels":45},{"key":"coalition","label":"Coalition sharing","desc":"How part of the supply picture is released to partner nations.","elements":12,"rels":18},{"key":"security","label":"Security & assurance","desc":"Labels, access decisions, the guard between networks and the public standards they follow.","elements":19,"rels":31},{"key":"technology","label":"Deployed & national technology","desc":"Where the slice runs: relief area, national cloud and the separate mission network.","elements":23,"rels":42},{"key":"governance","label":"Architecture & transformation","desc":"Decisions, plateaus and work packages for the two increments.","elements":17,"rels":50}],"gaps":[{"from":"pl_base","to":"pl_1","kept":["ac_nls"],"added":["ac_field","ac_picture","ac_label","ac_pdp","ac_audit","n_edge"],"removed":[],"gaps":["gap_off"]},{"from":"pl_1","to":"pl_2","kept":["ac_nls","ac_field","ac_picture","ac_label","ac_pdp","ac_audit","n_edge"],"added":["ac_guard","ac_gateway","ac_iam"],"removed":[],"gaps":["gap_share"]}],"page":{"title":"Valmere Defence Force in ArchiMate","description":"An interactive ArchiMate 3.2 first slice of a fictional, unclassified defence organisation: relief supplies, disconnected working and sharing with partner nations.","heading":"From mission need to fielded capability","lede":"The Valmere Defence Force is a small, fictional force that supplies its units in disaster relief. This first slice follows one need, a supply picture that works without a link and can be shared with partners, from driver to technology.","cards":[["The problem","Supply status is 36 hours old, partner sharing is retyped by hand, and a new system takes five years to field."],["The approach","Each site keeps its own data and syncs later. Every record carries a label, so one guard can release the right part to partners. Capability arrives in two increments."],["Read it as a defence architect","Each view names its closest NAF v4.1 viewpoint and DoDAF 2.02 model. Constraints cite public Canadian, US and NATO standards."]],"note":"Valmere, its force and its partners are fictional. Labels, dates and figures are samples. Everything is unclassified.","footer":"Fictional, unclassified sample content built from public sources. Not affiliated with or endorsed by any government, NATO or The Open Group. ArchiMate and TOGAF are standards of The Open Group.","currency":"CAD m","chain":[["drv_ops","leads to"],["g_picture","measured by"],["o_fresh","needs"],["cap_vis","delivered by"],["ac_picture","runs on"],["n_nat",""]],"related":[["SkyArc Airways","https://snegi26.github.io/skyarc-archimate-airline/"],["Larkwater Bank","https://snegi26.github.io/skyarc-archimate-airline/bank/"]],"sources":[["NATO Architecture Framework v4.1 (March 2026)","https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-v4-1-en.pdf"],["NATO guide to NAF with ArchiMate (June 2026)","https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-ArchiMate-v4-1-en.pdf"],["DoDAF 2.02 models","https://dodcio.defense.gov/Library/DoD-Architecture-Framework/dodaf20_models"],["ITSP.10.033 control catalogue (Canadian Centre for Cyber Security)","https://cyber.gc.ca/en/guidance/cyber-security-privacy-risk-management/itsp10033"],["NIST SP 800-53 Rev. 5, with the Release 5.2.0 note","https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"],["US Class Deviation 2026-O0025 Rev. 3, on CMMC Phase 2","https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-240/2026-O0025_Rev3_TAB_A_Deviation_Memo.pdf"],["Canadian Program for Cyber Security Certification, Level 1","https://www.canada.ca/en/public-services-procurement/news/2026/04/canadian-program-for-cyber-security-certification-level-1.html"],["STANAG 4774 and 4778 in coalition networks (Isode white paper)","https://www.isode.com/whitepaper/data-centric-security-and-federated-mission-networking/"]],"filename":"valmere-defence-archimate.xml"}}</script>
+<script>
+{
+const M = JSON.parse(document.getElementById('model').textContent);
+const E = M.elements, R = M.rels, V = M.views, RL = R.filter(r => !r.retired);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAYERS = ['Motivation','Strategy','Business','Application','Technology','Physical','Implementation & Migration','Other'];
+const LVAR = {Motivation:'--mot',Strategy:'--str',Business:'--bus',Application:'--app',Technology:'--tec',Physical:'--tec','Implementation & Migration':'--imp',Other:'--pale'};
+const split = t => t.replace(/([a-z])([A-Z])/g, '$1 $2');
+const viewsOf = k => V.filter(v => v.nodes.some(n => n.el === k));
+let cur = V[0], sel = null;
+
+/* ---------- page text from config.py ---------- */
+const PG = M.page;
+$('phead').textContent = PG.heading; $('plede').textContent = PG.lede; $('pnote').textContent = PG.note; $('pfoot').textContent = PG.footer;
+$('cards').innerHTML = PG.cards.map(([label, text]) => `<div><small>${esc(label)}</small><p>${esc(text)}</p></div>`).join('');
+$('sources').innerHTML = PG.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('');
+if (PG.related) {
+  $('related').innerHTML = 'Same method, other industries: ' + PG.related.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join(' · ');
+  $('related').hidden = false;
+}
+$('openxml').href = PG.filename; $('fname').textContent = PG.filename;
+
+/* ---------- header figures ---------- */
+
+$('figs').innerHTML = [[Object.keys(E).length,'elements'],[RL.length,'relationships'],[V.length,'views'],[new Set(Object.values(E).map(e=>e.l).filter(l=>l!=='Other')).size,'layers']]
+  .map(([n,l]) => `<div>${n}<span>${l}</span></div>`).join('');
+
+/* ---------- shapes and icons ---------- */
+const SERVICE = /Service$/, BEHAV = /(Process|Function|Interaction)$/, EVENT = /Event$/;
+const MOTIV = ['Stakeholder','Driver','Assessment','Goal','Outcome','Principle','Requirement','Constraint','Meaning'];
+function fillClass(k) {
+  const e = E[k];
+  if (e.t === 'Plateau' || e.t === 'Gap') return 'L-Migration';
+  if (e.p['Investment focus']) return 'H-' + e.p['Investment focus'];
+  if (e.t === 'Capability') return 'H-Parent';
+  return 'L-' + e.l.split(' ')[0];
+}
+function shape(t, x, y, w, h) {
+  const r = (rx) => `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+  if (SERVICE.test(t)) return r(Math.min(h / 2, 28));
+  if (EVENT.test(t)) return `<path class="sh" d="M${x},${y}H${x+w-h/2}A${h/2},${h/2} 0 0 1 ${x+w-h/2},${y+h}H${x}L${x+12},${y+h/2}Z"/>`;
+  if (BEHAV.test(t) || ['Capability','WorkPackage','CourseOfAction'].includes(t)) return r(10);
+  if (t === 'ValueStream') return `<path class="sh" d="M${x},${y}H${x+w-16}L${x+w},${y+h/2}L${x+w-16},${y+h}H${x}L${x+16},${y+h/2}Z"/>`;
+  if (t === 'Value') return `<ellipse class="sh" cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}"/>`;
+  if (MOTIV.includes(t)) { const c = 8; return `<path class="sh" d="M${x+c},${y}H${x+w-c}L${x+w},${y+c}V${y+h-c}L${x+w-c},${y+h}H${x+c}L${x},${y+h-c}V${y+c}Z"/>`; }
+  if (t === 'Node') { const d = 10; return `<path class="sh" d="M${x},${y+d}L${x+d},${y}H${x+w}V${y+h-d}L${x+w-d},${y+h}H${x}Z M${x},${y+d}H${x+w-d}V${y+h} M${x+w-d},${y+d}L${x+w},${y}"/>`; }
+  if (['BusinessObject','DataObject','Contract','Product'].includes(t)) {
+    let s = r(0) + `<path class="sh" d="M${x},${y+16}H${x+w}"/>`;
+    if (t === 'Contract') s += `<path class="sh" d="M${x},${y+h-14}H${x+w}"/>`;
+    return s;
+  }
+  if (t === 'Representation' || t === 'Deliverable') return `<path class="sh" d="M${x},${y}H${x+w}V${y+h-8}C${x+w*0.75},${y+h-20} ${x+w*0.25},${y+h+6} ${x},${y+h-6}Z"/>`;
+  if (t === 'Artifact') return `<path class="sh" d="M${x},${y}H${x+w-14}L${x+w},${y+14}V${y+h}H${x}Z M${x+w-14},${y}V${y+14}H${x+w}"/>`;
+  if (t === 'Grouping') return `<path class="sh" d="M${x},${y+20}V${y+h}H${x+w}V${y+20}H${x+Math.min(200,w*0.5)}V${y}H${x}V${y+20}" fill="none" stroke-dasharray="6 4"/>`;
+  return r(2);
+}
+function icon(t, x, y) { // 18x14 box with top-left at x,y
+  const I = (d, f) => `<path class="${f ? 'icf' : 'ic'}" d="${d}"/>`;
+  const c = (cx, cy, rr, f) => `<circle class="${f ? 'icf' : 'ic'}" cx="${x+cx}" cy="${y+cy}" r="${rr}"/>`;
+  const P = (pts) => 'M' + pts.map(([a, b]) => `${x+a},${y+b}`).join('L');
+  if (/Actor$/.test(t)) return c(9,3,2.5) + I(P([[9,5.5],[9,10]]) + P([[4,7],[14,7]]) + P([[5,15],[9,10],[13,15]]));
+  if (/Role$/.test(t) || t === 'Stakeholder') return I(`M${x+5},${y+2}H${x+14}A3,6 0 0 1 ${x+14},${y+14}H${x+5}A3,6 0 0 1 ${x+5},${y+2}Z`) + `<ellipse class="ic" cx="${x+14}" cy="${y+8}" rx="3" ry="6"/>`;
+  if (/Interface$/.test(t)) return c(13,8,4) + I(P([[1,8],[9,8]]));
+  if (/Process$/.test(t)) return I(P([[1,6],[11,6],[11,3],[17,8],[11,13],[11,10],[1,10]]) + 'Z');
+  if (/Function$/.test(t)) return I(P([[3,14],[3,5],[9,1],[15,5],[15,14],[9,10]]) + 'Z');
+  if (t === 'ApplicationComponent') return I(`M${x+5},${y+1}h12v13h-12z`) + I(`M${x+2},${y+3}h6v3h-6z M${x+2},${y+9}h6v3h-6z`);
+  if (t === 'Device') return I(`M${x+2},${y+1}h14v9h-14z M${x},${y+14}l2,-4h14l2,4z`);
+  if (t === 'SystemSoftware') return c(10,7,6) + I(`M${x+4},${y+12}A6,6 0 0 1 ${x+6},${y+3}`);
+  if (t === 'CommunicationNetwork') return c(3,10,2,1) + c(15,10,2,1) + c(6,3,2,1) + c(12,3,2,1) + I(P([[3,10],[6,3],[12,3],[15,10],[3,10]]));
+  if (t === 'Equipment') return c(7,9,4) + c(13,5,3) + I(P([[7,3],[7,5]]) + P([[7,13],[7,15]]) + P([[1,9],[3,9]]) + P([[11,9],[13,9]]));
+  if (t === 'Facility') return I(P([[1,14],[1,1],[4,1],[4,8],[9,4],[9,8],[14,4],[14,8],[17,6],[17,14]]) + 'Z');
+  if (t === 'DistributionNetwork') return I(P([[1,5],[17,5]]) + P([[1,10],[17,10]]) + P([[4,2],[1,5],[4,8]]) + P([[14,7],[17,10],[14,13]]));
+  if (t === 'Material') return I(P([[5,1],[13,1],[17,8],[13,15],[5,15],[1,8]]) + 'Z');
+  if (t === 'Driver') return c(9,8,6) + c(9,8,1.5,1) + I(P([[9,0],[9,16]]) + P([[1,8],[17,8]]) + P([[3,2],[15,14]]) + P([[15,2],[3,14]]));
+  if (t === 'Assessment') return c(7,6,5) + I(P([[11,10],[17,16]]));
+  if (t === 'Goal') return c(9,8,7) + c(9,8,4) + c(9,8,1.5,1);
+  if (t === 'Outcome' || t === 'CourseOfAction') return c(8,9,6) + c(8,9,3) + I(P([[8,9],[17,1]]) + P([[13,1],[17,1],[17,5]]));
+  if (t === 'Principle') return I(`M${x+3},${y+1}h12v14h-12z`) + I(P([[9,3],[9,10]])) + c(9,12.5,1,1);
+  if (t === 'Requirement' || t === 'Constraint') return I(P([[5,2],[18,2],[13,14],[0,14]]) + 'Z' + (t === 'Constraint' ? P([[8,2],[3,14]]) : ''));
+  if (t === 'Capability') return I(`M${x+1},${y+11}h5v4h-5z M${x+6},${y+7}h5v8h-5z M${x+11},${y+3}h5v12h-5z`);
+  if (t === 'Resource') return I(`M${x+1},${y+3}h14v10h-14z M${x+15},${y+6}h2v4h-2z M${x+5},${y+5}v6 M${x+9},${y+5}v6`);
+  if (t === 'WorkPackage') return I(`M${x+15},${y+8}A6,6 0 1 1 ${x+9},${y+2}`) + I(P([[6,0],[9,2],[6,5]]));
+  if (t === 'Plateau') return I(P([[6,3],[17,3]]) + P([[3,8],[14,8]]) + P([[0,13],[11,13]]));
+  if (t === 'Gap') return c(9,8,5.5) + I(P([[1,6],[17,6]]) + P([[1,10],[17,10]]));
+  return '';
+}
+function wrap(txt, maxw, size) {
+  const cw = size * 0.6, words = txt.split(' '), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (t.length * cw > maxw && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* ---------- connection routing ---------- */
+function anchor(b, tx, ty) { // point on rectangle b border towards (tx,ty)
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return [cx, cy];
+  const s = Math.min(Math.abs(dx) > 0 ? (b.w / 2) / Math.abs(dx) : Infinity, Math.abs(dy) > 0 ? (b.h / 2) / Math.abs(dy) : Infinity);
+  return [cx + dx * s, cy + dy * s];
+}
+function segHits(p, q, r) { // Liang-Barsky: does segment p-q cross rectangle r (shrunk by 3px)?
+  const x0 = r.x + 3, x1 = r.x + r.w - 3, y0 = r.y + 3, y1 = r.y + r.h - 3;
+  let t0 = 0, t1 = 1; const dx = q[0] - p[0], dy = q[1] - p[1];
+  for (const [pp, qq] of [[-dx, p[0] - x0], [dx, x1 - p[0]], [-dy, p[1] - y0], [dy, y1 - p[1]]]) {
+    if (pp === 0) { if (qq < 0) return false; continue; }
+    const t = qq / pp;
+    if (pp < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+  }
+  return t0 < t1;
+}
+const inside = (p, q) => q.x >= p.x && q.y >= p.y && q.x + q.w <= p.x + p.w && q.y + q.h <= p.y + p.h;
+function route(a, b, obst) {
+  if (inside(a, b) || inside(b, a)) { const [o, i] = inside(a, b) ? [a, b] : [b, a]; const p = [i.x + i.w / 2, i.y]; const q = [i.x + i.w / 2, o.y + 22]; return o === a ? [q, p] : [p, q]; }
+  const acx = a.x + a.w / 2, acy = a.y + a.h / 2, bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+  const ox0 = Math.max(a.x, b.x), ox1 = Math.min(a.x + a.w, b.x + b.w), oy0 = Math.max(a.y, b.y), oy1 = Math.min(a.y + a.h, b.y + b.h);
+  const cands = [];
+  if (ox1 - ox0 > 24) { const x = (ox0 + ox1) / 2; cands.push(a.y < b.y ? [[x, a.y + a.h], [x, b.y]] : [[x, a.y], [x, b.y + b.h]]); }
+  else if (oy1 - oy0 > 16) { const y = (oy0 + oy1) / 2; cands.push(a.x < b.x ? [[a.x + a.w, y], [b.x, y]] : [[a.x, y], [b.x + b.w, y]]); }
+  else cands.push([anchor(a, bcx, bcy), anchor(b, acx, acy)]);
+  if (bcx > a.x + a.w || bcx < a.x) if (acy < b.y || acy > b.y + b.h) cands.push([[bcx > acx ? a.x + a.w : a.x, acy], [bcx, acy], [bcx, bcy > acy ? b.y : b.y + b.h]]);
+  if (acx > b.x + b.w || acx < b.x) if (bcy < a.y || bcy > a.y + a.h) cands.push([[acx, bcy > acy ? a.y + a.h : a.y], [acx, bcy], [acx < bcx ? b.x : b.x + b.w, bcy]]);
+  for (const k of [14, 26, 38]) {
+    const yb = Math.max(a.y + a.h, b.y + b.h) + k, ya = Math.min(a.y, b.y) - k;
+    const xr = Math.max(a.x + a.w, b.x + b.w) + k, xl = Math.min(a.x, b.x) - k;
+    cands.push([[acx, a.y + a.h], [acx, yb], [bcx, yb], [bcx, b.y + b.h]]);
+    cands.push([[acx, a.y], [acx, ya], [bcx, ya], [bcx, b.y]]);
+    cands.push([[a.x + a.w, acy], [xr, acy], [xr, bcy], [b.x + b.w, bcy]]);
+    cands.push([[a.x, acy], [xl, acy], [xl, bcy], [b.x, bcy]]);
+  }
+  const clear = pts => pts.every((p, i) => i === 0 || !obst.some(r => segHits(pts[i - 1], p, r)));
+  const hitsOf = pts => pts.reduce((n, p, i) => n + (i ? obst.filter(r => segHits(pts[i - 1], p, r)).length : 0), 0);
+  return cands.find(clear) || cands.map(c => [hitsOf(c), c]).sort((x, y) => x[0] - y[0])[0][1];
+}
+const STYLE = {
+  Composition: {s: 'dfill'}, Aggregation: {s: 'dhol'}, Assignment: {s: 'dot', e: 'afill'},
+  Realization: {e: 'thol', da: '5 3'}, Serving: {e: 'open'}, Access: {da: '1.5 3'},
+  Influence: {e: 'open', da: '6 4'}, Triggering: {e: 'tfill'}, Flow: {e: 'tfill', da: '6 4'},
+  Specialization: {e: 'thol'}, Association: {}
+};
+function marks(r) {
+  const st = Object.assign({}, STYLE[r.type]);
+  if (r.type === 'Access') { if (/Write/.test(r.access)) st.e = 'small'; if (/Read/.test(r.access)) st.s = 'small'; }
+  return st;
+}
+const DEFS = `<defs>
+<marker id="m-dfill" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--line)"/></marker>
+<marker id="m-dhol" viewBox="0 0 16 8" refX="0" refY="4" markerWidth="16" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,4L8,0L16,4L8,8Z" fill="var(--sheet)" stroke="var(--line)"/></marker>
+<marker id="m-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="4" cy="4" r="3.2" fill="var(--line)"/></marker>
+<marker id="m-afill" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,4L0,8Z" fill="var(--line)"/></marker>
+<marker id="m-tfill" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L12,5L0,10Z" fill="var(--line)"/></marker>
+<marker id="m-thol" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L13,6L1,11Z" fill="var(--sheet)" stroke="var(--line)" stroke-width="1.2"/></marker>
+<marker id="m-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L11,6L1,11" fill="none" stroke="var(--line)" stroke-width="1.3"/></marker>
+<marker id="m-small" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1L7,4L1,7" fill="none" stroke="var(--line)" stroke-width="1.2"/></marker>
+</defs>`;
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+function connSvg(r, pts, cls, label, obst = []) {
+  const st = marks(r);
+  const ms = (st.s ? ` marker-start="url(#m-${st.s})"` : '') + (st.e ? ` marker-end="url(#m-${st.e})"` : '');
+  let s = `<path class="${cls}" d="M${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L')}"${st.da ? ` stroke-dasharray="${st.da}"` : ''}${ms}/>`;
+  if (label) {
+    let best = 1, len = -1;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (l > len) { len = l; best = i; } }
+    const p = pts[best - 1], q = pts[best];
+    const lx = (p[0] + q[0]) / 2 + 4, ly = (p[1] + q[1]) / 2 - 4, lw = label.length * 6;
+    const clash = obst.some(n => lx < n.x + n.w && lx + lw > n.x && ly - 10 < n.y + n.h && ly + 2 > n.y);
+    if (len > lw + 24 && !clash) s += `<text class="cl" x="${((p[0] + q[0]) / 2 + 4).toFixed(1)}" y="${((p[1] + q[1]) / 2 - 4).toFixed(1)}">${esc(label)}</text>`;
+  }
+  return s;
+}
+
+/* ---------- view rendering ---------- */
+function drawView(v) {
+  const kids = new Set(v.nodes.map(n => n.p).filter(p => p !== null));
+  let nodes = '', conns = '';
+  v.nodes.forEach((n, i) => {
+    const e = E[n.el], parent = kids.has(i) || e.t === 'Grouping';
+    const pad = 6, fs = 13.5;
+    let body = shape(e.t, n.x, n.y, n.w, n.h).replace('class="sh"', `class="sh ${fillClass(n.el)}"`);
+    body += `<g transform="translate(${n.x + n.w - 24},${n.y + 6})">${icon(e.t, 0, 0)}</g>`;
+    let lines, ty;
+    if (parent) {
+      lines = wrap(e.n, n.w - 44, 13).slice(0, 1);
+      body += `<text x="${n.x + (e.t === 'Grouping' ? 8 : 10)}" y="${n.y + 18}" font-size="13" font-weight="600">${esc(lines[0])}</text>`;
+    } else {
+      const left = /Event$/.test(e.t) ? 14 : 0, maxw = n.w - 2 * pad - 22 - left;
+      lines = wrap(e.n, maxw, fs).slice(0, Math.max(2, Math.floor((n.h - 10) / (fs * 1.22))));
+      const lh = fs * 1.22, objHead = ['BusinessObject','DataObject','Contract','Product'].includes(e.t) ? 8 : 0;
+      ty = n.y + n.h / 2 - (lines.length - 1) * lh / 2 + fs * 0.36 + objHead;
+      body += lines.map((l, j) => `<text x="${n.x + n.w / 2 + left / 2}" y="${(ty + j * lh).toFixed(1)}" font-size="${fs}" text-anchor="middle">${esc(l)}</text>`).join('');
+    }
+    nodes += `<g class="nd" data-i="${i}" data-k="${n.el}" tabindex="0" role="button" aria-label="${esc(e.n)}, ${esc(split(e.t))}"><title>${esc(split(e.t))}: ${esc(e.n)}</title>${body}</g>`;
+  });
+  v.conns.forEach((c, j) => {
+    const r = R[c.r], a = v.nodes[c.s], b = v.nodes[c.t];
+    const anc = new Set([c.s, c.t]);
+    for (const i0 of [c.s, c.t]) { let p = v.nodes[i0].p; while (p !== null) { anc.add(p); p = v.nodes[p].p; } }
+    const obst = v.nodes.filter((n, i) => !anc.has(i) && !kids.has(i) && E[n.el].t !== 'Grouping');
+    const pts = route(a, b, obst);
+    const label = r.name || (r.type === 'Influence' ? r.influence : '');
+    const tip = `${E[r.s].n} → ${r.type}${r.access ? ' (' + r.access + ')' : ''}${r.name ? ' "' + r.name + '"' : ''} → ${E[r.t].n}`;
+    conns += `<g data-c="${j}" data-s="${c.s}" data-t="${c.t}"${pts.some((p, i) => i && obst.some(n => segHits(pts[i - 1], p, n))) ? ' data-crosses' : ''}><title>${esc(tip)}</title>${connSvg(r, pts, 'cn', label, obst)}</g>`;
+  });
+  $('sheet').innerHTML = `<svg viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${esc(v.name)} diagram"><g>${nodes}</g><g>${conns}</g></svg>`;
+}
+
+function showView(key, keepSel) {
+  cur = V.find(v => v.key === key) || V[0];
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.k === cur.key));
+  $('vname').textContent = cur.name;
+  $('vblurb').textContent = cur.blurb;
+  $('vvp').textContent = cur.viewpoint;
+  $('vadm').textContent = cur.adm;
+  $('vlegend').innerHTML = cur.nodes.some(n => E[n.el].p['Investment focus'])
+    ? [['Transform','--h-t'],['Improve','--h-i'],['Sustain','--h-s']].map(([l, c]) => `<span><i style="background:var(${c})"></i>${l}</span>`).join('')
+    : [...new Set(cur.nodes.map(n => E[n.el].l))].filter(l => l !== 'Other').map(l => `<span><i style="background:var(${LVAR[l]})"></i>${esc(l)}</span>`).join('');
+  drawView(cur);
+  if (keepSel && sel) highlight(sel); else if (!keepSel) sel = null;
+}
+
+function highlight(k) {
+  const svg = $('sheet').querySelector('svg'); if (!svg) return;
+  const idx = new Set([...svg.querySelectorAll('.nd')].filter(g => g.dataset.k === k).map(g => +g.dataset.i));
+  svg.querySelectorAll('.nd').forEach(g => g.classList.toggle('sel', idx.has(+g.dataset.i)));
+  svg.querySelectorAll('[data-c]').forEach(g => g.querySelector('path').classList.toggle('hl', idx.has(+g.dataset.s) || idx.has(+g.dataset.t)));
+  const first = svg.querySelector('.nd.sel');
+  if (first && first.scrollIntoView) first.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+
+function select(k) {
+  sel = k;
+  const e = E[k];
+  const rels = RL.filter(r => r.s === k || r.t === k);
+  const verb = r => {
+    const out = r.s === k, other = out ? r.t : r.s;
+    const v = {Composition: out ? 'is composed of' : 'is part of', Aggregation: out ? 'aggregates' : 'is aggregated by',
+      Assignment: out ? 'is assigned to' : 'is assigned from', Realization: out ? 'realises' : 'is realised by',
+      Serving: out ? 'serves' : 'is served by', Access: out ? `accesses (${(r.access || 'access').toLowerCase()})` : `is accessed by (${(r.access || 'access').toLowerCase()})`,
+      Influence: out ? `influences (${r.influence || ''})` : `is influenced by (${r.influence || ''})`, Triggering: out ? 'triggers' : 'is triggered by',
+      Flow: out ? 'flows to' : 'receives flow from', Specialization: out ? 'specialises' : 'is specialised by', Association: 'is associated with'}[r.type];
+    return {v: v + (r.name ? ` "${r.name}"` : ''), o: other};
+  };
+  const props = Object.entries(e.p).map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b)}</div>`).join('');
+  const vs = viewsOf(k);
+  $('info').innerHTML = `<div class="ty">${esc(split(e.t))} · ${esc(e.l)} layer</div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p>
+    ${props ? `<div class="props">${props}</div>` : ''}
+    <div class="ty">Appears on</div><div class="pv">${vs.map(v => `<button type="button" data-v="${v.key}">${esc(v.name)}</button>`).join('') || '<span class="ty">No view (model only)</span>'}</div>
+    <ul>${rels.map(r => { const x = verb(r); return `<li><span class="rt">${esc(x.v)}</span><button type="button" data-k="${x.o}">${esc(E[x.o].n)}</button> <span class="rt">${esc(split(E[x.o].t))}</span></li>`; }).join('')}</ul>`;
+  highlight(k);
+}
+$('info').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { location.hash = b.dataset.v; showView(b.dataset.v, true); }
+  if (b.dataset.k) { const k = b.dataset.k; if (!viewsOf(k).some(v => v === cur) && viewsOf(k)[0]) { location.hash = viewsOf(k)[0].key; showView(viewsOf(k)[0].key, true); } select(k); }
+});
+$('sheet').addEventListener('click', ev => { const g = ev.target.closest('.nd'); if (g) select(g.dataset.k); });
+$('sheet').addEventListener('keydown', ev => { const g = ev.target.closest('.nd'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); select(g.dataset.k); } });
+$('sheet').addEventListener('mouseover', ev => { const g = ev.target.closest('.nd'); if (g && !sel) highlight(g.dataset.k); });
+
+/* ---------- tabs and routing ---------- */
+$('tabs').innerHTML = V.map(v => `<a href="#${v.key}" data-k="${v.key}">${esc(v.tab)}</a>`).join('');
+const route0 = () => { const h = location.hash.slice(1); showView(V.some(v => v.key === h) ? h : V[0].key, true); };
+addEventListener('hashchange', route0);
+
+function openEl(k) {
+  const vs = viewsOf(k); const target = vs.includes(cur) ? cur : vs[0];
+  if (target) { if (location.hash.slice(1) !== target.key) history.replaceState(null, '', '#' + target.key); showView(target.key, true); }
+  select(k);
+  document.querySelector('.viewer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- ADM map ---------- */
+const ADM = [
+  ['P/A', 'Preliminary and Architecture Vision'], ['B', 'Business Architecture'], ['C', 'Information Systems Architecture'],
+  ['D', 'Technology Architecture'], ['E/F', 'Opportunities and Solutions, Migration Planning'],
+  ['G/H', 'Implementation Governance, Change Management'], ['RM', 'Requirements Management (centre of the ADM)'],
+].map(([p, n]) => [p, n, V.filter(v => (v.phases || []).includes(p))]).filter(([, , vs]) => vs.length);
+$('adm').innerHTML = ADM.map(([p, n, vs]) => `<div><b>${p}</b><small>${n}</small>${vs.map(v => `<a href="#${v.key}">${esc(v.name)}</a>`).join('')}</div>`).join('');
+$('adm').addEventListener('click', ev => { if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- traceability chain ---------- */
+const CHAIN = PG.chain;
+$('chain').innerHTML = CHAIN.map(([k, v]) => `<button type="button" data-k="${k}" style="background:var(${LVAR[E[k].l]})"><small>${esc(split(E[k].t))}</small>${esc(E[k].n)}</button>${v ? `<span class="ar">${v} →</span>` : ''}`).join('');
+$('chain').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- segments and gap matrix ---------- */
+$('segtab').innerHTML = M.domains.map(d => `<tr><td><b>${esc(d.label)}</b></td><td>${esc(d.desc)}</td><td>${d.elements}</td><td>${d.rels}</td></tr>`).join('');
+const chips = ks => ks.length ? ks.map(k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`).join(', ') : '<span style="color:var(--mute)">None</span>';
+$('gaptab').innerHTML = M.gaps.map(g => `<tr><td>${chips([g.from])} to ${chips([g.to])}</td><td>${chips(g.kept)}</td><td>${chips(g.added)}</td><td>${chips(g.removed)}</td><td>${chips(g.gaps)}</td></tr>`).join('');
+for (const id of ['segtab', 'gaptab']) $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
+
+/* ---------- decision register ---------- */
+const ADR = Object.entries(E).filter(([k]) => /^adr_\d+$/.test(k)).sort((a, b) => a[0].localeCompare(b[0]));
+const adrLinks = k => RL.filter(r => r.s === k && (r.type === 'Association' || r.type === 'Influence')).map(r => r.t);
+const chip = k => `<button type="button" class="chip" data-k="${k}">${esc(E[k].n)}</button>`;
+let adrSt = '';
+function renderAdr() {
+  $('adrtab').innerHTML = ADR.filter(([, e]) => !adrSt || e.p['Status'].startsWith(adrSt)).map(([k, e]) => {
+    const ln = adrLinks(k), no = e.n.split(' ')[0], title = e.n.split(' ').slice(1).join(' ');
+    return `<tr><td><button type="button" class="chip" data-k="${k}"><b>${esc(no)}</b> ${esc(title)}</button><br><small style="color:var(--mute)">${esc(e.p['Domain'])}. ${esc(e.d)}</small></td>`
+      + `<td><span class="st ${e.p['Status'].startsWith('Approved') ? 'ok' : e.p['Status'].startsWith('Superseded') ? 'sx' : 'pr'}">${esc(e.p['Status'])}</span></td>`
+      + `<td>${esc(e.p['Owner'])}<br><small style="color:var(--mute)">${esc(e.p['Review'])}</small></td>`
+      + `<td>${esc(e.p['Selected option'])}</td>`
+      + `<td>${ln.filter(t => E[t].t === 'WorkPackage').map(t => `<button type="button" class="chip" data-k="${t}">${esc(t.toUpperCase())}</button>`).join('')}</td>`
+      + `<td>${ln.filter(t => E[t].t !== 'WorkPackage').map(chip).join('')}</td></tr>`;
+  }).join('');
+}
+const adrN = s => ADR.filter(([, e]) => !s || e.p['Status'].startsWith(s)).length;
+$('adrf').innerHTML = [['', 'All'], ['Approved', 'Approved'], ['Proposed', 'Proposed'], ['Superseded', 'Superseded']].filter(([v]) => !v || adrN(v)).map(([v, l]) => `<button type="button" data-s="${v}" aria-pressed="${v === ''}">${l} (${adrN(v)})</button>`).join('');
+$('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; adrSt = b.dataset.s; for (const x of $('adrf').children) x.setAttribute('aria-pressed', x === b); renderAdr(); });
+$('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+renderAdr();
+
+/* ---------- investment ---------- */
+const INV = `Investment (${PG.currency})`, BEN = `Expected annual benefit (${PG.currency})`;
+$('invhead').innerHTML = `<tr><th>Work package</th><th>${esc(INV)}</th><th>${esc(BEN)}</th><th>Payback</th><th>Recommendation</th></tr>`;
+const WPS = Object.entries(E).filter(([k, e]) => e.p['Recommendation']);
+$('invtab').innerHTML = WPS.map(([k, e]) => { const i = +e.p[INV], b = +e.p[BEN];
+  return `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${i.toFixed(1)}</td><td>${b.toFixed(1)}</td><td>${b ? (i / b).toFixed(1) + ' years' : 'Enabler'}</td><td>${esc(e.p['Recommendation'])}</td></tr>`; }).join('')
+  + `<tr><td><b>Programme total</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[INV], 0).toFixed(1)}</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[BEN], 0).toFixed(1)}</b></td><td></td><td></td></tr>`;
+$('invtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+
+/* ---------- counts ---------- */
+const count = (arr, f) => arr.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});
+const lc = count(Object.values(E), e => e.l), rc = count(RL, r => r.type);
+const lmax = Math.max(...Object.values(lc)), rmax = Math.max(...Object.values(rc));
+$('layers').innerHTML = LAYERS.filter(l => lc[l]).map(l => `<div><span>${esc(l)}</span><span class="b" style="width:${lc[l] / lmax * 100}%;background:var(${LVAR[l]})"></span><em>${lc[l]}</em></div>`).join('');
+$('reltypes').innerHTML = Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<div><span>${t}</span><span class="b" style="width:${n / rmax * 100}%;background:var(--acc)"></span><em>${n}</em></div>`).join('');
+
+/* ---------- catalogue ---------- */
+$('lf').innerHTML += LAYERS.filter(l => lc[l]).map(l => `<option>${esc(l)}</option>`).join('');
+const rows = Object.entries(E).sort((a, b) => LAYERS.indexOf(a[1].l) - LAYERS.indexOf(b[1].l) || a[1].t.localeCompare(b[1].t) || a[1].n.localeCompare(b[1].n));
+function renderCat() {
+  const q = $('q').value.trim().toLowerCase(), lf = $('lf').value;
+  const hit = rows.filter(([k, e]) => (!lf || e.l === lf) && (!q || (e.n + ' ' + e.d + ' ' + e.t).toLowerCase().includes(q)));
+  $('cat').innerHTML = hit.map(([k, e]) => `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${esc(split(e.t))}</td><td><i style="background:var(${LVAR[e.l]})"></i>${esc(e.l)}</td><td>${viewsOf(k).length}</td></tr>`).join('');
+  $('catn').textContent = `${hit.length} of ${rows.length} elements`;
+}
+$('q').addEventListener('input', renderCat); $('lf').addEventListener('change', renderCat);
+$('cat').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+addEventListener('claude:export', e => e.detail.setRows('#cat', rows.map(([k, e]) => ({Name: e.n, Type: split(e.t), Layer: e.l, Description: e.d, Views: viewsOf(k).map(v => v.name).join('; ')}))));
+renderCat();
+
+/* ---------- notation ---------- */
+const NOTE = [
+  ['Composition', 'is made of; the part cannot exist alone'], ['Aggregation', 'groups; the part can exist alone'],
+  ['Assignment', 'who or what performs the behaviour'], ['Realization', 'makes something more abstract real'],
+  ['Serving', 'provides its functionality to'], ['Access', 'reads or writes information'],
+  ['Influence', 'helps (+) or hurts (−) a motivation element'], ['Triggering', 'causes the next step to start'],
+  ['Flow', 'passes information or goods'], ['Association', 'related, with no further meaning'],
+];
+$('notes').innerHTML = NOTE.map(([t, d]) => `<div><svg viewBox="0 0 90 24">${connSvg({type: t, access: 'Write'}, [[8, 12], [82, 12]], 'cn', '')}</svg><span><b>${t}</b> ${d}</span></div>`).join('')
+  ;
+
+/* ---------- copy XML ---------- */
+let xml = null;
+fetch(PG.filename).then(r => r.ok ? r.text() : null).then(t => { xml = t; }).catch(() => {});
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+$('copyxml').addEventListener('click', () => {
+  if (!xml) { toast('The model file is still loading. Try again in a moment.'); return; }
+  navigator.clipboard.writeText(xml).then(() => toast('Model XML copied')).catch(() => toast('Copy was blocked. Use Open model file instead.'));
+});
+
+route0();
+}
+</script>
+</body>
+</html>

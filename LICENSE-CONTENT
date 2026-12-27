@@ -1,4 +1,4 @@
-SkyArc Airways architecture content
+SkyArc Airways, Larkwater Bank and Valmere Defence Force architecture content
 Copyright (c) 2026 Satish (snegi26)
 
 The architecture content in this repository is licensed under the Creative
@@ -7,21 +7,25 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 
 This covers:
 - model/ (the ArchiMate exchange file)
-- docs/ (view images, the ADR pack, the showcase page, validation notes)
-- README.md and the model content (elements, relationships, properties,
-  view layouts and ADR text) that the code in src/ generates
+- docs/ (view images, the ADR pack, the showcase pages, validation notes)
+- industries/*/dist/ (exchange files, showcase pages and view images)
+- the README files, and the model content (elements, relationships,
+  properties, view layouts and ADR text) that the code in src/ and
+  industries/ generates
 
 You may share and adapt the content for any purpose, provided you give
 appropriate credit, link to the licence, and indicate if changes were made.
 
-The code in src/ and tools/ is licensed under the MIT License; see LICENSE.
+The code in src/, tools/ and framework/, and the Python modules in industries/,
+are licensed under the MIT License; see LICENSE.
 
 Notices
-- SkyArc Airways, ArcPoints and Tamarack Air are fictional. Any resemblance to
-  real companies is coincidental, and all figures are sample values.
+- SkyArc Airways, ArcPoints, Tamarack Air, Larkwater Bank and Valmere Defence
+  Force are fictional. Any resemblance to real organisations is coincidental,
+  and all figures are sample values.
 - ArchiMate and TOGAF are registered trademarks of The Open Group. This licence
   does not grant any rights to those trademarks, and this project is not
   affiliated with or endorsed by The Open Group.
 - Names of regulations, standards and products (for example IATA, EASA,
-  Microsoft Azure and Databricks) belong to their owners and are used only to
+  BIAN, NATO, Microsoft Azure and Databricks) belong to their owners and are used only to
   describe the architecture.

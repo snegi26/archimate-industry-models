@@ -15,6 +15,7 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
        python framework/build.py industries/<name> --xsd path/to/xsd
        python tools/validate.py industries/<name>/dist/<file>.xml --xsd path/to/xsd --rules path/to/relationships.xml
        node framework/render_views.js industries/<name>/dist      # PNGs; needs Playwright
+       python tools/build_site.py                                # copies the page to docs/ for GitHub Pages
 
 ## What an industry provides
 
@@ -26,6 +27,7 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
 
 Conventions the page relies on:
 
+- `PAGE["related"]` is optional: a list of (label, URL) links to the other models' published pages.
 - Decisions are elements with keys `adr_001`, `adr_002`… named "ADR-001 Title", with the properties
   `Status`, `Domain`, `Owner`, `Review` and `Selected option`. Link each one by association to what it decides about.
 - Work packages carry `Investment (<currency>)`, `Expected annual benefit (<currency>)` and `Recommendation`,

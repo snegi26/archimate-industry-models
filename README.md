@@ -7,7 +7,7 @@ Canadian, US and EU rules. It is also spinning off its loyalty programme and acq
 The architecture is one ArchiMate 3.2 model, built as code, with every view mapped to a phase of the
 TOGAF ADM.
 
-**Interactive showcase:** `docs/index.html` (served by GitHub Pages from the `docs` folder) · [Model file (Open Exchange XML)](model/skyarc-airways-archimate.xml) · [ADR pack (PDF)](docs/skyarc-adr-pack-v6.pdf) · [Validation results](docs/validation.md)
+**Interactive showcase:** [SkyArc Airways](https://snegi26.github.io/skyarc-archimate-airline/) · [Model file (Open Exchange XML)](model/skyarc-airways-archimate.xml) · [ADR pack (PDF)](docs/skyarc-adr-pack-v6.pdf) · [Validation results](docs/validation.md)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
@@ -54,9 +54,9 @@ The exporter, checks and page builder live in [`framework`](framework/README.md)
 applied to a new industry. Each one is a thin first slice, not a full enterprise model.
 
 - [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank, from loan application to funded loan,
-  with services mapped to BIAN service domains.
+  with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
 - [Valmere Defence Force](industries/defense/README.md): a fictional, unclassified defence force, from mission need to
-  fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02.
+  fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/defense/)
 
 ## Domain segments
 
@@ -93,6 +93,7 @@ Python is the source of truth; the XML and the showcase page are generated.
 | `industries/` | Models for other industries, built with the framework |
 | `src/adr_pack.py` | Builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
+| `tools/build_site.py` | Copies the industry pages into `docs/`, which GitHub Pages publishes |
 
 ## Standards used
 
@@ -104,9 +105,10 @@ Python is the source of truth; the XML and the showcase page are generated.
 
 ## Licence
 
-- Code in `src/` and `tools/`: [MIT](LICENSE).
-- Model, diagrams, ADRs and documentation: [CC BY 4.0](LICENSE-CONTENT). Reuse and adapt them with credit.
+- Code in `src/`, `tools/` and `framework/`, and the Python modules in `industries/`: [MIT](LICENSE).
+- Models, diagrams, ADRs and documentation: [CC BY 4.0](LICENSE-CONTENT). Reuse and adapt them with credit.
 
-SkyArc Airways, ArcPoints and Tamarack Air are fictional, and all figures are sample values.
+SkyArc Airways, ArcPoints, Tamarack Air, Larkwater Bank and Valmere Defence Force are fictional, and all
+figures are sample values.
 ArchiMate and TOGAF are registered trademarks of The Open Group; this project is not affiliated
 with or endorsed by The Open Group, and the licences above grant no rights to those marks.

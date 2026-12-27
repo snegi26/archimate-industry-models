@@ -7,7 +7,7 @@ shared in part with partner nations.
 > Valmere, its force and its partners are fictional. Everything here is unclassified and built from public sources.
 > Labels, dates and figures are samples.
 
-[Model file](dist/valmere-defence-archimate.xml) · [Interactive page](dist/index.html) (download to open) · [Diagrams](dist/views)
+[Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/defense/) · [Diagrams](dist/views)
 
 ## Views
 
