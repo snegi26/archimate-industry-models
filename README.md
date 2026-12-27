@@ -78,10 +78,12 @@ Enterprise architecture & transformation.
 
 Python is the source of truth; the XML and the showcase page are generated.
 
-    pip install lxml
-    cd src
-    python build_model.py --xsd path/to/archimate-xsd   # writes out/skyarc-airways-archimate.xml and validates it
-    python assemble.py                                   # writes out/site/index.html
+    pip install -r requirements.txt
+    python tools/rebuild.py      # rebuilds every model and page, including the other industries
+
+Commit the rebuilt files with your change. Every pull request rebuilds all the models, validates them against the
+schema and the ArchiMate relationship rules, and fails if the committed files don't match the source
+([workflow](.github/workflows/models.yml)).
 
 | Path | What it holds |
 | --- | --- |
@@ -93,6 +95,7 @@ Python is the source of truth; the XML and the showcase page are generated.
 | `industries/` | Models for other industries, built with the framework |
 | `src/adr_pack.py` | Builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
+| `tools/rebuild.py` | Rebuilds every model and page in one step |
 | `tools/build_site.py` | Copies the industry pages into `docs/`, which GitHub Pages publishes |
 
 ## Standards used
