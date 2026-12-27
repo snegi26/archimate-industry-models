@@ -862,6 +862,146 @@
       <name xml:lang="en">Faster, safer change</name>
       <documentation xml:lang="en">Decisions made once, reused everywhere, with fewer surprises.</documentation>
     </element>
+    <element identifier="id-stk_ciso" xsi:type="Stakeholder">
+      <name xml:lang="en">Chief information security officer</name>
+      <documentation xml:lang="en">Accountable for cyber and OT security across the group, including Part-IS and CCSPA programmes.</documentation>
+    </element>
+    <element identifier="id-drv_cyber" xsi:type="Driver">
+      <name xml:lang="en">Rising attacks on aviation and its suppliers</name>
+      <documentation xml:lang="en">Ransomware against shared passenger-processing platforms, credential fraud on loyalty accounts and GNSS interference near conflict zones.</documentation>
+    </element>
+    <element identifier="id-p_assume" xsi:type="Principle">
+      <name xml:lang="en">Assume breach</name>
+      <documentation xml:lang="en">Design every critical service so that an intruder is contained and the operation can be restored without paying a ransom.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-19">
+          <value xml:lang="en">Prevention alone fails against ransomware and supplier compromise; recovery time decides the impact on passengers.</value>
+        </property>
+        <property propertyDefinitionRef="propid-20">
+          <value xml:lang="en">Every tier-1 service has a tested cyber recovery plan, segmented admin tiers and immutable backups; designs show how an intruder is contained.</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_cyber" xsi:type="Capability">
+      <name xml:lang="en">Cyber security (NIST CSF 2.0)</name>
+      <documentation xml:lang="en">The six functions of the NIST Cybersecurity Framework 2.0, applied to IT, OT and aircraft systems.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_gv" xsi:type="Capability">
+      <name xml:lang="en">Govern</name>
+      <documentation xml:lang="en">Cyber strategy, risk appetite, roles, policy and supply-chain risk management.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_id" xsi:type="Capability">
+      <name xml:lang="en">Identify</name>
+      <documentation xml:lang="en">Asset inventory (IT, OT and aircraft), risk assessment and improvement.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_pr" xsi:type="Capability">
+      <name xml:lang="en">Protect</name>
+      <documentation xml:lang="en">Identity, data security, platform hardening and resilient architecture.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_de" xsi:type="Capability">
+      <name xml:lang="en">Detect</name>
+      <documentation xml:lang="en">Continuous monitoring and analysis of adverse events across IT and OT.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_rs" xsi:type="Capability">
+      <name xml:lang="en">Respond</name>
+      <documentation xml:lang="en">Incident management, analysis, reporting to authorities and mitigation.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_csf_rc" xsi:type="Capability">
+      <name xml:lang="en">Recover</name>
+      <documentation xml:lang="en">Restoring the day of operation and communicating during recovery.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">1</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_otsec" xsi:type="Capability">
+      <name xml:lang="en">OT &amp; aircraft systems security</name>
+      <documentation xml:lang="en">Security of baggage, hangar and airport OT, aircraft networks, software loads and electronic flight bags.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">1</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-rq_ndc" xsi:type="Requirement">
       <name xml:lang="en">Support NDC offer and order APIs</name>
       <documentation xml:lang="en">Agencies and aggregators shop and book through IATA NDC schemas.</documentation>
@@ -2654,6 +2794,43 @@
       <name xml:lang="en">Main hub airport</name>
       <documentation xml:lang="en">The main hub: terminal, stands and the maintenance base.</documentation>
     </element>
+    <element identifier="id-eq_bhs" xsi:type="Equipment">
+      <name xml:lang="en">Hub baggage handling system (PLC-controlled)</name>
+      <documentation xml:lang="en">Conveyors, sorters and screening interfaces at the hub, run by programmable logic controllers.</documentation>
+    </element>
+    <element identifier="id-eq_test" xsi:type="Equipment">
+      <name xml:lang="en">Hangar test benches &amp; ground support equipment</name>
+      <documentation xml:lang="en">Avionics test benches and connected ground support equipment in the maintenance hangar.</documentation>
+    </element>
+    <element identifier="id-eq_acnet" xsi:type="Equipment">
+      <name xml:lang="en">Aircraft onboard networks</name>
+      <documentation xml:lang="en">Aircraft control, airline information services and passenger domains, kept apart by design.</documentation>
+    </element>
+    <element identifier="id-dev_efb" xsi:type="Device">
+      <name xml:lang="en">Electronic flight bags</name>
+      <documentation xml:lang="en">Managed tablets carrying charts, manuals and performance tools for crews.</documentation>
+    </element>
+    <element identifier="id-n_otdmz" xsi:type="Node">
+      <name xml:lang="en">IT/OT demilitarised zone</name>
+      <documentation xml:lang="en">The only conduit between corporate IT and OT zones: jump hosts, patch staging and data diodes.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cn_ot" xsi:type="CommunicationNetwork">
+      <name xml:lang="en">Segmented OT network (hub &amp; hangar zones)</name>
+      <documentation xml:lang="en">Separate zones for baggage, gate and hangar systems.</documentation>
+    </element>
+    <element identifier="id-cn_datalink" xsi:type="CommunicationNetwork">
+      <name xml:lang="en">Aircraft-ground datalink (ACARS, SATCOM, gatelink)</name>
+      <documentation xml:lang="en">Carries operational messages and data loads between aircraft and ground systems.</documentation>
+    </element>
+    <element identifier="id-ar_lsap" xsi:type="Artifact">
+      <name xml:lang="en">Signed loadable software aircraft parts</name>
+      <documentation xml:lang="en">Aircraft software and databases, signed by the supplier and verified before loading.</documentation>
+    </element>
     <element identifier="id-c_gdpr" xsi:type="Constraint">
       <name xml:lang="en">Personal data stays in EU regions</name>
       <documentation xml:lang="en">GDPR and data-residency commitments for customer data.</documentation>
@@ -2847,6 +3024,540 @@
           <value xml:lang="en">Canada CCSPA</value>
         </property>
       </properties>
+    </element>
+    <element identifier="id-ba_ciso" xsi:type="BusinessActor">
+      <name xml:lang="en">Cyber security office</name>
+      <documentation xml:lang="en">The CISO's organisation: governance, security operations, OT security and incident response.</documentation>
+    </element>
+    <element identifier="id-br_soc" xsi:type="BusinessRole">
+      <name xml:lang="en">Security operations analyst</name>
+      <documentation xml:lang="en">Monitors, triages and contains threats around the clock.</documentation>
+    </element>
+    <element identifier="id-br_csirt" xsi:type="BusinessRole">
+      <name xml:lang="en">Cyber incident commander</name>
+      <documentation xml:lang="en">Leads the CSIRT through a major incident and works with the Operations Control Centre on recovery.</documentation>
+    </element>
+    <element identifier="id-br_otsec" xsi:type="BusinessRole">
+      <name xml:lang="en">OT security engineer</name>
+      <documentation xml:lang="en">Owns the OT asset inventory, zones and conduits, and OT patching windows with engineering.</documentation>
+    </element>
+    <element identifier="id-bf_cyber" xsi:type="BusinessFunction">
+      <name xml:lang="en">Cyber security function</name>
+      <documentation xml:lang="en">Groups the cyber and OT security processes run by the cyber security office.</documentation>
+    </element>
+    <element identifier="id-bp_threatintel" xsi:type="BusinessProcess">
+      <name xml:lang="en">Share threat intelligence</name>
+      <documentation xml:lang="en">Exchange indicators with the aviation ISAC, national CERTs and suppliers; turn them into detections.</documentation>
+    </element>
+    <element identifier="id-bp_vuln" xsi:type="BusinessProcess">
+      <name xml:lang="en">Manage vulnerabilities</name>
+      <documentation xml:lang="en">Find, rank and fix vulnerabilities by exploitability and the criticality of the asset.</documentation>
+    </element>
+    <element identifier="id-bp_tprm" xsi:type="BusinessProcess">
+      <name xml:lang="en">Assess third-party cyber risk</name>
+      <documentation xml:lang="en">Tier suppliers by access and criticality; check controls and contract clauses before and during service.</documentation>
+    </element>
+    <element identifier="id-bp_otsec" xsi:type="BusinessProcess">
+      <name xml:lang="en">Secure OT and aircraft systems</name>
+      <documentation xml:lang="en">Maintain zones and conduits, approve remote vendor access, verify signed aircraft software before loading.</documentation>
+    </element>
+    <element identifier="id-bp_cyberrec" xsi:type="BusinessProcess">
+      <name xml:lang="en">Recover from a destructive attack</name>
+      <documentation xml:lang="en">Isolate, rebuild from immutable backups in a clean environment, and restore tier-1 services in agreed order.</documentation>
+    </element>
+    <element identifier="id-bo_riskreg" xsi:type="BusinessObject">
+      <name xml:lang="en">Cyber risk register</name>
+      <documentation xml:lang="en">Each cyber risk with its likelihood, impact, owner, controls and residual rating.</documentation>
+    </element>
+    <element identifier="id-bo_playbook" xsi:type="BusinessObject">
+      <name xml:lang="en">Incident response &amp; crisis playbooks</name>
+      <documentation xml:lang="en">Ransomware, data breach, OT incident and GNSS interference playbooks, rehearsed with the OCC.</documentation>
+    </element>
+    <element identifier="id-ta_crime" xsi:type="BusinessActor">
+      <name xml:lang="en">Ransomware and fraud groups</name>
+      <documentation xml:lang="en">Financially motivated attackers, often entering through suppliers or stolen credentials.</documentation>
+    </element>
+    <element identifier="id-ta_state" xsi:type="BusinessActor">
+      <name xml:lang="en">State-sponsored actors</name>
+      <documentation xml:lang="en">Espionage, pre-positioning in critical infrastructure and electronic interference.</documentation>
+    </element>
+    <element identifier="id-ta_insider" xsi:type="BusinessActor">
+      <name xml:lang="en">Malicious or careless insider</name>
+      <documentation xml:lang="en">Staff, contractors or vendor engineers misusing legitimate access.</documentation>
+    </element>
+    <element identifier="id-te_ransom" xsi:type="BusinessEvent">
+      <name xml:lang="en">Ransomware on a supplier or core platform</name>
+      <documentation xml:lang="en">Encrypts check-in, PSS or operations systems, directly or through a shared supplier.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">T1486 Data Encrypted for Impact; T1195 Supply Chain Compromise</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-te_ato" xsi:type="BusinessEvent">
+      <name xml:lang="en">Credential stuffing and account takeover</name>
+      <documentation xml:lang="en">Reused passwords used to take over customer and loyalty accounts.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">T1110.004 Credential Stuffing; T1078 Valid Accounts</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-te_phish" xsi:type="BusinessEvent">
+      <name xml:lang="en">Phishing of staff and crew</name>
+      <documentation xml:lang="en">Stolen credentials or session tokens give a foothold in the corporate estate.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">T1566 Phishing</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-te_ddos" xsi:type="BusinessEvent">
+      <name xml:lang="en">DDoS and bot attacks on booking and APIs</name>
+      <documentation xml:lang="en">Floods or scrapes the website, apps and NDC APIs.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">T1498 Network Denial of Service</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-te_ot" xsi:type="BusinessEvent">
+      <name xml:lang="en">Malware crossing into hub or hangar OT</name>
+      <documentation xml:lang="en">Reaches baggage or maintenance controllers through a flat network or vendor remote access.</documentation>
+    </element>
+    <element identifier="id-te_load" xsi:type="BusinessEvent">
+      <name xml:lang="en">Tampered aircraft software load</name>
+      <documentation xml:lang="en">A modified loadable software part reaches an aircraft through the maintenance chain.</documentation>
+    </element>
+    <element identifier="id-te_gnss" xsi:type="BusinessEvent">
+      <name xml:lang="en">GNSS jamming and spoofing</name>
+      <documentation xml:lang="en">Interference with satellite navigation near conflict zones degrades aircraft navigation and surveillance.</documentation>
+    </element>
+    <element identifier="id-te_prompt" xsi:type="BusinessEvent">
+      <name xml:lang="en">Prompt injection against the AI agent</name>
+      <documentation xml:lang="en">Crafted input tries to make the customer service agent leak data or take unauthorised actions.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">MITRE ATLAS: LLM prompt injection</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-vu_flat" xsi:type="Assessment">
+      <name xml:lang="en">Flat network between IT and OT</name>
+      <documentation xml:lang="en">Hub baggage and hangar systems are reachable from the corporate network.</documentation>
+    </element>
+    <element identifier="id-vu_legacy" xsi:type="Assessment">
+      <name xml:lang="en">Unpatchable legacy OT controllers</name>
+      <documentation xml:lang="en">Baggage and test-bench controllers run unsupported operating systems that cannot be patched in service.</documentation>
+    </element>
+    <element identifier="id-vu_3p" xsi:type="Assessment">
+      <name xml:lang="en">Broad supplier access to shared platforms</name>
+      <documentation xml:lang="en">Hosted PSS, airport and maintenance vendors hold standing remote access.</documentation>
+    </element>
+    <element identifier="id-vu_pwd" xsi:type="Assessment">
+      <name xml:lang="en">Password-only access for some users</name>
+      <documentation xml:lang="en">Some partner, crew and legacy application logins lack phishing-resistant MFA.</documentation>
+    </element>
+    <element identifier="id-rk_outage" xsi:type="Assessment">
+      <name xml:lang="en">Risk: day-of-operation outage from ransomware</name>
+      <documentation xml:lang="en">Check-in, crew or operations systems unavailable for hours to days.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Severe</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">Critical</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_fraud" xsi:type="Assessment">
+      <name xml:lang="en">Risk: loyalty and payment fraud</name>
+      <documentation xml:lang="en">Points and stored payment methods stolen through taken-over accounts.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Moderate</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_breach" xsi:type="Assessment">
+      <name xml:lang="en">Risk: personal data breach</name>
+      <documentation xml:lang="en">Passenger, member or staff data exfiltrated, with GDPR, PIPEDA and Law 25 notification.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Severe</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_ot" xsi:type="Assessment">
+      <name xml:lang="en">Risk: safety-relevant OT or aircraft system compromise</name>
+      <documentation xml:lang="en">Baggage, hangar or aircraft systems manipulated or made unavailable.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Low</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Severe</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_nav" xsi:type="Assessment">
+      <name xml:lang="en">Risk: navigation degraded by GNSS interference</name>
+      <documentation xml:lang="en">Crews lose or are misled by satellite navigation on affected routes.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Major</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Director of flight operations</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rk_ai" xsi:type="Assessment">
+      <name xml:lang="en">Risk: AI agent misused for unauthorised actions</name>
+      <documentation xml:lang="en">Refunds, changes or data disclosure triggered through the agent.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">Medium</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">Major</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">High</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">Low</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-co_contain" xsi:type="Goal">
+      <name xml:lang="en">Contain intrusions before they reach operations</name>
+      <documentation xml:lang="en">Control objective: lateral movement is stopped at zone boundaries and privileged tiers.</documentation>
+    </element>
+    <element identifier="id-co_recover" xsi:type="Goal">
+      <name xml:lang="en">Restore the operation after a destructive attack</name>
+      <documentation xml:lang="en">Control objective: tier-1 services restored within their RTO from clean, immutable copies.</documentation>
+    </element>
+    <element identifier="id-co_ident" xsi:type="Goal">
+      <name xml:lang="en">Only verified identities reach critical systems</name>
+      <documentation xml:lang="en">Control objective: every human, partner and workload identity is strongly authenticated and least-privileged.</documentation>
+    </element>
+    <element identifier="id-co_otsafe" xsi:type="Goal">
+      <name xml:lang="en">Keep OT and aircraft systems isolated and airworthy</name>
+      <documentation xml:lang="en">Control objective: no unverified connection or software reaches OT or aircraft.</documentation>
+    </element>
+    <element identifier="id-cm_segment" xsi:type="Requirement">
+      <name xml:lang="en">Segment IT and OT into zones and conduits</name>
+      <documentation xml:lang="en">IEC 62443 zones for hub baggage, hangar and gate systems; all traffic through an IT/OT DMZ.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">IEC 62443-3-2</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_mfa" xsi:type="Requirement">
+      <name xml:lang="en">Phishing-resistant MFA for staff, crew and partners</name>
+      <documentation xml:lang="en">FIDO2 or certificate-based sign-in; no password-only access to tier-1 systems.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Information security policy; PCI-DSS v4.0.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_pam" xsi:type="Requirement">
+      <name xml:lang="en">Just-in-time privileged and vendor access</name>
+      <documentation xml:lang="en">Admin and vendor remote access is brokered, time-boxed, recorded and approved.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">IEC 62443; CCSPA</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_backup" xsi:type="Requirement">
+      <name xml:lang="en">Immutable, regularly restored backups for tier-1 platforms</name>
+      <documentation xml:lang="en">Logically air-gapped copies, with a full recovery rehearsal every year.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Business continuity policy</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Recover</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_edr" xsi:type="Requirement">
+      <name xml:lang="en">Endpoint and cloud detection on every workload</name>
+      <documentation xml:lang="en">EDR/XDR on endpoints and servers, posture management on every cloud subscription.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Information security policy</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Detect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_vuln" xsi:type="Requirement">
+      <name xml:lang="en">Risk-based vulnerability remediation targets</name>
+      <documentation xml:lang="en">Known-exploited vulnerabilities on internet-facing systems fixed first; OT compensating controls where patching is impossible.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">EASA Part-IS; CCSPA</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Identify</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_3prm" xsi:type="Requirement">
+      <name xml:lang="en">Third-party cyber risk tiering and contract clauses</name>
+      <documentation xml:lang="en">Critical suppliers carry incident notification, audit and exit clauses.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">EASA Part-IS; NIS2; CCSPA</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Govern</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_otmon" xsi:type="Requirement">
+      <name xml:lang="en">Passive OT monitoring and asset inventory</name>
+      <documentation xml:lang="en">Every OT device inventoried; OT traffic monitored without active scanning.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">IEC 62443</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Detect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_air" xsi:type="Requirement">
+      <name xml:lang="en">Airworthiness security and signed software loads</name>
+      <documentation xml:lang="en">Aircraft network changes follow the ED-202A/DO-326A process; software parts are signed and verified before loading.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">ED-202A/DO-326A</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_gnss" xsi:type="Requirement">
+      <name xml:lang="en">GNSS interference procedures and reporting</name>
+      <documentation xml:lang="en">Route risk briefings, crew procedures and mandatory reporting of interference events.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">EASA and ICAO GNSS interference guidance</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Respond</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_ddos" xsi:type="Requirement">
+      <name xml:lang="en">DDoS, bot and WAF protection on public channels</name>
+      <documentation xml:lang="en">Web, app and NDC APIs behind a WAF with bot management and DDoS protection.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Information security policy</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cm_aiguard" xsi:type="Requirement">
+      <name xml:lang="en">Prompt-injection filtering and tool allow-lists for AI agents</name>
+      <documentation xml:lang="en">Inputs and retrieved content are screened; agents can call only allow-listed tools with delegated limits.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">EU AI Act; AI governance policy</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Protect</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-c_airsec" xsi:type="Constraint">
+      <name xml:lang="en">Airworthiness security (ED-202A/DO-326A, ED-204/DO-355)</name>
+      <documentation xml:lang="en">Aircraft network and software changes must be assessed for intentional unauthorised electronic interaction, and kept secure in service.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">EASA and FAA airworthiness rules (ED-202A/DO-326A set)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_edr" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Extended detection &amp; response (Defender XDR)</name>
+      <documentation xml:lang="en">Endpoint, identity and email detection feeding the SIEM.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_cnapp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Cloud security posture (Defender for Cloud)</name>
+      <documentation xml:lang="en">Posture management and workload protection across Azure subscriptions.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_pam" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Privileged &amp; vendor access management</name>
+      <documentation xml:lang="en">Brokers, records and time-boxes admin and vendor sessions, including OT remote access.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_vuln" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Vulnerability &amp; attack surface management</name>
+      <documentation xml:lang="en">Scans IT and cloud, tracks exposure and remediation against targets.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_otmon" xsi:type="ApplicationComponent">
+      <name xml:lang="en">OT network monitoring &amp; asset inventory</name>
+      <documentation xml:lang="en">Passive discovery and anomaly detection for baggage, hangar and gate systems.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_backup" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Immutable backup vault</name>
+      <documentation xml:lang="en">Air-gapped, immutable copies of tier-1 data and configuration, with a clean recovery environment.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_waf" xsi:type="ApplicationComponent">
+      <name xml:lang="en">WAF, bot &amp; DDoS protection</name>
+      <documentation xml:lang="en">Protects the website, apps and NDC APIs from floods, scraping and credential stuffing.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as_detect" xsi:type="ApplicationService">
+      <name xml:lang="en">Threat detection &amp; response service</name>
+      <documentation xml:lang="en">Correlates IT, cloud and OT signals and automates containment.</documentation>
     </element>
     <element identifier="id-c_merger" xsi:type="Constraint">
       <name xml:lang="en">Merger review conditions &amp; no gun-jumping</name>
@@ -4020,6 +4731,61 @@
     <element identifier="id-ctr_wp10" xsi:type="Contract">
       <name xml:lang="en">Architecture contract: WP10 Tamarack integration</name>
       <documentation xml:lang="en">Agreement between the architecture board and the WP10 delivery team: scope, conformance to the ADRs and standards, review gates and waivers.</documentation>
+    </element>
+    <element identifier="id-wp11" xsi:type="WorkPackage">
+      <name xml:lang="en">Cyber &amp; OT resilience programme</name>
+      <documentation xml:lang="en">IT/OT zones and conduits, PAM and phishing-resistant MFA, XDR and OT monitoring, immutable backups and rehearsed cyber recovery.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">12.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">5.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Fund now (risk reduction case; benefit is expected loss avoided)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dl11" xsi:type="Deliverable">
+      <name xml:lang="en">OT zones live, PAM and MFA everywhere, cyber recovery rehearsed</name>
+      <documentation xml:lang="en">All tier-1 services restored in a full rehearsal within RTO; no flat IT/OT paths left.</documentation>
+    </element>
+    <element identifier="id-ctr_wp11" xsi:type="Contract">
+      <name xml:lang="en">Architecture contract: WP11 Cyber &amp; OT resilience</name>
+      <documentation xml:lang="en">Agreement between the architecture board and the WP11 delivery team: scope, conformance to the ADRs and standards, review gates and waivers.</documentation>
+    </element>
+    <element identifier="id-gap_cyber" xsi:type="Gap">
+      <name xml:lang="en">Cyber and OT resilience gap</name>
+      <documentation xml:lang="en">Flat IT/OT networks, standing vendor access and untested recovery in the baseline.</documentation>
+    </element>
+    <element identifier="id-adr_021" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-021 IT/OT zones and conduits with assume-breach cyber recovery</name>
+      <documentation xml:lang="en">OT and aircraft-support systems sit in IEC 62443 zones reached only through the IT/OT DMZ and brokered vendor access; tier-1 platforms recover from immutable backups in a clean environment.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Proposed (2027)</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Cybersecurity</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CISO</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Quarterly, and after every major incident or rehearsal</value>
+        </property>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Zones and conduits + brokered vendor access + immutable recovery</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">WP11, WP6</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cr_004" xsi:type="BusinessObject">
+      <name xml:lang="en">CR-004 Cyber and OT security uplift (v8)</name>
+      <documentation xml:lang="en">Rising attacks on aviation suppliers and OT; reopened Phases B to D for the security architecture and added WP11.</documentation>
     </element>
   </elements>
   <relationships>
@@ -5460,6 +6226,262 @@
     <relationship identifier="id-rel-1189" source="id-pl_tr" target="id-do_ticket" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1190" source="id-pl_d1" target="id-do_pnr" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1191" source="id-pl_d1" target="id-do_ticket" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1192" source="id-stk_ciso" target="id-drv_cyber" xsi:type="Association"/>
+    <relationship identifier="id-rel-1193" source="id-drv_cyber" target="id-rk_outage" xsi:type="Association"/>
+    <relationship identifier="id-rel-1194" source="id-drv_cyber" target="id-g_ops" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1195" source="id-p_assume" target="id-g_ops" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1196" source="id-p_assume" target="id-cm_backup" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1197" source="id-p_assume" target="id-cm_segment" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1198" source="id-c_airsec" target="id-cm_air" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1199" source="id-c_partis" target="id-cm_3prm" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1200" source="id-c_ccspa" target="id-cm_pam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1201" source="id-c_partis" target="id-cm_vuln" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1202" source="id-cap_cyber" target="id-cap_csf_gv" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1203" source="id-cap_cyber" target="id-cap_csf_id" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1204" source="id-cap_cyber" target="id-cap_csf_pr" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1205" source="id-cap_cyber" target="id-cap_csf_de" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1206" source="id-cap_cyber" target="id-cap_csf_rs" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1207" source="id-cap_cyber" target="id-cap_csf_rc" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1208" source="id-cap_cyber" target="id-cap_otsec" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1209" source="id-cap_csf_pr" target="id-cap_iam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1210" source="id-cap_csf_de" target="id-cap_sec" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1211" source="id-cap_enable" target="id-cap_cyber" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1212" source="id-ta_crime" target="id-te_ransom" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1213" source="id-ta_crime" target="id-te_ato" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1214" source="id-ta_crime" target="id-te_phish" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1215" source="id-ta_crime" target="id-te_ddos" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1216" source="id-ta_state" target="id-te_phish" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1217" source="id-ta_state" target="id-te_ot" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1218" source="id-ta_state" target="id-te_gnss" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1219" source="id-ta_state" target="id-te_load" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1220" source="id-ta_insider" target="id-te_ot" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1221" source="id-ta_insider" target="id-te_load" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1222" source="id-ta_insider" target="id-te_prompt" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1223" source="id-te_phish" target="id-te_ransom" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1224" source="id-te_ransom" target="id-rk_outage" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1225" source="id-te_ddos" target="id-rk_outage" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1226" source="id-te_ato" target="id-rk_fraud" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1227" source="id-te_phish" target="id-rk_breach" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1228" source="id-te_ot" target="id-rk_ot" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1229" source="id-te_load" target="id-rk_ot" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1230" source="id-te_gnss" target="id-rk_nav" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1231" source="id-te_prompt" target="id-rk_ai" xsi:type="Association">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="id-rel-1232" source="id-vu_flat" target="id-rk_ot" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1233" source="id-vu_flat" target="id-rk_outage" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1234" source="id-vu_legacy" target="id-rk_ot" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1235" source="id-vu_3p" target="id-rk_outage" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1236" source="id-vu_pwd" target="id-rk_fraud" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1237" source="id-vu_pwd" target="id-rk_breach" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1238" source="id-vu_flat" target="id-cn_ot" xsi:type="Association">
+      <name xml:lang="en">affects</name>
+    </relationship>
+    <relationship identifier="id-rel-1239" source="id-vu_legacy" target="id-eq_bhs" xsi:type="Association">
+      <name xml:lang="en">affects</name>
+    </relationship>
+    <relationship identifier="id-rel-1240" source="id-vu_legacy" target="id-eq_test" xsi:type="Association">
+      <name xml:lang="en">affects</name>
+    </relationship>
+    <relationship identifier="id-rel-1241" source="id-vu_3p" target="id-ac_pss" xsi:type="Association">
+      <name xml:lang="en">affects</name>
+    </relationship>
+    <relationship identifier="id-rel-1242" source="id-vu_pwd" target="id-ss_iam" xsi:type="Association">
+      <name xml:lang="en">affects</name>
+    </relationship>
+    <relationship identifier="id-rel-1243" source="id-rk_outage" target="id-ac_pss" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1244" source="id-rk_outage" target="id-ac_dcs" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1245" source="id-rk_fraud" target="id-ac_loy" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1246" source="id-rk_breach" target="id-ac_cdp" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1247" source="id-rk_ot" target="id-eq_acnet" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1248" source="id-rk_nav" target="id-eq_nb" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1249" source="id-rk_nav" target="id-eq_wb" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1250" source="id-rk_ai" target="id-ac_agent" xsi:type="Association">
+      <name xml:lang="en">asset at risk</name>
+    </relationship>
+    <relationship identifier="id-rel-1251" source="id-rk_outage" target="id-co_contain" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1252" source="id-rk_outage" target="id-co_recover" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1253" source="id-rk_fraud" target="id-co_ident" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1254" source="id-rk_breach" target="id-co_ident" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1255" source="id-rk_breach" target="id-co_contain" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1256" source="id-rk_ot" target="id-co_otsafe" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1257" source="id-rk_nav" target="id-co_otsafe" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1258" source="id-rk_ai" target="id-co_ident" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1259" source="id-cm_segment" target="id-co_contain" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1260" source="id-cm_edr" target="id-co_contain" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1261" source="id-cm_vuln" target="id-co_contain" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1262" source="id-cm_backup" target="id-co_recover" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1263" source="id-cm_mfa" target="id-co_ident" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1264" source="id-cm_pam" target="id-co_ident" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1265" source="id-cm_ddos" target="id-co_ident" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1266" source="id-cm_aiguard" target="id-co_ident" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1267" source="id-cm_3prm" target="id-co_contain" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1268" source="id-cm_otmon" target="id-co_otsafe" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1269" source="id-cm_air" target="id-co_otsafe" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1270" source="id-cm_gnss" target="id-co_otsafe" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1271" source="id-co_contain" target="id-g_ops" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1272" source="id-co_recover" target="id-g_ops" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1273" source="id-co_ident" target="id-g_ops" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1274" source="id-co_otsafe" target="id-g_ops" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1275" source="id-n_otdmz" target="id-cm_segment" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1276" source="id-cn_ot" target="id-cm_segment" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1277" source="id-ss_iam" target="id-cm_mfa" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1278" source="id-ac_pam" target="id-cm_pam" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1279" source="id-ac_backup" target="id-cm_backup" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1280" source="id-ac_edr" target="id-cm_edr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1281" source="id-ac_cnapp" target="id-cm_edr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1282" source="id-ac_vuln" target="id-cm_vuln" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1283" source="id-bp_tprm" target="id-cm_3prm" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1284" source="id-ac_otmon" target="id-cm_otmon" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1285" source="id-bp_otsec" target="id-cm_air" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1286" source="id-ac_waf" target="id-cm_ddos" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1287" source="id-ac_guard" target="id-cm_aiguard" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1288" source="id-bp_cyberrec" target="id-cm_backup" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1289" source="id-cm_aiguard" target="id-rq_agent" xsi:type="Association"/>
+    <relationship identifier="id-rel-1290" source="id-ba_ciso" target="id-bf_cyber" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1291" source="id-stk_ciso" target="id-ba_ciso" xsi:type="Association"/>
+    <relationship identifier="id-rel-1292" source="id-bf_cyber" target="id-bp_threatintel" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1293" source="id-bf_cyber" target="id-bp_vuln" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1294" source="id-bf_cyber" target="id-bp_tprm" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1295" source="id-bf_cyber" target="id-bp_otsec" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1296" source="id-bf_cyber" target="id-bp_cyberrec" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1297" source="id-bf_cyber" target="id-bp_secinc" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1298" source="id-bf_cyber" target="id-cap_cyber" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1299" source="id-br_soc" target="id-bp_secinc" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1300" source="id-br_soc" target="id-bp_threatintel" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1301" source="id-br_csirt" target="id-bp_cyberrec" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1302" source="id-br_otsec" target="id-bp_otsec" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1303" source="id-ba_ciso" target="id-br_soc" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1304" source="id-ba_ciso" target="id-br_csirt" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1305" source="id-ba_ciso" target="id-br_otsec" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1306" source="id-bp_secinc" target="id-bp_cyberrec" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1307" source="id-bp_cyberrec" target="id-bo_playbook" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1308" source="id-bp_secinc" target="id-bo_playbook" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1309" source="id-bp_vuln" target="id-bo_riskreg" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1310" source="id-bp_tprm" target="id-bo_riskreg" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1311" source="id-bp_cyberrec" target="id-bp_disr" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1312" source="id-bp_vuln" target="id-cap_csf_id" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1313" source="id-bp_tprm" target="id-cap_csf_gv" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1314" source="id-bp_cyberrec" target="id-cap_csf_rc" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1315" source="id-bp_secinc" target="id-cap_csf_rs" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1316" source="id-bp_otsec" target="id-cap_otsec" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1317" source="id-ac_siem" target="id-as_detect" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1318" source="id-ac_edr" target="id-as_detect" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1319" source="id-ac_otmon" target="id-as_detect" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1320" source="id-as_detect" target="id-bp_secinc" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1321" source="id-ac_edr" target="id-ac_siem" xsi:type="Flow"/>
+    <relationship identifier="id-rel-1322" source="id-ac_cnapp" target="id-ac_siem" xsi:type="Flow"/>
+    <relationship identifier="id-rel-1323" source="id-ac_otmon" target="id-ac_siem" xsi:type="Flow"/>
+    <relationship identifier="id-rel-1324" source="id-ac_pam" target="id-ac_siem" xsi:type="Flow"/>
+    <relationship identifier="id-rel-1325" source="id-ac_vuln" target="id-bp_vuln" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1326" source="id-ac_pam" target="id-bp_otsec" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1327" source="id-ac_backup" target="id-bp_cyberrec" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1328" source="id-ac_waf" target="id-ac_apigw" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1329" source="id-ac_waf" target="id-ac_web" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1330" source="id-ac_edr" target="id-cap_csf_de" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1331" source="id-ac_otmon" target="id-cap_csf_de" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1332" source="id-ac_backup" target="id-cap_csf_rc" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1333" source="id-ac_pam" target="id-cap_csf_pr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1334" source="id-ac_cnapp" target="id-cap_csf_pr" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1335" source="id-ac_mro" target="id-ar_lsap" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1336" source="id-bp_otsec" target="id-ar_lsap" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1337" source="id-loc_hub" target="id-eq_bhs" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1338" source="id-loc_hub" target="id-eq_test" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1339" source="id-loc_hub" target="id-n_otdmz" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1340" source="id-fac_hub" target="id-eq_bhs" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1341" source="id-fac_hangar" target="id-eq_test" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1342" source="id-eq_bhs" target="id-cn_ot" xsi:type="Association"/>
+    <relationship identifier="id-rel-1343" source="id-eq_test" target="id-cn_ot" xsi:type="Association"/>
+    <relationship identifier="id-rel-1344" source="id-cn_ot" target="id-n_otdmz" xsi:type="Association"/>
+    <relationship identifier="id-rel-1345" source="id-n_otdmz" target="id-n_dc" xsi:type="Association"/>
+    <relationship identifier="id-rel-1346" source="id-eq_nb" target="id-eq_acnet" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1347" source="id-eq_wb" target="id-eq_acnet" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1348" source="id-dev_efb" target="id-eq_acnet" xsi:type="Association"/>
+    <relationship identifier="id-rel-1349" source="id-eq_acnet" target="id-cn_datalink" xsi:type="Association"/>
+    <relationship identifier="id-rel-1350" source="id-cn_datalink" target="id-n_cloud" xsi:type="Association"/>
+    <relationship identifier="id-rel-1351" source="id-eq_acnet" target="id-ar_lsap" xsi:type="Association"/>
+    <relationship identifier="id-rel-1352" source="id-ac_otmon" target="id-cn_ot" xsi:type="Association">
+      <name xml:lang="en">monitors</name>
+    </relationship>
+    <relationship identifier="id-rel-1353" source="id-wp_prog" target="id-wp11" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1354" source="id-wp11" target="id-dl11" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1355" source="id-ctr_wp11" target="id-wp11" xsi:type="Association">
+      <name xml:lang="en">governs</name>
+    </relationship>
+    <relationship identifier="id-rel-1356" source="id-ba_arb" target="id-ctr_wp11" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1357" source="id-bp_review" target="id-ctr_wp11" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1366" source="id-pl_tgt" target="id-ac_edr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1367" source="id-pl_eco" target="id-ac_edr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1368" source="id-pl_tgt" target="id-ac_cnapp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1369" source="id-pl_eco" target="id-ac_cnapp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1370" source="id-pl_tgt" target="id-ac_pam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1371" source="id-pl_eco" target="id-ac_pam" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1372" source="id-pl_tgt" target="id-ac_otmon" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1373" source="id-pl_eco" target="id-ac_otmon" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1374" source="id-pl_tgt" target="id-ac_backup" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1375" source="id-pl_eco" target="id-ac_backup" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1376" source="id-pl_tgt" target="id-ac_waf" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1377" source="id-pl_eco" target="id-ac_waf" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1378" source="id-pl_tgt" target="id-ac_vuln" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1379" source="id-pl_eco" target="id-ac_vuln" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1380" source="id-gap_cyber" target="id-pl_base" xsi:type="Association"/>
+    <relationship identifier="id-rel-1381" source="id-gap_cyber" target="id-pl_tgt" xsi:type="Association"/>
+    <relationship identifier="id-rel-1382" source="id-wp11" target="id-cm_segment" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1383" source="id-wp11" target="id-cm_backup" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1384" source="id-bo_adrreg" target="id-adr_021" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1385" source="id-adr_021" target="id-cm_segment" xsi:type="Influence"/>
+    <relationship identifier="id-rel-1386" source="id-adr_021" target="id-cm_pam" xsi:type="Influence"/>
+    <relationship identifier="id-rel-1387" source="id-adr_021" target="id-cm_backup" xsi:type="Influence"/>
+    <relationship identifier="id-rel-1388" source="id-adr_021" target="id-co_otsafe" xsi:type="Association"/>
+    <relationship identifier="id-rel-1389" source="id-adr_021" target="id-p_assume" xsi:type="Association"/>
+    <relationship identifier="id-rel-1390" source="id-adr_021" target="id-n_otdmz" xsi:type="Association"/>
+    <relationship identifier="id-rel-1391" source="id-adr_021" target="id-ac_backup" xsi:type="Association"/>
+    <relationship identifier="id-rel-1392" source="id-adr_021" target="id-wp11" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1393" source="id-adr_021" target="id-wp6" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1394" source="id-bo_crlog" target="id-cr_004" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1395" source="id-cr_004" target="id-adr_021" xsi:type="Association">
+      <name xml:lang="en">raised</name>
+    </relationship>
+    <relationship identifier="id-rel-1396" source="id-cr_004" target="id-adr_011" xsi:type="Association">
+      <name xml:lang="en">raised</name>
+    </relationship>
+    <relationship identifier="id-rel-1397" source="id-cr_004" target="id-wp11" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
   </relationships>
   <organizations>
     <item>
@@ -5528,6 +6550,14 @@
         <item identifierRef="id-vso4"/>
         <item identifierRef="id-vso5"/>
         <item identifierRef="id-vso6"/>
+        <item identifierRef="id-cap_cyber"/>
+        <item identifierRef="id-cap_csf_gv"/>
+        <item identifierRef="id-cap_csf_id"/>
+        <item identifierRef="id-cap_csf_pr"/>
+        <item identifierRef="id-cap_csf_de"/>
+        <item identifierRef="id-cap_csf_rs"/>
+        <item identifierRef="id-cap_csf_rc"/>
+        <item identifierRef="id-cap_otsec"/>
       </item>
     </item>
     <item>
@@ -5633,6 +6663,29 @@
         <label xml:lang="en">Safety, security &amp; compliance</label>
         <item identifierRef="id-bp_comply"/>
         <item identifierRef="id-bp_secinc"/>
+        <item identifierRef="id-ba_ciso"/>
+        <item identifierRef="id-br_soc"/>
+        <item identifierRef="id-br_csirt"/>
+        <item identifierRef="id-br_otsec"/>
+        <item identifierRef="id-bf_cyber"/>
+        <item identifierRef="id-bp_threatintel"/>
+        <item identifierRef="id-bp_vuln"/>
+        <item identifierRef="id-bp_tprm"/>
+        <item identifierRef="id-bp_otsec"/>
+        <item identifierRef="id-bp_cyberrec"/>
+        <item identifierRef="id-bo_riskreg"/>
+        <item identifierRef="id-bo_playbook"/>
+        <item identifierRef="id-ta_crime"/>
+        <item identifierRef="id-ta_state"/>
+        <item identifierRef="id-ta_insider"/>
+        <item identifierRef="id-te_ransom"/>
+        <item identifierRef="id-te_ato"/>
+        <item identifierRef="id-te_phish"/>
+        <item identifierRef="id-te_ddos"/>
+        <item identifierRef="id-te_ot"/>
+        <item identifierRef="id-te_load"/>
+        <item identifierRef="id-te_gnss"/>
+        <item identifierRef="id-te_prompt"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -5721,6 +6774,9 @@
         <item identifierRef="id-ctr_wp8"/>
         <item identifierRef="id-ctr_wp9"/>
         <item identifierRef="id-ctr_wp10"/>
+        <item identifierRef="id-ctr_wp11"/>
+        <item identifierRef="id-adr_021"/>
+        <item identifierRef="id-cr_004"/>
       </item>
     </item>
     <item>
@@ -5846,6 +6902,14 @@
         <label xml:lang="en">Safety, security &amp; compliance</label>
         <item identifierRef="id-ac_guard"/>
         <item identifierRef="id-ac_siem"/>
+        <item identifierRef="id-ac_edr"/>
+        <item identifierRef="id-ac_cnapp"/>
+        <item identifierRef="id-ac_pam"/>
+        <item identifierRef="id-ac_vuln"/>
+        <item identifierRef="id-ac_otmon"/>
+        <item identifierRef="id-ac_backup"/>
+        <item identifierRef="id-ac_waf"/>
+        <item identifierRef="id-as_detect"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -5918,6 +6982,14 @@
         <item identifierRef="id-n_acqdc"/>
         <item identifierRef="id-ts_xtenant"/>
         <item identifierRef="id-cn_acq"/>
+        <item identifierRef="id-eq_bhs"/>
+        <item identifierRef="id-eq_test"/>
+        <item identifierRef="id-eq_acnet"/>
+        <item identifierRef="id-dev_efb"/>
+        <item identifierRef="id-n_otdmz"/>
+        <item identifierRef="id-cn_ot"/>
+        <item identifierRef="id-cn_datalink"/>
+        <item identifierRef="id-ar_lsap"/>
       </item>
     </item>
     <item>
@@ -5975,6 +7047,9 @@
         <item identifierRef="id-val_recover"/>
         <item identifierRef="id-val_scale"/>
         <item identifierRef="id-val_change"/>
+        <item identifierRef="id-stk_ciso"/>
+        <item identifierRef="id-drv_cyber"/>
+        <item identifierRef="id-p_assume"/>
       </item>
       <item>
         <label xml:lang="en">Passenger commercial</label>
@@ -6033,6 +7108,33 @@
         <item identifierRef="id-c_pipeda"/>
         <item identifierRef="id-rq_evid"/>
         <item identifierRef="id-rq_canrec"/>
+        <item identifierRef="id-vu_flat"/>
+        <item identifierRef="id-vu_legacy"/>
+        <item identifierRef="id-vu_3p"/>
+        <item identifierRef="id-vu_pwd"/>
+        <item identifierRef="id-rk_outage"/>
+        <item identifierRef="id-rk_fraud"/>
+        <item identifierRef="id-rk_breach"/>
+        <item identifierRef="id-rk_ot"/>
+        <item identifierRef="id-rk_nav"/>
+        <item identifierRef="id-rk_ai"/>
+        <item identifierRef="id-co_contain"/>
+        <item identifierRef="id-co_recover"/>
+        <item identifierRef="id-co_ident"/>
+        <item identifierRef="id-co_otsafe"/>
+        <item identifierRef="id-cm_segment"/>
+        <item identifierRef="id-cm_mfa"/>
+        <item identifierRef="id-cm_pam"/>
+        <item identifierRef="id-cm_backup"/>
+        <item identifierRef="id-cm_edr"/>
+        <item identifierRef="id-cm_vuln"/>
+        <item identifierRef="id-cm_3prm"/>
+        <item identifierRef="id-cm_otmon"/>
+        <item identifierRef="id-cm_air"/>
+        <item identifierRef="id-cm_gnss"/>
+        <item identifierRef="id-cm_ddos"/>
+        <item identifierRef="id-cm_aiguard"/>
+        <item identifierRef="id-c_airsec"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -6082,6 +7184,9 @@
         <item identifierRef="id-pl_d1"/>
         <item identifierRef="id-gap_loy"/>
         <item identifierRef="id-gap_acq"/>
+        <item identifierRef="id-wp11"/>
+        <item identifierRef="id-dl11"/>
+        <item identifierRef="id-gap_cyber"/>
       </item>
     </item>
     <item>
@@ -6312,6 +7417,23 @@
         <item identifierRef="id-rel-1079"/>
         <item identifierRef="id-rel-1080"/>
         <item identifierRef="id-rel-1081"/>
+        <item identifierRef="id-rel-1192"/>
+        <item identifierRef="id-rel-1193"/>
+        <item identifierRef="id-rel-1194"/>
+        <item identifierRef="id-rel-1195"/>
+        <item identifierRef="id-rel-1196"/>
+        <item identifierRef="id-rel-1197"/>
+        <item identifierRef="id-rel-1202"/>
+        <item identifierRef="id-rel-1203"/>
+        <item identifierRef="id-rel-1204"/>
+        <item identifierRef="id-rel-1205"/>
+        <item identifierRef="id-rel-1206"/>
+        <item identifierRef="id-rel-1207"/>
+        <item identifierRef="id-rel-1208"/>
+        <item identifierRef="id-rel-1209"/>
+        <item identifierRef="id-rel-1210"/>
+        <item identifierRef="id-rel-1211"/>
+        <item identifierRef="id-rel-1291"/>
       </item>
       <item>
         <label xml:lang="en">Passenger commercial</label>
@@ -6598,6 +7720,7 @@
         <item identifierRef="id-rel-1111"/>
         <item identifierRef="id-rel-1112"/>
         <item identifierRef="id-rel-1113"/>
+        <item identifierRef="id-rel-1335"/>
       </item>
       <item>
         <label xml:lang="en">Finance</label>
@@ -6858,6 +7981,24 @@
         <item identifierRef="id-rel-1088"/>
         <item identifierRef="id-rel-1089"/>
         <item identifierRef="id-rel-1090"/>
+        <item identifierRef="id-rel-1275"/>
+        <item identifierRef="id-rel-1276"/>
+        <item identifierRef="id-rel-1277"/>
+        <item identifierRef="id-rel-1337"/>
+        <item identifierRef="id-rel-1338"/>
+        <item identifierRef="id-rel-1339"/>
+        <item identifierRef="id-rel-1340"/>
+        <item identifierRef="id-rel-1341"/>
+        <item identifierRef="id-rel-1342"/>
+        <item identifierRef="id-rel-1343"/>
+        <item identifierRef="id-rel-1344"/>
+        <item identifierRef="id-rel-1345"/>
+        <item identifierRef="id-rel-1346"/>
+        <item identifierRef="id-rel-1347"/>
+        <item identifierRef="id-rel-1348"/>
+        <item identifierRef="id-rel-1349"/>
+        <item identifierRef="id-rel-1350"/>
+        <item identifierRef="id-rel-1351"/>
       </item>
       <item>
         <label xml:lang="en">Safety, security &amp; compliance</label>
@@ -6898,6 +8039,131 @@
         <item identifierRef="id-rel-1097"/>
         <item identifierRef="id-rel-1098"/>
         <item identifierRef="id-rel-1099"/>
+        <item identifierRef="id-rel-1198"/>
+        <item identifierRef="id-rel-1199"/>
+        <item identifierRef="id-rel-1200"/>
+        <item identifierRef="id-rel-1201"/>
+        <item identifierRef="id-rel-1212"/>
+        <item identifierRef="id-rel-1213"/>
+        <item identifierRef="id-rel-1214"/>
+        <item identifierRef="id-rel-1215"/>
+        <item identifierRef="id-rel-1216"/>
+        <item identifierRef="id-rel-1217"/>
+        <item identifierRef="id-rel-1218"/>
+        <item identifierRef="id-rel-1219"/>
+        <item identifierRef="id-rel-1220"/>
+        <item identifierRef="id-rel-1221"/>
+        <item identifierRef="id-rel-1222"/>
+        <item identifierRef="id-rel-1223"/>
+        <item identifierRef="id-rel-1224"/>
+        <item identifierRef="id-rel-1225"/>
+        <item identifierRef="id-rel-1226"/>
+        <item identifierRef="id-rel-1227"/>
+        <item identifierRef="id-rel-1228"/>
+        <item identifierRef="id-rel-1229"/>
+        <item identifierRef="id-rel-1230"/>
+        <item identifierRef="id-rel-1231"/>
+        <item identifierRef="id-rel-1232"/>
+        <item identifierRef="id-rel-1233"/>
+        <item identifierRef="id-rel-1234"/>
+        <item identifierRef="id-rel-1235"/>
+        <item identifierRef="id-rel-1236"/>
+        <item identifierRef="id-rel-1237"/>
+        <item identifierRef="id-rel-1238"/>
+        <item identifierRef="id-rel-1239"/>
+        <item identifierRef="id-rel-1240"/>
+        <item identifierRef="id-rel-1241"/>
+        <item identifierRef="id-rel-1242"/>
+        <item identifierRef="id-rel-1243"/>
+        <item identifierRef="id-rel-1244"/>
+        <item identifierRef="id-rel-1245"/>
+        <item identifierRef="id-rel-1246"/>
+        <item identifierRef="id-rel-1247"/>
+        <item identifierRef="id-rel-1248"/>
+        <item identifierRef="id-rel-1249"/>
+        <item identifierRef="id-rel-1250"/>
+        <item identifierRef="id-rel-1251"/>
+        <item identifierRef="id-rel-1252"/>
+        <item identifierRef="id-rel-1253"/>
+        <item identifierRef="id-rel-1254"/>
+        <item identifierRef="id-rel-1255"/>
+        <item identifierRef="id-rel-1256"/>
+        <item identifierRef="id-rel-1257"/>
+        <item identifierRef="id-rel-1258"/>
+        <item identifierRef="id-rel-1259"/>
+        <item identifierRef="id-rel-1260"/>
+        <item identifierRef="id-rel-1261"/>
+        <item identifierRef="id-rel-1262"/>
+        <item identifierRef="id-rel-1263"/>
+        <item identifierRef="id-rel-1264"/>
+        <item identifierRef="id-rel-1265"/>
+        <item identifierRef="id-rel-1266"/>
+        <item identifierRef="id-rel-1267"/>
+        <item identifierRef="id-rel-1268"/>
+        <item identifierRef="id-rel-1269"/>
+        <item identifierRef="id-rel-1270"/>
+        <item identifierRef="id-rel-1271"/>
+        <item identifierRef="id-rel-1272"/>
+        <item identifierRef="id-rel-1273"/>
+        <item identifierRef="id-rel-1274"/>
+        <item identifierRef="id-rel-1278"/>
+        <item identifierRef="id-rel-1279"/>
+        <item identifierRef="id-rel-1280"/>
+        <item identifierRef="id-rel-1281"/>
+        <item identifierRef="id-rel-1282"/>
+        <item identifierRef="id-rel-1283"/>
+        <item identifierRef="id-rel-1284"/>
+        <item identifierRef="id-rel-1285"/>
+        <item identifierRef="id-rel-1286"/>
+        <item identifierRef="id-rel-1287"/>
+        <item identifierRef="id-rel-1288"/>
+        <item identifierRef="id-rel-1289"/>
+        <item identifierRef="id-rel-1290"/>
+        <item identifierRef="id-rel-1292"/>
+        <item identifierRef="id-rel-1293"/>
+        <item identifierRef="id-rel-1294"/>
+        <item identifierRef="id-rel-1295"/>
+        <item identifierRef="id-rel-1296"/>
+        <item identifierRef="id-rel-1297"/>
+        <item identifierRef="id-rel-1298"/>
+        <item identifierRef="id-rel-1299"/>
+        <item identifierRef="id-rel-1300"/>
+        <item identifierRef="id-rel-1301"/>
+        <item identifierRef="id-rel-1302"/>
+        <item identifierRef="id-rel-1303"/>
+        <item identifierRef="id-rel-1304"/>
+        <item identifierRef="id-rel-1305"/>
+        <item identifierRef="id-rel-1306"/>
+        <item identifierRef="id-rel-1307"/>
+        <item identifierRef="id-rel-1308"/>
+        <item identifierRef="id-rel-1309"/>
+        <item identifierRef="id-rel-1310"/>
+        <item identifierRef="id-rel-1311"/>
+        <item identifierRef="id-rel-1312"/>
+        <item identifierRef="id-rel-1313"/>
+        <item identifierRef="id-rel-1314"/>
+        <item identifierRef="id-rel-1315"/>
+        <item identifierRef="id-rel-1316"/>
+        <item identifierRef="id-rel-1317"/>
+        <item identifierRef="id-rel-1318"/>
+        <item identifierRef="id-rel-1319"/>
+        <item identifierRef="id-rel-1320"/>
+        <item identifierRef="id-rel-1321"/>
+        <item identifierRef="id-rel-1322"/>
+        <item identifierRef="id-rel-1323"/>
+        <item identifierRef="id-rel-1324"/>
+        <item identifierRef="id-rel-1325"/>
+        <item identifierRef="id-rel-1326"/>
+        <item identifierRef="id-rel-1327"/>
+        <item identifierRef="id-rel-1328"/>
+        <item identifierRef="id-rel-1329"/>
+        <item identifierRef="id-rel-1330"/>
+        <item identifierRef="id-rel-1331"/>
+        <item identifierRef="id-rel-1332"/>
+        <item identifierRef="id-rel-1333"/>
+        <item identifierRef="id-rel-1334"/>
+        <item identifierRef="id-rel-1336"/>
+        <item identifierRef="id-rel-1352"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -7336,6 +8602,43 @@
         <item identifierRef="id-rel-1189"/>
         <item identifierRef="id-rel-1190"/>
         <item identifierRef="id-rel-1191"/>
+        <item identifierRef="id-rel-1353"/>
+        <item identifierRef="id-rel-1354"/>
+        <item identifierRef="id-rel-1355"/>
+        <item identifierRef="id-rel-1356"/>
+        <item identifierRef="id-rel-1357"/>
+        <item identifierRef="id-rel-1366"/>
+        <item identifierRef="id-rel-1367"/>
+        <item identifierRef="id-rel-1368"/>
+        <item identifierRef="id-rel-1369"/>
+        <item identifierRef="id-rel-1370"/>
+        <item identifierRef="id-rel-1371"/>
+        <item identifierRef="id-rel-1372"/>
+        <item identifierRef="id-rel-1373"/>
+        <item identifierRef="id-rel-1374"/>
+        <item identifierRef="id-rel-1375"/>
+        <item identifierRef="id-rel-1376"/>
+        <item identifierRef="id-rel-1377"/>
+        <item identifierRef="id-rel-1378"/>
+        <item identifierRef="id-rel-1379"/>
+        <item identifierRef="id-rel-1380"/>
+        <item identifierRef="id-rel-1381"/>
+        <item identifierRef="id-rel-1382"/>
+        <item identifierRef="id-rel-1383"/>
+        <item identifierRef="id-rel-1384"/>
+        <item identifierRef="id-rel-1385"/>
+        <item identifierRef="id-rel-1386"/>
+        <item identifierRef="id-rel-1387"/>
+        <item identifierRef="id-rel-1388"/>
+        <item identifierRef="id-rel-1389"/>
+        <item identifierRef="id-rel-1390"/>
+        <item identifierRef="id-rel-1391"/>
+        <item identifierRef="id-rel-1392"/>
+        <item identifierRef="id-rel-1393"/>
+        <item identifierRef="id-rel-1394"/>
+        <item identifierRef="id-rel-1395"/>
+        <item identifierRef="id-rel-1396"/>
+        <item identifierRef="id-rel-1397"/>
       </item>
     </item>
     <item>
@@ -7382,6 +8685,8 @@
       <item>
         <label xml:lang="en">Safety, security &amp; compliance</label>
         <item identifierRef="id-view-compliance"/>
+        <item identifierRef="id-view-cyber-risk"/>
+        <item identifierRef="id-view-cyber-ot"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -7479,6 +8784,24 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-27" type="string">
       <name xml:lang="en">Building block</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-28" type="string">
+      <name xml:lang="en">MITRE ATT&amp;CK</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-29" type="string">
+      <name xml:lang="en">Likelihood</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-30" type="string">
+      <name xml:lang="en">Impact</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-31" type="string">
+      <name xml:lang="en">Inherent risk</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-32" type="string">
+      <name xml:lang="en">Residual risk</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-33" type="string">
+      <name xml:lang="en">NIST CSF 2.0 function</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>
@@ -12308,8 +13631,8 @@
         <connection identifier="id-conn-touchpoints-027" relationshipRef="id-rel-187" xsi:type="Relationship" source="id-node-touchpoints-027" target="id-node-touchpoints-028"/>
       </view>
       <view identifier="id-view-decisions" xsi:type="Diagram" viewpoint="Layered">
-        <name xml:lang="en">Architecture decision register (ADR-001 to ADR-020)</name>
-        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance, and Phase H. The twenty binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to see the elements it decides about and the work packages that fund it; the register below the diagrams lists them all. Deviations go through the time-boxed exception process.</documentation>
+        <name xml:lang="en">Architecture decision register (ADR-001 to ADR-021)</name>
+        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance, and Phase H. The twenty-one binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to see the elements it decides about and the work packages that fund it; the register below the diagrams lists them all. Deviations go through the time-boxed exception process.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-21">
             <value xml:lang="en">Architecture governance viewpoint</value>
@@ -12354,7 +13677,7 @@
             <fillColor r="255" g="255" b="181"/>
           </style>
         </node>
-        <node identifier="id-node-decisions-006" elementRef="id-bo_adrreg" xsi:type="Element" x="20" y="120" w="1160" h="450">
+        <node identifier="id-node-decisions-006" elementRef="id-bo_adrreg" xsi:type="Element" x="20" y="120" w="1160" h="552">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="255" b="181"/>
@@ -12474,6 +13797,12 @@
             </style>
           </node>
           <node identifier="id-node-decisions-026" elementRef="id-adr_020" xsi:type="Element" x="944" y="466" w="212" h="95">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-027" elementRef="id-adr_021" xsi:type="Element" x="494" y="568" w="212" h="95">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
@@ -12787,6 +14116,719 @@
         <connection identifier="id-conn-roadmap-025" relationshipRef="id-rel-701" xsi:type="Relationship" source="id-node-roadmap-031" target="id-node-roadmap-015"/>
         <connection identifier="id-conn-roadmap-026" relationshipRef="id-rel-745" xsi:type="Relationship" source="id-node-roadmap-042" target="id-node-roadmap-032"/>
         <connection identifier="id-conn-roadmap-027" relationshipRef="id-rel-746" xsi:type="Relationship" source="id-node-roadmap-032" target="id-node-roadmap-015"/>
+      </view>
+      <view identifier="id-view-cyber-risk" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Cyber risk: threats, risks and controls</name>
+        <documentation xml:lang="en">Risk and security overlay. TOGAF ADM: Phase A: Architecture Vision and Requirements Management. Uses the ArchiMate risk and security overlay. Threat agents cause threat events, which together with vulnerabilities create risks. Risks drive control objectives, and control measures realise them. The cyber and OT architecture view shows what implements each measure. Each risk carries its likelihood, impact and inherent and residual rating, and each measure its NIST CSF 2.0 function.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Risk and security overlay</value>
+          </property>
+          <property propertyDefinitionRef="propid-22">
+            <value xml:lang="en">Phase A: Architecture Vision and Requirements Management</value>
+          </property>
+          <property propertyDefinitionRef="propid-23">
+            <value xml:lang="en">CISO; executive board; regulators</value>
+          </property>
+          <property propertyDefinitionRef="propid-24">
+            <value xml:lang="en">Which threats and weaknesses create each cyber risk and which controls reduce it</value>
+          </property>
+        </properties>
+        <node identifier="id-node-cyber-risk-001" elementRef="id-ta_crime" xsi:type="Element" x="32" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-002" elementRef="id-ta_state" xsi:type="Element" x="224" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-003" elementRef="id-ta_insider" xsi:type="Element" x="416" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-004" elementRef="id-stk_ciso" xsi:type="Element" x="608" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-005" elementRef="id-drv_cyber" xsi:type="Element" x="800" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-006" elementRef="id-p_assume" xsi:type="Element" x="992" y="20" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-007" elementRef="id-te_phish" xsi:type="Element" x="20" y="125" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-008" elementRef="id-te_ransom" xsi:type="Element" x="315" y="125" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-009" elementRef="id-te_ddos" xsi:type="Element" x="610" y="125" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-010" elementRef="id-te_ato" xsi:type="Element" x="905" y="125" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-011" elementRef="id-te_ot" xsi:type="Element" x="20" y="190" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-012" elementRef="id-te_load" xsi:type="Element" x="315" y="190" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-013" elementRef="id-te_gnss" xsi:type="Element" x="610" y="190" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-014" elementRef="id-te_prompt" xsi:type="Element" x="905" y="190" w="275" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-015" elementRef="id-vu_3p" xsi:type="Element" x="40" y="300" w="200" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-016" elementRef="id-vu_pwd" xsi:type="Element" x="270" y="300" w="200" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-017" elementRef="id-vu_flat" xsi:type="Element" x="500" y="300" w="200" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-018" elementRef="id-vu_legacy" xsi:type="Element" x="730" y="300" w="200" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-019" elementRef="id-c_airsec" xsi:type="Element" x="960" y="300" w="200" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-020" elementRef="id-rk_outage" xsi:type="Element" x="30" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-021" elementRef="id-rk_fraud" xsi:type="Element" x="222" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-022" elementRef="id-rk_breach" xsi:type="Element" x="414" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-023" elementRef="id-rk_ai" xsi:type="Element" x="606" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-024" elementRef="id-rk_ot" xsi:type="Element" x="798" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-025" elementRef="id-rk_nav" xsi:type="Element" x="990" y="410" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-026" elementRef="id-co_contain" xsi:type="Element" x="40" y="525" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-027" elementRef="id-co_recover" xsi:type="Element" x="270" y="525" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-028" elementRef="id-co_ident" xsi:type="Element" x="500" y="525" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-029" elementRef="id-co_otsafe" xsi:type="Element" x="730" y="525" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-030" elementRef="id-g_ops" xsi:type="Element" x="960" y="525" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-031" elementRef="id-cm_segment" xsi:type="Element" x="30" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-032" elementRef="id-cm_edr" xsi:type="Element" x="222" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-033" elementRef="id-cm_vuln" xsi:type="Element" x="414" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-034" elementRef="id-cm_3prm" xsi:type="Element" x="606" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-035" elementRef="id-cm_backup" xsi:type="Element" x="798" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-036" elementRef="id-cm_mfa" xsi:type="Element" x="990" y="640" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-037" elementRef="id-cm_pam" xsi:type="Element" x="30" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-038" elementRef="id-cm_ddos" xsi:type="Element" x="222" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-039" elementRef="id-cm_aiguard" xsi:type="Element" x="414" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-040" elementRef="id-cm_otmon" xsi:type="Element" x="606" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-041" elementRef="id-cm_air" xsi:type="Element" x="798" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-risk-042" elementRef="id-cm_gnss" xsi:type="Element" x="990" y="745" w="180" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-cyber-risk-001" relationshipRef="id-rel-1192" xsi:type="Relationship" source="id-node-cyber-risk-004" target="id-node-cyber-risk-005"/>
+        <connection identifier="id-conn-cyber-risk-002" relationshipRef="id-rel-1193" xsi:type="Relationship" source="id-node-cyber-risk-005" target="id-node-cyber-risk-020"/>
+        <connection identifier="id-conn-cyber-risk-003" relationshipRef="id-rel-1194" xsi:type="Relationship" source="id-node-cyber-risk-005" target="id-node-cyber-risk-030"/>
+        <connection identifier="id-conn-cyber-risk-004" relationshipRef="id-rel-1195" xsi:type="Relationship" source="id-node-cyber-risk-006" target="id-node-cyber-risk-030"/>
+        <connection identifier="id-conn-cyber-risk-005" relationshipRef="id-rel-1196" xsi:type="Relationship" source="id-node-cyber-risk-006" target="id-node-cyber-risk-035"/>
+        <connection identifier="id-conn-cyber-risk-006" relationshipRef="id-rel-1197" xsi:type="Relationship" source="id-node-cyber-risk-006" target="id-node-cyber-risk-031"/>
+        <connection identifier="id-conn-cyber-risk-007" relationshipRef="id-rel-1198" xsi:type="Relationship" source="id-node-cyber-risk-019" target="id-node-cyber-risk-041"/>
+        <connection identifier="id-conn-cyber-risk-008" relationshipRef="id-rel-1212" xsi:type="Relationship" source="id-node-cyber-risk-001" target="id-node-cyber-risk-008"/>
+        <connection identifier="id-conn-cyber-risk-009" relationshipRef="id-rel-1213" xsi:type="Relationship" source="id-node-cyber-risk-001" target="id-node-cyber-risk-010"/>
+        <connection identifier="id-conn-cyber-risk-010" relationshipRef="id-rel-1214" xsi:type="Relationship" source="id-node-cyber-risk-001" target="id-node-cyber-risk-007"/>
+        <connection identifier="id-conn-cyber-risk-011" relationshipRef="id-rel-1215" xsi:type="Relationship" source="id-node-cyber-risk-001" target="id-node-cyber-risk-009"/>
+        <connection identifier="id-conn-cyber-risk-012" relationshipRef="id-rel-1216" xsi:type="Relationship" source="id-node-cyber-risk-002" target="id-node-cyber-risk-007"/>
+        <connection identifier="id-conn-cyber-risk-013" relationshipRef="id-rel-1217" xsi:type="Relationship" source="id-node-cyber-risk-002" target="id-node-cyber-risk-011"/>
+        <connection identifier="id-conn-cyber-risk-014" relationshipRef="id-rel-1218" xsi:type="Relationship" source="id-node-cyber-risk-002" target="id-node-cyber-risk-013"/>
+        <connection identifier="id-conn-cyber-risk-015" relationshipRef="id-rel-1219" xsi:type="Relationship" source="id-node-cyber-risk-002" target="id-node-cyber-risk-012"/>
+        <connection identifier="id-conn-cyber-risk-016" relationshipRef="id-rel-1220" xsi:type="Relationship" source="id-node-cyber-risk-003" target="id-node-cyber-risk-011"/>
+        <connection identifier="id-conn-cyber-risk-017" relationshipRef="id-rel-1221" xsi:type="Relationship" source="id-node-cyber-risk-003" target="id-node-cyber-risk-012"/>
+        <connection identifier="id-conn-cyber-risk-018" relationshipRef="id-rel-1222" xsi:type="Relationship" source="id-node-cyber-risk-003" target="id-node-cyber-risk-014"/>
+        <connection identifier="id-conn-cyber-risk-019" relationshipRef="id-rel-1223" xsi:type="Relationship" source="id-node-cyber-risk-007" target="id-node-cyber-risk-008"/>
+        <connection identifier="id-conn-cyber-risk-020" relationshipRef="id-rel-1224" xsi:type="Relationship" source="id-node-cyber-risk-008" target="id-node-cyber-risk-020"/>
+        <connection identifier="id-conn-cyber-risk-021" relationshipRef="id-rel-1225" xsi:type="Relationship" source="id-node-cyber-risk-009" target="id-node-cyber-risk-020"/>
+        <connection identifier="id-conn-cyber-risk-022" relationshipRef="id-rel-1226" xsi:type="Relationship" source="id-node-cyber-risk-010" target="id-node-cyber-risk-021"/>
+        <connection identifier="id-conn-cyber-risk-023" relationshipRef="id-rel-1227" xsi:type="Relationship" source="id-node-cyber-risk-007" target="id-node-cyber-risk-022"/>
+        <connection identifier="id-conn-cyber-risk-024" relationshipRef="id-rel-1228" xsi:type="Relationship" source="id-node-cyber-risk-011" target="id-node-cyber-risk-024"/>
+        <connection identifier="id-conn-cyber-risk-025" relationshipRef="id-rel-1229" xsi:type="Relationship" source="id-node-cyber-risk-012" target="id-node-cyber-risk-024"/>
+        <connection identifier="id-conn-cyber-risk-026" relationshipRef="id-rel-1230" xsi:type="Relationship" source="id-node-cyber-risk-013" target="id-node-cyber-risk-025"/>
+        <connection identifier="id-conn-cyber-risk-027" relationshipRef="id-rel-1231" xsi:type="Relationship" source="id-node-cyber-risk-014" target="id-node-cyber-risk-023"/>
+        <connection identifier="id-conn-cyber-risk-028" relationshipRef="id-rel-1232" xsi:type="Relationship" source="id-node-cyber-risk-017" target="id-node-cyber-risk-024"/>
+        <connection identifier="id-conn-cyber-risk-029" relationshipRef="id-rel-1233" xsi:type="Relationship" source="id-node-cyber-risk-017" target="id-node-cyber-risk-020"/>
+        <connection identifier="id-conn-cyber-risk-030" relationshipRef="id-rel-1234" xsi:type="Relationship" source="id-node-cyber-risk-018" target="id-node-cyber-risk-024"/>
+        <connection identifier="id-conn-cyber-risk-031" relationshipRef="id-rel-1235" xsi:type="Relationship" source="id-node-cyber-risk-015" target="id-node-cyber-risk-020"/>
+        <connection identifier="id-conn-cyber-risk-032" relationshipRef="id-rel-1236" xsi:type="Relationship" source="id-node-cyber-risk-016" target="id-node-cyber-risk-021"/>
+        <connection identifier="id-conn-cyber-risk-033" relationshipRef="id-rel-1237" xsi:type="Relationship" source="id-node-cyber-risk-016" target="id-node-cyber-risk-022"/>
+        <connection identifier="id-conn-cyber-risk-034" relationshipRef="id-rel-1251" xsi:type="Relationship" source="id-node-cyber-risk-020" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-035" relationshipRef="id-rel-1252" xsi:type="Relationship" source="id-node-cyber-risk-020" target="id-node-cyber-risk-027"/>
+        <connection identifier="id-conn-cyber-risk-036" relationshipRef="id-rel-1253" xsi:type="Relationship" source="id-node-cyber-risk-021" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-037" relationshipRef="id-rel-1254" xsi:type="Relationship" source="id-node-cyber-risk-022" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-038" relationshipRef="id-rel-1255" xsi:type="Relationship" source="id-node-cyber-risk-022" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-039" relationshipRef="id-rel-1256" xsi:type="Relationship" source="id-node-cyber-risk-024" target="id-node-cyber-risk-029"/>
+        <connection identifier="id-conn-cyber-risk-040" relationshipRef="id-rel-1257" xsi:type="Relationship" source="id-node-cyber-risk-025" target="id-node-cyber-risk-029"/>
+        <connection identifier="id-conn-cyber-risk-041" relationshipRef="id-rel-1258" xsi:type="Relationship" source="id-node-cyber-risk-023" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-042" relationshipRef="id-rel-1259" xsi:type="Relationship" source="id-node-cyber-risk-031" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-043" relationshipRef="id-rel-1260" xsi:type="Relationship" source="id-node-cyber-risk-032" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-044" relationshipRef="id-rel-1261" xsi:type="Relationship" source="id-node-cyber-risk-033" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-045" relationshipRef="id-rel-1262" xsi:type="Relationship" source="id-node-cyber-risk-035" target="id-node-cyber-risk-027"/>
+        <connection identifier="id-conn-cyber-risk-046" relationshipRef="id-rel-1263" xsi:type="Relationship" source="id-node-cyber-risk-036" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-047" relationshipRef="id-rel-1264" xsi:type="Relationship" source="id-node-cyber-risk-037" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-048" relationshipRef="id-rel-1265" xsi:type="Relationship" source="id-node-cyber-risk-038" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-049" relationshipRef="id-rel-1266" xsi:type="Relationship" source="id-node-cyber-risk-039" target="id-node-cyber-risk-028"/>
+        <connection identifier="id-conn-cyber-risk-050" relationshipRef="id-rel-1267" xsi:type="Relationship" source="id-node-cyber-risk-034" target="id-node-cyber-risk-026"/>
+        <connection identifier="id-conn-cyber-risk-051" relationshipRef="id-rel-1268" xsi:type="Relationship" source="id-node-cyber-risk-040" target="id-node-cyber-risk-029"/>
+        <connection identifier="id-conn-cyber-risk-052" relationshipRef="id-rel-1269" xsi:type="Relationship" source="id-node-cyber-risk-041" target="id-node-cyber-risk-029"/>
+        <connection identifier="id-conn-cyber-risk-053" relationshipRef="id-rel-1270" xsi:type="Relationship" source="id-node-cyber-risk-042" target="id-node-cyber-risk-029"/>
+        <connection identifier="id-conn-cyber-risk-054" relationshipRef="id-rel-1271" xsi:type="Relationship" source="id-node-cyber-risk-026" target="id-node-cyber-risk-030"/>
+        <connection identifier="id-conn-cyber-risk-055" relationshipRef="id-rel-1272" xsi:type="Relationship" source="id-node-cyber-risk-027" target="id-node-cyber-risk-030"/>
+        <connection identifier="id-conn-cyber-risk-056" relationshipRef="id-rel-1273" xsi:type="Relationship" source="id-node-cyber-risk-028" target="id-node-cyber-risk-030"/>
+        <connection identifier="id-conn-cyber-risk-057" relationshipRef="id-rel-1274" xsi:type="Relationship" source="id-node-cyber-risk-029" target="id-node-cyber-risk-030"/>
+      </view>
+      <view identifier="id-view-cyber-ot" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Cyber and OT security architecture</name>
+        <documentation xml:lang="en">Security and OT architecture. TOGAF ADM: Phases B to D, with Phase E for the resilience programme. The NIST CSF 2.0 functions as capabilities, the cyber security function and its processes, the security platforms that implement the controls, and the OT and aircraft estate: hub baggage and hangar systems in IEC 62443 zones behind an IT/OT DMZ, aircraft networks, flight bags and signed software loads.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Security and OT architecture</value>
+          </property>
+          <property propertyDefinitionRef="propid-22">
+            <value xml:lang="en">Phases B to D, with Phase E for the resilience programme</value>
+          </property>
+          <property propertyDefinitionRef="propid-23">
+            <value xml:lang="en">CISO; OT and infrastructure leads; maintenance and engineering</value>
+          </property>
+          <property propertyDefinitionRef="propid-24">
+            <value xml:lang="en">How cyber and OT security is organised, implemented and funded</value>
+          </property>
+        </properties>
+        <node identifier="id-node-cyber-ot-001" elementRef="id-cap_cyber" xsi:type="Element" x="20" y="20" w="1160" h="110">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+          <node identifier="id-node-cyber-ot-002" elementRef="id-cap_csf_gv" xsi:type="Element" x="39" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-003" elementRef="id-cap_csf_id" xsi:type="Element" x="201" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-004" elementRef="id-cap_csf_pr" xsi:type="Element" x="363" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-005" elementRef="id-cap_csf_de" xsi:type="Element" x="525" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-006" elementRef="id-cap_csf_rs" xsi:type="Element" x="687" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-007" elementRef="id-cap_csf_rc" xsi:type="Element" x="849" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-008" elementRef="id-cap_otsec" xsi:type="Element" x="1011" y="58" w="150" h="58">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-cyber-ot-009" elementRef="id-ba_ciso" xsi:type="Element" x="32" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-010" elementRef="id-br_soc" xsi:type="Element" x="224" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-011" elementRef="id-br_csirt" xsi:type="Element" x="416" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-012" elementRef="id-br_otsec" xsi:type="Element" x="608" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-013" elementRef="id-bo_riskreg" xsi:type="Element" x="800" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-014" elementRef="id-bo_playbook" xsi:type="Element" x="992" y="150" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-015" elementRef="id-bf_cyber" xsi:type="Element" x="20" y="230" w="1160" h="110">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+          <node identifier="id-node-cyber-ot-016" elementRef="id-bp_threatintel" xsi:type="Element" x="42" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-017" elementRef="id-bp_vuln" xsi:type="Element" x="230" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-018" elementRef="id-bp_tprm" xsi:type="Element" x="418" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-019" elementRef="id-bp_otsec" xsi:type="Element" x="606" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-020" elementRef="id-bp_secinc" xsi:type="Element" x="794" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-021" elementRef="id-bp_cyberrec" xsi:type="Element" x="982" y="268" w="175" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-cyber-ot-022" elementRef="id-as_detect" xsi:type="Element" x="20" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-023" elementRef="id-ac_siem" xsi:type="Element" x="150" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-024" elementRef="id-ac_edr" xsi:type="Element" x="280" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-025" elementRef="id-ac_cnapp" xsi:type="Element" x="410" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-026" elementRef="id-ac_pam" xsi:type="Element" x="540" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-027" elementRef="id-ac_vuln" xsi:type="Element" x="670" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-028" elementRef="id-ac_otmon" xsi:type="Element" x="800" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-029" elementRef="id-ac_backup" xsi:type="Element" x="930" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-030" elementRef="id-ac_waf" xsi:type="Element" x="1060" y="365" w="120" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-031" elementRef="id-loc_hub" xsi:type="Element" x="20" y="465" w="620" h="300">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="255"/>
+          </style>
+          <node identifier="id-node-cyber-ot-032" elementRef="id-fac_hub" xsi:type="Element" x="35" y="505" w="180" h="120">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+            <node identifier="id-node-cyber-ot-033" elementRef="id-eq_bhs" xsi:type="Element" x="47" y="545" w="156" h="65">
+              <style>
+                <lineColor r="92" g="92" b="92"/>
+                <fillColor r="201" g="231" b="183"/>
+              </style>
+            </node>
+          </node>
+          <node identifier="id-node-cyber-ot-034" elementRef="id-fac_hangar" xsi:type="Element" x="230" y="505" w="180" h="120">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+            <node identifier="id-node-cyber-ot-035" elementRef="id-eq_test" xsi:type="Element" x="242" y="545" w="156" h="65">
+              <style>
+                <lineColor r="92" g="92" b="92"/>
+                <fillColor r="201" g="231" b="183"/>
+              </style>
+            </node>
+          </node>
+          <node identifier="id-node-cyber-ot-036" elementRef="id-n_otdmz" xsi:type="Element" x="430" y="525" w="190" h="65">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+          <node identifier="id-node-cyber-ot-037" elementRef="id-cn_ot" xsi:type="Element" x="35" y="660" w="375" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-cyber-ot-038" elementRef="id-eq_nb" xsi:type="Element" x="660" y="465" w="250" h="150">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+          <node identifier="id-node-cyber-ot-039" elementRef="id-eq_acnet" xsi:type="Element" x="680" y="510" w="210" h="70">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-cyber-ot-040" elementRef="id-eq_wb" xsi:type="Element" x="930" y="465" w="250" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-041" elementRef="id-dev_efb" xsi:type="Element" x="930" y="550" w="250" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-042" elementRef="id-cn_datalink" xsi:type="Element" x="660" y="640" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-043" elementRef="id-ar_lsap" xsi:type="Element" x="930" y="640" w="120" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-044" elementRef="id-ac_mro" xsi:type="Element" x="1060" y="640" w="120" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-045" elementRef="id-n_cloud" xsi:type="Element" x="660" y="715" w="250" h="50">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-046" elementRef="id-n_dc" xsi:type="Element" x="930" y="715" w="250" h="50">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-047" elementRef="id-wp11" xsi:type="Element" x="32" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-048" elementRef="id-dl11" xsi:type="Element" x="224" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-049" elementRef="id-ctr_wp11" xsi:type="Element" x="416" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-050" elementRef="id-adr_021" xsi:type="Element" x="608" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-051" elementRef="id-cr_004" xsi:type="Element" x="800" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-cyber-ot-052" elementRef="id-gap_cyber" xsi:type="Element" x="992" y="810" w="175" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-cyber-ot-001" relationshipRef="id-rel-262" xsi:type="Relationship" source="id-node-cyber-ot-034" target="id-node-cyber-ot-044"/>
+        <connection identifier="id-conn-cyber-ot-002" relationshipRef="id-rel-644" xsi:type="Relationship" source="id-node-cyber-ot-023" target="id-node-cyber-ot-020"/>
+        <connection identifier="id-conn-cyber-ot-003" relationshipRef="id-rel-1290" xsi:type="Relationship" source="id-node-cyber-ot-009" target="id-node-cyber-ot-015"/>
+        <connection identifier="id-conn-cyber-ot-004" relationshipRef="id-rel-1298" xsi:type="Relationship" source="id-node-cyber-ot-015" target="id-node-cyber-ot-001"/>
+        <connection identifier="id-conn-cyber-ot-005" relationshipRef="id-rel-1299" xsi:type="Relationship" source="id-node-cyber-ot-010" target="id-node-cyber-ot-020"/>
+        <connection identifier="id-conn-cyber-ot-006" relationshipRef="id-rel-1300" xsi:type="Relationship" source="id-node-cyber-ot-010" target="id-node-cyber-ot-016"/>
+        <connection identifier="id-conn-cyber-ot-007" relationshipRef="id-rel-1301" xsi:type="Relationship" source="id-node-cyber-ot-011" target="id-node-cyber-ot-021"/>
+        <connection identifier="id-conn-cyber-ot-008" relationshipRef="id-rel-1302" xsi:type="Relationship" source="id-node-cyber-ot-012" target="id-node-cyber-ot-019"/>
+        <connection identifier="id-conn-cyber-ot-009" relationshipRef="id-rel-1303" xsi:type="Relationship" source="id-node-cyber-ot-009" target="id-node-cyber-ot-010"/>
+        <connection identifier="id-conn-cyber-ot-010" relationshipRef="id-rel-1304" xsi:type="Relationship" source="id-node-cyber-ot-009" target="id-node-cyber-ot-011"/>
+        <connection identifier="id-conn-cyber-ot-011" relationshipRef="id-rel-1305" xsi:type="Relationship" source="id-node-cyber-ot-009" target="id-node-cyber-ot-012"/>
+        <connection identifier="id-conn-cyber-ot-012" relationshipRef="id-rel-1306" xsi:type="Relationship" source="id-node-cyber-ot-020" target="id-node-cyber-ot-021"/>
+        <connection identifier="id-conn-cyber-ot-013" relationshipRef="id-rel-1307" xsi:type="Relationship" source="id-node-cyber-ot-021" target="id-node-cyber-ot-014"/>
+        <connection identifier="id-conn-cyber-ot-014" relationshipRef="id-rel-1308" xsi:type="Relationship" source="id-node-cyber-ot-020" target="id-node-cyber-ot-014"/>
+        <connection identifier="id-conn-cyber-ot-015" relationshipRef="id-rel-1309" xsi:type="Relationship" source="id-node-cyber-ot-017" target="id-node-cyber-ot-013"/>
+        <connection identifier="id-conn-cyber-ot-016" relationshipRef="id-rel-1310" xsi:type="Relationship" source="id-node-cyber-ot-018" target="id-node-cyber-ot-013"/>
+        <connection identifier="id-conn-cyber-ot-017" relationshipRef="id-rel-1312" xsi:type="Relationship" source="id-node-cyber-ot-017" target="id-node-cyber-ot-003"/>
+        <connection identifier="id-conn-cyber-ot-018" relationshipRef="id-rel-1313" xsi:type="Relationship" source="id-node-cyber-ot-018" target="id-node-cyber-ot-002"/>
+        <connection identifier="id-conn-cyber-ot-019" relationshipRef="id-rel-1314" xsi:type="Relationship" source="id-node-cyber-ot-021" target="id-node-cyber-ot-007"/>
+        <connection identifier="id-conn-cyber-ot-020" relationshipRef="id-rel-1315" xsi:type="Relationship" source="id-node-cyber-ot-020" target="id-node-cyber-ot-006"/>
+        <connection identifier="id-conn-cyber-ot-021" relationshipRef="id-rel-1316" xsi:type="Relationship" source="id-node-cyber-ot-019" target="id-node-cyber-ot-008"/>
+        <connection identifier="id-conn-cyber-ot-022" relationshipRef="id-rel-1317" xsi:type="Relationship" source="id-node-cyber-ot-023" target="id-node-cyber-ot-022"/>
+        <connection identifier="id-conn-cyber-ot-023" relationshipRef="id-rel-1318" xsi:type="Relationship" source="id-node-cyber-ot-024" target="id-node-cyber-ot-022"/>
+        <connection identifier="id-conn-cyber-ot-024" relationshipRef="id-rel-1319" xsi:type="Relationship" source="id-node-cyber-ot-028" target="id-node-cyber-ot-022"/>
+        <connection identifier="id-conn-cyber-ot-025" relationshipRef="id-rel-1320" xsi:type="Relationship" source="id-node-cyber-ot-022" target="id-node-cyber-ot-020"/>
+        <connection identifier="id-conn-cyber-ot-026" relationshipRef="id-rel-1321" xsi:type="Relationship" source="id-node-cyber-ot-024" target="id-node-cyber-ot-023"/>
+        <connection identifier="id-conn-cyber-ot-027" relationshipRef="id-rel-1322" xsi:type="Relationship" source="id-node-cyber-ot-025" target="id-node-cyber-ot-023"/>
+        <connection identifier="id-conn-cyber-ot-028" relationshipRef="id-rel-1323" xsi:type="Relationship" source="id-node-cyber-ot-028" target="id-node-cyber-ot-023"/>
+        <connection identifier="id-conn-cyber-ot-029" relationshipRef="id-rel-1324" xsi:type="Relationship" source="id-node-cyber-ot-026" target="id-node-cyber-ot-023"/>
+        <connection identifier="id-conn-cyber-ot-030" relationshipRef="id-rel-1325" xsi:type="Relationship" source="id-node-cyber-ot-027" target="id-node-cyber-ot-017"/>
+        <connection identifier="id-conn-cyber-ot-031" relationshipRef="id-rel-1326" xsi:type="Relationship" source="id-node-cyber-ot-026" target="id-node-cyber-ot-019"/>
+        <connection identifier="id-conn-cyber-ot-032" relationshipRef="id-rel-1327" xsi:type="Relationship" source="id-node-cyber-ot-029" target="id-node-cyber-ot-021"/>
+        <connection identifier="id-conn-cyber-ot-033" relationshipRef="id-rel-1330" xsi:type="Relationship" source="id-node-cyber-ot-024" target="id-node-cyber-ot-005"/>
+        <connection identifier="id-conn-cyber-ot-034" relationshipRef="id-rel-1331" xsi:type="Relationship" source="id-node-cyber-ot-028" target="id-node-cyber-ot-005"/>
+        <connection identifier="id-conn-cyber-ot-035" relationshipRef="id-rel-1332" xsi:type="Relationship" source="id-node-cyber-ot-029" target="id-node-cyber-ot-007"/>
+        <connection identifier="id-conn-cyber-ot-036" relationshipRef="id-rel-1333" xsi:type="Relationship" source="id-node-cyber-ot-026" target="id-node-cyber-ot-004"/>
+        <connection identifier="id-conn-cyber-ot-037" relationshipRef="id-rel-1334" xsi:type="Relationship" source="id-node-cyber-ot-025" target="id-node-cyber-ot-004"/>
+        <connection identifier="id-conn-cyber-ot-038" relationshipRef="id-rel-1335" xsi:type="Relationship" source="id-node-cyber-ot-044" target="id-node-cyber-ot-043"/>
+        <connection identifier="id-conn-cyber-ot-039" relationshipRef="id-rel-1336" xsi:type="Relationship" source="id-node-cyber-ot-019" target="id-node-cyber-ot-043"/>
+        <connection identifier="id-conn-cyber-ot-040" relationshipRef="id-rel-1342" xsi:type="Relationship" source="id-node-cyber-ot-033" target="id-node-cyber-ot-037"/>
+        <connection identifier="id-conn-cyber-ot-041" relationshipRef="id-rel-1343" xsi:type="Relationship" source="id-node-cyber-ot-035" target="id-node-cyber-ot-037"/>
+        <connection identifier="id-conn-cyber-ot-042" relationshipRef="id-rel-1344" xsi:type="Relationship" source="id-node-cyber-ot-037" target="id-node-cyber-ot-036"/>
+        <connection identifier="id-conn-cyber-ot-043" relationshipRef="id-rel-1345" xsi:type="Relationship" source="id-node-cyber-ot-036" target="id-node-cyber-ot-046"/>
+        <connection identifier="id-conn-cyber-ot-044" relationshipRef="id-rel-1347" xsi:type="Relationship" source="id-node-cyber-ot-040" target="id-node-cyber-ot-039"/>
+        <connection identifier="id-conn-cyber-ot-045" relationshipRef="id-rel-1348" xsi:type="Relationship" source="id-node-cyber-ot-041" target="id-node-cyber-ot-039"/>
+        <connection identifier="id-conn-cyber-ot-046" relationshipRef="id-rel-1349" xsi:type="Relationship" source="id-node-cyber-ot-039" target="id-node-cyber-ot-042"/>
+        <connection identifier="id-conn-cyber-ot-047" relationshipRef="id-rel-1350" xsi:type="Relationship" source="id-node-cyber-ot-042" target="id-node-cyber-ot-045"/>
+        <connection identifier="id-conn-cyber-ot-048" relationshipRef="id-rel-1351" xsi:type="Relationship" source="id-node-cyber-ot-039" target="id-node-cyber-ot-043"/>
+        <connection identifier="id-conn-cyber-ot-049" relationshipRef="id-rel-1352" xsi:type="Relationship" source="id-node-cyber-ot-028" target="id-node-cyber-ot-037"/>
+        <connection identifier="id-conn-cyber-ot-050" relationshipRef="id-rel-1354" xsi:type="Relationship" source="id-node-cyber-ot-047" target="id-node-cyber-ot-048"/>
+        <connection identifier="id-conn-cyber-ot-051" relationshipRef="id-rel-1355" xsi:type="Relationship" source="id-node-cyber-ot-049" target="id-node-cyber-ot-047"/>
+        <connection identifier="id-conn-cyber-ot-052" relationshipRef="id-rel-1390" xsi:type="Relationship" source="id-node-cyber-ot-050" target="id-node-cyber-ot-036"/>
+        <connection identifier="id-conn-cyber-ot-053" relationshipRef="id-rel-1391" xsi:type="Relationship" source="id-node-cyber-ot-050" target="id-node-cyber-ot-029"/>
+        <connection identifier="id-conn-cyber-ot-054" relationshipRef="id-rel-1392" xsi:type="Relationship" source="id-node-cyber-ot-050" target="id-node-cyber-ot-047"/>
+        <connection identifier="id-conn-cyber-ot-055" relationshipRef="id-rel-1395" xsi:type="Relationship" source="id-node-cyber-ot-051" target="id-node-cyber-ot-050"/>
+        <connection identifier="id-conn-cyber-ot-056" relationshipRef="id-rel-1397" xsi:type="Relationship" source="id-node-cyber-ot-051" target="id-node-cyber-ot-047"/>
       </view>
       <view identifier="id-view-programme-trace" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Programme trace: work packages to strategy</name>

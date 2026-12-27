@@ -74,6 +74,14 @@ ELEMENTS = {
     'loc_ca': ('Location', 'Canada (home market)', 'Head office, main hub and Canadian cloud region; Canadian rules apply here.'),
     'loc_us': ('Location', 'United States', 'Transborder and US domestic flying; US DOT, TSA and FAA rules apply here.'),
     'loc_hub': ('Location', 'Main hub airport', 'The main hub: terminal, stands and the maintenance base.'),
+    'eq_bhs': ('Equipment', 'Hub baggage handling system (PLC-controlled)', 'Conveyors, sorters and screening interfaces at the hub, run by programmable logic controllers.'),
+    'eq_test': ('Equipment', 'Hangar test benches & ground support equipment', 'Avionics test benches and connected ground support equipment in the maintenance hangar.'),
+    'eq_acnet': ('Equipment', 'Aircraft onboard networks', 'Aircraft control, airline information services and passenger domains, kept apart by design.'),
+    'dev_efb': ('Device', 'Electronic flight bags', 'Managed tablets carrying charts, manuals and performance tools for crews.'),
+    'n_otdmz': ('Node', 'IT/OT demilitarised zone', 'The only conduit between corporate IT and OT zones: jump hosts, patch staging and data diodes.'),
+    'cn_ot': ('CommunicationNetwork', 'Segmented OT network (hub & hangar zones)', 'Separate zones for baggage, gate and hangar systems.'),
+    'cn_datalink': ('CommunicationNetwork', 'Aircraft-ground datalink (ACARS, SATCOM, gatelink)', 'Carries operational messages and data loads between aircraft and ground systems.'),
+    'ar_lsap': ('Artifact', 'Signed loadable software aircraft parts', 'Aircraft software and databases, signed by the supplier and verified before loading.'),
 }
 
 PROPERTIES = {
@@ -120,6 +128,7 @@ PROPERTIES = {
     'n_loyten': {'Building block': 'SBB'},
     'n_acqdc': {'Building block': 'ABB'},
     'ts_xtenant': {'Building block': 'ABB'},
+    'n_otdmz': {'Building block': 'ABB'},
 }
 
 RELATIONSHIPS = [
@@ -256,4 +265,22 @@ RELATIONSHIPS = [
     R('id-rel-1088', 'loc_ca', 'Aggregation', 'ba_airline'),
     R('id-rel-1089', 'loc_hub', 'Aggregation', 'fac_hub'),
     R('id-rel-1090', 'loc_hub', 'Aggregation', 'fac_hangar'),
+    R('id-rel-1275', 'n_otdmz', 'Realization', 'cm_segment'),
+    R('id-rel-1276', 'cn_ot', 'Realization', 'cm_segment'),
+    R('id-rel-1277', 'ss_iam', 'Realization', 'cm_mfa'),
+    R('id-rel-1337', 'loc_hub', 'Aggregation', 'eq_bhs'),
+    R('id-rel-1338', 'loc_hub', 'Aggregation', 'eq_test'),
+    R('id-rel-1339', 'loc_hub', 'Aggregation', 'n_otdmz'),
+    R('id-rel-1340', 'fac_hub', 'Composition', 'eq_bhs'),
+    R('id-rel-1341', 'fac_hangar', 'Composition', 'eq_test'),
+    R('id-rel-1342', 'eq_bhs', 'Association', 'cn_ot'),
+    R('id-rel-1343', 'eq_test', 'Association', 'cn_ot'),
+    R('id-rel-1344', 'cn_ot', 'Association', 'n_otdmz'),
+    R('id-rel-1345', 'n_otdmz', 'Association', 'n_dc'),
+    R('id-rel-1346', 'eq_nb', 'Composition', 'eq_acnet'),
+    R('id-rel-1347', 'eq_wb', 'Aggregation', 'eq_acnet'),
+    R('id-rel-1348', 'dev_efb', 'Association', 'eq_acnet'),
+    R('id-rel-1349', 'eq_acnet', 'Association', 'cn_datalink'),
+    R('id-rel-1350', 'cn_datalink', 'Association', 'n_cloud'),
+    R('id-rel-1351', 'eq_acnet', 'Association', 'ar_lsap'),
 ]

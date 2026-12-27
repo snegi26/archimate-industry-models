@@ -126,6 +126,17 @@ ELEMENTS = {
     'val_scale': ('Value', 'Scale on one platform', 'More network and partner revenue without two of everything.'),
     'vso6': ('ValueStream', 'Govern & improve', 'Govern decisions and raise architecture maturity so change gets faster and safer.'),
     'val_change': ('Value', 'Faster, safer change', 'Decisions made once, reused everywhere, with fewer surprises.'),
+    'stk_ciso': ('Stakeholder', 'Chief information security officer', 'Accountable for cyber and OT security across the group, including Part-IS and CCSPA programmes.'),
+    'drv_cyber': ('Driver', 'Rising attacks on aviation and its suppliers', 'Ransomware against shared passenger-processing platforms, credential fraud on loyalty accounts and GNSS interference near conflict zones.'),
+    'p_assume': ('Principle', 'Assume breach', 'Design every critical service so that an intruder is contained and the operation can be restored without paying a ransom.'),
+    'cap_cyber': ('Capability', 'Cyber security (NIST CSF 2.0)', 'The six functions of the NIST Cybersecurity Framework 2.0, applied to IT, OT and aircraft systems.'),
+    'cap_csf_gv': ('Capability', 'Govern', 'Cyber strategy, risk appetite, roles, policy and supply-chain risk management.'),
+    'cap_csf_id': ('Capability', 'Identify', 'Asset inventory (IT, OT and aircraft), risk assessment and improvement.'),
+    'cap_csf_pr': ('Capability', 'Protect', 'Identity, data security, platform hardening and resilient architecture.'),
+    'cap_csf_de': ('Capability', 'Detect', 'Continuous monitoring and analysis of adverse events across IT and OT.'),
+    'cap_csf_rs': ('Capability', 'Respond', 'Incident management, analysis, reporting to authorities and mitigation.'),
+    'cap_csf_rc': ('Capability', 'Recover', 'Restoring the day of operation and communicating during recovery.'),
+    'cap_otsec': ('Capability', 'OT & aircraft systems security', 'Security of baggage, hangar and airport OT, aircraft networks, software loads and electronic flight bags.'),
 }
 
 PROPERTIES = {
@@ -167,6 +178,15 @@ PROPERTIES = {
     'cap_contprice': {'Maturity (current)': '2', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
     'cap_mna': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
     'cap_partner': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
+    'cap_cyber': {'Maturity (current)': '2', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
+    'cap_csf_gv': {'Maturity (current)': '3', 'Maturity (target)': '4', 'Investment focus': 'Improve'},
+    'cap_csf_id': {'Maturity (current)': '2', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
+    'cap_csf_pr': {'Maturity (current)': '2', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
+    'cap_csf_de': {'Maturity (current)': '3', 'Maturity (target)': '4', 'Investment focus': 'Improve'},
+    'cap_csf_rs': {'Maturity (current)': '3', 'Maturity (target)': '4', 'Investment focus': 'Improve'},
+    'cap_csf_rc': {'Maturity (current)': '1', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
+    'cap_otsec': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
+    'p_assume': {'Rationale': 'Prevention alone fails against ransomware and supplier compromise; recovery time decides the impact on passengers.', 'Implications': 'Every tier-1 service has a tested cyber recovery plan, segmented admin tiers and immutable backups; designs show how an intruder is contained.'},
 }
 
 RELATIONSHIPS = [
@@ -366,6 +386,23 @@ RELATIONSHIPS = [
     R('id-rel-1079', 'cap_arch', 'Serving', 'vso6'),
     R('id-rel-1080', 'vso6', 'Realization', 'o_maturity'),
     R('id-rel-1081', 'vs_out', 'Association', 'vs_fly', name='customer journey it builds on'),
+    R('id-rel-1192', 'stk_ciso', 'Association', 'drv_cyber'),
+    R('id-rel-1193', 'drv_cyber', 'Association', 'rk_outage'),
+    R('id-rel-1194', 'drv_cyber', 'Influence', 'g_ops', influence='+'),
+    R('id-rel-1195', 'p_assume', 'Realization', 'g_ops'),
+    R('id-rel-1196', 'p_assume', 'Influence', 'cm_backup', influence='+'),
+    R('id-rel-1197', 'p_assume', 'Influence', 'cm_segment', influence='+'),
+    R('id-rel-1202', 'cap_cyber', 'Composition', 'cap_csf_gv'),
+    R('id-rel-1203', 'cap_cyber', 'Composition', 'cap_csf_id'),
+    R('id-rel-1204', 'cap_cyber', 'Composition', 'cap_csf_pr'),
+    R('id-rel-1205', 'cap_cyber', 'Composition', 'cap_csf_de'),
+    R('id-rel-1206', 'cap_cyber', 'Composition', 'cap_csf_rs'),
+    R('id-rel-1207', 'cap_cyber', 'Composition', 'cap_csf_rc'),
+    R('id-rel-1208', 'cap_cyber', 'Composition', 'cap_otsec'),
+    R('id-rel-1209', 'cap_csf_pr', 'Aggregation', 'cap_iam'),
+    R('id-rel-1210', 'cap_csf_de', 'Aggregation', 'cap_sec'),
+    R('id-rel-1211', 'cap_enable', 'Aggregation', 'cap_cyber'),
+    R('id-rel-1291', 'stk_ciso', 'Association', 'ba_ciso'),
 ]
 
 # Outcome value stream stages, used by the outcome value stream view.

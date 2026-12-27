@@ -159,4 +159,5 @@ RELATIONSHIPS = [
     R('id-rel-1111', 'ba_occ', 'Assignment', 'bf_occ'),
     R('id-rel-1112', 'bf_occ', 'Composition', 'bp_disr'),
     R('id-rel-1113', 'bf_occ', 'Realization', 'cap_occ'),
+    R('id-rel-1335', 'ac_mro', 'Access', 'ar_lsap', accessType='Read'),
 ]
