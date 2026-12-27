@@ -112,4 +112,7 @@ RELATIONSHIPS = [
     R("id-rel-935", "ts_run", "Serving", "ac_apigw"),
     R("id-rel-936", "ts_run", "Serving", "ac_ciam"),
     R("id-rel-937", "ts_run", "Serving", "ac_datasvc"),
+    R("id-rel-1112", "ts_run", "Serving", "ac_acct"),
+    R("id-rel-1113", "ts_run", "Serving", "ac_int"),
+    R("id-rel-1114", "ts_run", "Serving", "ac_iga"),
 ]

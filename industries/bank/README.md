@@ -1,14 +1,15 @@
-# Larkwater Bank: lending, payments, open banking and security
+# Larkwater Bank: lending, payments, open banking, security, finance and HR
 
 A fictional Canadian bank in ArchiMate 3.2. The model follows three value streams from driver to cloud region:
 an unsecured personal loan from application to funded, an instant payment from instruction to confirmed, and account data
 from a partner's request to the customer's review. Fraud control and cyber security run across all three.
+Finance, HR and vendor management are modelled from the need down to the product, the vendor and the exit plan.
 
 [Showcase page](https://snegi26.github.io/archimate-industry-models/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
 
 > Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.
 
-384 elements · 677 relationships · 31 views · 10 segments · 15 decisions · 8 work packages · 3 plateaus
+464 elements · 816 relationships · 38 views · 11 segments · 19 decisions · 10 work packages · 3 plateaus
 
 | Payment journey, layer by layer | Fraud decision before a payment is sent |
 | --- | --- |
@@ -17,6 +18,8 @@ from a partner's request to the customer's review. Fraud control and cyber secur
 | ![Loan journey](dist/views/journey.png) | ![Payments compliance](dist/views/fraud-compliance.png) |
 | **What is checked before a partner receives data** | **Threat, requirement, control, and what it protects** |
 | ![Partner access](dist/views/partner-access.png) | ![Threats and controls](dist/views/threats.png) |
+| **From need to product, vendor and hosting** | **Vendor guideline, requirement and contract** |
+| ![Need to vendor](dist/views/building-blocks.png) | ![Vendor risk](dist/views/vendor-risk.png) |
 
 ## Design choices
 
@@ -35,12 +38,16 @@ from a partner's request to the customer's review. Fraud control and cyber secur
 - **Security is linked to payments and fraud.** Sign-in and security alerts feed the fraud decision, and a cyber incident
   opens fraud cases for the customers affected.
 - **Threats are modelled as assessments.** Each one leads to a requirement, a control and the part of the bank it protects.
+- **The need comes before the vendor.** Capabilities and generic applications (ABBs) name no vendor. Products (SBBs) are
+  linked to them by specialization, so a new vendor replaces only the product, contract, hosting and integrations.
+- **SAP for finance, Workday for HR.** They are examples of a best-of-breed choice, not advice. The price is more
+  integration, so the bank owns the hub, and HR owns the worker record that drives staff access.
 
 ## Reference check (26 and 27 December 2026)
 
 | Reference | What was confirmed | Limit |
 | --- | --- | --- |
-| BIAN Service Landscape | 14.0 is current (February 2026). Its release notes name Consumer Loan and Position Keeping, and rename Payment Initiation to Payment Order Initiation. They add Payment Orchestration, Payment Confirmation, Payment Settlement and Payee Management, and rename Payment Rail Operations to Payment Rail. | They also add Customer Consent and Partner Management. The other 18 names come from the public 10.0 landscape. 14.0's notes do not list them as removed, but 11.0 to 13.0 were not checked, and the 14.0 portal needs registration. The notes do not define the payment domains, so their descriptions here are this model's reading. Each service domain carries a `BIAN evidence` property. |
+| BIAN Service Landscape | 14.0 is current (February 2026). Its release notes name Consumer Loan and Position Keeping, and rename Payment Initiation to Payment Order Initiation. They add Payment Orchestration, Payment Confirmation, Payment Settlement and Payee Management, and rename Payment Rail Operations to Payment Rail. | They also add Customer Consent and Partner Management. The other 23 names come from the public 10.0 landscape. 14.0's notes do not list them as removed, but 11.0 to 13.0 were not checked, and the 14.0 portal needs registration. The notes do not define the payment domains, so their descriptions here are this model's reading. Each service domain carries a `BIAN evidence` property. |
 | OSFI E-23, E-21, B-13 | E-23 takes effect on 1 May 2027 and covers AI and machine learning. Full adherence to E-21 was expected by 1 September 2026. B-13 has applied since 1 January 2024. | B-13 was read in a law firm summary. |
 | Criminal rate of interest | 35% APR since 1 January 2025. | Exemptions for some commercial, pawn and payday loans are not modelled. |
 | Consumer protection (SOR/2021-181) | Information box, APR and disclosure statement for fixed-rate loans. | Section numbers are not cited in the model. |
@@ -51,6 +58,9 @@ from a partner's request to the customer's review. Fraud control and cyber secur
 | OSFI incident reporting advisory | Incidents are reported within 24 hours, or sooner if possible. | OSFI's separate testing framework (I-CRT) applies to systemically important banks, so it is not modelled. |
 | Post-quantum cryptography | OSFI's December 2026 letter asks institutions to speed up migration and to use solutions that can be replaced quickly. | It sets no dates. |
 | Critical Cyber Systems Protection Act | Assented to in June 2026 and not in force. Incident reports would be due within 72 hours at most. | A law firm summary lists banking systems under OSFI. The schedule itself was not read. |
+| OSFI B-10, third-party risk | Covers audit access, record location, incident notice, concentration and exit plans for critical vendors. In effect since 1 May 2024. | The date comes from a law firm summary. |
+| SAP | Mainstream maintenance for SAP ERP 6.0 ends in 2027, with optional extended maintenance to 2030. S/4HANA Cloud Private Edition keeps more room for extensions than the public edition. | The product page for the private edition could not be opened. |
+| Workday | SAP publishes ready-made flows with Workday: workers go to S/4HANA, cost centers go to Workday. Workday offers payroll for Canada. | The flow guide dates from 2021. No statement on where Canadian data is hosted was found, so the HR contract marks it as to confirm. |
 | Real-Time Rail | Reported live in November 2026 with an initial CAD 100,000 limit. | Participation is still growing, so ADR-005 keeps a fallback. |
 | Real-Time Rail messages | pacs.008 for the payment, pacs.002 for its status and pacs.028 for a status request. | Read in a secondary source. |
 | RTR Rule 13, fraud management | In effect since 24 August 2026: confirmation of payee, a fraud assessment before each payment, and sharing of fraud data. The payer may go on after a payee mismatch. | Detailed thresholds are in a manual that was not read. |
