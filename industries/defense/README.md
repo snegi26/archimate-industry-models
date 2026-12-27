@@ -10,6 +10,9 @@ field water, power and medical cold storage.
 
 [Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) · [Diagrams](dist/views)
 
+271 elements · 521 relationships · 15 views · 10 segments · 9 decisions · 4 work packages · 4 plateaus, from the 2027
+baseline to the third increment in 2030
+
 ## Views
 
 Each view names the closest NAF v4.1 viewpoint and DoDAF 2.02 model. The match is by purpose; the views do not claim
