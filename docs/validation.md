@@ -6,7 +6,7 @@ Run on 27 December 2026 against the published version of each model.
 | --- | --- | --- | --- | --- | --- |
 | [SkyArc Airways](../model/skyarc-airways-archimate.xml) | Valid | 595 | 1,385 | 28 | 0 |
 | [Larkwater Bank](../industries/bank/dist/larkwater-bank-archimate.xml) | Valid | 384 | 677 | 31 | 0 |
-| [Valmere Defence Force](../industries/defense/dist/valmere-defence-archimate.xml) | Valid | 271 | 521 | 15 | 0 |
+| [Valmere Defence Force](../industries/defense/dist/valmere-defence-archimate.xml) | Valid | 325 | 641 | 19 | 0 |
 
 The schema, relationship rules, diagram direction and coverage are now checked on every pull request, for all
 models in this repository. Viewpoints are still checked by hand.

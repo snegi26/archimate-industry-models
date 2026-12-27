@@ -99,4 +99,7 @@ RELATIONSHIPS = [
     R('id-rel-741', 'rq_over', 'Realization', 'p_judge'),
     R('id-rel-742', 'rq_agg', 'Realization', 'p_data'),
     R('id-rel-743', 'stk_ready', 'Association', 'c_pets'),
+    R('id-rel-744', 'ac_hr', 'Specialization', 'abb_hr'),
+    R('id-rel-745', 'ac_maint', 'Flow', 'sb_erp', name='parts and labour costs'),
+    R('id-rel-746', 'as_rate', 'Serving', 'bp_avail'),
 ]

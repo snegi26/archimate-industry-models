@@ -73,6 +73,14 @@ ELEMENTS = {
     'cap_train': ('Capability', 'Unit training', 'Train teams for the tasks they may be given.'),
     'cap_cyber': ('Capability', 'Cyber defence', 'Find an attack, contain it and keep the mission going.'),
     'cap_ot': ('Capability', 'OT security', 'Protect the controllers that run water, power and cold storage.'),
+    'stk_corp': ('Stakeholder', 'Corporate services lead', 'Answers for pay, purchasing, accounts and personnel records.'),
+    'as_corp': ('Assessment', 'Each system keeps its own list of people', 'A person who leaves is removed from one list at a time (sample finding).'),
+    'g_corp': ('Goal', 'One owner for each corporate record', 'Every person, order and payment is recorded once and reused.'),
+    'o_leave': ('Outcome', 'Leavers lose access the same day', 'Down from about two weeks (sample target).'),
+    'cap_corp': ('Capability', 'Corporate support', 'Pay people, buy goods and account for money.'),
+    'cap_r2r': ('Capability', 'Record to report', 'Record money spent, close the books and report.'),
+    'cap_p2p': ('Capability', 'Procure to pay', 'Order goods and services, receive them and pay.'),
+    'cap_h2r': ('Capability', 'Hire to retire', 'Recruit, post, pay and release people.'),
 }
 
 PROPERTIES = {
@@ -97,6 +105,9 @@ PROPERTIES = {
     'p_judge': {'Rationale': 'Data misses things a commander can see.', 'Implications': 'Overrides are allowed, recorded and reviewed.'},
     'cap_cyber': {'Maturity (current)': '1', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
     'cap_ot': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
+    'cap_r2r': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
+    'cap_p2p': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
+    'cap_h2r': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
 }
 
 RELATIONSHIPS = [
@@ -183,4 +194,12 @@ RELATIONSHIPS = [
     R('id-rel-083', 'cap_prot', 'Composition', 'cap_ot'),
     R('id-rel-084', 'drv_threat', 'Association', 'g_resil'),
     R('id-rel-085', 'drv_threat', 'Association', 'ba_attacker'),
+    R('id-rel-086', 'stk_corp', 'Association', 'as_corp'),
+    R('id-rel-087', 'as_corp', 'Influence', 'g_corp'),
+    R('id-rel-088', 'o_leave', 'Realization', 'g_corp'),
+    R('id-rel-089', 'cap_corp', 'Composition', 'cap_r2r'),
+    R('id-rel-090', 'cap_corp', 'Composition', 'cap_p2p'),
+    R('id-rel-091', 'cap_corp', 'Composition', 'cap_h2r'),
+    R('id-rel-092', 'cap_h2r', 'Serving', 'cap_people'),
+    R('id-rel-093', 'cap_h2r', 'Realization', 'o_leave'),
 ]
