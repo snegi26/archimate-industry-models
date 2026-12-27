@@ -89,4 +89,13 @@ RELATIONSHIPS = [
     R('id-rel-437', 'do_request', 'Aggregation', 'do_label'),
     R('id-rel-438', 'ac_pdp', 'Realization', 'cap_dcs'),
     R('id-rel-439', 'as_decide', 'Serving', 'bp_release'),
+    R('id-rel-440', 'as_label', 'Serving', 'ac_ready'),
+    R('id-rel-441', 'as_decide', 'Serving', 'ac_ready'),
+    R('id-rel-442', 'ac_pdp', 'Realization', 'rq_agg'),
+    R('id-rel-443', 'drv_threat', 'Association', 'rq_agg'),
+    R('id-rel-444', 'ac_audit', 'Realization', 'as_detect'),
+    R('id-rel-445', 'rq_access', 'Association', 'rk_partner'),
+    R('id-rel-446', 'ac_audit', 'Realization', 'rq_integrity'),
+    R('id-rel-447', 'ac_iam', 'Realization', 'rq_revoke'),
+    R('id-rel-448', 'ac_audit', 'Flow', 'ac_orch', name='confirmed alerts'),
 ]

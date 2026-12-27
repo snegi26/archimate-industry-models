@@ -17,7 +17,7 @@ ELEMENTS = {
     'br_clerk': ('BusinessRole', 'Supply clerk', 'Counts stock and raises requests.'),
     'br_planner': ('BusinessRole', 'Supply planner', 'Matches requests to stock and transport.'),
     'be_low': ('BusinessEvent', 'Stock falls below its threshold', 'Starts a resupply.'),
-    'bp_resupply': ('BusinessProcess', 'Resupply a relief unit', 'The operational activity thread the first slice supports.'),
+    'bp_resupply': ('BusinessProcess', 'Resupply a relief unit', 'The operational activity thread the first increment supports.'),
     'bp_request': ('BusinessProcess', 'Request supplies', 'Works on the tablet without a link.'),
     'bp_update': ('BusinessProcess', 'Update the supply picture', 'Merge reports from every site and show how old each one is.'),
     'bp_decide': ('BusinessProcess', 'Prioritize & allocate', 'Choose the stock, transport and priority.'),
@@ -85,4 +85,5 @@ RELATIONSHIPS = [
     R('id-rel-239', 'ac_picture', 'Realization', 'cap_vis'),
     R('id-rel-240', 'ac_field', 'Realization', 'rq_offline'),
     R('id-rel-241', 'ac_picture', 'Realization', 'rq_age'),
+    R('id-rel-242', 'ac_picture', 'Flow', 'ac_ready', name='supplies held'),
 ]

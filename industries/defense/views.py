@@ -18,15 +18,16 @@ VIEWS = [
         stakeholders="Defence board; relief force commander",
         concerns="Why change, and how success is measured",
         props=frameworks("C2 Enterprise Vision", "CV-1 Vision"),
-        blurb="Three drivers and what today's way of working costs, the goals that answer them, and the measurable "
+        blurb="Four drivers and what today's way of working costs, the goals that answer them, and the measurable "
               "outcomes and principles every later view must honour.",
         height=690,
-        nodes=row(["stk_board", "stk_cmd", "stk_partner", "stk_sec"], 20, w=200, gap=80)
-        + row(["drv_ops", "drv_coal", "drv_threat"], 130, w=230, gap=110)
-        + row(["as_slow", "as_stale", "as_manual"], 245, w=230, gap=110)
-        + row(["g_field", "g_picture", "g_share"], 360, w=230, gap=110)
-        + row(["o_18m", "o_fresh", "o_release"], 475, w=230, gap=110)
-        + row(["p_offline", "p_data", "p_open"], 600, w=230, gap=110),
+        nodes=row(["stk_ready", "stk_cmd", "stk_board", "stk_partner", "stk_sec"], 20, w=205, gap=30)
+        + [box("drv_notice", 27, 130, 205, 60), box("drv_ops", 262, 130, 205, 60),
+           box("drv_coal", 732, 130, 205, 60), box("drv_threat", 967, 130, 205, 60)]
+        + row(["as_ready", "as_stale", "as_slow", "as_manual"], 245, w=205, gap=30, x0=27, x1=937)
+        + row(["g_ready", "g_picture", "g_field", "g_share", "g_resil"], 360, w=205, gap=30)
+        + row(["o_ready", "o_fresh", "o_18m", "o_release", "o_contain"], 475, w=205, gap=30)
+        + row(["p_judge", "p_offline", "p_open", "p_data"], 600, w=205, gap=30, x0=27, x1=937),
     ),
     make_view(
         "capabilities", "Capability map", "Capability map with maturity heat map",
@@ -36,14 +37,17 @@ VIEWS = [
         concerns="Which capabilities need investment",
         props=frameworks("C1 Capability Taxonomy", "CV-2 Capability Taxonomy"),
         blurb="What the force must be able to do. The deeper the colour, the bigger the gap between current and target "
-              "maturity. The four deepest are what this slice delivers.",
-        height=400,
+              "maturity. The six deepest are what the three increments deliver.",
+        height=620,
         nodes=[box("cap_log", 20, 20, 560, 120, row(["cap_vis", "cap_demand", "cap_dist"], 60, w=165, gap=15, x0=20, x1=580)),
          box("cap_c2", 620, 20, 560, 120, row(["cap_coord", "cap_share"], 60, w=240, gap=30, x0=620, x1=1180)),
-         box("cap_cis", 20, 260, 360, 120, row(["cap_edge", "cap_conn"], 300, w=155, gap=15, x0=20, x1=380)),
-         box("cap_prot", 420, 260, 360, 120, row(["cap_dcs", "cap_assure"], 300, w=155, gap=15, x0=420, x1=780)),
-         box("cap_dev", 820, 260, 360, 120, row(["cap_req", "cap_acq"], 300, w=155, gap=15, x0=820, x1=1180))]
-        + [box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60)],
+         box("res_people", 217, 170, 165, 60), box("res_stock", 397, 170, 165, 60),
+         box("cap_cis", 20, 260, 300, 200, [box("cap_edge", 45, 300, 250, 60), box("cap_conn", 45, 385, 250, 60)]),
+         box("cap_prot", 340, 260, 520, 200,
+             row(["cap_assure", "cap_dcs"], 300, w=230, gap=20, x0=340, x1=860)
+             + row(["cap_cyber", "cap_ot"], 385, w=230, gap=20, x0=340, x1=860)),
+         box("cap_dev", 880, 260, 300, 200, [box("cap_req", 905, 300, 250, 60), box("cap_acq", 905, 385, 250, 60)]),
+         box("cap_force", 20, 490, 1160, 120, row(["cap_assess", "cap_people", "cap_equip", "cap_train"], 530, w=240, gap=40, x0=20, x1=1180))],
     ),
     make_view(
         "value-stream", "Value stream", "From mission need to fielded capability",
@@ -83,6 +87,48 @@ VIEWS = [
            box("as_picture", 490, 455, 200, 60), box("do_status", 790, 455, 170, 60)]
         + [box("ac_field", 215, 560, 180, 60), box("ac_picture", 490, 560, 200, 60), box("ac_nls", 790, 560, 170, 60)]
         + [box("ac_label", 20, 650, 150, 60), box("as_label", 215, 650, 180, 60), box("ts_sync", 490, 650, 200, 60)],
+    ),
+    make_view(
+        "readiness", "Readiness", "Which units can go, and what to fix first",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases B and C: Business and Information Systems Architecture", phases=["B", "C"], segment="readiness",
+        stakeholders="Readiness lead; unit commanders",
+        concerns="Whether a unit can leave within its notice to move, and why not",
+        props=frameworks("L4 Logical Activities", "OV-5b Operational Activity Model"),
+        blurb="The second thread. Four systems feed one rating service every day, and the supply picture from the first "
+              "increment is one of them. The unit commander confirms or overrides each rating, and a warning order "
+              "starts the choice of units to send.",
+        height=780,
+        nodes=[box("ba_rcell", 20, 20, 190, 60), box("br_analyst", 250, 20, 190, 60), box("br_ucmd", 550, 20, 190, 60),
+               box("bs_ready", 780, 20, 190, 60), box("ba_lcc", 1000, 20, 180, 60),
+               box("bp_ready", 20, 200, 960, 120,
+                   row(["bp_collect", "bp_rate", "bp_judge", "bp_gap", "bp_select"], 240, w=165, gap=25, x0=20, x1=980)),
+               box("be_order", 1020, 240, 160, 60),
+               box("bo_rating", 415, 380, 170, 60), box("bo_plan", 605, 380, 170, 60), box("bo_ntm", 990, 380, 170, 60),
+               box("as_rate", 210, 500, 180, 60), box("do_ready", 415, 500, 170, 60), box("as_match", 795, 500, 180, 60),
+               box("ac_ready", 300, 610, 675, 60),
+               box("do_rules", 1010, 610, 170, 60)]
+        + [box(k, 300 + i * 175, 710, 150, 60) for i, k in enumerate(["ac_hr", "ac_maint", "ac_train", "ac_picture"])],
+    ),
+    make_view(
+        "readiness-trust", "Readiness: trust & protection", "Why a rating can be trusted, and who may see it",
+        viewpoint="Requirements realization viewpoint (motivation to technology)", std="Layered",
+        adm="Phases A, C, D and G, with Requirements Management", phases=["P/A", "C", "D", "G/H", "RM"], segment="readiness",
+        stakeholders="Readiness lead; security authority; unit commanders",
+        concerns="How ratings are explained, challenged and protected",
+        props=frameworks("L8 Logical Constraints", "None (fit-for-purpose view)"),
+        blurb="A rating is calculated from source data against a published four-pillar model, explained, and open to a "
+              "commander's override. Combined readiness data is more sensitive than its parts, so it stays on the "
+              "national network and has no route to partners.",
+        height=690,
+        nodes=row(["stk_ready", "g_ready", "p_judge", "drv_threat"], 20, w=220, gap=70)
+        + [box("c_pets", 25, 135, 220, 60), box("o_ready", 315, 135, 200, 60), box("p_data", 955, 135, 220, 60)]
+        + row(["do_rules", "rq_src", "rq_why", "rq_over", "rq_agg"], 260, w=200, h=65, gap=37)
+        + [box("adr_006", 725, 385, 200, 80), box("adr_007", 960, 385, 200, 80),
+           box("ac_ready", 20, 385, 675, 80)]
+        + [box("art_ready", 20, 510, 160, 60), box("ts_nat", 190, 510, 160, 60), box("ts_feed", 360, 510, 160, 60),
+           box("as_decide", 530, 510, 165, 60), box("do_ready", 725, 510, 200, 60)]
+        + [box("ss_k8s", 20, 610, 330, 60), box("ss_feed", 360, 610, 160, 60), box("ac_pdp", 530, 610, 165, 60)],
     ),
     make_view(
         "sharing", "Coalition sharing", "Release part of the picture to partners",
@@ -125,6 +171,83 @@ VIEWS = [
         + [box("ac_picture", 270, 615, 200, 60), box("rq_age", 500, 615, 200, 60), box("o_fresh", 730, 615, 200, 60)],
     ),
     make_view(
+        "cyber-risks", "Cyber risks", "Four threats, the harm they could do and what answers each",
+        viewpoint="Risk and security overlay (Open Group W172)", std="Layered",
+        adm="Phases A and C, with Requirements Management", phases=["P/A", "C", "RM"], segment="cyber",
+        stakeholders="Security authority; cyber defence team; defence board",
+        concerns="What could go wrong, how bad it would be and which control answers it",
+        props=frameworks("None (project-specific view)", "None (fit-for-purpose view)"),
+        blurb="Read each column downwards: threat event, risk, control and the system that provides it. Select a risk to see "
+              "its likelihood, impact and residual risk. Technique numbers come from MITRE ATT&CK. False data keeps the "
+              "highest residual risk, because a plausible wrong number is hard to spot.",
+        height=580,
+        nodes=[box("ba_attacker", 40, 20, 1120, 55)]
+        + row(["te_supply", "te_partner", "te_data", "te_stolen"], 135, w=230, gap=60, x0=0, x1=1200)
+        + row(["rk_supply", "rk_partner", "rk_data", "rk_stolen"], 250, w=230, gap=60, x0=0, x1=1200)
+        + row(["rq_signed", "rq_access", "rq_integrity", "rq_revoke"], 365, w=230, h=65, gap=60, x0=0, x1=1200)
+        + row(["ac_sign", "ac_pdp", "ac_audit", "ac_iam"], 485, w=230, gap=60, x0=0, x1=1200),
+    ),
+    make_view(
+        "cyber-response", "Incident response", "Contain an attack without stopping relief",
+        viewpoint="Layered viewpoint", std="Layered",
+        adm="Phases B and C: Business and Information Systems Architecture", phases=["B", "C"], segment="cyber",
+        stakeholders="Cyber defence team; mission duty officer; relief force commander",
+        concerns="How to contain an attack while a site keeps working",
+        props=frameworks("L4 Logical Activities", "OV-5b Operational Activity Model"),
+        blurb="Before a site is isolated, the mission duty officer checks which relief tasks depend on it. Isolation stops the "
+              "site's sync and refuses its identities, and the site carries on with its own local data. It is rebuilt "
+              "from signed images, and its held reports are checked before they are merged.",
+        height=880,
+        nodes=[box("ba_soc", 200, 20, 980, 50), box("br_duty", 390, 110, 170, 55), box("be_alert", 20, 240, 130, 60),
+               box("bp_respond", 185, 200, 995, 120,
+                   row(["bp_detect", "bp_impact", "bp_isolate", "bp_rebuild", "bp_learn"], 240, w=170, gap=25, x0=185, x1=1180)),
+               box("bo_map", 390, 380, 170, 60), box("bo_play", 950, 380, 110, 60), box("bo_incident", 1070, 380, 110, 60),
+               box("as_detect", 195, 480, 170, 60), box("as_isolate", 585, 480, 330, 60), box("c_ir", 950, 480, 230, 80),
+               box("ac_sense", 20, 610, 130, 60), box("ac_audit", 290, 610, 130, 60), box("ac_orch", 585, 610, 230, 60),
+               box("ac_iam", 990, 610, 190, 60), box("adr_008", 290, 720, 200, 80), box("rq_isolate", 585, 720, 230, 65),
+               box("g_resil", 950, 720, 230, 65), box("o_contain", 760, 810, 240, 60)],
+    ),
+    make_view(
+        "ot-zones", "OT zones", "Water, power and cold storage, kept apart from the site network",
+        viewpoint="Technology and physical viewpoints", std="Layered",
+        adm="Phase D: Technology Architecture", phases=["D"], segment="ot",
+        stakeholders="Field engineers; security authority; suppliers",
+        concerns="What can reach the controllers that people's safety depends on",
+        props=frameworks("P2 Resource Structure", "SV-1 Systems Interface Description"),
+        blurb="Operational technology (OT) means the controllers that run machines. They sit in their own zone, joined to the "
+              "site network by one conduit, following ISA/IEC 62443. Readings leave through a one-way gateway. The only way "
+              "in is a maintenance access point that stays unplugged unless a job is under way.",
+        height=840,
+        nodes=[box("adr_009", 300, 20, 225, 80), box("rq_zone", 605, 25, 210, 70), box("ac_picture", 910, 25, 240, 60),
+               box("z_ot", 20, 170, 520, 390,
+                   row(["eq_water", "eq_power", "eq_cold"], 210, w=150, gap=17, x0=20, x1=540)
+                   + [box("dv_plc", 35, 320, 485, 60), box("dv_panel", 35, 460, 170, 70), box("cn_ot", 270, 440, 250, 100)]),
+               box("z_dmz", 590, 170, 240, 390, [box("n_diode", 605, 355, 210, 60), box("n_jump", 605, 460, 210, 60)]),
+               box("z_site", 880, 170, 300, 390, [box("ac_util", 910, 355, 240, 60), box("n_edge", 910, 460, 240, 60)]),
+               box("rq_vendor", 605, 620, 210, 65), box("rq_passive", 910, 620, 240, 65), box("ac_sense", 910, 740, 240, 60),
+               box("c_ot", 270, 612, 250, 80)],
+    ),
+    make_view(
+        "ot-safety", "OT safety", "Safe to run by hand when every network is off",
+        viewpoint="Layered viewpoint with risk overlay", std="Layered",
+        adm="Phases A and B, with Requirements Management", phases=["P/A", "B", "RM"], segment="ot",
+        stakeholders="Field engineers; site safety officer; relief units",
+        concerns="Whether water, power and medicines stay safe during an attack",
+        props=frameworks("L4 Logical Activities", "OV-5b Operational Activity Model"),
+        blurb="In OT, safety comes before availability, and both come before secrecy. Field engineers and the site safety officer "
+              "can cut the controllers off and run every utility by hand. That limits the harm even if a remote "
+              "connection is abused.",
+        height=740,
+        nodes=[box("ba_eng", 40, 20, 540, 55), box("br_safety", 610, 20, 190, 55),
+               box("bp_util", 20, 130, 700, 120, row(["bp_operate", "bp_maint", "bp_manual"], 170, w=200, gap=30, x0=20, x1=720)),
+               box("bs_util", 780, 170, 180, 60), box("ba_unit", 1010, 170, 170, 60),
+               box("as_util", 40, 320, 200, 60), box("rq_vendor", 270, 320, 200, 65), box("rq_manual", 500, 320, 200, 65),
+               box("p_safe", 750, 320, 190, 65), box("rq_zone", 980, 320, 200, 65),
+               box("ac_util", 40, 440, 200, 60), box("rk_ot", 270, 440, 430, 60), box("g_safe", 750, 440, 190, 60),
+               box("rk_bridge", 980, 440, 200, 60),
+               box("te_ot", 270, 550, 430, 60), box("te_bridge", 980, 550, 200, 60), box("ba_attacker", 270, 660, 910, 55)],
+    ),
+    make_view(
         "deployment", "Deployment", "Where the slice runs, with and without a link",
         viewpoint="Technology and physical viewpoints", std="Layered",
         adm="Phase D: Technology Architecture", phases=["D"], segment="technology",
@@ -150,33 +273,36 @@ VIEWS = [
         + [box("cn_field", 40, 620, 320, 60), box("cn_sat", 390, 620, 300, 60), box("cn_msn", 730, 620, 430, 60)],
     ),
     make_view(
-        "roadmap", "Roadmap", "Two increments to a shared picture",
+        "roadmap", "Roadmap", "Three increments, each useful on its own",
         viewpoint="Implementation and migration viewpoint", std="Implementation and Migration",
         adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
         stakeholders="Defence board; delivery team",
         concerns="What arrives when, and which gap it closes",
         props=frameworks("Cr Capability Roadmap", "PV-2 Project Timelines"),
         blurb="The national picture is useful on its own, so it comes first. Sharing with partners follows once labels are in "
-              "daily use. Dates and costs are sample values.",
+              "daily use. The readiness view needs the supply picture as one of its four inputs, so it comes last. "
+              "Cyber defence and OT security start with the first increment, because no site is authorized without them. Dates and costs are sample values.",
         height=450,
-        nodes=row(["pl_base", "pl_1", "pl_2"], 20, w=290, h=70, gap=110)
-        + row(["gap_off", "gap_share"], 145, w=230, gap=170)
-        + row(["dl1", "dl2"], 250, w=290, gap=110, x0=400, x1=1200)
-        + row(["ie_fund", "wp1", "wp2"], 365, w=290, gap=110),
+        nodes=row(["pl_base", "pl_1", "pl_2", "pl_3"], 20, w=240, h=70, gap=60)
+        + row(["gap_off", "gap_share", "gap_ready"], 145, w=210, gap=90)
+        + row(["dl1", "dl2", "dl3"], 250, w=240, gap=60, x0=300, x1=1200)
+        + [box("ie_fund", 30, 250, 240, 60)]
+        + row(["wp4", "wp1", "wp2", "wp3"], 365, w=240, gap=60),
     ),
     make_view(
-        "decisions", "Decisions", "Architecture decisions for the slice",
+        "decisions", "Decisions", "Architecture decisions",
         viewpoint="Architecture governance viewpoint", std="Layered",
         adm="Phase G: Implementation Governance", phases=["G/H"], segment="governance",
         stakeholders="Design authority; security authority",
         concerns="Which decisions bind the design, and why",
         props=frameworks("None (project-specific view)", "None (fit-for-purpose view)"),
-        blurb="Five proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
+        blurb="Nine proposed decisions, the design authority that holds them, and what each one binds. Select a decision to read "
               "its context, the rejected option and the consequence.",
-        height=460,
-        nodes=row(["ba_da"], 20, w=230)
-        + [box("bo_reg", 15, 130, 1170, 165,
-               row(["adr_001", "adr_002", "adr_003", "adr_004", "adr_005"], 170, w=215, h=110, gap=15, x0=15, x1=1185))]
-        + row(["rq_offline", "coa_label", "rq_label", "rq_auto", "coa_incr", "c_ctrl"], 365, w=180, h=65, gap=16),
+        height=570,
+        nodes=row(["rq_offline", "coa_label", "rq_auto", "coa_incr", "c_ctrl"], 20, w=205, h=65, gap=25, x0=15, x1=1185)
+        + [box("bo_reg", 15, 135, 1170, 275,
+               row([f"adr_00{i}" for i in range(1, 6)], 175, w=205, h=100, gap=25, x0=15, x1=1185)
+               + row([f"adr_00{i}" for i in range(6, 10)], 295, w=205, h=100, gap=25, x0=15, x1=955))]
+        + row(["rq_over", "rq_agg", "rq_isolate", "rq_zone", "ba_da"], 470, w=205, h=65, gap=25, x0=15, x1=1185),
     ),
 ]

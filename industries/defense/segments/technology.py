@@ -35,6 +35,9 @@ ELEMENTS = {
     'art_picture': ('Artifact', 'Supply picture container', 'Signed container image.'),
     'art_gateway': ('Artifact', 'Partner gateway container', 'Signed container image.'),
     'rq_sync': ('Requirement', 'Resume and reconcile after a break', 'No report is lost, and conflicts are shown to a planner.'),
+    'ss_feed': ('SystemSoftware', 'Integration runtime', 'Runs the scheduled feeds and retries the ones that fail.'),
+    'ts_feed': ('TechnologyService', 'Daily data feeds', 'Brings status from the source systems and reports a missed feed.'),
+    'art_ready': ('Artifact', 'Readiness container', 'Signed container image.'),
 }
 
 PROPERTIES = {
@@ -84,4 +87,14 @@ RELATIONSHIPS = [
     R('id-rel-540', 'cn_sat', 'Realization', 'cap_conn'),
     R('id-rel-541', 'ts_nat', 'Serving', 'ac_pdp'),
     R('id-rel-542', 'n_guard', 'Association', 'n_nat'),
+    R('id-rel-543', 'n_nat', 'Composition', 'ss_feed'),
+    R('id-rel-544', 'ss_feed', 'Realization', 'ts_feed'),
+    R('id-rel-545', 'ts_feed', 'Serving', 'ac_ready'),
+    R('id-rel-546', 'ts_nat', 'Serving', 'ac_ready'),
+    R('id-rel-547', 'ss_k8s', 'Assignment', 'art_ready'),
+    R('id-rel-548', 'art_ready', 'Realization', 'ac_ready'),
+    R('id-rel-549', 'ts_local', 'Serving', 'ac_sense'),
+    R('id-rel-550', 'ts_local', 'Serving', 'ac_util'),
+    R('id-rel-551', 'ts_nat', 'Serving', 'ac_orch'),
+    R('id-rel-552', 'n_edge', 'Association', 'n_diode'),
 ]
