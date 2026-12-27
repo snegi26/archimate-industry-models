@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-skyarc-airways-model" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
   <name xml:lang="en">SkyArc Airways: ArchiMate 3.2 enterprise model</name>
-  <documentation xml:lang="en">A fictional Class 1 North American and transatlantic network airline modelled across every ArchiMate layer: motivation, strategy, business, application, technology, physical and implementation &amp; migration. Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. Content is partitioned into twelve domain segments (see the organizations folders). Financial figures are in EUR, the group reporting currency.</documentation>
+  <documentation xml:lang="en">A fictional Class 1 North American and transatlantic network airline modelled across every ArchiMate layer: motivation, strategy, business, application, technology, physical and implementation &amp; migration. Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. Content is partitioned into thirteen domain segments (see the organizations folders). Financial figures are in EUR, the group reporting currency.</documentation>
   <elements>
     <element identifier="id-stk_pax" xsi:type="Stakeholder">
       <name xml:lang="en">Passengers</name>
@@ -1002,6 +1002,66 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-cap_corp" xsi:type="Capability">
+      <name xml:lang="en">Corporate services</name>
+      <documentation xml:lang="en">Back-office capabilities every business unit relies on; no vendor named at this level.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_r2r" xsi:type="Capability">
+      <name xml:lang="en">Record to report</name>
+      <documentation xml:lang="en">General ledger, financial close, consolidation and statutory reporting.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_p2p" xsi:type="Capability">
+      <name xml:lang="en">Procure to pay</name>
+      <documentation xml:lang="en">Buying fuel, parts, airport and ground services, and paying suppliers.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_h2r" xsi:type="Capability">
+      <name xml:lang="en">Hire to retire</name>
+      <documentation xml:lang="en">Recruit, onboard, move, pay and exit staff and crew, with one worker record.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">1</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-rq_ndc" xsi:type="Requirement">
       <name xml:lang="en">Support NDC offer and order APIs</name>
       <documentation xml:lang="en">Agencies and aggregators shop and book through IATA NDC schemas.</documentation>
@@ -1967,6 +2027,177 @@
     <element identifier="id-bf_revacct" xsi:type="BusinessFunction">
       <name xml:lang="en">Revenue accounting function</name>
       <documentation xml:lang="en">Takes payment, accounts for orders and settles with partners.</documentation>
+    </element>
+    <element identifier="id-bp_r2r" xsi:type="BusinessProcess">
+      <name xml:lang="en">Close the books</name>
+      <documentation xml:lang="en">Post journals from revenue accounting and procurement, close the month and report.</documentation>
+    </element>
+    <element identifier="id-bp_p2p" xsi:type="BusinessProcess">
+      <name xml:lang="en">Buy and pay suppliers</name>
+      <documentation xml:lang="en">Requisition, order, receive, match the invoice and pay.</documentation>
+    </element>
+    <element identifier="id-ac_erp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">ERP (finance &amp; procurement)</name>
+      <documentation xml:lang="en">Architecture building block: general ledger, controlling, procurement and payables.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_s4" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP S/4HANA Cloud Private Edition</name>
+      <documentation xml:lang="en">Solution building block for the ERP, run by SAP under a RISE with SAP subscription.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_btp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP Business Technology Platform (extensions)</name>
+      <documentation xml:lang="en">Where airline-specific ERP and HR extensions live, outside the standard core, using released APIs.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as_gl" xsi:type="ApplicationService">
+      <name xml:lang="en">General ledger &amp; financial close</name>
+      <documentation xml:lang="en">Posts journals and supports the monthly close.</documentation>
+    </element>
+    <element identifier="id-as_proc" xsi:type="ApplicationService">
+      <name xml:lang="en">Purchasing &amp; payables</name>
+      <documentation xml:lang="en">Purchase orders, goods receipt, invoice matching and supplier payment.</documentation>
+    </element>
+    <element identifier="id-do_journal" xsi:type="DataObject">
+      <name xml:lang="en">Journal entry</name>
+      <documentation xml:lang="en">Summarised revenue, settlement and payroll postings to the general ledger.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Chief financial officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">10 years</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do_po" xsi:type="DataObject">
+      <name xml:lang="en">Purchase order &amp; supplier invoice</name>
+      <documentation xml:lang="en">Fuel, parts and service purchases with their matched invoices.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Chief procurement officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">10 years</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ba_sap" xsi:type="BusinessActor">
+      <name xml:lang="en">SAP (vendor)</name>
+      <documentation xml:lang="en">Supplier of the ERP and core HR software and the cloud services that run them.</documentation>
+    </element>
+    <element identifier="id-ct_sap" xsi:type="Contract">
+      <name xml:lang="en">SAP cloud subscription (RISE with SAP &amp; SuccessFactors)</name>
+      <documentation xml:lang="en">One vendor agreement covering both services: service levels, data location, audit rights and exit.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">Availability, support and recovery targets per SAP service description (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">SAP data centres in Canada for both services; EU staff data under GDPR transfer terms</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">SAP's independent audit reports (SOC 1, SOC 2) plus contractual audit clauses</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Data export in standard formats and an assisted exit period (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-n_sap_pce" xsi:type="Node">
+      <name xml:lang="en">SAP-managed private cloud (S/4HANA)</name>
+      <documentation xml:lang="en">Vendor-run hosting outside the SkyArc Azure boundary, in an SAP Canadian data centre.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-n_sap_sf" xsi:type="Node">
+      <name xml:lang="en">SAP SuccessFactors SaaS tenant</name>
+      <documentation xml:lang="en">Vendor-run multi-tenant service outside the SkyArc Azure boundary, in an SAP Canadian data centre.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_legacyerp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Legacy on-premises finance &amp; HR systems</name>
+      <documentation xml:lang="en">Ageing ERP and HR packages in the airline data centre, retired by WP12.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ba_people" xsi:type="BusinessActor">
+      <name xml:lang="en">People division</name>
+      <documentation xml:lang="en">Owns hiring, worker data, organisation structure and pay for staff and crew.</documentation>
+    </element>
+    <element identifier="id-bp_h2r" xsi:type="BusinessProcess">
+      <name xml:lang="en">Manage the worker lifecycle</name>
+      <documentation xml:lang="en">Hire, onboard, change role or base, and exit staff and crew.</documentation>
+    </element>
+    <element identifier="id-be_jml" xsi:type="BusinessEvent">
+      <name xml:lang="en">Joiner, mover or leaver</name>
+      <documentation xml:lang="en">A hire, transfer or exit recorded in core HR; it drives access and crew records downstream.</documentation>
+    </element>
+    <element identifier="id-ac_hcm" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Core HR (HCM)</name>
+      <documentation xml:lang="en">Architecture building block: worker records, organisation structure and lifecycle events.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_sf" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP SuccessFactors Employee Central</name>
+      <documentation xml:lang="en">Solution building block for core HR and the system of record for every worker.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-as_worker" xsi:type="ApplicationService">
+      <name xml:lang="en">Worker record service</name>
+      <documentation xml:lang="en">Publishes worker data and joiner, mover and leaver events to other systems.</documentation>
+    </element>
+    <element identifier="id-do_worker" xsi:type="DataObject">
+      <name xml:lang="en">Worker record</name>
+      <documentation xml:lang="en">Identity, job, organisation, base, cost centre and employment status of each employee and contractor.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Confidential (personal data)</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Chief people officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">Employment plus 7 years</value>
+        </property>
+      </properties>
     </element>
     <element identifier="id-grp_data" xsi:type="Grouping">
       <name xml:lang="en">Data &amp; analytics</name>
@@ -4787,6 +5018,133 @@
       <name xml:lang="en">CR-004 Cyber and OT security uplift (v8)</name>
       <documentation xml:lang="en">Rising attacks on aviation suppliers and OT; reopened Phases B to D for the security architecture and added WP11.</documentation>
     </element>
+    <element identifier="id-wp12" xsi:type="WorkPackage">
+      <name xml:lang="en">ERP &amp; HR on SAP (S/4HANA and SuccessFactors)</name>
+      <documentation xml:lang="en">Move finance, procurement and core HR to SAP cloud services, integrate them and retire the legacy packages.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">22.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">7.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Fund in 2027 (legacy end of support)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-dl12" xsi:type="Deliverable">
+      <name xml:lang="en">S/4HANA and SuccessFactors live; legacy finance and HR retired</name>
+      <documentation xml:lang="en">Month-end close on S/4HANA; every worker mastered in SuccessFactors and provisioned to Entra ID from it.</documentation>
+    </element>
+    <element identifier="id-ctr_wp12" xsi:type="Contract">
+      <name xml:lang="en">Architecture contract: WP12 ERP &amp; HR on SAP</name>
+      <documentation xml:lang="en">Agreement between the architecture board and the WP12 delivery team: scope, conformance to the ADRs and standards, review gates and waivers.</documentation>
+    </element>
+    <element identifier="id-gap_erp" xsi:type="Gap">
+      <name xml:lang="en">Back-office gap</name>
+      <documentation xml:lang="en">Ageing on-premises finance and HR packages with manual feeds to identity and crew systems.</documentation>
+    </element>
+    <element identifier="id-adr_022" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-022 One SAP suite for ERP and core HR</name>
+      <documentation xml:lang="en">S/4HANA for finance and procurement and SuccessFactors for core HR, from one vendor under one agreement, instead of best of breed.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Proposed (2027)</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Enterprise applications</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">CFO &amp; Chief people officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">At each SAP contract renewal</value>
+        </property>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">One SAP suite (S/4HANA + SuccessFactors)</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">WP12</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_023" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-023 Core HR is the worker system of record</name>
+      <documentation xml:lang="en">SuccessFactors masters every worker; joiner, mover and leaver events drive Entra ID accounts and crew records.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Proposed (2027)</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Identity &amp; data</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Chief people officer &amp; CISO</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Annually</value>
+        </property>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">SuccessFactors as worker system of record</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">WP12, WP11</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_024" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-024 Clean core for ERP and HR</name>
+      <documentation xml:lang="en">Keep S/4HANA and SuccessFactors standard; extend only through released APIs on SAP BTP or the Azure platform.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Proposed (2027)</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Enterprise applications</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Enterprise architect</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Every release upgrade</value>
+        </property>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Standard core + side-by-side extensions</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">WP12</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cr_005" xsi:type="BusinessObject">
+      <name xml:lang="en">CR-005 Replace legacy finance and HR with SAP (v9)</name>
+      <documentation xml:lang="en">Legacy packages near end of support; reopened Phases B to E for the back office and added WP12.</documentation>
+    </element>
+    <element identifier="id-rq_sorworker" xsi:type="Requirement">
+      <name xml:lang="en">One system of record for every worker</name>
+      <documentation xml:lang="en">Accounts, access and crew records are created, changed and removed only from core HR events.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Information security policy; ADR-023</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_cleancore" xsi:type="Requirement">
+      <name xml:lang="en">No modifications to the ERP or HR core</name>
+      <documentation xml:lang="en">Extensions use released APIs and run outside the core so upgrades stay routine.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Should</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">Architecture principle: standard patterns; ADR-024</value>
+        </property>
+      </properties>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-stk_pax" target="id-drv_digital" xsi:type="Association"/>
@@ -6482,6 +6840,158 @@
     <relationship identifier="id-rel-1397" source="id-cr_004" target="id-wp11" xsi:type="Association">
       <name xml:lang="en">funded by</name>
     </relationship>
+    <relationship identifier="id-rel-1398" source="id-cap_corp" target="id-cap_r2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1399" source="id-cap_corp" target="id-cap_p2p" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1400" source="id-cap_corp" target="id-cap_h2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1401" source="id-bp_r2r" target="id-cap_r2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1402" source="id-bp_p2p" target="id-cap_p2p" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1403" source="id-bp_h2r" target="id-cap_h2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1404" source="id-ba_fin" target="id-bp_r2r" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1405" source="id-ba_fin" target="id-bp_p2p" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1406" source="id-ba_people" target="id-bp_h2r" xsi:type="Assignment"/>
+    <relationship identifier="id-rel-1407" source="id-bp_settle" target="id-bp_r2r" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1408" source="id-bp_h2r" target="id-be_jml" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1409" source="id-bp_h2r" target="id-do_worker" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1410" source="id-ac_s4" target="id-ac_erp" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1411" source="id-ac_sf" target="id-ac_hcm" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1412" source="id-ac_erp" target="id-as_gl" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1413" source="id-ac_erp" target="id-as_proc" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1414" source="id-ac_hcm" target="id-as_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1415" source="id-as_gl" target="id-bp_r2r" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1416" source="id-as_proc" target="id-bp_p2p" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1417" source="id-as_worker" target="id-bp_h2r" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1418" source="id-ac_erp" target="id-do_journal" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1419" source="id-ac_erp" target="id-do_po" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1420" source="id-ac_hcm" target="id-do_worker" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1421" source="id-ac_btp" target="id-ac_s4" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1422" source="id-ac_btp" target="id-ac_sf" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1423" source="id-ba_sap" target="id-ct_sap" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1424" source="id-ba_airline" target="id-ct_sap" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1425" source="id-ct_sap" target="id-ac_s4" xsi:type="Association">
+      <name xml:lang="en">covers</name>
+    </relationship>
+    <relationship identifier="id-rel-1426" source="id-ct_sap" target="id-ac_sf" xsi:type="Association">
+      <name xml:lang="en">covers</name>
+    </relationship>
+    <relationship identifier="id-rel-1427" source="id-ct_sap" target="id-ac_btp" xsi:type="Association">
+      <name xml:lang="en">covers</name>
+    </relationship>
+    <relationship identifier="id-rel-1428" source="id-ct_sap" target="id-n_sap_pce" xsi:type="Association">
+      <name xml:lang="en">covers</name>
+    </relationship>
+    <relationship identifier="id-rel-1429" source="id-ct_sap" target="id-n_sap_sf" xsi:type="Association">
+      <name xml:lang="en">covers</name>
+    </relationship>
+    <relationship identifier="id-rel-1430" source="id-ba_sap" target="id-n_sap_pce" xsi:type="Association">
+      <name xml:lang="en">operates</name>
+    </relationship>
+    <relationship identifier="id-rel-1431" source="id-ba_sap" target="id-n_sap_sf" xsi:type="Association">
+      <name xml:lang="en">operates</name>
+    </relationship>
+    <relationship identifier="id-rel-1432" source="id-n_sap_pce" target="id-ac_s4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1433" source="id-n_sap_sf" target="id-ac_sf" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1434" source="id-loc_ca" target="id-n_sap_pce" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1435" source="id-loc_ca" target="id-n_sap_sf" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1436" source="id-ct_sap" target="id-c_pipeda" xsi:type="Association">
+      <name xml:lang="en">data terms</name>
+    </relationship>
+    <relationship identifier="id-rel-1437" source="id-ct_sap" target="id-c_gdpr" xsi:type="Association">
+      <name xml:lang="en">data terms</name>
+    </relationship>
+    <relationship identifier="id-rel-1438" source="id-bp_tprm" target="id-ct_sap" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1439" source="id-ac_sf" target="id-ss_iam" xsi:type="Flow">
+      <name xml:lang="en">joiner, mover and leaver events</name>
+    </relationship>
+    <relationship identifier="id-rel-1440" source="id-ac_sf" target="id-ac_crew" xsi:type="Flow">
+      <name xml:lang="en">crew master data: base, rank, contract</name>
+    </relationship>
+    <relationship identifier="id-rel-1441" source="id-ac_sf" target="id-ac_s4" xsi:type="Flow">
+      <name xml:lang="en">cost centres and employee vendors</name>
+    </relationship>
+    <relationship identifier="id-rel-1442" source="id-ac_settle" target="id-ac_s4" xsi:type="Flow">
+      <name xml:lang="en">revenue and settlement journals</name>
+    </relationship>
+    <relationship identifier="id-rel-1443" source="id-ac_mro" target="id-ac_s4" xsi:type="Flow">
+      <name xml:lang="en">parts requisitions</name>
+    </relationship>
+    <relationship identifier="id-rel-1444" source="id-ac_s4" target="id-ac_mro" xsi:type="Flow">
+      <name xml:lang="en">purchase orders and receipts</name>
+    </relationship>
+    <relationship identifier="id-rel-1445" source="id-ac_s4" target="id-ac_lake" xsi:type="Flow">
+      <name xml:lang="en">finance data products</name>
+    </relationship>
+    <relationship identifier="id-rel-1446" source="id-ac_intcp" target="id-ac_s4" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1447" source="id-ac_intcp" target="id-ac_sf" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1448" source="id-be_jml" target="id-rq_sorworker" xsi:type="Association"/>
+    <relationship identifier="id-rel-1449" source="id-ac_sf" target="id-rq_sorworker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1450" source="id-ac_btp" target="id-rq_cleancore" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1451" source="id-bo_sor" target="id-do_worker" xsi:type="Association">
+      <name xml:lang="en">mastered in core HR</name>
+    </relationship>
+    <relationship identifier="id-rel-1452" source="id-wp_prog" target="id-wp12" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1453" source="id-wp12" target="id-dl12" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1454" source="id-ctr_wp12" target="id-wp12" xsi:type="Association">
+      <name xml:lang="en">governs</name>
+    </relationship>
+    <relationship identifier="id-rel-1455" source="id-ba_arb" target="id-ctr_wp12" xsi:type="Association">
+      <name xml:lang="en">party to</name>
+    </relationship>
+    <relationship identifier="id-rel-1456" source="id-bp_review" target="id-ctr_wp12" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="id-rel-1457" source="id-pl_base" target="id-ac_legacyerp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1458" source="id-pl_tr" target="id-ac_legacyerp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1459" source="id-pl_d1" target="id-ac_legacyerp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1460" source="id-pl_tgt" target="id-ac_s4" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1461" source="id-pl_tgt" target="id-ac_sf" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1462" source="id-pl_tgt" target="id-ac_btp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1463" source="id-pl_eco" target="id-ac_s4" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1464" source="id-pl_eco" target="id-ac_sf" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1465" source="id-pl_eco" target="id-ac_btp" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1466" source="id-gap_erp" target="id-pl_base" xsi:type="Association"/>
+    <relationship identifier="id-rel-1467" source="id-gap_erp" target="id-pl_tgt" xsi:type="Association"/>
+    <relationship identifier="id-rel-1468" source="id-ac_legacyerp" target="id-as_gl" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1469" source="id-n_dc" target="id-ac_legacyerp" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1470" source="id-bo_adrreg" target="id-adr_022" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1471" source="id-adr_022" target="id-wp12" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1472" source="id-bo_adrreg" target="id-adr_023" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1473" source="id-adr_023" target="id-wp12" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1474" source="id-bo_adrreg" target="id-adr_024" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1475" source="id-adr_024" target="id-wp12" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1476" source="id-adr_022" target="id-ac_s4" xsi:type="Association"/>
+    <relationship identifier="id-rel-1477" source="id-adr_022" target="id-ac_sf" xsi:type="Association"/>
+    <relationship identifier="id-rel-1478" source="id-adr_022" target="id-ct_sap" xsi:type="Association"/>
+    <relationship identifier="id-rel-1479" source="id-adr_022" target="id-ba_sap" xsi:type="Association"/>
+    <relationship identifier="id-rel-1480" source="id-adr_023" target="id-rq_sorworker" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1481" source="id-adr_023" target="id-do_worker" xsi:type="Association"/>
+    <relationship identifier="id-rel-1482" source="id-adr_023" target="id-ss_iam" xsi:type="Association"/>
+    <relationship identifier="id-rel-1483" source="id-adr_023" target="id-wp11" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
+    <relationship identifier="id-rel-1484" source="id-adr_024" target="id-rq_cleancore" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1485" source="id-adr_024" target="id-ac_btp" xsi:type="Association"/>
+    <relationship identifier="id-rel-1486" source="id-adr_024" target="id-p_stdpat" xsi:type="Association"/>
+    <relationship identifier="id-rel-1487" source="id-bo_crlog" target="id-cr_005" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1488" source="id-cr_005" target="id-adr_022" xsi:type="Association">
+      <name xml:lang="en">raised</name>
+    </relationship>
+    <relationship identifier="id-rel-1489" source="id-cr_005" target="id-adr_023" xsi:type="Association">
+      <name xml:lang="en">raised</name>
+    </relationship>
+    <relationship identifier="id-rel-1490" source="id-cr_005" target="id-adr_024" xsi:type="Association">
+      <name xml:lang="en">raised</name>
+    </relationship>
+    <relationship identifier="id-rel-1491" source="id-cr_005" target="id-wp12" xsi:type="Association">
+      <name xml:lang="en">funded by</name>
+    </relationship>
   </relationships>
   <organizations>
     <item>
@@ -6558,6 +7068,10 @@
         <item identifierRef="id-cap_csf_rs"/>
         <item identifierRef="id-cap_csf_rc"/>
         <item identifierRef="id-cap_otsec"/>
+        <item identifierRef="id-cap_corp"/>
+        <item identifierRef="id-cap_r2r"/>
+        <item identifierRef="id-cap_p2p"/>
+        <item identifierRef="id-cap_h2r"/>
       </item>
     </item>
     <item>
@@ -6642,6 +7156,16 @@
         <item identifierRef="id-bo_liab"/>
         <item identifierRef="id-ba_fin"/>
         <item identifierRef="id-bf_revacct"/>
+        <item identifierRef="id-bp_r2r"/>
+        <item identifierRef="id-bp_p2p"/>
+        <item identifierRef="id-ba_sap"/>
+        <item identifierRef="id-ct_sap"/>
+      </item>
+      <item>
+        <label xml:lang="en">People</label>
+        <item identifierRef="id-ba_people"/>
+        <item identifierRef="id-bp_h2r"/>
+        <item identifierRef="id-be_jml"/>
       </item>
       <item>
         <label xml:lang="en">IT: data &amp; AI</label>
@@ -6777,6 +7301,11 @@
         <item identifierRef="id-ctr_wp11"/>
         <item identifierRef="id-adr_021"/>
         <item identifierRef="id-cr_004"/>
+        <item identifierRef="id-ctr_wp12"/>
+        <item identifierRef="id-adr_022"/>
+        <item identifierRef="id-adr_023"/>
+        <item identifierRef="id-adr_024"/>
+        <item identifierRef="id-cr_005"/>
       </item>
     </item>
     <item>
@@ -6861,6 +7390,21 @@
         <item identifierRef="id-as_pay"/>
         <item identifierRef="id-ac_settle"/>
         <item identifierRef="id-do_acct"/>
+        <item identifierRef="id-ac_erp"/>
+        <item identifierRef="id-ac_s4"/>
+        <item identifierRef="id-ac_btp"/>
+        <item identifierRef="id-as_gl"/>
+        <item identifierRef="id-as_proc"/>
+        <item identifierRef="id-do_journal"/>
+        <item identifierRef="id-do_po"/>
+        <item identifierRef="id-ac_legacyerp"/>
+      </item>
+      <item>
+        <label xml:lang="en">People</label>
+        <item identifierRef="id-ac_hcm"/>
+        <item identifierRef="id-ac_sf"/>
+        <item identifierRef="id-as_worker"/>
+        <item identifierRef="id-do_worker"/>
       </item>
       <item>
         <label xml:lang="en">IT: data &amp; AI</label>
@@ -6927,6 +7471,11 @@
     </item>
     <item>
       <label xml:lang="en">Technology &amp; Physical</label>
+      <item>
+        <label xml:lang="en">Finance</label>
+        <item identifierRef="id-n_sap_pce"/>
+        <item identifierRef="id-n_sap_sf"/>
+      </item>
       <item>
         <label xml:lang="en">IT: technology &amp; cloud</label>
         <item identifierRef="id-n_cloud"/>
@@ -7144,6 +7693,11 @@
         <item identifierRef="id-rq_dayone"/>
         <item identifierRef="id-rq_tsaexit"/>
       </item>
+      <item>
+        <label xml:lang="en">Enterprise architecture &amp; transformation</label>
+        <item identifierRef="id-rq_sorworker"/>
+        <item identifierRef="id-rq_cleancore"/>
+      </item>
     </item>
     <item>
       <label xml:lang="en">Implementation &amp; Migration</label>
@@ -7187,6 +7741,9 @@
         <item identifierRef="id-wp11"/>
         <item identifierRef="id-dl11"/>
         <item identifierRef="id-gap_cyber"/>
+        <item identifierRef="id-wp12"/>
+        <item identifierRef="id-dl12"/>
+        <item identifierRef="id-gap_erp"/>
       </item>
     </item>
     <item>
@@ -7434,6 +7991,10 @@
         <item identifierRef="id-rel-1210"/>
         <item identifierRef="id-rel-1211"/>
         <item identifierRef="id-rel-1291"/>
+        <item identifierRef="id-rel-1398"/>
+        <item identifierRef="id-rel-1399"/>
+        <item identifierRef="id-rel-1400"/>
+        <item identifierRef="id-rel-1424"/>
       </item>
       <item>
         <label xml:lang="en">Passenger commercial</label>
@@ -7554,6 +8115,9 @@
         <item identifierRef="id-rel-1108"/>
         <item identifierRef="id-rel-1109"/>
         <item identifierRef="id-rel-1110"/>
+        <item identifierRef="id-rel-1446"/>
+        <item identifierRef="id-rel-1447"/>
+        <item identifierRef="id-rel-1451"/>
       </item>
       <item>
         <label xml:lang="en">Cargo</label>
@@ -7721,6 +8285,7 @@
         <item identifierRef="id-rel-1112"/>
         <item identifierRef="id-rel-1113"/>
         <item identifierRef="id-rel-1335"/>
+        <item identifierRef="id-rel-1443"/>
       </item>
       <item>
         <label xml:lang="en">Finance</label>
@@ -7740,6 +8305,53 @@
         <item identifierRef="id-rel-1119"/>
         <item identifierRef="id-rel-1120"/>
         <item identifierRef="id-rel-1121"/>
+        <item identifierRef="id-rel-1401"/>
+        <item identifierRef="id-rel-1402"/>
+        <item identifierRef="id-rel-1404"/>
+        <item identifierRef="id-rel-1405"/>
+        <item identifierRef="id-rel-1407"/>
+        <item identifierRef="id-rel-1410"/>
+        <item identifierRef="id-rel-1412"/>
+        <item identifierRef="id-rel-1413"/>
+        <item identifierRef="id-rel-1415"/>
+        <item identifierRef="id-rel-1416"/>
+        <item identifierRef="id-rel-1418"/>
+        <item identifierRef="id-rel-1419"/>
+        <item identifierRef="id-rel-1421"/>
+        <item identifierRef="id-rel-1422"/>
+        <item identifierRef="id-rel-1423"/>
+        <item identifierRef="id-rel-1425"/>
+        <item identifierRef="id-rel-1426"/>
+        <item identifierRef="id-rel-1427"/>
+        <item identifierRef="id-rel-1428"/>
+        <item identifierRef="id-rel-1429"/>
+        <item identifierRef="id-rel-1430"/>
+        <item identifierRef="id-rel-1431"/>
+        <item identifierRef="id-rel-1432"/>
+        <item identifierRef="id-rel-1433"/>
+        <item identifierRef="id-rel-1436"/>
+        <item identifierRef="id-rel-1437"/>
+        <item identifierRef="id-rel-1442"/>
+        <item identifierRef="id-rel-1444"/>
+        <item identifierRef="id-rel-1445"/>
+        <item identifierRef="id-rel-1450"/>
+        <item identifierRef="id-rel-1468"/>
+      </item>
+      <item>
+        <label xml:lang="en">People</label>
+        <item identifierRef="id-rel-1403"/>
+        <item identifierRef="id-rel-1406"/>
+        <item identifierRef="id-rel-1408"/>
+        <item identifierRef="id-rel-1409"/>
+        <item identifierRef="id-rel-1411"/>
+        <item identifierRef="id-rel-1414"/>
+        <item identifierRef="id-rel-1417"/>
+        <item identifierRef="id-rel-1420"/>
+        <item identifierRef="id-rel-1439"/>
+        <item identifierRef="id-rel-1440"/>
+        <item identifierRef="id-rel-1441"/>
+        <item identifierRef="id-rel-1448"/>
+        <item identifierRef="id-rel-1449"/>
       </item>
       <item>
         <label xml:lang="en">IT: data &amp; AI</label>
@@ -7999,6 +8611,9 @@
         <item identifierRef="id-rel-1349"/>
         <item identifierRef="id-rel-1350"/>
         <item identifierRef="id-rel-1351"/>
+        <item identifierRef="id-rel-1434"/>
+        <item identifierRef="id-rel-1435"/>
+        <item identifierRef="id-rel-1469"/>
       </item>
       <item>
         <label xml:lang="en">Safety, security &amp; compliance</label>
@@ -8164,6 +8779,7 @@
         <item identifierRef="id-rel-1334"/>
         <item identifierRef="id-rel-1336"/>
         <item identifierRef="id-rel-1352"/>
+        <item identifierRef="id-rel-1438"/>
       </item>
       <item>
         <label xml:lang="en">Corporate development</label>
@@ -8639,6 +9255,44 @@
         <item identifierRef="id-rel-1395"/>
         <item identifierRef="id-rel-1396"/>
         <item identifierRef="id-rel-1397"/>
+        <item identifierRef="id-rel-1452"/>
+        <item identifierRef="id-rel-1453"/>
+        <item identifierRef="id-rel-1454"/>
+        <item identifierRef="id-rel-1455"/>
+        <item identifierRef="id-rel-1456"/>
+        <item identifierRef="id-rel-1457"/>
+        <item identifierRef="id-rel-1458"/>
+        <item identifierRef="id-rel-1459"/>
+        <item identifierRef="id-rel-1460"/>
+        <item identifierRef="id-rel-1461"/>
+        <item identifierRef="id-rel-1462"/>
+        <item identifierRef="id-rel-1463"/>
+        <item identifierRef="id-rel-1464"/>
+        <item identifierRef="id-rel-1465"/>
+        <item identifierRef="id-rel-1466"/>
+        <item identifierRef="id-rel-1467"/>
+        <item identifierRef="id-rel-1470"/>
+        <item identifierRef="id-rel-1471"/>
+        <item identifierRef="id-rel-1472"/>
+        <item identifierRef="id-rel-1473"/>
+        <item identifierRef="id-rel-1474"/>
+        <item identifierRef="id-rel-1475"/>
+        <item identifierRef="id-rel-1476"/>
+        <item identifierRef="id-rel-1477"/>
+        <item identifierRef="id-rel-1478"/>
+        <item identifierRef="id-rel-1479"/>
+        <item identifierRef="id-rel-1480"/>
+        <item identifierRef="id-rel-1481"/>
+        <item identifierRef="id-rel-1482"/>
+        <item identifierRef="id-rel-1483"/>
+        <item identifierRef="id-rel-1484"/>
+        <item identifierRef="id-rel-1485"/>
+        <item identifierRef="id-rel-1486"/>
+        <item identifierRef="id-rel-1487"/>
+        <item identifierRef="id-rel-1488"/>
+        <item identifierRef="id-rel-1489"/>
+        <item identifierRef="id-rel-1490"/>
+        <item identifierRef="id-rel-1491"/>
       </item>
     </item>
     <item>
@@ -8668,6 +9322,10 @@
         <label xml:lang="en">Operations</label>
         <item identifierRef="id-view-disruption"/>
         <item identifierRef="id-view-class1-na"/>
+      </item>
+      <item>
+        <label xml:lang="en">People</label>
+        <item identifierRef="id-view-erp-hr"/>
       </item>
       <item>
         <label xml:lang="en">IT: data &amp; AI</label>
@@ -8802,6 +9460,18 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-33" type="string">
       <name xml:lang="en">NIST CSF 2.0 function</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-34" type="string">
+      <name xml:lang="en">Service level</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-35" type="string">
+      <name xml:lang="en">Data location</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-36" type="string">
+      <name xml:lang="en">Audit rights</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-37" type="string">
+      <name xml:lang="en">Exit terms</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>
@@ -13631,8 +14301,8 @@
         <connection identifier="id-conn-touchpoints-027" relationshipRef="id-rel-187" xsi:type="Relationship" source="id-node-touchpoints-027" target="id-node-touchpoints-028"/>
       </view>
       <view identifier="id-view-decisions" xsi:type="Diagram" viewpoint="Layered">
-        <name xml:lang="en">Architecture decision register (ADR-001 to ADR-021)</name>
-        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance, and Phase H. The twenty-one binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to see the elements it decides about and the work packages that fund it; the register below the diagrams lists them all. Deviations go through the time-boxed exception process.</documentation>
+        <name xml:lang="en">Architecture decision register (ADR-001 to ADR-024)</name>
+        <documentation xml:lang="en">Architecture governance viewpoint. TOGAF ADM: Phase G: Implementation Governance, and Phase H. The twenty-four binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, ADR-022 to ADR-024 in v9, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to see the elements it decides about and the work packages that fund it; the register below the diagrams lists them all. Deviations go through the time-boxed exception process.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-21">
             <value xml:lang="en">Architecture governance viewpoint</value>
@@ -13802,7 +14472,25 @@
               <fillColor r="255" g="255" b="181"/>
             </style>
           </node>
-          <node identifier="id-node-decisions-027" elementRef="id-adr_021" xsi:type="Element" x="494" y="568" w="212" h="95">
+          <node identifier="id-node-decisions-027" elementRef="id-adr_021" xsi:type="Element" x="156" y="568" w="212" h="95">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-028" elementRef="id-adr_022" xsi:type="Element" x="381" y="568" w="212" h="95">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-029" elementRef="id-adr_023" xsi:type="Element" x="606" y="568" w="212" h="95">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-decisions-030" elementRef="id-adr_024" xsi:type="Element" x="831" y="568" w="212" h="95">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="255" g="255" b="181"/>
@@ -14829,6 +15517,350 @@
         <connection identifier="id-conn-cyber-ot-054" relationshipRef="id-rel-1392" xsi:type="Relationship" source="id-node-cyber-ot-050" target="id-node-cyber-ot-047"/>
         <connection identifier="id-conn-cyber-ot-055" relationshipRef="id-rel-1395" xsi:type="Relationship" source="id-node-cyber-ot-051" target="id-node-cyber-ot-050"/>
         <connection identifier="id-conn-cyber-ot-056" relationshipRef="id-rel-1397" xsi:type="Relationship" source="id-node-cyber-ot-051" target="id-node-cyber-ot-047"/>
+      </view>
+      <view identifier="id-view-erp-hr" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">ERP and HR: needs, building blocks and vendors</name>
+        <documentation xml:lang="en">Building blocks and vendor viewpoint. TOGAF ADM: Phases B to E: Business, Information Systems and Technology Architecture, Opportunities and Solutions. Separates what the business needs from who supplies it. Capabilities and processes name no vendor; the generic ERP and core HR are architecture building blocks; SAP S/4HANA and SuccessFactors are the solution building blocks that specialise them, under one SAP contract and hosted by SAP outside the Azure boundary. Named flows show what each system masters. Changing vendor replaces only the bottom rows.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Building blocks and vendor viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-22">
+            <value xml:lang="en">Phases B to E: Business, Information Systems and Technology Architecture, Opportunities and Solutions</value>
+          </property>
+          <property propertyDefinitionRef="propid-23">
+            <value xml:lang="en">CFO; chief people officer; CISO; enterprise architects</value>
+          </property>
+          <property propertyDefinitionRef="propid-24">
+            <value xml:lang="en">Which back-office needs exist, which products meet them, and what changes if the vendor changes</value>
+          </property>
+        </properties>
+        <node identifier="id-node-erp-hr-001" elementRef="id-cap_corp" xsi:type="Element" x="20" y="20" w="1160" h="105">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="245" g="208" b="138"/>
+          </style>
+          <node identifier="id-node-erp-hr-002" elementRef="id-cap_r2r" xsi:type="Element" x="185" y="55" w="250" h="55">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-erp-hr-003" elementRef="id-cap_p2p" xsi:type="Element" x="475" y="55" w="250" h="55">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-erp-hr-004" elementRef="id-cap_h2r" xsi:type="Element" x="765" y="55" w="250" h="55">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-erp-hr-005" elementRef="id-ba_fin" xsi:type="Element" x="32" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-006" elementRef="id-bp_r2r" xsi:type="Element" x="224" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-007" elementRef="id-bp_p2p" xsi:type="Element" x="416" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-008" elementRef="id-ba_people" xsi:type="Element" x="608" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-009" elementRef="id-bp_h2r" xsi:type="Element" x="800" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-010" elementRef="id-be_jml" xsi:type="Element" x="992" y="145" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-011" elementRef="id-as_gl" xsi:type="Element" x="40" y="230" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-012" elementRef="id-as_proc" xsi:type="Element" x="270" y="230" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-013" elementRef="id-as_worker" xsi:type="Element" x="500" y="230" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-014" elementRef="id-rq_sorworker" xsi:type="Element" x="730" y="230" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-015" elementRef="id-rq_cleancore" xsi:type="Element" x="960" y="230" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-016" elementRef="id-ac_erp" xsi:type="Element" x="40" y="315" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-017" elementRef="id-ac_hcm" xsi:type="Element" x="270" y="315" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-018" elementRef="id-do_journal" xsi:type="Element" x="500" y="315" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-019" elementRef="id-do_po" xsi:type="Element" x="730" y="315" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-020" elementRef="id-do_worker" xsi:type="Element" x="960" y="315" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-021" elementRef="id-ac_s4" xsi:type="Element" x="40" y="400" w="200" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-022" elementRef="id-ac_sf" xsi:type="Element" x="270" y="400" w="200" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-023" elementRef="id-ac_btp" xsi:type="Element" x="500" y="400" w="200" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-024" elementRef="id-ba_sap" xsi:type="Element" x="730" y="400" w="200" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-025" elementRef="id-ct_sap" xsi:type="Element" x="960" y="400" w="200" h="80">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-026" elementRef="id-loc_ca" xsi:type="Element" x="20" y="500" w="560" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="255"/>
+          </style>
+          <node identifier="id-node-erp-hr-027" elementRef="id-n_sap_pce" xsi:type="Element" x="40" y="540" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+          <node identifier="id-node-erp-hr-028" elementRef="id-n_sap_sf" xsi:type="Element" x="320" y="540" w="240" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-erp-hr-029" elementRef="id-n_dc" xsi:type="Element" x="880" y="500" w="300" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+          <node identifier="id-node-erp-hr-030" elementRef="id-ac_legacyerp" xsi:type="Element" x="930" y="540" w="200" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-erp-hr-031" elementRef="id-ss_iam" xsi:type="Element" x="32" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="201" g="231" b="183"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-032" elementRef="id-ac_crew" xsi:type="Element" x="224" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-033" elementRef="id-ac_settle" xsi:type="Element" x="416" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-034" elementRef="id-ac_mro" xsi:type="Element" x="608" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-035" elementRef="id-ac_lake" xsi:type="Element" x="800" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-036" elementRef="id-ac_intcp" xsi:type="Element" x="992" y="645" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-037" elementRef="id-adr_022" xsi:type="Element" x="30" y="735" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-038" elementRef="id-adr_023" xsi:type="Element" x="320" y="735" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-039" elementRef="id-adr_024" xsi:type="Element" x="610" y="735" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-040" elementRef="id-cr_005" xsi:type="Element" x="900" y="735" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-041" elementRef="id-wp12" xsi:type="Element" x="30" y="815" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-042" elementRef="id-dl12" xsi:type="Element" x="320" y="815" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-043" elementRef="id-ctr_wp12" xsi:type="Element" x="610" y="815" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-erp-hr-044" elementRef="id-gap_erp" xsi:type="Element" x="900" y="815" w="270" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-erp-hr-001" relationshipRef="id-rel-1401" xsi:type="Relationship" source="id-node-erp-hr-006" target="id-node-erp-hr-002"/>
+        <connection identifier="id-conn-erp-hr-002" relationshipRef="id-rel-1402" xsi:type="Relationship" source="id-node-erp-hr-007" target="id-node-erp-hr-003"/>
+        <connection identifier="id-conn-erp-hr-003" relationshipRef="id-rel-1403" xsi:type="Relationship" source="id-node-erp-hr-009" target="id-node-erp-hr-004"/>
+        <connection identifier="id-conn-erp-hr-004" relationshipRef="id-rel-1404" xsi:type="Relationship" source="id-node-erp-hr-005" target="id-node-erp-hr-006"/>
+        <connection identifier="id-conn-erp-hr-005" relationshipRef="id-rel-1405" xsi:type="Relationship" source="id-node-erp-hr-005" target="id-node-erp-hr-007"/>
+        <connection identifier="id-conn-erp-hr-006" relationshipRef="id-rel-1406" xsi:type="Relationship" source="id-node-erp-hr-008" target="id-node-erp-hr-009"/>
+        <connection identifier="id-conn-erp-hr-007" relationshipRef="id-rel-1408" xsi:type="Relationship" source="id-node-erp-hr-009" target="id-node-erp-hr-010"/>
+        <connection identifier="id-conn-erp-hr-008" relationshipRef="id-rel-1409" xsi:type="Relationship" source="id-node-erp-hr-009" target="id-node-erp-hr-020"/>
+        <connection identifier="id-conn-erp-hr-009" relationshipRef="id-rel-1410" xsi:type="Relationship" source="id-node-erp-hr-021" target="id-node-erp-hr-016"/>
+        <connection identifier="id-conn-erp-hr-010" relationshipRef="id-rel-1411" xsi:type="Relationship" source="id-node-erp-hr-022" target="id-node-erp-hr-017"/>
+        <connection identifier="id-conn-erp-hr-011" relationshipRef="id-rel-1412" xsi:type="Relationship" source="id-node-erp-hr-016" target="id-node-erp-hr-011"/>
+        <connection identifier="id-conn-erp-hr-012" relationshipRef="id-rel-1413" xsi:type="Relationship" source="id-node-erp-hr-016" target="id-node-erp-hr-012"/>
+        <connection identifier="id-conn-erp-hr-013" relationshipRef="id-rel-1414" xsi:type="Relationship" source="id-node-erp-hr-017" target="id-node-erp-hr-013"/>
+        <connection identifier="id-conn-erp-hr-014" relationshipRef="id-rel-1415" xsi:type="Relationship" source="id-node-erp-hr-011" target="id-node-erp-hr-006"/>
+        <connection identifier="id-conn-erp-hr-015" relationshipRef="id-rel-1416" xsi:type="Relationship" source="id-node-erp-hr-012" target="id-node-erp-hr-007"/>
+        <connection identifier="id-conn-erp-hr-016" relationshipRef="id-rel-1417" xsi:type="Relationship" source="id-node-erp-hr-013" target="id-node-erp-hr-009"/>
+        <connection identifier="id-conn-erp-hr-017" relationshipRef="id-rel-1418" xsi:type="Relationship" source="id-node-erp-hr-016" target="id-node-erp-hr-018"/>
+        <connection identifier="id-conn-erp-hr-018" relationshipRef="id-rel-1419" xsi:type="Relationship" source="id-node-erp-hr-016" target="id-node-erp-hr-019"/>
+        <connection identifier="id-conn-erp-hr-019" relationshipRef="id-rel-1420" xsi:type="Relationship" source="id-node-erp-hr-017" target="id-node-erp-hr-020"/>
+        <connection identifier="id-conn-erp-hr-020" relationshipRef="id-rel-1421" xsi:type="Relationship" source="id-node-erp-hr-023" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-021" relationshipRef="id-rel-1422" xsi:type="Relationship" source="id-node-erp-hr-023" target="id-node-erp-hr-022"/>
+        <connection identifier="id-conn-erp-hr-022" relationshipRef="id-rel-1423" xsi:type="Relationship" source="id-node-erp-hr-024" target="id-node-erp-hr-025"/>
+        <connection identifier="id-conn-erp-hr-023" relationshipRef="id-rel-1425" xsi:type="Relationship" source="id-node-erp-hr-025" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-024" relationshipRef="id-rel-1426" xsi:type="Relationship" source="id-node-erp-hr-025" target="id-node-erp-hr-022"/>
+        <connection identifier="id-conn-erp-hr-025" relationshipRef="id-rel-1427" xsi:type="Relationship" source="id-node-erp-hr-025" target="id-node-erp-hr-023"/>
+        <connection identifier="id-conn-erp-hr-026" relationshipRef="id-rel-1428" xsi:type="Relationship" source="id-node-erp-hr-025" target="id-node-erp-hr-027"/>
+        <connection identifier="id-conn-erp-hr-027" relationshipRef="id-rel-1429" xsi:type="Relationship" source="id-node-erp-hr-025" target="id-node-erp-hr-028"/>
+        <connection identifier="id-conn-erp-hr-028" relationshipRef="id-rel-1430" xsi:type="Relationship" source="id-node-erp-hr-024" target="id-node-erp-hr-027"/>
+        <connection identifier="id-conn-erp-hr-029" relationshipRef="id-rel-1431" xsi:type="Relationship" source="id-node-erp-hr-024" target="id-node-erp-hr-028"/>
+        <connection identifier="id-conn-erp-hr-030" relationshipRef="id-rel-1432" xsi:type="Relationship" source="id-node-erp-hr-027" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-031" relationshipRef="id-rel-1433" xsi:type="Relationship" source="id-node-erp-hr-028" target="id-node-erp-hr-022"/>
+        <connection identifier="id-conn-erp-hr-032" relationshipRef="id-rel-1439" xsi:type="Relationship" source="id-node-erp-hr-022" target="id-node-erp-hr-031"/>
+        <connection identifier="id-conn-erp-hr-033" relationshipRef="id-rel-1440" xsi:type="Relationship" source="id-node-erp-hr-022" target="id-node-erp-hr-032"/>
+        <connection identifier="id-conn-erp-hr-034" relationshipRef="id-rel-1441" xsi:type="Relationship" source="id-node-erp-hr-022" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-035" relationshipRef="id-rel-1442" xsi:type="Relationship" source="id-node-erp-hr-033" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-036" relationshipRef="id-rel-1443" xsi:type="Relationship" source="id-node-erp-hr-034" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-037" relationshipRef="id-rel-1444" xsi:type="Relationship" source="id-node-erp-hr-021" target="id-node-erp-hr-034"/>
+        <connection identifier="id-conn-erp-hr-038" relationshipRef="id-rel-1445" xsi:type="Relationship" source="id-node-erp-hr-021" target="id-node-erp-hr-035"/>
+        <connection identifier="id-conn-erp-hr-039" relationshipRef="id-rel-1446" xsi:type="Relationship" source="id-node-erp-hr-036" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-040" relationshipRef="id-rel-1447" xsi:type="Relationship" source="id-node-erp-hr-036" target="id-node-erp-hr-022"/>
+        <connection identifier="id-conn-erp-hr-041" relationshipRef="id-rel-1448" xsi:type="Relationship" source="id-node-erp-hr-010" target="id-node-erp-hr-014"/>
+        <connection identifier="id-conn-erp-hr-042" relationshipRef="id-rel-1449" xsi:type="Relationship" source="id-node-erp-hr-022" target="id-node-erp-hr-014"/>
+        <connection identifier="id-conn-erp-hr-043" relationshipRef="id-rel-1450" xsi:type="Relationship" source="id-node-erp-hr-023" target="id-node-erp-hr-015"/>
+        <connection identifier="id-conn-erp-hr-044" relationshipRef="id-rel-1453" xsi:type="Relationship" source="id-node-erp-hr-041" target="id-node-erp-hr-042"/>
+        <connection identifier="id-conn-erp-hr-045" relationshipRef="id-rel-1454" xsi:type="Relationship" source="id-node-erp-hr-043" target="id-node-erp-hr-041"/>
+        <connection identifier="id-conn-erp-hr-046" relationshipRef="id-rel-1468" xsi:type="Relationship" source="id-node-erp-hr-030" target="id-node-erp-hr-011"/>
+        <connection identifier="id-conn-erp-hr-047" relationshipRef="id-rel-1471" xsi:type="Relationship" source="id-node-erp-hr-037" target="id-node-erp-hr-041"/>
+        <connection identifier="id-conn-erp-hr-048" relationshipRef="id-rel-1473" xsi:type="Relationship" source="id-node-erp-hr-038" target="id-node-erp-hr-041"/>
+        <connection identifier="id-conn-erp-hr-049" relationshipRef="id-rel-1475" xsi:type="Relationship" source="id-node-erp-hr-039" target="id-node-erp-hr-041"/>
+        <connection identifier="id-conn-erp-hr-050" relationshipRef="id-rel-1476" xsi:type="Relationship" source="id-node-erp-hr-037" target="id-node-erp-hr-021"/>
+        <connection identifier="id-conn-erp-hr-051" relationshipRef="id-rel-1477" xsi:type="Relationship" source="id-node-erp-hr-037" target="id-node-erp-hr-022"/>
+        <connection identifier="id-conn-erp-hr-052" relationshipRef="id-rel-1478" xsi:type="Relationship" source="id-node-erp-hr-037" target="id-node-erp-hr-025"/>
+        <connection identifier="id-conn-erp-hr-053" relationshipRef="id-rel-1479" xsi:type="Relationship" source="id-node-erp-hr-037" target="id-node-erp-hr-024"/>
+        <connection identifier="id-conn-erp-hr-054" relationshipRef="id-rel-1480" xsi:type="Relationship" source="id-node-erp-hr-038" target="id-node-erp-hr-014"/>
+        <connection identifier="id-conn-erp-hr-055" relationshipRef="id-rel-1481" xsi:type="Relationship" source="id-node-erp-hr-038" target="id-node-erp-hr-020"/>
+        <connection identifier="id-conn-erp-hr-056" relationshipRef="id-rel-1482" xsi:type="Relationship" source="id-node-erp-hr-038" target="id-node-erp-hr-031"/>
+        <connection identifier="id-conn-erp-hr-057" relationshipRef="id-rel-1484" xsi:type="Relationship" source="id-node-erp-hr-039" target="id-node-erp-hr-015"/>
+        <connection identifier="id-conn-erp-hr-058" relationshipRef="id-rel-1485" xsi:type="Relationship" source="id-node-erp-hr-039" target="id-node-erp-hr-023"/>
+        <connection identifier="id-conn-erp-hr-059" relationshipRef="id-rel-1488" xsi:type="Relationship" source="id-node-erp-hr-040" target="id-node-erp-hr-037"/>
+        <connection identifier="id-conn-erp-hr-060" relationshipRef="id-rel-1489" xsi:type="Relationship" source="id-node-erp-hr-040" target="id-node-erp-hr-038"/>
+        <connection identifier="id-conn-erp-hr-061" relationshipRef="id-rel-1490" xsi:type="Relationship" source="id-node-erp-hr-040" target="id-node-erp-hr-039"/>
+        <connection identifier="id-conn-erp-hr-062" relationshipRef="id-rel-1491" xsi:type="Relationship" source="id-node-erp-hr-040" target="id-node-erp-hr-041"/>
       </view>
       <view identifier="id-view-programme-trace" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Programme trace: work packages to strategy</name>

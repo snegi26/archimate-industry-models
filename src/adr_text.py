@@ -74,4 +74,40 @@ ADR_TEXT = {
         "failure": "If the DMZ is lost or an intrusion is suspected, the conduit is closed and each OT zone keeps running locally, with vendor work done on site. If the primary platforms are encrypted, the incident commander (br_csirt) isolates them and tier-1 services are restored in the agreed order (bp_cyberrec).",
         "fitness": "Continuous passive check for OT traffic that bypasses the DMZ (ac_otmon); monthly review of standing vendor accounts, with a target of zero; regular restore tests and one full cyber recovery rehearsal a year.",
     },
+    "adr_022": {
+        "context": "Finance and HR run on ageing on-premises packages (ac_legacyerp) close to end of support, with manual feeds to identity, crew and revenue accounting. The business needs record to report, procure to pay and hire to retire (cap_r2r, cap_p2p, cap_h2r); the question is who supplies them.",
+        "cols": ["Fit between HR and finance", "Integration to own", "Vendor dependence"],
+        "options": [
+            ("A. Best of breed: SAP S/4HANA for ERP, another vendor for HR", "Good with work", "High: worker, cost-centre and payroll flows between vendors", "Spread across two vendors", "Rejected"),
+            ("B. One SAP suite: S/4HANA and SuccessFactors", "Tight: shared cost centres and organisation", "Lower: SAP-delivered integration between the two", "Concentrated; managed through one contract", "Selected"),
+            ("C. Upgrade the legacy packages on premises", "Unchanged", "Unchanged manual feeds", "Low", "Rejected"),
+        ],
+        "decision": "S/4HANA Cloud Private Edition (ac_s4) realises the ERP building block (ac_erp) and SuccessFactors Employee Central (ac_sf) realises core HR (ac_hcm), both run by SAP (ba_sap) under one subscription (ct_sap) in SAP Canadian data centres (n_sap_pce, n_sap_sf). Capabilities, processes and the generic building blocks name no vendor, so a later change replaces only the products, contract, hosting and flows.",
+        "failure": "If SAP services are unavailable, flights and sales continue: journals and worker events queue in the integration control plane (ac_intcp) and replay; month-end close and payroll dates are the critical windows.",
+        "fitness": "Annual vendor review of service levels and exit readiness (bp_tprm); a test export of finance and worker data each year.",
+    },
+    "adr_023": {
+        "context": "Accounts, crew records and cost centres are created by hand from emails and spreadsheets, so leavers keep access and crew bases drift. Zero-trust access (ADR-012) needs one trusted source of who works here.",
+        "cols": ["Access risk", "Data quality", "Effort"],
+        "options": [
+            ("A. Each system keeps its own staff list", "High: leavers keep access", "Drifts", "Low", "Rejected"),
+            ("B. Identity platform as the master", "Medium", "HR facts entered twice", "Medium", "Rejected"),
+            ("C. Core HR as the system of record; events drive the rest", "Low: leaver disables access the same day", "One worker record", "Moderate (WP12, WP11)", "Selected"),
+        ],
+        "decision": "SuccessFactors (ac_sf) masters the worker record (do_worker, rq_sorworker). Joiner, mover and leaver events (be_jml) provision, change and disable Entra ID accounts (ss_iam) and update crew master data in the crew system (ac_crew). The system-of-record register (bo_sor) records the rule. NFRs: leaver access removed within 4 hours of the effective time; no account without a worker record, except approved service accounts.",
+        "failure": "If provisioning stops, joiners are created by the service desk under a time-boxed exception and reconciled when it resumes; leavers can always be disabled manually in Entra ID.",
+        "fitness": "Daily reconciliation of active accounts against active workers; monthly report of orphaned accounts, with a target of zero.",
+    },
+    "adr_024": {
+        "context": "The legacy packages were heavily modified, so every upgrade became a project. Airline needs such as crew allowances and fuel contracts still need logic the standard products do not hold.",
+        "cols": ["Upgrade effort", "Fit to airline needs", "Run cost"],
+        "options": [
+            ("A. Modify the S/4HANA and SuccessFactors core", "High: every upgrade retests the changes", "Exact", "High", "Rejected"),
+            ("B. Standard only, no extensions", "Low", "Gaps worked around by hand", "Low", "Rejected"),
+            ("C. Clean core with side-by-side extensions", "Low: the core stays standard", "Good", "Moderate", "Selected"),
+        ],
+        "decision": "The S/4HANA and SuccessFactors cores stay standard (rq_cleancore). Extensions run on SAP BTP (ac_btp) or the Azure platform and use released SAP APIs, through the integration control plane (ac_intcp) where other airline systems are involved. This follows the standard-patterns principle (p_stdpat).",
+        "failure": "If an extension fails, the standard process still runs and the extension's work queues for replay.",
+        "fitness": "Automated check of custom code against SAP's released-API list before each upgrade; count of core modifications, with a target of zero.",
+    },
 }

@@ -34,7 +34,7 @@ TABS = {"motivation": "Motivation", "capabilities": "Capability map", "value-str
         "arch-governance": "Architecture governance", "solution-delivery": "Solution delivery",
         "compliance": "Compliance & cyber", "ecosystem": "Ecosystem & interline",
         "class1-na": "North America & AI RM", "loyalty-spinoff": "Loyalty spin-off (v6)",
-        "acquisition": "Acquisition (v6)", "outcome-vs": "Outcome value stream", "touchpoints": "Touchpoints", "decisions": "Decision register", "roadmap": "Roadmap", "cyber-risk": "Cyber risk", "cyber-ot": "Cyber & OT security", "programme-trace": "Programme trace", "change-governance": "Contracts & change",
+        "acquisition": "Acquisition (v6)", "outcome-vs": "Outcome value stream", "touchpoints": "Touchpoints", "decisions": "Decision register", "roadmap": "Roadmap", "cyber-risk": "Cyber risk", "cyber-ot": "Cyber & OT security", "erp-hr": "ERP & HR", "programme-trace": "Programme trace", "change-governance": "Contracts & change",
         "organization": "Organisation", "locations": "Locations"}
 ENABLING_DATA = ["cap_dgov", "cap_dplat", "cap_ai", "cap_xops", "cap_arch"]
 ENABLING_CLOUD = ["cap_plat", "cap_iam", "cap_sec", "cap_obs", "cap_finops"]
@@ -471,17 +471,17 @@ view(
 )
 
 # 7g. Decision register ---------------------------------------------------------
-_adr_keys = [f"adr_{i:03d}" for i in range(1, 22)]
+_adr_keys = [f"adr_{i:03d}" for i in range(1, 25)]
 view(
-    "decisions", "Architecture decision register (ADR-001 to ADR-021)", "Architecture governance viewpoint",
+    "decisions", "Architecture decision register (ADR-001 to ADR-024)", "Architecture governance viewpoint",
     "Phase G: Implementation Governance, and Phase H",
-    "The twenty-one binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to "
+    "The twenty-four binding decisions the architecture board governs (ADR-016 to ADR-020 are new in v6, ADR-021 in v8, ADR-022 to ADR-024 in v9, and ADR-018 supersedes ADR-002), kept in the EA repository. Select an ADR to "
     "see the elements it decides about and the work packages that fund it; the register below the diagrams lists "
     "them all. Deviations go through the time-boxed exception process.",
     692,
     row(["ba_arb", "br_ea", "bp_exc", "ac_ea", "bo_adr"], 20, w=200, h=60, gap=30)
     + [box("bo_adrreg", 20, 120, 1160, 552,
-           sum((row(_adr_keys[i:i + 5], 160 + (i // 5) * 102, w=212, h=95, gap=13, x0=20, x1=1180) for i in range(0, 21, 5)), []))],
+           sum((row(_adr_keys[i:i + 5], 160 + (i // 5) * 102, w=212, h=95, gap=13, x0=20, x1=1180) for i in range(0, 24, 5)), []))],
 )
 
 # 8. Roadmap ------------------------------------------------------------------
@@ -548,6 +548,27 @@ view(
        box("cn_datalink", 660, 640, 250, 60), box("ar_lsap", 930, 640, 120, 60), box("ac_mro", 1060, 640, 120, 60),
        box("n_cloud", 660, 715, 250, 50), box("n_dc", 930, 715, 250, 50)]
     + row(["wp11", "dl11", "ctr_wp11", "adr_021", "cr_004", "gap_cyber"], 810, w=175, h=70, gap=17),
+)
+
+# 7i. ERP and HR (v9) -------------------------------------------------------------
+view(
+    "erp-hr", "ERP and HR: needs, building blocks and vendors", "Building blocks and vendor viewpoint",
+    "Phases B to E: Business, Information Systems and Technology Architecture, Opportunities and Solutions",
+    "Separates what the business needs from who supplies it. Capabilities and processes name no vendor; the "
+    "generic ERP and core HR are architecture building blocks; SAP S/4HANA and SuccessFactors are the solution "
+    "building blocks that specialise them, under one SAP contract and hosted by SAP outside the Azure boundary. "
+    "Named flows show what each system masters. Changing vendor replaces only the bottom rows.",
+    900,
+    [box("cap_corp", 20, 20, 1160, 105, row(["cap_r2r", "cap_p2p", "cap_h2r"], 55, w=250, h=55, gap=40, x0=20, x1=1180))]
+    + row(["ba_fin", "bp_r2r", "bp_p2p", "ba_people", "bp_h2r", "be_jml"], 145, w=175, h=60, gap=17)
+    + row(["as_gl", "as_proc", "as_worker", "rq_sorworker", "rq_cleancore"], 230, w=200, h=60, gap=30)
+    + row(["ac_erp", "ac_hcm", "do_journal", "do_po", "do_worker"], 315, w=200, h=60, gap=30)
+    + row(["ac_s4", "ac_sf", "ac_btp", "ba_sap", "ct_sap"], 400, w=200, h=80, gap=30)
+    + [box("loc_ca", 20, 500, 560, 120, row(["n_sap_pce", "n_sap_sf"], 540, w=240, h=60, gap=40, x0=20, x1=580)),
+       box("n_dc", 880, 500, 300, 120, [box("ac_legacyerp", 930, 540, 200, 60)])]
+    + row(["ss_iam", "ac_crew", "ac_settle", "ac_mro", "ac_lake", "ac_intcp"], 645, w=175, h=60, gap=17)
+    + row(["adr_022", "adr_023", "adr_024", "cr_005"], 735, w=270, h=60, gap=20)
+    + row(["wp12", "dl12", "ctr_wp12", "gap_erp"], 815, w=270, h=60, gap=20),
 )
 
 # 8b. Programme trace (v7) ------------------------------------------------------
@@ -648,6 +669,7 @@ VIEW_META = {
     "roadmap": ("Implementation and Migration", "Programme directors; investment committee", "How plateaus, work packages and deliverables close the gaps"),
     "cyber-risk": ("Layered", "CISO; executive board; regulators", "Which threats and weaknesses create each cyber risk and which controls reduce it"),
     "cyber-ot": ("Layered", "CISO; OT and infrastructure leads; maintenance and engineering", "How cyber and OT security is organised, implemented and funded"),
+    "erp-hr": ("Layered", "CFO; chief people officer; CISO; enterprise architects", "Which back-office needs exist, which products meet them, and what changes if the vendor changes"),
     "programme-trace": ("Layered", "Investment committee; programme directors", "Why each work package exists and which outcomes it serves"),
     "change-governance": ("Layered", "Architecture review board; delivery leads", "Which contract governs each work package and how changes are handled"),
     "organization": ("Layered", "Executive board; divisional heads", "Who performs each business function and which collaborations SkyArc takes part in"),
@@ -664,7 +686,7 @@ VIEW_DOMAIN = {
     "data-governance": "data_ai", "data-platform": "data_ai", "ai-solutions": "data_ai",
     "technology": "technology", "cloud-platform": "technology", "compliance": "security",
     "acquisition": "corpdev", "arch-governance": "governance", "solution-delivery": "governance",
-    "decisions": "governance", "roadmap": "governance", "programme-trace": "governance", "cyber-risk": "security", "cyber-ot": "security",
+    "decisions": "governance", "roadmap": "governance", "programme-trace": "governance", "cyber-risk": "security", "cyber-ot": "security", "erp-hr": "people",
     "change-governance": "governance", "organization": "strategy", "locations": "technology",
 }
 for _v in VIEWS:

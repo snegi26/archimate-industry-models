@@ -5,21 +5,21 @@ to retail-style offers and orders under Canadian, US and EU rules. It is also sp
 acquiring another airline. Of the [three models in this repository](../README.md), this is the one that covers a full
 enterprise.
 
-[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v8.pdf)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v9.pdf)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
-595 elements · 1,385 relationships · 28 views · 12 segments · 21 decisions · 11 work packages · 11 architecture contracts · 5 plateaus
+630 elements · 1,479 relationships · 29 views · 13 segments · 24 decisions · 12 work packages · 12 architecture contracts · 5 plateaus
 
-The ADR pack covers all 21 decisions, with the full text of ADR-016 to ADR-021.
+The ADR pack covers all 24 decisions, with the full text of ADR-016 to ADR-024.
 
 ## The case in two minutes
 
 | | |
 | --- | --- |
 | **Problem** | Move from tickets to offers and orders, recover from disruption automatically, use data and AI lawfully, spin off loyalty and absorb an acquired carrier, under three regulatory regimes. |
-| **Approach** | One model partitioned into twelve domain segments. Twenty-one architecture decisions (ADRs) link the design to the work packages that fund it. |
-| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a EUR 101m investment case for EUR 97m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. |
+| **Approach** | One model partitioned into thirteen domain segments. Twenty-four architecture decisions (ADRs) link the design to the work packages that fund it. |
+| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a EUR 123m investment case for EUR 104m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. |
 
 ## Selected views
 
@@ -32,8 +32,10 @@ The ADR pack covers all 21 decisions, with the full text of ADR-016 to ADR-021.
 | ![Capabilities](../docs/views/capabilities.png) | ![Contracts and change](../docs/views/change-governance.png) |
 | **Cyber risk: threats, risks and controls** | **Cyber and OT security architecture** |
 | ![Cyber risk](../docs/views/cyber-risk.png) | ![Cyber and OT security](../docs/views/cyber-ot.png) |
+| **ERP and HR: needs, building blocks and vendors** | |
+| ![ERP and HR](../docs/views/erp-hr.png) | |
 
-All 28 views are in [docs/views](../docs/views).
+All 29 views are in [docs/views](../docs/views).
 
 ## Cyber and OT security
 
@@ -44,15 +46,31 @@ hub baggage and hangar systems in IEC 62443 zones behind an IT/OT DMZ, aircraft 
 flight bags, the aircraft-ground datalink and signed software loads under ED-202A/DO-326A. ADR-021 records the
 zones-and-conduits and assume-breach recovery decision, and WP11 funds it. Ratings and figures are sample values.
 
+## ERP and HR vendors
+
+Version 9 adds finance, procurement and core HR in six layers, so a vendor appears only where it should:
+
+| Layer | In this model |
+| --- | --- |
+| Capability (the need) | Record to report, procure to pay, hire to retire |
+| Architecture building block | ERP (finance and procurement); core HR (HCM) |
+| Solution building block (specializes the ABB) | SAP S/4HANA Cloud Private Edition; SAP SuccessFactors Employee Central; SAP BTP for extensions |
+| Vendor and contract | SAP, one subscription with service level, data location, audit rights and exit terms |
+| Hosting | SAP-managed private cloud and SuccessFactors tenant in Canadian data centres, outside the Azure boundary |
+| Integration | Joiner, mover and leaver events to Entra ID; crew master data; cost centres; revenue journals; maintenance costs; finance data to the lakehouse |
+
+ADR-022 chooses one SAP suite over best of breed, ADR-023 makes core HR the worker system of record, and
+ADR-024 keeps a clean core with side-by-side extensions. WP12 funds the move and retires the legacy packages.
+
 ## Views by TOGAF ADM phase
 
 | Phase | Views |
 | --- | --- |
 | Preliminary and A: Architecture Vision | Motivation, outcome value stream, cyber risk, compliance, loyalty spin-off, acquisition |
-| B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem, cyber and OT security |
-| C: Information Systems Architecture | Applications, data governance, data platform, AI solutions |
-| D: Technology Architecture | Locations, technology and physical, cloud platform, cyber and OT security |
-| E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery |
+| B: Business Architecture | Organisation, capability map, value streams, booking, disruption, touchpoints, ecosystem, cyber and OT security, ERP and HR |
+| C: Information Systems Architecture | Applications, data governance, data platform, AI solutions, ERP and HR |
+| D: Technology Architecture | Locations, technology and physical, cloud platform, cyber and OT security, ERP and HR |
+| E and F: Opportunities, Solutions and Migration Planning | Roadmap, programme trace, solution delivery, ERP and HR |
 | G and H: Implementation Governance and Change Management | Architecture governance, decision register, contracts and change requests |
 
 ## Domain segments
@@ -61,7 +79,7 @@ The model is partitioned the way a Class 1 network carrier organises its busines
 segment is a Python module in [`src/domains`](../src/domains) and a folder in the model file.
 
 Enterprise strategy · Passenger commercial · Cargo · Loyalty · Customer experience · Operations ·
-Finance · IT: data & AI · IT: technology & cloud · Safety, security & compliance · Corporate development ·
+Finance · People · IT: data & AI · IT: technology & cloud · Safety, security & compliance · Corporate development ·
 Enterprise architecture & transformation.
 
 ## Industry references

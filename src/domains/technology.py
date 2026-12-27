@@ -283,4 +283,7 @@ RELATIONSHIPS = [
     R('id-rel-1349', 'eq_acnet', 'Association', 'cn_datalink'),
     R('id-rel-1350', 'cn_datalink', 'Association', 'n_cloud'),
     R('id-rel-1351', 'eq_acnet', 'Association', 'ar_lsap'),
+    R('id-rel-1434', 'loc_ca', 'Aggregation', 'n_sap_pce'),
+    R('id-rel-1435', 'loc_ca', 'Aggregation', 'n_sap_sf'),
+    R('id-rel-1469', 'n_dc', 'Realization', 'ac_legacyerp'),
 ]

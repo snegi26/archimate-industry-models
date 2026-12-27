@@ -214,4 +214,7 @@ RELATIONSHIPS = [
     R('id-rel-1108', 'ba_comm', 'Assignment', 'bf_sales'),
     R('id-rel-1109', 'bf_sales', 'Composition', 'bp_book'),
     R('id-rel-1110', 'bf_sales', 'Realization', 'cap_dist'),
+    R('id-rel-1446', 'ac_intcp', 'Serving', 'ac_s4'),
+    R('id-rel-1447', 'ac_intcp', 'Serving', 'ac_sf'),
+    R('id-rel-1451', 'bo_sor', 'Association', 'do_worker', name='mastered in core HR'),
 ]
