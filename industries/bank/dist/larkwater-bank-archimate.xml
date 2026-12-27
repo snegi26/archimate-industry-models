@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-larkwater-bank-model" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
   <name xml:lang="en">Larkwater Bank: ArchiMate 3.2 model</name>
-  <documentation xml:lang="en">A fictional Canadian bank. The model follows three value streams from driver to technology: application to funded loan, instruction to confirmed payment, and request to shared data. Fraud control and cyber security run across all three. Service boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample values in CAD.</documentation>
+  <documentation xml:lang="en">A fictional Canadian bank. The model follows three value streams from driver to technology: application to funded loan, instruction to confirmed payment, and request to shared data. Fraud control and cyber security run across all three. Finance, HR and vendor management are modelled from need to product, vendor and exit. Service boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample values in CAD.</documentation>
   <elements>
     <element identifier="id-stk_cust" xsi:type="Stakeholder">
       <name xml:lang="en">Borrowers</name>
@@ -630,6 +630,134 @@
     <element identifier="id-cap_respond" xsi:type="Capability">
       <name xml:lang="en">Incident response and recovery</name>
       <documentation xml:lang="en">Contain an attack, report it and restore clean service.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-stk_cfo" xsi:type="Stakeholder">
+      <name xml:lang="en">Chief financial officer</name>
+      <documentation xml:lang="en">Owns the books and signs the financial statements.</documentation>
+    </element>
+    <element identifier="id-stk_people" xsi:type="Stakeholder">
+      <name xml:lang="en">Chief people officer</name>
+      <documentation xml:lang="en">Owns the worker record and payroll.</documentation>
+    </element>
+    <element identifier="id-drv_erp" xsi:type="Driver">
+      <name xml:lang="en">The finance system is losing support</name>
+      <documentation xml:lang="en">Mainstream maintenance for SAP ERP 6.0 ends at the end of 2027. Optional extended maintenance runs to the end of 2030 at extra cost.</documentation>
+    </element>
+    <element identifier="id-drv_staff" xsi:type="Driver">
+      <name xml:lang="en">Staff access must follow staff changes</name>
+      <documentation xml:lang="en">People join, move and leave every week, and each change should alter what they can reach.</documentation>
+    </element>
+    <element identifier="id-drv_vendor" xsi:type="Driver">
+      <name xml:lang="en">A few large vendors run key services</name>
+      <documentation xml:lang="en">OSFI expects the bank to manage that risk for as long as the arrangement lasts.</documentation>
+    </element>
+    <element identifier="id-as_close" xsi:type="Assessment">
+      <name xml:lang="en">Month-end close takes nine days</name>
+      <documentation xml:lang="en">Sample finding: lending and payments post to finance in different formats, and staff reconcile them by hand.</documentation>
+    </element>
+    <element identifier="id-as_leaver" xsi:type="Assessment">
+      <name xml:lang="en">Leavers keep access for five days</name>
+      <documentation xml:lang="en">Sample finding: managers tell the access team by email, and some forget.</documentation>
+    </element>
+    <element identifier="id-as_exit" xsi:type="Assessment">
+      <name xml:lang="en">No vendor exit has ever been tested</name>
+      <documentation xml:lang="en">Sample finding: contracts allow an exit, but nobody has tried to move the data.</documentation>
+    </element>
+    <element identifier="id-g_books" xsi:type="Goal">
+      <name xml:lang="en">Close the books faster, with one set of numbers</name>
+      <documentation xml:lang="en">Finance, risk and products agree on every total.</documentation>
+    </element>
+    <element identifier="id-g_people" xsi:type="Goal">
+      <name xml:lang="en">Give each person the right access from day one</name>
+      <documentation xml:lang="en">The access follows the job, and ends with it.</documentation>
+    </element>
+    <element identifier="id-g_vendor" xsi:type="Goal">
+      <name xml:lang="en">Change a vendor without changing the bank</name>
+      <documentation xml:lang="en">Needs, records and integrations belong to the bank.</documentation>
+    </element>
+    <element identifier="id-o_close" xsi:type="Outcome">
+      <name xml:lang="en">Month-end close takes four days</name>
+      <documentation xml:lang="en">Sample target.</documentation>
+    </element>
+    <element identifier="id-o_leaver" xsi:type="Outcome">
+      <name xml:lang="en">Leaver access ends within one hour</name>
+      <documentation xml:lang="en">Sample target, from the time the worker record changes.</documentation>
+    </element>
+    <element identifier="id-o_exit" xsi:type="Outcome">
+      <name xml:lang="en">Each key vendor exit is rehearsed yearly</name>
+      <documentation xml:lang="en">Sample target, including a restore of exported data.</documentation>
+    </element>
+    <element identifier="id-p_need" xsi:type="Principle">
+      <name xml:lang="en">Name the need before the vendor</name>
+      <documentation xml:lang="en">Capabilities and generic applications come first. Products are chosen to fill them.</documentation>
+    </element>
+    <element identifier="id-p_clean" xsi:type="Principle">
+      <name xml:lang="en">Keep the vendor core standard</name>
+      <documentation xml:lang="en">Extensions sit outside the product, so upgrades stay routine.</documentation>
+    </element>
+    <element identifier="id-cap_run" xsi:type="Capability">
+      <name xml:lang="en">Finance, people and vendors</name>
+      <documentation xml:lang="en">What every business needs to run, whatever it sells.</documentation>
+    </element>
+    <element identifier="id-cap_r2r" xsi:type="Capability">
+      <name xml:lang="en">Record to report</name>
+      <documentation xml:lang="en">Turn every event into journals, balances and statements.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_p2p" xsi:type="Capability">
+      <name xml:lang="en">Procure to pay</name>
+      <documentation xml:lang="en">Buy, receive and pay for goods and services.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">3</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Improve</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_h2r" xsi:type="Capability">
+      <name xml:lang="en">Hire to retire</name>
+      <documentation xml:lang="en">Hire, pay, develop and part with staff.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value xml:lang="en">2</value>
+        </property>
+        <property propertyDefinitionRef="propid-2">
+          <value xml:lang="en">4</value>
+        </property>
+        <property propertyDefinitionRef="propid-3">
+          <value xml:lang="en">Transform</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-cap_vendor" xsi:type="Capability">
+      <name xml:lang="en">Vendor management</name>
+      <documentation xml:lang="en">Choose, contract, monitor and leave vendors.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-1">
           <value xml:lang="en">2</value>
@@ -1521,6 +1649,106 @@
         </property>
       </properties>
     </element>
+    <element identifier="id-c_b10" xsi:type="Constraint">
+      <name xml:lang="en">OSFI B-10 third-party risk</name>
+      <documentation xml:lang="en">Guideline B-10, in effect since 1 May 2024: manage vendor risk through its whole life, with contract terms, monitoring, concentration checks and exit plans in proportion to the risk.</documentation>
+    </element>
+    <element identifier="id-rq_journal" xsi:type="Requirement">
+      <name xml:lang="en">Post every product to one ledger</name>
+      <documentation xml:lang="en">Each product event becomes a balanced journal that can be traced back to its source.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Programme (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_leaver" xsi:type="Requirement">
+      <name xml:lang="en">End access when a person leaves</name>
+      <documentation xml:lang="en">The worker record drives access. Nobody has to send an email.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">OSFI Guideline B-13</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_worker" xsi:type="Requirement">
+      <name xml:lang="en">Keep one worker record</name>
+      <documentation xml:lang="en">HR owns the record, and every other system receives it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Programme (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_exit" xsi:type="Requirement">
+      <name xml:lang="en">Keep an exit plan that works</name>
+      <documentation xml:lang="en">Triggers, steps, notice period and a tested data export for each critical vendor.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">OSFI Guideline B-10, section 2.3.5</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_where" xsi:type="Requirement">
+      <name xml:lang="en">Know and agree where records are held</name>
+      <documentation xml:lang="en">Sample policy: customer and staff records stay in Canada unless the bank agrees otherwise in writing.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">OSFI Guideline B-10, Annex 2, and bank policy (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_check" xsi:type="Requirement">
+      <name xml:lang="en">Let the bank and OSFI check the vendor</name>
+      <documentation xml:lang="en">Access to audit reports and the right to appoint an auditor.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">OSFI Guideline B-10, section 2.3.3</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_tell" xsi:type="Requirement">
+      <name xml:lang="en">Hear about vendor incidents promptly</name>
+      <documentation xml:lang="en">Soon enough for the bank to meet its own 24-hour report to OSFI.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Must</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">OSFI Guideline B-10, section 2.4.2 and Annex 2</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-rq_ext" xsi:type="Requirement">
+      <name xml:lang="en">Keep extensions outside the core</name>
+      <documentation xml:lang="en">Use released interfaces and a separate platform.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-15">
+          <value xml:lang="en">Should</value>
+        </property>
+        <property propertyDefinitionRef="propid-16">
+          <value xml:lang="en">Programme (sample)</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-ac_payhub" xsi:type="ApplicationComponent">
       <name xml:lang="en">Payment hub</name>
       <documentation xml:lang="en">Chooses the rail, sends the payment and tracks its status.</documentation>
@@ -2271,6 +2499,333 @@
       <name xml:lang="en">Security zone</name>
       <documentation xml:lang="en">Separate administrators, so a breach elsewhere does not reach it.</documentation>
     </element>
+    <element identifier="id-ba_worker" xsi:type="BusinessActor">
+      <name xml:lang="en">Employee</name>
+      <documentation xml:lang="en">Works for the bank, from first day to last.</documentation>
+    </element>
+    <element identifier="id-bs_worker" xsi:type="BusinessService">
+      <name xml:lang="en">Employee service</name>
+      <documentation xml:lang="en">Get paid, get the right access and see your own record.</documentation>
+    </element>
+    <element identifier="id-be_change" xsi:type="BusinessEvent">
+      <name xml:lang="en">Someone joins, moves or leaves</name>
+      <documentation xml:lang="en">HR records the change with its effective date.</documentation>
+    </element>
+    <element identifier="id-be_accessdone" xsi:type="BusinessEvent">
+      <name xml:lang="en">Access matches the job</name>
+      <documentation xml:lang="en">Every system reflects the change.</documentation>
+    </element>
+    <element identifier="id-bp_worker" xsi:type="BusinessProcess">
+      <name xml:lang="en">Handle a staff change</name>
+      <documentation xml:lang="en">One change drives access, pay and cost.</documentation>
+    </element>
+    <element identifier="id-bp_record" xsi:type="BusinessProcess">
+      <name xml:lang="en">Record the change</name>
+      <documentation xml:lang="en">HR updates the worker record once.</documentation>
+    </element>
+    <element identifier="id-bp_setaccess" xsi:type="BusinessProcess">
+      <name xml:lang="en">Set or end access</name>
+      <documentation xml:lang="en">Roles follow the job, and end with it.</documentation>
+    </element>
+    <element identifier="id-bp_paystaff" xsi:type="BusinessProcess">
+      <name xml:lang="en">Pay the worker</name>
+      <documentation xml:lang="en">Calculate pay, deductions and tax.</documentation>
+    </element>
+    <element identifier="id-bp_postcost" xsi:type="BusinessProcess">
+      <name xml:lang="en">Post the cost</name>
+      <documentation xml:lang="en">Payroll becomes a journal in the general ledger.</documentation>
+    </element>
+    <element identifier="id-br_vendor" xsi:type="BusinessRole">
+      <name xml:lang="en">Vendor manager</name>
+      <documentation xml:lang="en">Owns the contract, the checks and the exit plan.</documentation>
+    </element>
+    <element identifier="id-ba_sap" xsi:type="BusinessActor">
+      <name xml:lang="en">SAP</name>
+      <documentation xml:lang="en">Vendor of the ERP product. Named as an example, not as advice.</documentation>
+    </element>
+    <element identifier="id-ba_workday" xsi:type="BusinessActor">
+      <name xml:lang="en">Workday</name>
+      <documentation xml:lang="en">Vendor of the HR product. Named as an example, not as advice.</documentation>
+    </element>
+    <element identifier="id-ct_sap" xsi:type="Contract">
+      <name xml:lang="en">ERP agreement</name>
+      <documentation xml:lang="en">Service levels, data location, audit, incident notice and exit for the ERP.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-23">
+          <value xml:lang="en">99.5% a month (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">Canada, change only with consent (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Yearly reports, and the bank or OSFI may audit (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">12 months of service and a full data export (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ct_wd" xsi:type="Contract">
+      <name xml:lang="en">HR agreement</name>
+      <documentation xml:lang="en">Service levels, data location, audit, incident notice and exit for HR and payroll.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-23">
+          <value xml:lang="en">99.5% a month (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-24">
+          <value xml:lang="en">To confirm with the vendor before signing (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-25">
+          <value xml:lang="en">Yearly reports, and the bank or OSFI may audit (sample)</value>
+        </property>
+        <property propertyDefinitionRef="propid-26">
+          <value xml:lang="en">6 months of service and a full data export (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_erp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">ERP</name>
+      <documentation xml:lang="en">Generic application: general ledger, payables, purchasing and fixed assets.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_corehr" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Core HR and payroll</name>
+      <documentation xml:lang="en">Generic application: worker record, organization, pay and absence.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_s4" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP S/4HANA Cloud Private Edition</name>
+      <documentation xml:lang="en">Product chosen for the ERP. SAP also sells it under the name SAP Cloud ERP Private.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_wd" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Workday HCM and Payroll</name>
+      <documentation xml:lang="en">Product chosen for core HR. Includes payroll for Canada.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_acct" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Accounting hub</name>
+      <documentation xml:lang="en">Turns product events into balanced journals, by rules that finance owns. Keeps the detail outside the ERP.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_int" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Integration hub</name>
+      <documentation xml:lang="en">Carries each data flow between vendors through interfaces the bank owns.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_iga" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Workforce identity manager</name>
+      <documentation xml:lang="en">Turns job changes into access for each system.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_extplat" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Extension platform</name>
+      <documentation xml:lang="en">Generic application: runs the bank's own additions beside the ERP.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_btp" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP Business Technology Platform</name>
+      <documentation xml:lang="en">Product chosen to run extensions beside the ERP.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">SBB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_vendorreg" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Vendor register</name>
+      <documentation xml:lang="en">Contracts, criticality, checks, subcontractors and exit plans.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-17">
+          <value xml:lang="en">ABB</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-ac_oldfin" xsi:type="ApplicationComponent">
+      <name xml:lang="en">SAP ERP 6.0</name>
+      <documentation xml:lang="en">Today's finance system, on the bank's own servers and heavily modified.</documentation>
+    </element>
+    <element identifier="id-ac_oldhr" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Legacy HR system</name>
+      <documentation xml:lang="en">Holds staff records and is updated by hand.</documentation>
+    </element>
+    <element identifier="id-as_gl" xsi:type="ApplicationService">
+      <name xml:lang="en">General ledger service</name>
+      <documentation xml:lang="en">Accept journals and report balances.</documentation>
+    </element>
+    <element identifier="id-as_worker" xsi:type="ApplicationService">
+      <name xml:lang="en">Worker record service</name>
+      <documentation xml:lang="en">Read and change a worker's record.</documentation>
+    </element>
+    <element identifier="id-as_payroll" xsi:type="ApplicationService">
+      <name xml:lang="en">Payroll service</name>
+      <documentation xml:lang="en">Calculate pay and produce the journal and tax forms.</documentation>
+    </element>
+    <element identifier="id-as_access" xsi:type="ApplicationService">
+      <name xml:lang="en">Staff access service</name>
+      <documentation xml:lang="en">Grant, change and remove roles.</documentation>
+    </element>
+    <element identifier="id-do_worker" xsi:type="DataObject">
+      <name xml:lang="en">Worker record</name>
+      <documentation xml:lang="en">Identity, job, manager, location, start and end date.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-4">
+          <value xml:lang="en">Personal</value>
+        </property>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Chief people officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Core HR and payroll</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">7 years after leaving (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do_journal" xsi:type="DataObject">
+      <name xml:lang="en">Journal entry</name>
+      <documentation xml:lang="en">Account, cost center, amount, period and source reference.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-4">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Chief financial officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ERP</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">7 years (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do_costc" xsi:type="DataObject">
+      <name xml:lang="en">Cost center</name>
+      <documentation xml:lang="en">Code, owner and validity.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-4">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Chief financial officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">ERP</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">Life of cost center plus 7 years (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-do_vendor" xsi:type="DataObject">
+      <name xml:lang="en">Vendor record</name>
+      <documentation xml:lang="en">Service, criticality, data held, location and exit plan.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-4">
+          <value xml:lang="en">Internal</value>
+        </property>
+        <property propertyDefinitionRef="propid-5">
+          <value xml:lang="en">Vendor manager</value>
+        </property>
+        <property propertyDefinitionRef="propid-27">
+          <value xml:lang="en">Vendor register</value>
+        </property>
+        <property propertyDefinitionRef="propid-6">
+          <value xml:lang="en">7 years after exit (sample)</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-n_sap" xsi:type="Node">
+      <name xml:lang="en">SAP-run private cloud</name>
+      <documentation xml:lang="en">Environment that SAP operates for the bank, outside the bank's own cloud boundary.</documentation>
+    </element>
+    <element identifier="id-n_wd" xsi:type="Node">
+      <name xml:lang="en">Workday-run SaaS tenant</name>
+      <documentation xml:lang="en">The bank's tenant on a shared service that Workday operates.</documentation>
+    </element>
+    <element identifier="id-z_vendor" xsi:type="Grouping">
+      <name xml:lang="en">Vendor-run clouds</name>
+      <documentation xml:lang="en">Outside the bank's cloud boundary. The contract is the main control.</documentation>
+    </element>
+    <element identifier="id-sd_finacct" xsi:type="BusinessFunction">
+      <name xml:lang="en">Financial Accounting</name>
+      <documentation xml:lang="en">BIAN service domain. Modelled here as keeping the books.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-22">
+          <value xml:lang="en">Listed in Service Landscape v10.0</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sd_procure" xsi:type="BusinessFunction">
+      <name xml:lang="en">Procurement</name>
+      <documentation xml:lang="en">BIAN service domain. Modelled here as buying goods and services.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-22">
+          <value xml:lang="en">Listed in Service Landscape v10.0</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sd_supplier" xsi:type="BusinessFunction">
+      <name xml:lang="en">Contractor and Supplier Agreement</name>
+      <documentation xml:lang="en">BIAN service domain. Modelled here as managing vendor contracts.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-22">
+          <value xml:lang="en">Listed in Service Landscape v10.0</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sd_empcontract" xsi:type="BusinessFunction">
+      <name xml:lang="en">Employee and Contractor Contract</name>
+      <documentation xml:lang="en">BIAN service domain. Modelled here as keeping the terms of employment.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-22">
+          <value xml:lang="en">Listed in Service Landscape v10.0</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-sd_emppay" xsi:type="BusinessFunction">
+      <name xml:lang="en">Employee Payroll and Incentives</name>
+      <documentation xml:lang="en">BIAN service domain. Modelled here as paying staff.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-22">
+          <value xml:lang="en">Listed in Service Landscape v10.0</value>
+        </property>
+      </properties>
+    </element>
     <element identifier="id-n_region_a" xsi:type="Node">
       <name xml:lang="en">Primary cloud region (Canada)</name>
       <documentation xml:lang="en">Runs the lending services.</documentation>
@@ -2868,6 +3423,128 @@
       <name xml:lang="en">Internal traffic trusted</name>
       <documentation xml:lang="en">Closed by the 2027 plateau.</documentation>
     </element>
+    <element identifier="id-adr_016" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-016 Use SAP for finance and Workday for HR</name>
+      <documentation xml:lang="en">Best of breed: a finance core that fits a bank, and an HR suite chosen for staff. The price is more integration to own. Rejected: one SAP suite for both, which would integrate more easily.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Proposed</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Enterprise systems</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Chief financial officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Before contracts are signed</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Best of breed</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_017" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-017 Let HR own the worker record</name>
+      <documentation xml:lang="en">Access, cost and payroll all follow it. Rejected: a second staff list in the identity system or the ERP.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Approved</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Data</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Chief people officer</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Yearly</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">HR as system of record</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_018" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-018 Keep the ERP standard</name>
+      <documentation xml:lang="en">Extensions run beside the ERP and use released interfaces. Rejected: carrying today's modifications forward.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Approved</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Application</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Chief architect</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">At each ERP upgrade</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Extensions outside the core</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-adr_019" xsi:type="BusinessObject">
+      <name xml:lang="en">ADR-019 Own the integrations and the exit</name>
+      <documentation xml:lang="en">Vendors connect only through the bank's hub, and each exit is rehearsed. Rejected: direct links between the vendors' products.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-10">
+          <value xml:lang="en">Approved</value>
+        </property>
+        <property propertyDefinitionRef="propid-11">
+          <value xml:lang="en">Vendor risk</value>
+        </property>
+        <property propertyDefinitionRef="propid-12">
+          <value xml:lang="en">Vendor manager</value>
+        </property>
+        <property propertyDefinitionRef="propid-13">
+          <value xml:lang="en">Yearly, after the exit rehearsal</value>
+        </property>
+        <property propertyDefinitionRef="propid-14">
+          <value xml:lang="en">Bank-owned hub and exit plan</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-wp9" xsi:type="WorkPackage">
+      <name xml:lang="en">WP9 People and access</name>
+      <documentation xml:lang="en">Core HR, payroll, integration hub and workforce identity.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">5.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">1.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">Approve first: staff access depends on it</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-wp10" xsi:type="WorkPackage">
+      <name xml:lang="en">WP10 Finance core</name>
+      <documentation xml:lang="en">New ERP, accounting hub, extension platform and vendor register.</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-7">
+          <value xml:lang="en">9.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-8">
+          <value xml:lang="en">2.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-9">
+          <value xml:lang="en">Approve in stages, with extended maintenance budgeted</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-gap_leaver" xsi:type="Gap">
+      <name xml:lang="en">Leaver access removed by hand</name>
+      <documentation xml:lang="en">Closed by the 2027 plateau.</documentation>
+    </element>
+    <element identifier="id-gap_fin" xsi:type="Gap">
+      <name xml:lang="en">Finance core losing support</name>
+      <documentation xml:lang="en">Closed by the 2028 plateau. The bank needs extended maintenance for the months in between.</documentation>
+    </element>
   </elements>
   <relationships>
     <relationship identifier="id-rel-001" source="id-stk_cust" target="id-drv_speed" xsi:type="Association"/>
@@ -3037,6 +3714,25 @@
     <relationship identifier="id-rel-893" source="id-stk_boc" target="id-c_fapi" xsi:type="Association"/>
     <relationship identifier="id-rel-894" source="id-stk_osfi" target="id-c_incident" xsi:type="Association"/>
     <relationship identifier="id-rel-895" source="id-stk_osfi" target="id-c_pqc" xsi:type="Association"/>
+    <relationship identifier="id-rel-1083" source="id-stk_cfo" target="id-drv_erp" xsi:type="Association"/>
+    <relationship identifier="id-rel-1084" source="id-stk_people" target="id-drv_staff" xsi:type="Association"/>
+    <relationship identifier="id-rel-1085" source="id-stk_osfi" target="id-drv_vendor" xsi:type="Association"/>
+    <relationship identifier="id-rel-1086" source="id-drv_erp" target="id-as_close" xsi:type="Association"/>
+    <relationship identifier="id-rel-1087" source="id-drv_staff" target="id-as_leaver" xsi:type="Association"/>
+    <relationship identifier="id-rel-1088" source="id-drv_vendor" target="id-as_exit" xsi:type="Association"/>
+    <relationship identifier="id-rel-1089" source="id-as_close" target="id-g_books" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1090" source="id-as_leaver" target="id-g_people" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1091" source="id-as_exit" target="id-g_vendor" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1092" source="id-o_close" target="id-g_books" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1093" source="id-o_leaver" target="id-g_people" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1094" source="id-o_exit" target="id-g_vendor" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1095" source="id-p_clean" target="id-g_books" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1096" source="id-p_need" target="id-g_vendor" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1097" source="id-cap_run" target="id-cap_r2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1098" source="id-cap_run" target="id-cap_p2p" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1099" source="id-cap_run" target="id-cap_h2r" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1100" source="id-cap_run" target="id-cap_vendor" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1101" source="id-stk_osfi" target="id-c_b10" xsi:type="Association"/>
     <relationship identifier="id-rel-101" source="id-bs_loan" target="id-ba_cust" xsi:type="Serving"/>
     <relationship identifier="id-rel-102" source="id-bi_app" target="id-bs_loan" xsi:type="Assignment"/>
     <relationship identifier="id-rel-103" source="id-bi_app" target="id-ba_cust" xsi:type="Serving"/>
@@ -3138,6 +3834,12 @@
     <relationship identifier="id-rel-909" source="id-ac_core" target="id-ac_datasvc" xsi:type="Flow">
       <name xml:lang="en">transactions</name>
     </relationship>
+    <relationship identifier="id-rel-1102" source="id-ac_ledger" target="id-ac_acct" xsi:type="Flow">
+      <name xml:lang="en">loan postings</name>
+    </relationship>
+    <relationship identifier="id-rel-1103" source="id-ac_core" target="id-ac_acct" xsi:type="Flow">
+      <name xml:lang="en">daily totals</name>
+    </relationship>
     <relationship identifier="id-rel-301" source="id-c_aml" target="id-rq_verify" xsi:type="Influence" modifier="+"/>
     <relationship identifier="id-rel-302" source="id-c_fcpf" target="id-rq_disclose" xsi:type="Influence" modifier="+"/>
     <relationship identifier="id-rel-303" source="id-c_rate" target="id-rq_cap" xsi:type="Influence" modifier="+"/>
@@ -3214,6 +3916,13 @@
     <relationship identifier="id-rel-920" source="id-rq_token" target="id-o_scrape" xsi:type="Realization"/>
     <relationship identifier="id-rel-921" source="id-rq_detect" target="id-o_detect" xsi:type="Realization"/>
     <relationship identifier="id-rel-922" source="id-rq_agile" target="id-o_crypto" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1104" source="id-c_b10" target="id-rq_exit" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1105" source="id-c_b10" target="id-rq_where" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1106" source="id-c_b10" target="id-rq_check" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1107" source="id-c_b10" target="id-rq_tell" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="id-rel-1108" source="id-rq_journal" target="id-o_close" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1109" source="id-rq_leaver" target="id-o_leaver" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1110" source="id-rq_exit" target="id-o_exit" xsi:type="Realization"/>
     <relationship identifier="id-rel-401" source="id-ac_payhub" target="id-as_pay" xsi:type="Realization"/>
     <relationship identifier="id-rel-402" source="id-as_pay" target="id-bp_fund" xsi:type="Serving"/>
     <relationship identifier="id-rel-403" source="id-ac_payhub" target="id-do_pay" xsi:type="Access" accessType="ReadWrite"/>
@@ -3288,6 +3997,9 @@
     </relationship>
     <relationship identifier="id-rel-924" source="id-ac_bal" target="id-ac_datasvc" xsi:type="Flow">
       <name xml:lang="en">balances</name>
+    </relationship>
+    <relationship identifier="id-rel-1111" source="id-ac_payhub" target="id-ac_acct" xsi:type="Flow">
+      <name xml:lang="en">payment postings</name>
     </relationship>
     <relationship identifier="id-rel-765" source="id-br_fraud" target="id-bp_hold" xsi:type="Assignment"/>
     <relationship identifier="id-rel-766" source="id-be_alert" target="id-bp_hold" xsi:type="Triggering"/>
@@ -3463,6 +4175,91 @@
     <relationship identifier="id-rel-1080" source="id-z_sec" target="id-ac_pam" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1081" source="id-z_sec" target="id-n_hsm" xsi:type="Aggregation"/>
     <relationship identifier="id-rel-1082" source="id-z_sec" target="id-n_vault" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1153" source="id-ac_s4" target="id-ac_erp" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1154" source="id-ac_wd" target="id-ac_corehr" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1155" source="id-ac_btp" target="id-ac_extplat" xsi:type="Specialization"/>
+    <relationship identifier="id-rel-1156" source="id-n_sap" target="id-ac_s4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1157" source="id-n_wd" target="id-ac_wd" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1158" source="id-ba_sap" target="id-n_sap" xsi:type="Association">
+      <name xml:lang="en">operates</name>
+    </relationship>
+    <relationship identifier="id-rel-1159" source="id-ba_workday" target="id-n_wd" xsi:type="Association">
+      <name xml:lang="en">operates</name>
+    </relationship>
+    <relationship identifier="id-rel-1160" source="id-ba_sap" target="id-ct_sap" xsi:type="Association"/>
+    <relationship identifier="id-rel-1161" source="id-ba_workday" target="id-ct_wd" xsi:type="Association"/>
+    <relationship identifier="id-rel-1162" source="id-ct_sap" target="id-ac_s4" xsi:type="Association"/>
+    <relationship identifier="id-rel-1163" source="id-ct_wd" target="id-ac_wd" xsi:type="Association"/>
+    <relationship identifier="id-rel-1164" source="id-br_vendor" target="id-ct_sap" xsi:type="Association"/>
+    <relationship identifier="id-rel-1165" source="id-br_vendor" target="id-ct_wd" xsi:type="Association"/>
+    <relationship identifier="id-rel-1166" source="id-z_vendor" target="id-n_sap" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1167" source="id-z_vendor" target="id-n_wd" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1168" source="id-ct_sap" target="id-rq_where" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1169" source="id-ct_wd" target="id-rq_where" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1170" source="id-ct_sap" target="id-rq_check" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1171" source="id-ct_wd" target="id-rq_check" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1172" source="id-ct_sap" target="id-rq_tell" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1173" source="id-ct_wd" target="id-rq_tell" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1174" source="id-ac_vendorreg" target="id-rq_exit" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1175" source="id-ac_vendorreg" target="id-do_vendor" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-rel-1176" source="id-ac_vendorreg" target="id-sd_supplier" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1177" source="id-ac_vendorreg" target="id-br_vendor" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1178" source="id-ac_erp" target="id-as_gl" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1179" source="id-ac_corehr" target="id-as_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1180" source="id-ac_corehr" target="id-as_payroll" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1181" source="id-ac_iga" target="id-as_access" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1182" source="id-ac_erp" target="id-do_journal" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-rel-1183" source="id-ac_erp" target="id-do_costc" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-rel-1184" source="id-ac_corehr" target="id-do_worker" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="id-rel-1185" source="id-ac_corehr" target="id-rq_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1186" source="id-ac_iga" target="id-rq_leaver" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1187" source="id-ac_acct" target="id-rq_journal" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1188" source="id-ac_extplat" target="id-rq_ext" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1189" source="id-ac_extplat" target="id-ac_erp" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1190" source="id-ac_erp" target="id-sd_finacct" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1191" source="id-ac_erp" target="id-sd_procure" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1192" source="id-ac_corehr" target="id-sd_empcontract" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1193" source="id-ac_corehr" target="id-sd_emppay" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1194" source="id-sd_finacct" target="id-cap_r2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1195" source="id-sd_procure" target="id-cap_p2p" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1196" source="id-sd_supplier" target="id-cap_vendor" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1197" source="id-sd_empcontract" target="id-cap_h2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1198" source="id-sd_emppay" target="id-cap_h2r" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1199" source="id-ac_acct" target="id-ac_erp" xsi:type="Flow">
+      <name xml:lang="en">journals</name>
+    </relationship>
+    <relationship identifier="id-rel-1200" source="id-ac_corehr" target="id-ac_int" xsi:type="Flow">
+      <name xml:lang="en">worker changes, payroll journal</name>
+    </relationship>
+    <relationship identifier="id-rel-1201" source="id-ac_int" target="id-ac_iga" xsi:type="Flow">
+      <name xml:lang="en">joiner, mover, leaver</name>
+    </relationship>
+    <relationship identifier="id-rel-1202" source="id-ac_int" target="id-ac_erp" xsi:type="Flow">
+      <name xml:lang="en">workers, payroll journal</name>
+    </relationship>
+    <relationship identifier="id-rel-1203" source="id-ac_int" target="id-do_costc" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-rel-1204" source="id-ac_corehr" target="id-do_costc" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="id-rel-1205" source="id-ac_int" target="id-ac_payhub" xsi:type="Flow">
+      <name xml:lang="en">salary and supplier payments</name>
+    </relationship>
+    <relationship identifier="id-rel-1206" source="id-ac_iga" target="id-ac_pam" xsi:type="Flow">
+      <name xml:lang="en">staff roles</name>
+    </relationship>
+    <relationship identifier="id-rel-1207" source="id-be_change" target="id-bp_record" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1208" source="id-bp_worker" target="id-bp_record" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1209" source="id-bp_worker" target="id-bp_setaccess" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1210" source="id-bp_worker" target="id-bp_paystaff" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1211" source="id-bp_worker" target="id-bp_postcost" xsi:type="Composition"/>
+    <relationship identifier="id-rel-1212" source="id-bp_worker" target="id-bs_worker" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1213" source="id-bs_worker" target="id-ba_worker" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1214" source="id-bp_record" target="id-bp_setaccess" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1215" source="id-bp_setaccess" target="id-be_accessdone" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1216" source="id-bp_setaccess" target="id-bp_paystaff" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1217" source="id-bp_paystaff" target="id-bp_postcost" xsi:type="Triggering"/>
+    <relationship identifier="id-rel-1218" source="id-as_worker" target="id-bp_record" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1219" source="id-as_access" target="id-bp_setaccess" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1220" source="id-as_payroll" target="id-bp_paystaff" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1221" source="id-as_gl" target="id-bp_postcost" xsi:type="Serving"/>
     <relationship identifier="id-rel-501" source="id-n_region_a" target="id-n_k8s" xsi:type="Composition"/>
     <relationship identifier="id-rel-502" source="id-n_region_a" target="id-ss_kafka" xsi:type="Composition"/>
     <relationship identifier="id-rel-503" source="id-n_region_a" target="id-ss_db" xsi:type="Composition"/>
@@ -3517,6 +4314,9 @@
     <relationship identifier="id-rel-935" source="id-ts_run" target="id-ac_apigw" xsi:type="Serving"/>
     <relationship identifier="id-rel-936" source="id-ts_run" target="id-ac_ciam" xsi:type="Serving"/>
     <relationship identifier="id-rel-937" source="id-ts_run" target="id-ac_datasvc" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1112" source="id-ts_run" target="id-ac_acct" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1113" source="id-ts_run" target="id-ac_int" xsi:type="Serving"/>
+    <relationship identifier="id-rel-1114" source="id-ts_run" target="id-ac_iga" xsi:type="Serving"/>
     <relationship identifier="id-rel-601" source="id-adr_001" target="id-p_bian" xsi:type="Association"/>
     <relationship identifier="id-rel-602" source="id-adr_001" target="id-ac_los" xsi:type="Association"/>
     <relationship identifier="id-rel-603" source="id-adr_001" target="id-wp1" xsi:type="Association"/>
@@ -3643,6 +4443,44 @@
     <relationship identifier="id-rel-976" source="id-gap_trust" target="id-pl_t1" xsi:type="Association"/>
     <relationship identifier="id-rel-977" source="id-wp7" target="id-gap_share" xsi:type="Association"/>
     <relationship identifier="id-rel-978" source="id-wp8" target="id-gap_trust" xsi:type="Association"/>
+    <relationship identifier="id-rel-1115" source="id-adr_016" target="id-p_need" xsi:type="Association"/>
+    <relationship identifier="id-rel-1116" source="id-adr_016" target="id-ac_s4" xsi:type="Association"/>
+    <relationship identifier="id-rel-1117" source="id-adr_016" target="id-ac_wd" xsi:type="Association"/>
+    <relationship identifier="id-rel-1118" source="id-adr_016" target="id-wp10" xsi:type="Association"/>
+    <relationship identifier="id-rel-1119" source="id-adr_016" target="id-wp9" xsi:type="Association"/>
+    <relationship identifier="id-rel-1120" source="id-adr_017" target="id-rq_worker" xsi:type="Association"/>
+    <relationship identifier="id-rel-1121" source="id-adr_017" target="id-ac_corehr" xsi:type="Association"/>
+    <relationship identifier="id-rel-1122" source="id-adr_017" target="id-wp9" xsi:type="Association"/>
+    <relationship identifier="id-rel-1123" source="id-adr_018" target="id-p_clean" xsi:type="Association"/>
+    <relationship identifier="id-rel-1124" source="id-adr_018" target="id-ac_extplat" xsi:type="Association"/>
+    <relationship identifier="id-rel-1125" source="id-adr_018" target="id-rq_ext" xsi:type="Association"/>
+    <relationship identifier="id-rel-1126" source="id-adr_018" target="id-wp10" xsi:type="Association"/>
+    <relationship identifier="id-rel-1127" source="id-adr_019" target="id-c_b10" xsi:type="Association"/>
+    <relationship identifier="id-rel-1128" source="id-adr_019" target="id-ac_int" xsi:type="Association"/>
+    <relationship identifier="id-rel-1129" source="id-adr_019" target="id-ac_vendorreg" xsi:type="Association"/>
+    <relationship identifier="id-rel-1130" source="id-adr_019" target="id-wp10" xsi:type="Association"/>
+    <relationship identifier="id-rel-1131" source="id-wp9" target="id-ac_wd" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1132" source="id-wp9" target="id-ac_int" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1133" source="id-wp9" target="id-ac_iga" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1134" source="id-wp10" target="id-ac_s4" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1135" source="id-wp10" target="id-ac_acct" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1136" source="id-wp10" target="id-ac_btp" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1137" source="id-wp10" target="id-ac_vendorreg" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1138" source="id-wp9" target="id-pl_t1" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1139" source="id-wp10" target="id-pl_tgt" xsi:type="Realization"/>
+    <relationship identifier="id-rel-1140" source="id-pl_base" target="id-ac_oldfin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1141" source="id-pl_base" target="id-ac_oldhr" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1142" source="id-pl_t1" target="id-ac_oldfin" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1143" source="id-pl_t1" target="id-ac_wd" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1144" source="id-pl_t1" target="id-ac_iga" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1145" source="id-pl_tgt" target="id-ac_wd" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1146" source="id-pl_tgt" target="id-ac_iga" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1147" source="id-pl_tgt" target="id-ac_s4" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1148" source="id-pl_tgt" target="id-ac_acct" xsi:type="Aggregation"/>
+    <relationship identifier="id-rel-1149" source="id-gap_leaver" target="id-pl_t1" xsi:type="Association"/>
+    <relationship identifier="id-rel-1150" source="id-gap_fin" target="id-pl_tgt" xsi:type="Association"/>
+    <relationship identifier="id-rel-1151" source="id-wp9" target="id-gap_leaver" xsi:type="Association"/>
+    <relationship identifier="id-rel-1152" source="id-wp10" target="id-gap_fin" xsi:type="Association"/>
   </relationships>
   <organizations>
     <item>
@@ -3694,6 +4532,11 @@
         <item identifierRef="id-cap_crypto"/>
         <item identifierRef="id-cap_detect"/>
         <item identifierRef="id-cap_respond"/>
+        <item identifierRef="id-cap_run"/>
+        <item identifierRef="id-cap_r2r"/>
+        <item identifierRef="id-cap_p2p"/>
+        <item identifierRef="id-cap_h2r"/>
+        <item identifierRef="id-cap_vendor"/>
       </item>
     </item>
     <item>
@@ -3809,6 +4652,28 @@
         <item identifierRef="id-sd_empaccess"/>
       </item>
       <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-ba_worker"/>
+        <item identifierRef="id-bs_worker"/>
+        <item identifierRef="id-be_change"/>
+        <item identifierRef="id-be_accessdone"/>
+        <item identifierRef="id-bp_worker"/>
+        <item identifierRef="id-bp_record"/>
+        <item identifierRef="id-bp_setaccess"/>
+        <item identifierRef="id-bp_paystaff"/>
+        <item identifierRef="id-bp_postcost"/>
+        <item identifierRef="id-br_vendor"/>
+        <item identifierRef="id-ba_sap"/>
+        <item identifierRef="id-ba_workday"/>
+        <item identifierRef="id-ct_sap"/>
+        <item identifierRef="id-ct_wd"/>
+        <item identifierRef="id-sd_finacct"/>
+        <item identifierRef="id-sd_procure"/>
+        <item identifierRef="id-sd_supplier"/>
+        <item identifierRef="id-sd_empcontract"/>
+        <item identifierRef="id-sd_emppay"/>
+      </item>
+      <item>
         <label xml:lang="en">Architecture and change</label>
         <item identifierRef="id-adr_001"/>
         <item identifierRef="id-adr_002"/>
@@ -3825,6 +4690,10 @@
         <item identifierRef="id-adr_013"/>
         <item identifierRef="id-adr_014"/>
         <item identifierRef="id-adr_015"/>
+        <item identifierRef="id-adr_016"/>
+        <item identifierRef="id-adr_017"/>
+        <item identifierRef="id-adr_018"/>
+        <item identifierRef="id-adr_019"/>
       </item>
     </item>
     <item>
@@ -3928,9 +4797,37 @@
         <item identifierRef="id-do_incident"/>
         <item identifierRef="id-do_crypto"/>
       </item>
+      <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-ac_erp"/>
+        <item identifierRef="id-ac_corehr"/>
+        <item identifierRef="id-ac_s4"/>
+        <item identifierRef="id-ac_wd"/>
+        <item identifierRef="id-ac_acct"/>
+        <item identifierRef="id-ac_int"/>
+        <item identifierRef="id-ac_iga"/>
+        <item identifierRef="id-ac_extplat"/>
+        <item identifierRef="id-ac_btp"/>
+        <item identifierRef="id-ac_vendorreg"/>
+        <item identifierRef="id-ac_oldfin"/>
+        <item identifierRef="id-ac_oldhr"/>
+        <item identifierRef="id-as_gl"/>
+        <item identifierRef="id-as_worker"/>
+        <item identifierRef="id-as_payroll"/>
+        <item identifierRef="id-as_access"/>
+        <item identifierRef="id-do_worker"/>
+        <item identifierRef="id-do_journal"/>
+        <item identifierRef="id-do_costc"/>
+        <item identifierRef="id-do_vendor"/>
+      </item>
     </item>
     <item>
       <label xml:lang="en">Technology &amp; Physical</label>
+      <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-n_sap"/>
+        <item identifierRef="id-n_wd"/>
+      </item>
       <item>
         <label xml:lang="en">Technology and resilience</label>
         <item identifierRef="id-n_region_a"/>
@@ -4018,6 +4915,22 @@
         <item identifierRef="id-p_verify"/>
         <item identifierRef="id-p_read"/>
         <item identifierRef="id-val_choice"/>
+        <item identifierRef="id-stk_cfo"/>
+        <item identifierRef="id-stk_people"/>
+        <item identifierRef="id-drv_erp"/>
+        <item identifierRef="id-drv_staff"/>
+        <item identifierRef="id-drv_vendor"/>
+        <item identifierRef="id-as_close"/>
+        <item identifierRef="id-as_leaver"/>
+        <item identifierRef="id-as_exit"/>
+        <item identifierRef="id-g_books"/>
+        <item identifierRef="id-g_people"/>
+        <item identifierRef="id-g_vendor"/>
+        <item identifierRef="id-o_close"/>
+        <item identifierRef="id-o_leaver"/>
+        <item identifierRef="id-o_exit"/>
+        <item identifierRef="id-p_need"/>
+        <item identifierRef="id-p_clean"/>
       </item>
       <item>
         <label xml:lang="en">Risk and compliance</label>
@@ -4069,6 +4982,15 @@
         <item identifierRef="id-rq_detect"/>
         <item identifierRef="id-rq_report"/>
         <item identifierRef="id-rq_agile"/>
+        <item identifierRef="id-c_b10"/>
+        <item identifierRef="id-rq_journal"/>
+        <item identifierRef="id-rq_leaver"/>
+        <item identifierRef="id-rq_worker"/>
+        <item identifierRef="id-rq_exit"/>
+        <item identifierRef="id-rq_where"/>
+        <item identifierRef="id-rq_check"/>
+        <item identifierRef="id-rq_tell"/>
+        <item identifierRef="id-rq_ext"/>
       </item>
       <item>
         <label xml:lang="en">Cyber security</label>
@@ -4103,6 +5025,10 @@
         <item identifierRef="id-wp8"/>
         <item identifierRef="id-gap_share"/>
         <item identifierRef="id-gap_trust"/>
+        <item identifierRef="id-wp9"/>
+        <item identifierRef="id-wp10"/>
+        <item identifierRef="id-gap_leaver"/>
+        <item identifierRef="id-gap_fin"/>
       </item>
     </item>
     <item>
@@ -4114,6 +5040,10 @@
         <item identifierRef="id-z_service"/>
         <item identifierRef="id-z_core"/>
         <item identifierRef="id-z_sec"/>
+      </item>
+      <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-z_vendor"/>
       </item>
     </item>
     <item>
@@ -4263,6 +5193,25 @@
         <item identifierRef="id-rel-893"/>
         <item identifierRef="id-rel-894"/>
         <item identifierRef="id-rel-895"/>
+        <item identifierRef="id-rel-1083"/>
+        <item identifierRef="id-rel-1084"/>
+        <item identifierRef="id-rel-1085"/>
+        <item identifierRef="id-rel-1086"/>
+        <item identifierRef="id-rel-1087"/>
+        <item identifierRef="id-rel-1088"/>
+        <item identifierRef="id-rel-1089"/>
+        <item identifierRef="id-rel-1090"/>
+        <item identifierRef="id-rel-1091"/>
+        <item identifierRef="id-rel-1092"/>
+        <item identifierRef="id-rel-1093"/>
+        <item identifierRef="id-rel-1094"/>
+        <item identifierRef="id-rel-1095"/>
+        <item identifierRef="id-rel-1096"/>
+        <item identifierRef="id-rel-1097"/>
+        <item identifierRef="id-rel-1098"/>
+        <item identifierRef="id-rel-1099"/>
+        <item identifierRef="id-rel-1100"/>
+        <item identifierRef="id-rel-1101"/>
       </item>
       <item>
         <label xml:lang="en">Customer and channels</label>
@@ -4346,6 +5295,8 @@
         <item identifierRef="id-rel-240"/>
         <item identifierRef="id-rel-908"/>
         <item identifierRef="id-rel-909"/>
+        <item identifierRef="id-rel-1102"/>
+        <item identifierRef="id-rel-1103"/>
       </item>
       <item>
         <label xml:lang="en">Risk and compliance</label>
@@ -4419,6 +5370,13 @@
         <item identifierRef="id-rel-920"/>
         <item identifierRef="id-rel-921"/>
         <item identifierRef="id-rel-922"/>
+        <item identifierRef="id-rel-1104"/>
+        <item identifierRef="id-rel-1105"/>
+        <item identifierRef="id-rel-1106"/>
+        <item identifierRef="id-rel-1107"/>
+        <item identifierRef="id-rel-1108"/>
+        <item identifierRef="id-rel-1109"/>
+        <item identifierRef="id-rel-1110"/>
       </item>
       <item>
         <label xml:lang="en">Payments</label>
@@ -4481,6 +5439,7 @@
         <item identifierRef="id-rel-764"/>
         <item identifierRef="id-rel-923"/>
         <item identifierRef="id-rel-924"/>
+        <item identifierRef="id-rel-1111"/>
       </item>
       <item>
         <label xml:lang="en">Fraud prevention and response</label>
@@ -4642,6 +5601,78 @@
         <item identifierRef="id-rel-1082"/>
       </item>
       <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-rel-1153"/>
+        <item identifierRef="id-rel-1154"/>
+        <item identifierRef="id-rel-1155"/>
+        <item identifierRef="id-rel-1156"/>
+        <item identifierRef="id-rel-1157"/>
+        <item identifierRef="id-rel-1158"/>
+        <item identifierRef="id-rel-1159"/>
+        <item identifierRef="id-rel-1160"/>
+        <item identifierRef="id-rel-1161"/>
+        <item identifierRef="id-rel-1162"/>
+        <item identifierRef="id-rel-1163"/>
+        <item identifierRef="id-rel-1164"/>
+        <item identifierRef="id-rel-1165"/>
+        <item identifierRef="id-rel-1166"/>
+        <item identifierRef="id-rel-1167"/>
+        <item identifierRef="id-rel-1168"/>
+        <item identifierRef="id-rel-1169"/>
+        <item identifierRef="id-rel-1170"/>
+        <item identifierRef="id-rel-1171"/>
+        <item identifierRef="id-rel-1172"/>
+        <item identifierRef="id-rel-1173"/>
+        <item identifierRef="id-rel-1174"/>
+        <item identifierRef="id-rel-1175"/>
+        <item identifierRef="id-rel-1176"/>
+        <item identifierRef="id-rel-1177"/>
+        <item identifierRef="id-rel-1178"/>
+        <item identifierRef="id-rel-1179"/>
+        <item identifierRef="id-rel-1180"/>
+        <item identifierRef="id-rel-1181"/>
+        <item identifierRef="id-rel-1182"/>
+        <item identifierRef="id-rel-1183"/>
+        <item identifierRef="id-rel-1184"/>
+        <item identifierRef="id-rel-1185"/>
+        <item identifierRef="id-rel-1186"/>
+        <item identifierRef="id-rel-1187"/>
+        <item identifierRef="id-rel-1188"/>
+        <item identifierRef="id-rel-1189"/>
+        <item identifierRef="id-rel-1190"/>
+        <item identifierRef="id-rel-1191"/>
+        <item identifierRef="id-rel-1192"/>
+        <item identifierRef="id-rel-1193"/>
+        <item identifierRef="id-rel-1194"/>
+        <item identifierRef="id-rel-1195"/>
+        <item identifierRef="id-rel-1196"/>
+        <item identifierRef="id-rel-1197"/>
+        <item identifierRef="id-rel-1198"/>
+        <item identifierRef="id-rel-1199"/>
+        <item identifierRef="id-rel-1200"/>
+        <item identifierRef="id-rel-1201"/>
+        <item identifierRef="id-rel-1202"/>
+        <item identifierRef="id-rel-1203"/>
+        <item identifierRef="id-rel-1204"/>
+        <item identifierRef="id-rel-1205"/>
+        <item identifierRef="id-rel-1206"/>
+        <item identifierRef="id-rel-1207"/>
+        <item identifierRef="id-rel-1208"/>
+        <item identifierRef="id-rel-1209"/>
+        <item identifierRef="id-rel-1210"/>
+        <item identifierRef="id-rel-1211"/>
+        <item identifierRef="id-rel-1212"/>
+        <item identifierRef="id-rel-1213"/>
+        <item identifierRef="id-rel-1214"/>
+        <item identifierRef="id-rel-1215"/>
+        <item identifierRef="id-rel-1216"/>
+        <item identifierRef="id-rel-1217"/>
+        <item identifierRef="id-rel-1218"/>
+        <item identifierRef="id-rel-1219"/>
+        <item identifierRef="id-rel-1220"/>
+        <item identifierRef="id-rel-1221"/>
+      </item>
+      <item>
         <label xml:lang="en">Technology and resilience</label>
         <item identifierRef="id-rel-501"/>
         <item identifierRef="id-rel-502"/>
@@ -4695,6 +5726,9 @@
         <item identifierRef="id-rel-935"/>
         <item identifierRef="id-rel-936"/>
         <item identifierRef="id-rel-937"/>
+        <item identifierRef="id-rel-1112"/>
+        <item identifierRef="id-rel-1113"/>
+        <item identifierRef="id-rel-1114"/>
       </item>
       <item>
         <label xml:lang="en">Architecture and change</label>
@@ -4824,6 +5858,44 @@
         <item identifierRef="id-rel-976"/>
         <item identifierRef="id-rel-977"/>
         <item identifierRef="id-rel-978"/>
+        <item identifierRef="id-rel-1115"/>
+        <item identifierRef="id-rel-1116"/>
+        <item identifierRef="id-rel-1117"/>
+        <item identifierRef="id-rel-1118"/>
+        <item identifierRef="id-rel-1119"/>
+        <item identifierRef="id-rel-1120"/>
+        <item identifierRef="id-rel-1121"/>
+        <item identifierRef="id-rel-1122"/>
+        <item identifierRef="id-rel-1123"/>
+        <item identifierRef="id-rel-1124"/>
+        <item identifierRef="id-rel-1125"/>
+        <item identifierRef="id-rel-1126"/>
+        <item identifierRef="id-rel-1127"/>
+        <item identifierRef="id-rel-1128"/>
+        <item identifierRef="id-rel-1129"/>
+        <item identifierRef="id-rel-1130"/>
+        <item identifierRef="id-rel-1131"/>
+        <item identifierRef="id-rel-1132"/>
+        <item identifierRef="id-rel-1133"/>
+        <item identifierRef="id-rel-1134"/>
+        <item identifierRef="id-rel-1135"/>
+        <item identifierRef="id-rel-1136"/>
+        <item identifierRef="id-rel-1137"/>
+        <item identifierRef="id-rel-1138"/>
+        <item identifierRef="id-rel-1139"/>
+        <item identifierRef="id-rel-1140"/>
+        <item identifierRef="id-rel-1141"/>
+        <item identifierRef="id-rel-1142"/>
+        <item identifierRef="id-rel-1143"/>
+        <item identifierRef="id-rel-1144"/>
+        <item identifierRef="id-rel-1145"/>
+        <item identifierRef="id-rel-1146"/>
+        <item identifierRef="id-rel-1147"/>
+        <item identifierRef="id-rel-1148"/>
+        <item identifierRef="id-rel-1149"/>
+        <item identifierRef="id-rel-1150"/>
+        <item identifierRef="id-rel-1151"/>
+        <item identifierRef="id-rel-1152"/>
       </item>
     </item>
     <item>
@@ -4838,6 +5910,7 @@
         <item identifierRef="id-view-payment-stream"/>
         <item identifierRef="id-view-open-motivation"/>
         <item identifierRef="id-view-sharing-stream"/>
+        <item identifierRef="id-view-enterprise-motivation"/>
       </item>
       <item>
         <label xml:lang="en">Consumer lending</label>
@@ -4876,6 +5949,14 @@
         <item identifierRef="id-view-security-bian"/>
       </item>
       <item>
+        <label xml:lang="en">Finance, people and vendors</label>
+        <item identifierRef="id-view-building-blocks"/>
+        <item identifierRef="id-view-worker-journey"/>
+        <item identifierRef="id-view-enterprise-integration"/>
+        <item identifierRef="id-view-vendor-risk"/>
+        <item identifierRef="id-view-enterprise-bian"/>
+      </item>
+      <item>
         <label xml:lang="en">Technology and resilience</label>
         <item identifierRef="id-view-technology"/>
       </item>
@@ -4885,6 +5966,7 @@
         <item identifierRef="id-view-roadmap"/>
         <item identifierRef="id-view-payment-decisions"/>
         <item identifierRef="id-view-security-decisions"/>
+        <item identifierRef="id-view-enterprise-decisions"/>
       </item>
     </item>
   </organizations>
@@ -4954,6 +6036,21 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-22" type="string">
       <name xml:lang="en">BIAN evidence</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-23" type="string">
+      <name xml:lang="en">Service level</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-24" type="string">
+      <name xml:lang="en">Data location</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-25" type="string">
+      <name xml:lang="en">Audit</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-26" type="string">
+      <name xml:lang="en">Exit</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-27" type="string">
+      <name xml:lang="en">System of record</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>
@@ -5280,7 +6377,7 @@
       </view>
       <view identifier="id-view-capabilities" xsi:type="Diagram" viewpoint="Capability Map">
         <name xml:lang="en">Capability map with maturity heat map</name>
-        <documentation xml:lang="en">Capability map viewpoint. TOGAF ADM: Phase B: Business Architecture. The deeper the colour, the bigger the gap between current and target maturity. Origination, decisioning, fulfilment, model risk, evidence, fraud, data sharing and most of cyber security need the most work.</documentation>
+        <documentation xml:lang="en">Capability map viewpoint. TOGAF ADM: Phase B: Business Architecture. The deeper the colour, the bigger the gap between current and target maturity. Origination, decisioning, fulfilment, model risk, evidence, fraud, data sharing, most of cyber security, finance, people and vendors need the most work.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-18">
             <value xml:lang="en">Capability map viewpoint</value>
@@ -5445,6 +6542,36 @@
             </style>
           </node>
           <node identifier="id-node-capabilities-026" elementRef="id-cap_respond" xsi:type="Element" x="1000" y="540" w="160" h="75">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-capabilities-027" elementRef="id-cap_run" xsi:type="Element" x="20" y="660" w="1160" h="140">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="247" b="230"/>
+          </style>
+          <node identifier="id-node-capabilities-028" elementRef="id-cap_r2r" xsi:type="Element" x="170" y="700" w="200" h="75">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-capabilities-029" elementRef="id-cap_p2p" xsi:type="Element" x="390" y="700" w="200" h="75">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="245" g="208" b="138"/>
+            </style>
+          </node>
+          <node identifier="id-node-capabilities-030" elementRef="id-cap_h2r" xsi:type="Element" x="610" y="700" w="200" h="75">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="240" g="168" b="104"/>
+            </style>
+          </node>
+          <node identifier="id-node-capabilities-031" elementRef="id-cap_vendor" xsi:type="Element" x="830" y="700" w="200" h="75">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="240" g="168" b="104"/>
@@ -6719,7 +7846,7 @@
       </view>
       <view identifier="id-view-roadmap" xsi:type="Diagram" viewpoint="Layered">
         <name xml:lang="en">Plateaus, gaps and work packages</name>
-        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Phases E and F: Opportunities, Solutions and Migration Planning. Credit decisions, fraud decisions and the security base come first. The new ledger, instant payments and open banking follow, because each of them depends on that base.</documentation>
+        <documentation xml:lang="en">Implementation and migration viewpoint. TOGAF ADM: Phases E and F: Opportunities, Solutions and Migration Planning. Credit and fraud decisions, staff access and the security base come first. The new ledger, instant payments, open banking and the finance core follow.</documentation>
         <properties>
           <property propertyDefinitionRef="propid-18">
             <value xml:lang="en">Implementation and migration viewpoint</value>
@@ -6734,7 +7861,7 @@
             <value xml:lang="en">What is delivered when, and which gap it closes</value>
           </property>
         </properties>
-        <node identifier="id-node-roadmap-001" elementRef="id-pl_base" xsi:type="Element" x="20" y="30" w="350" h="600">
+        <node identifier="id-node-roadmap-001" elementRef="id-pl_base" xsi:type="Element" x="20" y="30" w="350" h="735">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
@@ -6751,289 +7878,371 @@
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
+          <node identifier="id-node-roadmap-004" elementRef="id-ac_oldfin" xsi:type="Element" x="35" y="139" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-005" elementRef="id-ac_oldhr" xsi:type="Element" x="200" y="139" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
         </node>
-        <node identifier="id-node-roadmap-004" elementRef="id-pl_t1" xsi:type="Element" x="425" y="30" w="350" h="600">
+        <node identifier="id-node-roadmap-006" elementRef="id-pl_t1" xsi:type="Element" x="425" y="30" w="350" h="735">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
-          <node identifier="id-node-roadmap-005" elementRef="id-ac_core" xsi:type="Element" x="440" y="70" w="155" h="62">
+          <node identifier="id-node-roadmap-007" elementRef="id-ac_core" xsi:type="Element" x="440" y="70" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-006" elementRef="id-ac_los" xsi:type="Element" x="605" y="70" w="155" h="62">
+          <node identifier="id-node-roadmap-008" elementRef="id-ac_los" xsi:type="Element" x="605" y="70" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-007" elementRef="id-ac_docs" xsi:type="Element" x="440" y="139" w="155" h="62">
+          <node identifier="id-node-roadmap-009" elementRef="id-ac_docs" xsi:type="Element" x="440" y="139" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-008" elementRef="id-ac_decide" xsi:type="Element" x="605" y="139" w="155" h="62">
+          <node identifier="id-node-roadmap-010" elementRef="id-ac_decide" xsi:type="Element" x="605" y="139" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-009" elementRef="id-ac_registry" xsi:type="Element" x="440" y="208" w="155" h="62">
+          <node identifier="id-node-roadmap-011" elementRef="id-ac_registry" xsi:type="Element" x="440" y="208" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-010" elementRef="id-ac_audit" xsi:type="Element" x="605" y="208" w="155" h="62">
+          <node identifier="id-node-roadmap-012" elementRef="id-ac_audit" xsi:type="Element" x="605" y="208" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-011" elementRef="id-ac_fraud" xsi:type="Element" x="440" y="277" w="155" h="62">
+          <node identifier="id-node-roadmap-013" elementRef="id-ac_fraud" xsi:type="Element" x="440" y="277" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-012" elementRef="id-ac_case" xsi:type="Element" x="605" y="277" w="155" h="62">
+          <node identifier="id-node-roadmap-014" elementRef="id-ac_case" xsi:type="Element" x="605" y="277" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-013" elementRef="id-ac_ciam" xsi:type="Element" x="440" y="346" w="155" h="62">
+          <node identifier="id-node-roadmap-015" elementRef="id-ac_ciam" xsi:type="Element" x="440" y="346" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-014" elementRef="id-ac_siem" xsi:type="Element" x="605" y="346" w="155" h="62">
+          <node identifier="id-node-roadmap-016" elementRef="id-ac_siem" xsi:type="Element" x="605" y="346" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-017" elementRef="id-ac_oldfin" xsi:type="Element" x="440" y="415" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-018" elementRef="id-ac_wd" xsi:type="Element" x="605" y="415" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-019" elementRef="id-ac_iga" xsi:type="Element" x="440" y="484" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-roadmap-015" elementRef="id-pl_tgt" xsi:type="Element" x="830" y="30" w="350" h="600">
+        <node identifier="id-node-roadmap-020" elementRef="id-pl_tgt" xsi:type="Element" x="830" y="30" w="350" h="735">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
-          <node identifier="id-node-roadmap-016" elementRef="id-ac_core" xsi:type="Element" x="845" y="70" w="155" h="62">
+          <node identifier="id-node-roadmap-021" elementRef="id-ac_core" xsi:type="Element" x="845" y="70" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-017" elementRef="id-ac_los" xsi:type="Element" x="1010" y="70" w="155" h="62">
+          <node identifier="id-node-roadmap-022" elementRef="id-ac_los" xsi:type="Element" x="1010" y="70" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-018" elementRef="id-ac_docs" xsi:type="Element" x="845" y="139" w="155" h="62">
+          <node identifier="id-node-roadmap-023" elementRef="id-ac_docs" xsi:type="Element" x="845" y="139" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-019" elementRef="id-ac_decide" xsi:type="Element" x="1010" y="139" w="155" h="62">
+          <node identifier="id-node-roadmap-024" elementRef="id-ac_decide" xsi:type="Element" x="1010" y="139" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-020" elementRef="id-ac_registry" xsi:type="Element" x="845" y="208" w="155" h="62">
+          <node identifier="id-node-roadmap-025" elementRef="id-ac_registry" xsi:type="Element" x="845" y="208" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-021" elementRef="id-ac_audit" xsi:type="Element" x="1010" y="208" w="155" h="62">
+          <node identifier="id-node-roadmap-026" elementRef="id-ac_audit" xsi:type="Element" x="1010" y="208" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-022" elementRef="id-ac_fraud" xsi:type="Element" x="845" y="277" w="155" h="62">
+          <node identifier="id-node-roadmap-027" elementRef="id-ac_fraud" xsi:type="Element" x="845" y="277" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-023" elementRef="id-ac_case" xsi:type="Element" x="1010" y="277" w="155" h="62">
+          <node identifier="id-node-roadmap-028" elementRef="id-ac_case" xsi:type="Element" x="1010" y="277" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-024" elementRef="id-ac_ciam" xsi:type="Element" x="845" y="346" w="155" h="62">
+          <node identifier="id-node-roadmap-029" elementRef="id-ac_ciam" xsi:type="Element" x="845" y="346" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-025" elementRef="id-ac_siem" xsi:type="Element" x="1010" y="346" w="155" h="62">
+          <node identifier="id-node-roadmap-030" elementRef="id-ac_siem" xsi:type="Element" x="1010" y="346" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-026" elementRef="id-ac_ledger" xsi:type="Element" x="845" y="415" w="155" h="62">
+          <node identifier="id-node-roadmap-031" elementRef="id-ac_ledger" xsi:type="Element" x="845" y="415" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-027" elementRef="id-ac_payhub" xsi:type="Element" x="1010" y="415" w="155" h="62">
+          <node identifier="id-node-roadmap-032" elementRef="id-ac_payhub" xsi:type="Element" x="1010" y="415" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-028" elementRef="id-ac_bal" xsi:type="Element" x="845" y="484" w="155" h="62">
+          <node identifier="id-node-roadmap-033" elementRef="id-ac_bal" xsi:type="Element" x="845" y="484" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-029" elementRef="id-ac_rtrgw" xsi:type="Element" x="1010" y="484" w="155" h="62">
+          <node identifier="id-node-roadmap-034" elementRef="id-ac_rtrgw" xsi:type="Element" x="1010" y="484" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-030" elementRef="id-ac_apigw" xsi:type="Element" x="845" y="553" w="155" h="62">
+          <node identifier="id-node-roadmap-035" elementRef="id-ac_apigw" xsi:type="Element" x="845" y="553" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
-          <node identifier="id-node-roadmap-031" elementRef="id-ac_datasvc" xsi:type="Element" x="1010" y="553" w="155" h="62">
+          <node identifier="id-node-roadmap-036" elementRef="id-ac_datasvc" xsi:type="Element" x="1010" y="553" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-037" elementRef="id-ac_s4" xsi:type="Element" x="845" y="622" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-038" elementRef="id-ac_wd" xsi:type="Element" x="1010" y="622" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-039" elementRef="id-ac_acct" xsi:type="Element" x="845" y="691" w="155" h="62">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="181" g="255" b="255"/>
+            </style>
+          </node>
+          <node identifier="id-node-roadmap-040" elementRef="id-ac_iga" xsi:type="Element" x="1010" y="691" w="155" h="62">
             <style>
               <lineColor r="92" g="92" b="92"/>
               <fillColor r="181" g="255" b="255"/>
             </style>
           </node>
         </node>
-        <node identifier="id-node-roadmap-032" elementRef="id-gap_rekey" xsi:type="Element" x="425" y="665" w="170" h="60">
+        <node identifier="id-node-roadmap-041" elementRef="id-gap_rekey" xsi:type="Element" x="425" y="800" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-033" elementRef="id-gap_dec" xsi:type="Element" x="605" y="665" w="170" h="60">
+        <node identifier="id-node-roadmap-042" elementRef="id-gap_dec" xsi:type="Element" x="605" y="800" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-034" elementRef="id-gap_fraud" xsi:type="Element" x="425" y="735" w="170" h="60">
+        <node identifier="id-node-roadmap-043" elementRef="id-gap_fraud" xsi:type="Element" x="425" y="870" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-035" elementRef="id-gap_trust" xsi:type="Element" x="605" y="735" w="170" h="60">
+        <node identifier="id-node-roadmap-044" elementRef="id-gap_trust" xsi:type="Element" x="605" y="870" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-036" elementRef="id-gap_ledger" xsi:type="Element" x="830" y="665" w="170" h="60">
+        <node identifier="id-node-roadmap-045" elementRef="id-gap_ledger" xsi:type="Element" x="830" y="800" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-037" elementRef="id-gap_pay" xsi:type="Element" x="1010" y="665" w="170" h="60">
+        <node identifier="id-node-roadmap-046" elementRef="id-gap_pay" xsi:type="Element" x="1010" y="800" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-038" elementRef="id-gap_hours" xsi:type="Element" x="830" y="735" w="170" h="60">
+        <node identifier="id-node-roadmap-047" elementRef="id-gap_hours" xsi:type="Element" x="830" y="870" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-039" elementRef="id-gap_share" xsi:type="Element" x="1010" y="735" w="170" h="60">
+        <node identifier="id-node-roadmap-048" elementRef="id-gap_share" xsi:type="Element" x="1010" y="870" w="170" h="60">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="224" g="255" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-040" elementRef="id-wp1" xsi:type="Element" x="425" y="850" w="170" h="65">
+        <node identifier="id-node-roadmap-049" elementRef="id-gap_leaver" xsi:type="Element" x="425" y="940" w="350" h="40">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-050" elementRef="id-gap_fin" xsi:type="Element" x="830" y="940" w="350" h="40">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="224" g="255" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-051" elementRef="id-wp1" xsi:type="Element" x="425" y="1040" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-041" elementRef="id-wp2" xsi:type="Element" x="605" y="850" w="170" h="65">
+        <node identifier="id-node-roadmap-052" elementRef="id-wp2" xsi:type="Element" x="605" y="1040" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-042" elementRef="id-wp6" xsi:type="Element" x="425" y="925" w="170" h="65">
+        <node identifier="id-node-roadmap-053" elementRef="id-wp6" xsi:type="Element" x="425" y="1115" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-043" elementRef="id-wp8" xsi:type="Element" x="605" y="925" w="170" h="65">
+        <node identifier="id-node-roadmap-054" elementRef="id-wp8" xsi:type="Element" x="605" y="1115" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-044" elementRef="id-wp3" xsi:type="Element" x="830" y="850" w="170" h="65">
+        <node identifier="id-node-roadmap-055" elementRef="id-wp3" xsi:type="Element" x="830" y="1040" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-045" elementRef="id-wp4" xsi:type="Element" x="1010" y="850" w="170" h="65">
+        <node identifier="id-node-roadmap-056" elementRef="id-wp4" xsi:type="Element" x="1010" y="1040" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-046" elementRef="id-wp5" xsi:type="Element" x="830" y="925" w="170" h="65">
+        <node identifier="id-node-roadmap-057" elementRef="id-wp5" xsi:type="Element" x="830" y="1115" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <node identifier="id-node-roadmap-047" elementRef="id-wp7" xsi:type="Element" x="1010" y="925" w="170" h="65">
+        <node identifier="id-node-roadmap-058" elementRef="id-wp7" xsi:type="Element" x="1010" y="1115" w="170" h="65">
           <style>
             <lineColor r="92" g="92" b="92"/>
             <fillColor r="255" g="224" b="224"/>
           </style>
         </node>
-        <connection identifier="id-conn-roadmap-001" relationshipRef="id-rel-629" xsi:type="Relationship" source="id-node-roadmap-001" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-002" relationshipRef="id-rel-630" xsi:type="Relationship" source="id-node-roadmap-004" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-003" relationshipRef="id-rel-647" xsi:type="Relationship" source="id-node-roadmap-032" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-004" relationshipRef="id-rel-648" xsi:type="Relationship" source="id-node-roadmap-033" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-005" relationshipRef="id-rel-649" xsi:type="Relationship" source="id-node-roadmap-036" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-006" relationshipRef="id-rel-650" xsi:type="Relationship" source="id-node-roadmap-037" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-007" relationshipRef="id-rel-651" xsi:type="Relationship" source="id-node-roadmap-040" target="id-node-roadmap-032"/>
-        <connection identifier="id-conn-roadmap-008" relationshipRef="id-rel-652" xsi:type="Relationship" source="id-node-roadmap-041" target="id-node-roadmap-033"/>
-        <connection identifier="id-conn-roadmap-009" relationshipRef="id-rel-653" xsi:type="Relationship" source="id-node-roadmap-044" target="id-node-roadmap-036"/>
-        <connection identifier="id-conn-roadmap-010" relationshipRef="id-rel-654" xsi:type="Relationship" source="id-node-roadmap-045" target="id-node-roadmap-037"/>
-        <connection identifier="id-conn-roadmap-011" relationshipRef="id-rel-846" xsi:type="Relationship" source="id-node-roadmap-034" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-012" relationshipRef="id-rel-847" xsi:type="Relationship" source="id-node-roadmap-038" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-013" relationshipRef="id-rel-848" xsi:type="Relationship" source="id-node-roadmap-046" target="id-node-roadmap-038"/>
-        <connection identifier="id-conn-roadmap-014" relationshipRef="id-rel-849" xsi:type="Relationship" source="id-node-roadmap-042" target="id-node-roadmap-034"/>
-        <connection identifier="id-conn-roadmap-015" relationshipRef="id-rel-975" xsi:type="Relationship" source="id-node-roadmap-039" target="id-node-roadmap-015"/>
-        <connection identifier="id-conn-roadmap-016" relationshipRef="id-rel-976" xsi:type="Relationship" source="id-node-roadmap-035" target="id-node-roadmap-004"/>
-        <connection identifier="id-conn-roadmap-017" relationshipRef="id-rel-977" xsi:type="Relationship" source="id-node-roadmap-047" target="id-node-roadmap-039"/>
-        <connection identifier="id-conn-roadmap-018" relationshipRef="id-rel-978" xsi:type="Relationship" source="id-node-roadmap-043" target="id-node-roadmap-035"/>
+        <node identifier="id-node-roadmap-059" elementRef="id-wp9" xsi:type="Element" x="425" y="1190" w="350" h="40">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-roadmap-060" elementRef="id-wp10" xsi:type="Element" x="830" y="1190" w="350" h="40">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-roadmap-001" relationshipRef="id-rel-629" xsi:type="Relationship" source="id-node-roadmap-001" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-002" relationshipRef="id-rel-630" xsi:type="Relationship" source="id-node-roadmap-006" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-003" relationshipRef="id-rel-647" xsi:type="Relationship" source="id-node-roadmap-041" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-004" relationshipRef="id-rel-648" xsi:type="Relationship" source="id-node-roadmap-042" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-005" relationshipRef="id-rel-649" xsi:type="Relationship" source="id-node-roadmap-045" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-006" relationshipRef="id-rel-650" xsi:type="Relationship" source="id-node-roadmap-046" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-007" relationshipRef="id-rel-651" xsi:type="Relationship" source="id-node-roadmap-051" target="id-node-roadmap-041"/>
+        <connection identifier="id-conn-roadmap-008" relationshipRef="id-rel-652" xsi:type="Relationship" source="id-node-roadmap-052" target="id-node-roadmap-042"/>
+        <connection identifier="id-conn-roadmap-009" relationshipRef="id-rel-653" xsi:type="Relationship" source="id-node-roadmap-055" target="id-node-roadmap-045"/>
+        <connection identifier="id-conn-roadmap-010" relationshipRef="id-rel-654" xsi:type="Relationship" source="id-node-roadmap-056" target="id-node-roadmap-046"/>
+        <connection identifier="id-conn-roadmap-011" relationshipRef="id-rel-846" xsi:type="Relationship" source="id-node-roadmap-043" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-012" relationshipRef="id-rel-847" xsi:type="Relationship" source="id-node-roadmap-047" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-013" relationshipRef="id-rel-848" xsi:type="Relationship" source="id-node-roadmap-057" target="id-node-roadmap-047"/>
+        <connection identifier="id-conn-roadmap-014" relationshipRef="id-rel-849" xsi:type="Relationship" source="id-node-roadmap-053" target="id-node-roadmap-043"/>
+        <connection identifier="id-conn-roadmap-015" relationshipRef="id-rel-975" xsi:type="Relationship" source="id-node-roadmap-048" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-016" relationshipRef="id-rel-976" xsi:type="Relationship" source="id-node-roadmap-044" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-017" relationshipRef="id-rel-977" xsi:type="Relationship" source="id-node-roadmap-058" target="id-node-roadmap-048"/>
+        <connection identifier="id-conn-roadmap-018" relationshipRef="id-rel-978" xsi:type="Relationship" source="id-node-roadmap-054" target="id-node-roadmap-044"/>
+        <connection identifier="id-conn-roadmap-019" relationshipRef="id-rel-1149" xsi:type="Relationship" source="id-node-roadmap-049" target="id-node-roadmap-006"/>
+        <connection identifier="id-conn-roadmap-020" relationshipRef="id-rel-1150" xsi:type="Relationship" source="id-node-roadmap-050" target="id-node-roadmap-020"/>
+        <connection identifier="id-conn-roadmap-021" relationshipRef="id-rel-1151" xsi:type="Relationship" source="id-node-roadmap-059" target="id-node-roadmap-049"/>
+        <connection identifier="id-conn-roadmap-022" relationshipRef="id-rel-1152" xsi:type="Relationship" source="id-node-roadmap-060" target="id-node-roadmap-050"/>
       </view>
       <view identifier="id-view-payments-motivation" xsi:type="Diagram" viewpoint="Motivation">
         <name xml:lang="en">Why Larkwater is changing payments and fraud control</name>
@@ -10038,6 +11247,939 @@
         <connection identifier="id-conn-security-decisions-016" relationshipRef="id-rel-953" xsi:type="Relationship" source="id-node-security-decisions-012" target="id-node-security-decisions-006"/>
         <connection identifier="id-conn-security-decisions-017" relationshipRef="id-rel-954" xsi:type="Relationship" source="id-node-security-decisions-012" target="id-node-security-decisions-018"/>
         <connection identifier="id-conn-security-decisions-018" relationshipRef="id-rel-955" xsi:type="Relationship" source="id-node-security-decisions-012" target="id-node-security-decisions-020"/>
+      </view>
+      <view identifier="id-view-enterprise-motivation" xsi:type="Diagram" viewpoint="Motivation">
+        <name xml:lang="en">Why Larkwater is replacing its finance and HR systems</name>
+        <documentation xml:lang="en">Motivation viewpoint. TOGAF ADM: Preliminary and Phase A: Architecture Vision. Support for the finance system is running out, staff access is managed by hand, and no vendor exit has been tested. Two principles keep the answer independent of any vendor.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Motivation viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Preliminary and Phase A: Architecture Vision</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">CFO; chief people officer; OSFI</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Why these systems change and what the bank must keep in its own hands</value>
+          </property>
+        </properties>
+        <node identifier="id-node-enterprise-motivation-001" elementRef="id-stk_cfo" xsi:type="Element" x="45" y="20" w="330" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-002" elementRef="id-stk_people" xsi:type="Element" x="435" y="20" w="330" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-003" elementRef="id-stk_osfi" xsi:type="Element" x="825" y="20" w="330" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-004" elementRef="id-drv_erp" xsi:type="Element" x="45" y="125" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-005" elementRef="id-drv_staff" xsi:type="Element" x="435" y="125" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-006" elementRef="id-drv_vendor" xsi:type="Element" x="825" y="125" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-007" elementRef="id-as_close" xsi:type="Element" x="45" y="235" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-008" elementRef="id-as_leaver" xsi:type="Element" x="435" y="235" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-009" elementRef="id-as_exit" xsi:type="Element" x="825" y="235" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-010" elementRef="id-g_books" xsi:type="Element" x="45" y="345" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-011" elementRef="id-g_people" xsi:type="Element" x="435" y="345" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-012" elementRef="id-g_vendor" xsi:type="Element" x="825" y="345" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-013" elementRef="id-o_close" xsi:type="Element" x="45" y="455" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-014" elementRef="id-o_leaver" xsi:type="Element" x="435" y="455" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-015" elementRef="id-o_exit" xsi:type="Element" x="825" y="455" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-016" elementRef="id-rq_journal" xsi:type="Element" x="45" y="565" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-017" elementRef="id-rq_leaver" xsi:type="Element" x="435" y="565" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-018" elementRef="id-rq_exit" xsi:type="Element" x="825" y="565" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-019" elementRef="id-p_clean" xsi:type="Element" x="45" y="675" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-motivation-020" elementRef="id-p_need" xsi:type="Element" x="825" y="675" w="330" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-enterprise-motivation-001" relationshipRef="id-rel-1083" xsi:type="Relationship" source="id-node-enterprise-motivation-001" target="id-node-enterprise-motivation-004"/>
+        <connection identifier="id-conn-enterprise-motivation-002" relationshipRef="id-rel-1084" xsi:type="Relationship" source="id-node-enterprise-motivation-002" target="id-node-enterprise-motivation-005"/>
+        <connection identifier="id-conn-enterprise-motivation-003" relationshipRef="id-rel-1085" xsi:type="Relationship" source="id-node-enterprise-motivation-003" target="id-node-enterprise-motivation-006"/>
+        <connection identifier="id-conn-enterprise-motivation-004" relationshipRef="id-rel-1086" xsi:type="Relationship" source="id-node-enterprise-motivation-004" target="id-node-enterprise-motivation-007"/>
+        <connection identifier="id-conn-enterprise-motivation-005" relationshipRef="id-rel-1087" xsi:type="Relationship" source="id-node-enterprise-motivation-005" target="id-node-enterprise-motivation-008"/>
+        <connection identifier="id-conn-enterprise-motivation-006" relationshipRef="id-rel-1088" xsi:type="Relationship" source="id-node-enterprise-motivation-006" target="id-node-enterprise-motivation-009"/>
+        <connection identifier="id-conn-enterprise-motivation-007" relationshipRef="id-rel-1089" xsi:type="Relationship" source="id-node-enterprise-motivation-007" target="id-node-enterprise-motivation-010"/>
+        <connection identifier="id-conn-enterprise-motivation-008" relationshipRef="id-rel-1090" xsi:type="Relationship" source="id-node-enterprise-motivation-008" target="id-node-enterprise-motivation-011"/>
+        <connection identifier="id-conn-enterprise-motivation-009" relationshipRef="id-rel-1091" xsi:type="Relationship" source="id-node-enterprise-motivation-009" target="id-node-enterprise-motivation-012"/>
+        <connection identifier="id-conn-enterprise-motivation-010" relationshipRef="id-rel-1092" xsi:type="Relationship" source="id-node-enterprise-motivation-013" target="id-node-enterprise-motivation-010"/>
+        <connection identifier="id-conn-enterprise-motivation-011" relationshipRef="id-rel-1093" xsi:type="Relationship" source="id-node-enterprise-motivation-014" target="id-node-enterprise-motivation-011"/>
+        <connection identifier="id-conn-enterprise-motivation-012" relationshipRef="id-rel-1094" xsi:type="Relationship" source="id-node-enterprise-motivation-015" target="id-node-enterprise-motivation-012"/>
+        <connection identifier="id-conn-enterprise-motivation-013" relationshipRef="id-rel-1095" xsi:type="Relationship" source="id-node-enterprise-motivation-019" target="id-node-enterprise-motivation-010"/>
+        <connection identifier="id-conn-enterprise-motivation-014" relationshipRef="id-rel-1096" xsi:type="Relationship" source="id-node-enterprise-motivation-020" target="id-node-enterprise-motivation-012"/>
+        <connection identifier="id-conn-enterprise-motivation-015" relationshipRef="id-rel-1108" xsi:type="Relationship" source="id-node-enterprise-motivation-016" target="id-node-enterprise-motivation-013"/>
+        <connection identifier="id-conn-enterprise-motivation-016" relationshipRef="id-rel-1109" xsi:type="Relationship" source="id-node-enterprise-motivation-017" target="id-node-enterprise-motivation-014"/>
+        <connection identifier="id-conn-enterprise-motivation-017" relationshipRef="id-rel-1110" xsi:type="Relationship" source="id-node-enterprise-motivation-018" target="id-node-enterprise-motivation-015"/>
+      </view>
+      <view identifier="id-view-building-blocks" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">From need to generic application, product, vendor and hosting</name>
+        <documentation xml:lang="en">Building block viewpoint. TOGAF ADM: Phases C, D and E: building blocks and solution choice. The upper rows name no vendor. The product, contract and hosting below them can be replaced, and the needs above stay the same.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Building block viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases C, D and E: building blocks and solution choice</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Chief architect; CFO; vendor manager</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">What the bank needs, what it chose, and what changes if the vendor changes</value>
+          </property>
+        </properties>
+        <node identifier="id-node-building-blocks-001" elementRef="id-cap_r2r" xsi:type="Element" x="35" y="20" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-002" elementRef="id-cap_p2p" xsi:type="Element" x="345" y="20" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="245" g="208" b="138"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-003" elementRef="id-cap_h2r" xsi:type="Element" x="965" y="20" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-004" elementRef="id-sd_finacct" xsi:type="Element" x="35" y="125" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-005" elementRef="id-sd_procure" xsi:type="Element" x="345" y="125" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-006" elementRef="id-sd_empcontract" xsi:type="Element" x="810" y="125" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-007" elementRef="id-sd_emppay" xsi:type="Element" x="1025" y="125" w="145" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-008" elementRef="id-ac_erp" xsi:type="Element" x="35" y="240" w="510" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-009" elementRef="id-ac_extplat" xsi:type="Element" x="590" y="240" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-010" elementRef="id-ac_corehr" xsi:type="Element" x="810" y="240" w="360" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-011" elementRef="id-ac_s4" xsi:type="Element" x="35" y="365" w="510" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-012" elementRef="id-ac_btp" xsi:type="Element" x="590" y="365" w="175" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-013" elementRef="id-ac_wd" xsi:type="Element" x="810" y="365" w="360" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-014" elementRef="id-ct_sap" xsi:type="Element" x="35" y="500" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-015" elementRef="id-br_vendor" xsi:type="Element" x="505" y="500" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-016" elementRef="id-ct_wd" xsi:type="Element" x="970" y="500" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-017" elementRef="id-ba_sap" xsi:type="Element" x="35" y="660" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-018" elementRef="id-ba_workday" xsi:type="Element" x="970" y="660" w="200" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-building-blocks-019" elementRef="id-z_vendor" xsi:type="Element" x="325" y="620" w="555" h="140">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+          </style>
+          <node identifier="id-node-building-blocks-020" elementRef="id-n_sap" xsi:type="Element" x="345" y="670" w="230" h="65">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+          <node identifier="id-node-building-blocks-021" elementRef="id-n_wd" xsi:type="Element" x="630" y="670" w="230" h="65">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="201" g="231" b="183"/>
+            </style>
+          </node>
+        </node>
+        <connection identifier="id-conn-building-blocks-001" relationshipRef="id-rel-1153" xsi:type="Relationship" source="id-node-building-blocks-011" target="id-node-building-blocks-008"/>
+        <connection identifier="id-conn-building-blocks-002" relationshipRef="id-rel-1154" xsi:type="Relationship" source="id-node-building-blocks-013" target="id-node-building-blocks-010"/>
+        <connection identifier="id-conn-building-blocks-003" relationshipRef="id-rel-1155" xsi:type="Relationship" source="id-node-building-blocks-012" target="id-node-building-blocks-009"/>
+        <connection identifier="id-conn-building-blocks-004" relationshipRef="id-rel-1156" xsi:type="Relationship" source="id-node-building-blocks-020" target="id-node-building-blocks-011"/>
+        <connection identifier="id-conn-building-blocks-005" relationshipRef="id-rel-1157" xsi:type="Relationship" source="id-node-building-blocks-021" target="id-node-building-blocks-013"/>
+        <connection identifier="id-conn-building-blocks-006" relationshipRef="id-rel-1158" xsi:type="Relationship" source="id-node-building-blocks-017" target="id-node-building-blocks-020"/>
+        <connection identifier="id-conn-building-blocks-007" relationshipRef="id-rel-1159" xsi:type="Relationship" source="id-node-building-blocks-018" target="id-node-building-blocks-021"/>
+        <connection identifier="id-conn-building-blocks-008" relationshipRef="id-rel-1160" xsi:type="Relationship" source="id-node-building-blocks-017" target="id-node-building-blocks-014"/>
+        <connection identifier="id-conn-building-blocks-009" relationshipRef="id-rel-1161" xsi:type="Relationship" source="id-node-building-blocks-018" target="id-node-building-blocks-016"/>
+        <connection identifier="id-conn-building-blocks-010" relationshipRef="id-rel-1162" xsi:type="Relationship" source="id-node-building-blocks-014" target="id-node-building-blocks-011"/>
+        <connection identifier="id-conn-building-blocks-011" relationshipRef="id-rel-1163" xsi:type="Relationship" source="id-node-building-blocks-016" target="id-node-building-blocks-013"/>
+        <connection identifier="id-conn-building-blocks-012" relationshipRef="id-rel-1164" xsi:type="Relationship" source="id-node-building-blocks-015" target="id-node-building-blocks-014"/>
+        <connection identifier="id-conn-building-blocks-013" relationshipRef="id-rel-1165" xsi:type="Relationship" source="id-node-building-blocks-015" target="id-node-building-blocks-016"/>
+        <connection identifier="id-conn-building-blocks-014" relationshipRef="id-rel-1189" xsi:type="Relationship" source="id-node-building-blocks-009" target="id-node-building-blocks-008"/>
+        <connection identifier="id-conn-building-blocks-015" relationshipRef="id-rel-1190" xsi:type="Relationship" source="id-node-building-blocks-008" target="id-node-building-blocks-004"/>
+        <connection identifier="id-conn-building-blocks-016" relationshipRef="id-rel-1191" xsi:type="Relationship" source="id-node-building-blocks-008" target="id-node-building-blocks-005"/>
+        <connection identifier="id-conn-building-blocks-017" relationshipRef="id-rel-1192" xsi:type="Relationship" source="id-node-building-blocks-010" target="id-node-building-blocks-006"/>
+        <connection identifier="id-conn-building-blocks-018" relationshipRef="id-rel-1193" xsi:type="Relationship" source="id-node-building-blocks-010" target="id-node-building-blocks-007"/>
+        <connection identifier="id-conn-building-blocks-019" relationshipRef="id-rel-1194" xsi:type="Relationship" source="id-node-building-blocks-004" target="id-node-building-blocks-001"/>
+        <connection identifier="id-conn-building-blocks-020" relationshipRef="id-rel-1195" xsi:type="Relationship" source="id-node-building-blocks-005" target="id-node-building-blocks-002"/>
+        <connection identifier="id-conn-building-blocks-021" relationshipRef="id-rel-1197" xsi:type="Relationship" source="id-node-building-blocks-006" target="id-node-building-blocks-003"/>
+        <connection identifier="id-conn-building-blocks-022" relationshipRef="id-rel-1198" xsi:type="Relationship" source="id-node-building-blocks-007" target="id-node-building-blocks-003"/>
+      </view>
+      <view identifier="id-view-worker-journey" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Layered view: a staff change sets access, pay and cost</name>
+        <documentation xml:lang="en">Layered viewpoint. TOGAF ADM: Phases B, C and D. HR records a change once. Access, payroll and the general ledger follow from that record, so a leaver loses access without anyone sending an email.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Layered viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases B, C and D</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Chief people officer; CISO; CFO</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">How one record drives access, pay and cost</value>
+          </property>
+        </properties>
+        <node identifier="id-node-worker-journey-001" elementRef="id-be_change" xsi:type="Element" x="45" y="20" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-002" elementRef="id-be_accessdone" xsi:type="Element" x="330" y="20" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-003" elementRef="id-bs_worker" xsi:type="Element" x="615" y="20" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-004" elementRef="id-ba_worker" xsi:type="Element" x="900" y="20" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-005" elementRef="id-bp_worker" xsi:type="Element" x="30" y="130" w="1140" h="120">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+          <node identifier="id-node-worker-journey-006" elementRef="id-bp_record" xsi:type="Element" x="45" y="170" w="255" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-journey-007" elementRef="id-bp_setaccess" xsi:type="Element" x="330" y="170" w="255" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-journey-008" elementRef="id-bp_paystaff" xsi:type="Element" x="615" y="170" w="255" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+          <node identifier="id-node-worker-journey-009" elementRef="id-bp_postcost" xsi:type="Element" x="900" y="170" w="255" h="60">
+            <style>
+              <lineColor r="92" g="92" b="92"/>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-node-worker-journey-010" elementRef="id-as_worker" xsi:type="Element" x="45" y="305" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-011" elementRef="id-as_access" xsi:type="Element" x="330" y="305" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-012" elementRef="id-as_payroll" xsi:type="Element" x="615" y="305" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-013" elementRef="id-as_gl" xsi:type="Element" x="900" y="305" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-014" elementRef="id-ac_corehr" xsi:type="Element" x="45" y="420" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-015" elementRef="id-ac_iga" xsi:type="Element" x="330" y="420" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-016" elementRef="id-ac_erp" xsi:type="Element" x="900" y="420" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-017" elementRef="id-do_worker" xsi:type="Element" x="45" y="550" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-018" elementRef="id-rq_leaver" xsi:type="Element" x="330" y="550" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-019" elementRef="id-rq_worker" xsi:type="Element" x="615" y="550" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-worker-journey-020" elementRef="id-do_journal" xsi:type="Element" x="900" y="550" w="255" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-worker-journey-001" relationshipRef="id-rel-1178" xsi:type="Relationship" source="id-node-worker-journey-016" target="id-node-worker-journey-013"/>
+        <connection identifier="id-conn-worker-journey-002" relationshipRef="id-rel-1179" xsi:type="Relationship" source="id-node-worker-journey-014" target="id-node-worker-journey-010"/>
+        <connection identifier="id-conn-worker-journey-003" relationshipRef="id-rel-1180" xsi:type="Relationship" source="id-node-worker-journey-014" target="id-node-worker-journey-012"/>
+        <connection identifier="id-conn-worker-journey-004" relationshipRef="id-rel-1181" xsi:type="Relationship" source="id-node-worker-journey-015" target="id-node-worker-journey-011"/>
+        <connection identifier="id-conn-worker-journey-005" relationshipRef="id-rel-1182" xsi:type="Relationship" source="id-node-worker-journey-016" target="id-node-worker-journey-020"/>
+        <connection identifier="id-conn-worker-journey-006" relationshipRef="id-rel-1184" xsi:type="Relationship" source="id-node-worker-journey-014" target="id-node-worker-journey-017"/>
+        <connection identifier="id-conn-worker-journey-007" relationshipRef="id-rel-1185" xsi:type="Relationship" source="id-node-worker-journey-014" target="id-node-worker-journey-019"/>
+        <connection identifier="id-conn-worker-journey-008" relationshipRef="id-rel-1186" xsi:type="Relationship" source="id-node-worker-journey-015" target="id-node-worker-journey-018"/>
+        <connection identifier="id-conn-worker-journey-009" relationshipRef="id-rel-1207" xsi:type="Relationship" source="id-node-worker-journey-001" target="id-node-worker-journey-006"/>
+        <connection identifier="id-conn-worker-journey-010" relationshipRef="id-rel-1212" xsi:type="Relationship" source="id-node-worker-journey-005" target="id-node-worker-journey-003"/>
+        <connection identifier="id-conn-worker-journey-011" relationshipRef="id-rel-1213" xsi:type="Relationship" source="id-node-worker-journey-003" target="id-node-worker-journey-004"/>
+        <connection identifier="id-conn-worker-journey-012" relationshipRef="id-rel-1214" xsi:type="Relationship" source="id-node-worker-journey-006" target="id-node-worker-journey-007"/>
+        <connection identifier="id-conn-worker-journey-013" relationshipRef="id-rel-1215" xsi:type="Relationship" source="id-node-worker-journey-007" target="id-node-worker-journey-002"/>
+        <connection identifier="id-conn-worker-journey-014" relationshipRef="id-rel-1216" xsi:type="Relationship" source="id-node-worker-journey-007" target="id-node-worker-journey-008"/>
+        <connection identifier="id-conn-worker-journey-015" relationshipRef="id-rel-1217" xsi:type="Relationship" source="id-node-worker-journey-008" target="id-node-worker-journey-009"/>
+        <connection identifier="id-conn-worker-journey-016" relationshipRef="id-rel-1218" xsi:type="Relationship" source="id-node-worker-journey-010" target="id-node-worker-journey-006"/>
+        <connection identifier="id-conn-worker-journey-017" relationshipRef="id-rel-1219" xsi:type="Relationship" source="id-node-worker-journey-011" target="id-node-worker-journey-007"/>
+        <connection identifier="id-conn-worker-journey-018" relationshipRef="id-rel-1220" xsi:type="Relationship" source="id-node-worker-journey-012" target="id-node-worker-journey-008"/>
+        <connection identifier="id-conn-worker-journey-019" relationshipRef="id-rel-1221" xsi:type="Relationship" source="id-node-worker-journey-013" target="id-node-worker-journey-009"/>
+      </view>
+      <view identifier="id-view-enterprise-integration" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Application cooperation for finance and HR</name>
+        <documentation xml:lang="en">Application cooperation viewpoint. TOGAF ADM: Phase C: Information Systems Architecture. HR owns the worker record and finance owns cost centers and journals. Vendor products exchange data only through the bank's hub. Loans and payments reach the ledger through the accounting hub.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Application cooperation viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phase C: Information Systems Architecture</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Solution architects; CFO; chief people officer</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Which system owns each record and how it reaches the others</value>
+          </property>
+        </properties>
+        <node identifier="id-node-enterprise-integration-001" elementRef="id-do_worker" xsi:type="Element" x="35" y="30" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-002" elementRef="id-do_costc" xsi:type="Element" x="345" y="30" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-003" elementRef="id-do_journal" xsi:type="Element" x="655" y="30" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-004" elementRef="id-ac_corehr" xsi:type="Element" x="35" y="170" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-005" elementRef="id-ac_int" xsi:type="Element" x="345" y="170" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-006" elementRef="id-ac_erp" xsi:type="Element" x="655" y="170" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-007" elementRef="id-ac_iga" xsi:type="Element" x="345" y="310" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-008" elementRef="id-ac_acct" xsi:type="Element" x="655" y="310" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-009" elementRef="id-ac_pam" xsi:type="Element" x="345" y="450" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-010" elementRef="id-ac_ledger" xsi:type="Element" x="655" y="450" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-011" elementRef="id-ac_core" xsi:type="Element" x="965" y="450" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-integration-012" elementRef="id-ac_payhub" xsi:type="Element" x="35" y="450" w="200" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-enterprise-integration-001" relationshipRef="id-rel-233" xsi:type="Relationship" source="id-node-enterprise-integration-010" target="id-node-enterprise-integration-012"/>
+        <connection identifier="id-conn-enterprise-integration-002" relationshipRef="id-rel-234" xsi:type="Relationship" source="id-node-enterprise-integration-010" target="id-node-enterprise-integration-011"/>
+        <connection identifier="id-conn-enterprise-integration-003" relationshipRef="id-rel-1102" xsi:type="Relationship" source="id-node-enterprise-integration-010" target="id-node-enterprise-integration-008"/>
+        <connection identifier="id-conn-enterprise-integration-004" relationshipRef="id-rel-1103" xsi:type="Relationship" source="id-node-enterprise-integration-011" target="id-node-enterprise-integration-008"/>
+        <connection identifier="id-conn-enterprise-integration-005" relationshipRef="id-rel-1111" xsi:type="Relationship" source="id-node-enterprise-integration-012" target="id-node-enterprise-integration-008"/>
+        <connection identifier="id-conn-enterprise-integration-006" relationshipRef="id-rel-1182" xsi:type="Relationship" source="id-node-enterprise-integration-006" target="id-node-enterprise-integration-003"/>
+        <connection identifier="id-conn-enterprise-integration-007" relationshipRef="id-rel-1183" xsi:type="Relationship" source="id-node-enterprise-integration-006" target="id-node-enterprise-integration-002"/>
+        <connection identifier="id-conn-enterprise-integration-008" relationshipRef="id-rel-1184" xsi:type="Relationship" source="id-node-enterprise-integration-004" target="id-node-enterprise-integration-001"/>
+        <connection identifier="id-conn-enterprise-integration-009" relationshipRef="id-rel-1199" xsi:type="Relationship" source="id-node-enterprise-integration-008" target="id-node-enterprise-integration-006"/>
+        <connection identifier="id-conn-enterprise-integration-010" relationshipRef="id-rel-1200" xsi:type="Relationship" source="id-node-enterprise-integration-004" target="id-node-enterprise-integration-005"/>
+        <connection identifier="id-conn-enterprise-integration-011" relationshipRef="id-rel-1201" xsi:type="Relationship" source="id-node-enterprise-integration-005" target="id-node-enterprise-integration-007"/>
+        <connection identifier="id-conn-enterprise-integration-012" relationshipRef="id-rel-1202" xsi:type="Relationship" source="id-node-enterprise-integration-005" target="id-node-enterprise-integration-006"/>
+        <connection identifier="id-conn-enterprise-integration-013" relationshipRef="id-rel-1203" xsi:type="Relationship" source="id-node-enterprise-integration-005" target="id-node-enterprise-integration-002"/>
+        <connection identifier="id-conn-enterprise-integration-014" relationshipRef="id-rel-1204" xsi:type="Relationship" source="id-node-enterprise-integration-004" target="id-node-enterprise-integration-002"/>
+        <connection identifier="id-conn-enterprise-integration-015" relationshipRef="id-rel-1205" xsi:type="Relationship" source="id-node-enterprise-integration-005" target="id-node-enterprise-integration-012"/>
+        <connection identifier="id-conn-enterprise-integration-016" relationshipRef="id-rel-1206" xsi:type="Relationship" source="id-node-enterprise-integration-007" target="id-node-enterprise-integration-009"/>
+      </view>
+      <view identifier="id-view-vendor-risk" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Vendor risk: from guideline to requirement to control</name>
+        <documentation xml:lang="en">Compliance viewpoint. TOGAF ADM: Phase G: Implementation Governance, with Requirements Management. OSFI's vendor guideline leads to four requirements. The two contracts meet three of them. The exit plan stays in the bank's own register, because a contract alone does not prove that an exit works.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Compliance viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phase G: Implementation Governance, with Requirements Management</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Vendor manager; chief risk officer; OSFI</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">What the contracts must contain and how the bank would leave</value>
+          </property>
+        </properties>
+        <node identifier="id-node-vendor-risk-001" elementRef="id-stk_osfi" xsi:type="Element" x="35" y="20" w="1120" h="50">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-002" elementRef="id-c_b10" xsi:type="Element" x="35" y="115" w="1120" h="55">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-003" elementRef="id-rq_where" xsi:type="Element" x="35" y="220" w="250" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-004" elementRef="id-rq_check" xsi:type="Element" x="325" y="220" w="250" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-005" elementRef="id-rq_tell" xsi:type="Element" x="615" y="220" w="250" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-006" elementRef="id-rq_exit" xsi:type="Element" x="905" y="220" w="250" h="65">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-007" elementRef="id-ct_sap" xsi:type="Element" x="35" y="350" w="395" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-008" elementRef="id-ct_wd" xsi:type="Element" x="470" y="350" w="395" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-009" elementRef="id-ac_vendorreg" xsi:type="Element" x="905" y="350" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-010" elementRef="id-ba_sap" xsi:type="Element" x="35" y="480" w="170" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-011" elementRef="id-br_vendor" xsi:type="Element" x="365" y="480" w="170" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-012" elementRef="id-ba_workday" xsi:type="Element" x="695" y="480" w="170" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-vendor-risk-013" elementRef="id-do_vendor" xsi:type="Element" x="905" y="480" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-vendor-risk-001" relationshipRef="id-rel-1101" xsi:type="Relationship" source="id-node-vendor-risk-001" target="id-node-vendor-risk-002"/>
+        <connection identifier="id-conn-vendor-risk-002" relationshipRef="id-rel-1104" xsi:type="Relationship" source="id-node-vendor-risk-002" target="id-node-vendor-risk-006"/>
+        <connection identifier="id-conn-vendor-risk-003" relationshipRef="id-rel-1105" xsi:type="Relationship" source="id-node-vendor-risk-002" target="id-node-vendor-risk-003"/>
+        <connection identifier="id-conn-vendor-risk-004" relationshipRef="id-rel-1106" xsi:type="Relationship" source="id-node-vendor-risk-002" target="id-node-vendor-risk-004"/>
+        <connection identifier="id-conn-vendor-risk-005" relationshipRef="id-rel-1107" xsi:type="Relationship" source="id-node-vendor-risk-002" target="id-node-vendor-risk-005"/>
+        <connection identifier="id-conn-vendor-risk-006" relationshipRef="id-rel-1160" xsi:type="Relationship" source="id-node-vendor-risk-010" target="id-node-vendor-risk-007"/>
+        <connection identifier="id-conn-vendor-risk-007" relationshipRef="id-rel-1161" xsi:type="Relationship" source="id-node-vendor-risk-012" target="id-node-vendor-risk-008"/>
+        <connection identifier="id-conn-vendor-risk-008" relationshipRef="id-rel-1164" xsi:type="Relationship" source="id-node-vendor-risk-011" target="id-node-vendor-risk-007"/>
+        <connection identifier="id-conn-vendor-risk-009" relationshipRef="id-rel-1165" xsi:type="Relationship" source="id-node-vendor-risk-011" target="id-node-vendor-risk-008"/>
+        <connection identifier="id-conn-vendor-risk-010" relationshipRef="id-rel-1168" xsi:type="Relationship" source="id-node-vendor-risk-007" target="id-node-vendor-risk-003"/>
+        <connection identifier="id-conn-vendor-risk-011" relationshipRef="id-rel-1169" xsi:type="Relationship" source="id-node-vendor-risk-008" target="id-node-vendor-risk-003"/>
+        <connection identifier="id-conn-vendor-risk-012" relationshipRef="id-rel-1170" xsi:type="Relationship" source="id-node-vendor-risk-007" target="id-node-vendor-risk-004"/>
+        <connection identifier="id-conn-vendor-risk-013" relationshipRef="id-rel-1171" xsi:type="Relationship" source="id-node-vendor-risk-008" target="id-node-vendor-risk-004"/>
+        <connection identifier="id-conn-vendor-risk-014" relationshipRef="id-rel-1172" xsi:type="Relationship" source="id-node-vendor-risk-007" target="id-node-vendor-risk-005"/>
+        <connection identifier="id-conn-vendor-risk-015" relationshipRef="id-rel-1173" xsi:type="Relationship" source="id-node-vendor-risk-008" target="id-node-vendor-risk-005"/>
+        <connection identifier="id-conn-vendor-risk-016" relationshipRef="id-rel-1174" xsi:type="Relationship" source="id-node-vendor-risk-009" target="id-node-vendor-risk-006"/>
+        <connection identifier="id-conn-vendor-risk-017" relationshipRef="id-rel-1175" xsi:type="Relationship" source="id-node-vendor-risk-009" target="id-node-vendor-risk-013"/>
+        <connection identifier="id-conn-vendor-risk-018" relationshipRef="id-rel-1177" xsi:type="Relationship" source="id-node-vendor-risk-009" target="id-node-vendor-risk-011"/>
+      </view>
+      <view identifier="id-view-enterprise-bian" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Finance, people and vendors: capabilities, BIAN service domains and components</name>
+        <documentation xml:lang="en">Reference model mapping. TOGAF ADM: Phases B and C: Business and Application Architecture. BIAN covers the bank's internal functions too, so finance, buying and staff use the same vocabulary as lending and payments.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Reference model mapping</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phases B and C: Business and Application Architecture</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Enterprise and solution architects</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Whether service boundaries follow the industry reference model</value>
+          </property>
+        </properties>
+        <node identifier="id-node-enterprise-bian-001" elementRef="id-cap_r2r" xsi:type="Element" x="25" y="30" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-002" elementRef="id-cap_p2p" xsi:type="Element" x="25" y="125" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="245" g="208" b="138"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-003" elementRef="id-cap_vendor" xsi:type="Element" x="25" y="220" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-004" elementRef="id-sd_finacct" xsi:type="Element" x="220" y="30" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-005" elementRef="id-sd_procure" xsi:type="Element" x="220" y="125" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-006" elementRef="id-sd_supplier" xsi:type="Element" x="220" y="220" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-007" elementRef="id-ac_erp" xsi:type="Element" x="415" y="30" w="160" h="165">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-008" elementRef="id-ac_vendorreg" xsi:type="Element" x="415" y="220" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-009" elementRef="id-cap_h2r" xsi:type="Element" x="625" y="30" w="160" h="165">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="240" g="168" b="104"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-010" elementRef="id-sd_empcontract" xsi:type="Element" x="820" y="30" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-011" elementRef="id-sd_emppay" xsi:type="Element" x="820" y="125" w="160" h="70">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-bian-012" elementRef="id-ac_corehr" xsi:type="Element" x="1015" y="30" w="160" h="165">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-enterprise-bian-001" relationshipRef="id-rel-1176" xsi:type="Relationship" source="id-node-enterprise-bian-008" target="id-node-enterprise-bian-006"/>
+        <connection identifier="id-conn-enterprise-bian-002" relationshipRef="id-rel-1190" xsi:type="Relationship" source="id-node-enterprise-bian-007" target="id-node-enterprise-bian-004"/>
+        <connection identifier="id-conn-enterprise-bian-003" relationshipRef="id-rel-1191" xsi:type="Relationship" source="id-node-enterprise-bian-007" target="id-node-enterprise-bian-005"/>
+        <connection identifier="id-conn-enterprise-bian-004" relationshipRef="id-rel-1192" xsi:type="Relationship" source="id-node-enterprise-bian-012" target="id-node-enterprise-bian-010"/>
+        <connection identifier="id-conn-enterprise-bian-005" relationshipRef="id-rel-1193" xsi:type="Relationship" source="id-node-enterprise-bian-012" target="id-node-enterprise-bian-011"/>
+        <connection identifier="id-conn-enterprise-bian-006" relationshipRef="id-rel-1194" xsi:type="Relationship" source="id-node-enterprise-bian-004" target="id-node-enterprise-bian-001"/>
+        <connection identifier="id-conn-enterprise-bian-007" relationshipRef="id-rel-1195" xsi:type="Relationship" source="id-node-enterprise-bian-005" target="id-node-enterprise-bian-002"/>
+        <connection identifier="id-conn-enterprise-bian-008" relationshipRef="id-rel-1196" xsi:type="Relationship" source="id-node-enterprise-bian-006" target="id-node-enterprise-bian-003"/>
+        <connection identifier="id-conn-enterprise-bian-009" relationshipRef="id-rel-1197" xsi:type="Relationship" source="id-node-enterprise-bian-010" target="id-node-enterprise-bian-009"/>
+        <connection identifier="id-conn-enterprise-bian-010" relationshipRef="id-rel-1198" xsi:type="Relationship" source="id-node-enterprise-bian-011" target="id-node-enterprise-bian-009"/>
+      </view>
+      <view identifier="id-view-enterprise-decisions" xsi:type="Diagram" viewpoint="Layered">
+        <name xml:lang="en">Architecture decisions for finance, people and vendors</name>
+        <documentation xml:lang="en">Decision register viewpoint. TOGAF ADM: Phase G: Implementation Governance. Choosing two vendors means more integration to own, so the bank keeps the hub, the records and the exit plan in its own hands.</documentation>
+        <properties>
+          <property propertyDefinitionRef="propid-18">
+            <value xml:lang="en">Decision register viewpoint</value>
+          </property>
+          <property propertyDefinitionRef="propid-19">
+            <value xml:lang="en">Phase G: Implementation Governance</value>
+          </property>
+          <property propertyDefinitionRef="propid-20">
+            <value xml:lang="en">Architecture board; CFO; chief people officer; vendor manager</value>
+          </property>
+          <property propertyDefinitionRef="propid-21">
+            <value xml:lang="en">Which decisions are binding, why, and who pays for them</value>
+          </property>
+        </properties>
+        <node identifier="id-node-enterprise-decisions-001" elementRef="id-rq_worker" xsi:type="Element" x="35" y="20" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-002" elementRef="id-p_need" xsi:type="Element" x="325" y="20" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-003" elementRef="id-p_clean" xsi:type="Element" x="615" y="20" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-004" elementRef="id-c_b10" xsi:type="Element" x="905" y="20" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-005" elementRef="id-adr_017" xsi:type="Element" x="35" y="140" w="250" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-006" elementRef="id-adr_016" xsi:type="Element" x="325" y="140" w="250" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-007" elementRef="id-adr_018" xsi:type="Element" x="615" y="140" w="250" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-008" elementRef="id-adr_019" xsi:type="Element" x="905" y="140" w="250" h="85">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="255" b="181"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-009" elementRef="id-ac_corehr" xsi:type="Element" x="35" y="285" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-010" elementRef="id-ac_s4" xsi:type="Element" x="325" y="285" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-011" elementRef="id-ac_extplat" xsi:type="Element" x="615" y="285" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-012" elementRef="id-ac_int" xsi:type="Element" x="905" y="285" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-013" elementRef="id-ac_wd" xsi:type="Element" x="325" y="375" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-014" elementRef="id-rq_ext" xsi:type="Element" x="615" y="375" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="204" g="204" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-015" elementRef="id-ac_vendorreg" xsi:type="Element" x="905" y="375" w="250" h="60">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="181" g="255" b="255"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-016" elementRef="id-wp9" xsi:type="Element" x="35" y="490" w="540" h="50">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <node identifier="id-node-enterprise-decisions-017" elementRef="id-wp10" xsi:type="Element" x="615" y="490" w="540" h="50">
+          <style>
+            <lineColor r="92" g="92" b="92"/>
+            <fillColor r="255" g="224" b="224"/>
+          </style>
+        </node>
+        <connection identifier="id-conn-enterprise-decisions-001" relationshipRef="id-rel-1115" xsi:type="Relationship" source="id-node-enterprise-decisions-006" target="id-node-enterprise-decisions-002"/>
+        <connection identifier="id-conn-enterprise-decisions-002" relationshipRef="id-rel-1116" xsi:type="Relationship" source="id-node-enterprise-decisions-006" target="id-node-enterprise-decisions-010"/>
+        <connection identifier="id-conn-enterprise-decisions-003" relationshipRef="id-rel-1117" xsi:type="Relationship" source="id-node-enterprise-decisions-006" target="id-node-enterprise-decisions-013"/>
+        <connection identifier="id-conn-enterprise-decisions-004" relationshipRef="id-rel-1118" xsi:type="Relationship" source="id-node-enterprise-decisions-006" target="id-node-enterprise-decisions-017"/>
+        <connection identifier="id-conn-enterprise-decisions-005" relationshipRef="id-rel-1119" xsi:type="Relationship" source="id-node-enterprise-decisions-006" target="id-node-enterprise-decisions-016"/>
+        <connection identifier="id-conn-enterprise-decisions-006" relationshipRef="id-rel-1120" xsi:type="Relationship" source="id-node-enterprise-decisions-005" target="id-node-enterprise-decisions-001"/>
+        <connection identifier="id-conn-enterprise-decisions-007" relationshipRef="id-rel-1121" xsi:type="Relationship" source="id-node-enterprise-decisions-005" target="id-node-enterprise-decisions-009"/>
+        <connection identifier="id-conn-enterprise-decisions-008" relationshipRef="id-rel-1122" xsi:type="Relationship" source="id-node-enterprise-decisions-005" target="id-node-enterprise-decisions-016"/>
+        <connection identifier="id-conn-enterprise-decisions-009" relationshipRef="id-rel-1123" xsi:type="Relationship" source="id-node-enterprise-decisions-007" target="id-node-enterprise-decisions-003"/>
+        <connection identifier="id-conn-enterprise-decisions-010" relationshipRef="id-rel-1124" xsi:type="Relationship" source="id-node-enterprise-decisions-007" target="id-node-enterprise-decisions-011"/>
+        <connection identifier="id-conn-enterprise-decisions-011" relationshipRef="id-rel-1125" xsi:type="Relationship" source="id-node-enterprise-decisions-007" target="id-node-enterprise-decisions-014"/>
+        <connection identifier="id-conn-enterprise-decisions-012" relationshipRef="id-rel-1126" xsi:type="Relationship" source="id-node-enterprise-decisions-007" target="id-node-enterprise-decisions-017"/>
+        <connection identifier="id-conn-enterprise-decisions-013" relationshipRef="id-rel-1127" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-004"/>
+        <connection identifier="id-conn-enterprise-decisions-014" relationshipRef="id-rel-1128" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-012"/>
+        <connection identifier="id-conn-enterprise-decisions-015" relationshipRef="id-rel-1129" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-015"/>
+        <connection identifier="id-conn-enterprise-decisions-016" relationshipRef="id-rel-1130" xsi:type="Relationship" source="id-node-enterprise-decisions-008" target="id-node-enterprise-decisions-017"/>
       </view>
     </diagrams>
   </views>

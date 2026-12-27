@@ -8,13 +8,13 @@ of the TOGAF ADM.
 | --- | --- | --- | --- |
 | **What it is** | A North American and transatlantic network airline | A Canadian bank | A small, unclassified defence force |
 | **The change** | From tickets to offers and orders, with a loyalty spin-off and an acquisition | Same-day loans, instant payments and open banking | A relief supply picture that works offline and is shared in part with partner nations |
-| **Scope** | Full enterprise | Lending, payments, fraud, open banking and cyber security | Supply, unit readiness, coalition sharing, cyber defence, OT security, and vendor-neutral ERP and HR |
+| **Scope** | Full enterprise | Lending, payments, fraud, open banking, cyber security, finance and HR | Supply, unit readiness, coalition sharing, cyber defence, OT security, and vendor-neutral ERP and HR |
 | **Industry references** | IATA NDC, ONE Order and ONE Record; EASA Part-IS | BIAN, OSFI guidelines, FAPI 2.0, Real-Time Rail | NAF v4.1, DoDAF 2.02, ITSP.10.033, NIST SP 800-82 |
-| **Elements** | 595 | 384 | 325 |
-| **Relationships** | 1,385 | 677 | 641 |
-| **Views** | 28 | 31 | 19 |
-| **Decisions (ADRs)** | 21 | 15 | 13 |
-| **Work packages** | 11 | 8 | 5 |
+| **Elements** | 595 | 464 | 325 |
+| **Relationships** | 1,385 | 816 | 641 |
+| **Views** | 28 | 38 | 19 |
+| **Decisions (ADRs)** | 21 | 19 | 13 |
+| **Work packages** | 11 | 10 | 5 |
 | **Explore** | [Interactive page](https://snegi26.github.io/archimate-industry-models/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/bank/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) |
 | **Model file** | [Open Exchange XML](model/skyarc-airways-archimate.xml) | [Open Exchange XML](industries/bank/dist/larkwater-bank-archimate.xml) | [Open Exchange XML](industries/defense/dist/valmere-defence-archimate.xml) |
 
