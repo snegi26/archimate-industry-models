@@ -7,9 +7,10 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
 
 1. Copy `framework/starter` to `industries/<name>`. The folder name must be a valid Python name.
 2. Edit `config.py`: identifier, name, documentation, file name, segments, property names and page text.
-3. Write one module per segment in `segments/`, starting with one thread from driver to technology.
-4. Lay out the diagrams in `views.py`.
-5. Build, validate and render:
+3. State the assumptions behind each work package in `business_case.py` ([method](BUSINESS-CASE.md)).
+4. Write one module per segment in `segments/`, starting with one thread from driver to technology.
+5. Lay out the diagrams in `views.py`.
+6. Build, validate and render:
 
        pip install -r requirements.txt
        python framework/build.py industries/<name> --xsd path/to/xsd
@@ -20,13 +21,14 @@ framework checks it, writes the Open Exchange file and builds the showcase page.
    `python tools/rebuild.py` rebuilds every model and page at once. Pull requests rebuild and validate all models,
    and a new `industries/<name>` folder is picked up without extra setup.
 
-6. To include it in the comparison page, add it to `MODELS` in `compare/content.py` and fill in its cells.
+7. To include it in the comparison page, add it to `MODELS` in `compare/content.py` and fill in its cells.
 
 ## What an industry provides
 
 | File | Must define |
 | --- | --- |
 | `config.py` | `IDENTIFIER`, `NAME`, `DOCUMENTATION`, `FILENAME`, `SEGMENTS`, `PINNED_PROPS`, `PAGE` |
+| `business_case.py` | `CASE`, with one `WorkPackage` per work package in the model |
 | `segments/<key>.py` | `LABEL`, `DESCRIPTION`, `ELEMENTS`, `PROPERTIES`, `RELATIONSHIPS` (same format as `src/domains`) |
 | `views.py` | `VIEWS`, a list built with `make_view(...)`. `props={...}` adds extra view properties, such as a NAF viewpoint |
 
@@ -35,8 +37,9 @@ Conventions the page relies on:
 - `PAGE["related"]` is optional: a list of (label, URL) links to the other models' published pages.
 - Decisions are elements with keys `adr_001`, `adr_002`… named "ADR-001 Title", with the properties
   `Status`, `Domain`, `Owner`, `Review` and `Selected option`. Link each one by association to what it decides about.
-- Work packages carry `Investment (<currency>)`, `Expected annual benefit (<currency>)` and `Recommendation`,
-  where `<currency>` equals `PAGE["currency"]`.
+- Work-package figures and recommendations come from `business_case.py`, through `PROPERTIES.update(CASE.properties())`.
+  Never type them into a segment. The build also writes `dist/business-case.md`, which lists every assumption.
+- `PAGE["case"]` is `CASE.page_data()`, which gives the page its totals.
 - Capabilities with an `Investment focus` of Transform, Improve or Sustain are coloured as a heat map.
 - The gap matrix comes from what each plateau aggregates, the triggering between plateaus, and the
   association from each gap to the plateau that closes it.

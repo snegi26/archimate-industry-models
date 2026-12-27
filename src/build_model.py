@@ -4,6 +4,7 @@ Outputs:
   out/skyarc-airways-archimate.xml  Open Group ArchiMate Model Exchange File Format 3.1
                                     (import into Archi: File > Import > Open Exchange XML Model)
   out/model.json                    Data for the showcase page
+  out/business-case.md              Every assumption behind the investment figures
 
 The exporter is shared with the other industry models; see framework/README.md.
 
@@ -16,6 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "framework"))
 
 from archikit import Project, export  # noqa: E402
+from archikit.report import write_report  # noqa: E402
+from business_case import CASE  # noqa: E402
 from model import DOMAIN_OF, DOMAINS, ELEMENTS, PROPERTIES, RELATIONSHIPS  # noqa: E402
 from views import VIEWS  # noqa: E402
 
@@ -24,7 +27,7 @@ DOCUMENTATION = (
     "strategy, business, application, technology, physical and implementation & migration. "
     "Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. "
     "Content is partitioned into thirteen domain segments (see the organizations folders). "
-    "Financial figures are in EUR, the group reporting currency."
+    "Financial figures are sample values in CAD, built from the assumptions in src/business_case.py."
 )
 VIEW_HIDE = {"roadmap": {"Serving", "Flow", "Access", "Aggregation"}, "technology": {"Flow"}}
 PINNED_PROPS = [
@@ -35,6 +38,9 @@ PINNED_PROPS = [
     "Priority", "Source", "Building block",
     "MITRE ATT&CK", "Likelihood", "Impact", "Inherent risk", "Residual risk", "NIST CSF 2.0 function",
     "Service level", "Data location", "Audit rights", "Exit terms",
+    "Investment (CAD m)", "Investment range (CAD m)", "Expected annual benefit (CAD m)", "Annual benefit range (CAD m)",
+    "Annual running cost (CAD m)", "Net present value (CAD m)", "Net present value range (CAD m)", "Payback",
+    "Build period", "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
 ]
 
 
@@ -56,8 +62,10 @@ def main():
         relationships=RELATIONSHIPS,
         views=[{**v, "hide": VIEW_HIDE.get(v["key"], set())} for v in VIEWS],
         pinned_props=PINNED_PROPS,
+        case=CASE,
     )
     export(project, args.out, args.xsd)
+    write_report(project, args.out)
 
 
 if __name__ == "__main__":

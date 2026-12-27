@@ -24,6 +24,7 @@ def main() -> int:
     run("build_model.py", cwd=src)
     run("assemble.py", cwd=src)
     shutil.copyfile(src / "out" / AIRLINE_XML, ROOT / "model" / AIRLINE_XML)
+    shutil.copyfile(src / "out" / "business-case.md", ROOT / "model" / "business-case.md")
     shutil.copytree(src / "out" / "site", ROOT / "docs", dirs_exist_ok=True)
 
     for config in sorted(ROOT.glob("industries/*/config.py")):

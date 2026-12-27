@@ -1,4 +1,5 @@
 """Settings for one industry model. Copy this folder to industries/<name> and edit every value."""
+from .business_case import CASE
 
 IDENTIFIER = "id-starter-model"  # never change it once the model is published
 NAME = "Starter: ArchiMate 3.2 model"
@@ -13,6 +14,9 @@ PINNED_PROPS = [
     "Investment (CAD m)", "Expected annual benefit (CAD m)", "Recommendation",
     "Status", "Domain", "Owner", "Review", "Selected option", "Priority", "Source", "Building block",
     "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns",
+    "Investment range (CAD m)", "Annual benefit range (CAD m)", "Annual running cost (CAD m)",
+    "Net present value (CAD m)", "Net present value range (CAD m)", "Payback", "Build period",
+    "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
 ]
 
 PAGE = {
@@ -23,7 +27,7 @@ PAGE = {
     "cards": [("The problem", "What must change."), ("The approach", "How the model answers it.")],
     "note": "Everything here is fictional.",
     "footer": "Fictional sample content. ArchiMate and TOGAF are standards of The Open Group.",
-    "currency": "CAD m",  # must match the investment property names
+    "case": CASE.page_data(),
     "chain": [("drv_change", "drives"), ("g_faster", "needs"), ("rq_digital", "met by"), ("ac_app", "on"), ("n_cloud", "")],
     "sources": [("ArchiMate specification", "https://www.opengroup.org/archimate-forum/archimate-overview")],
 }

@@ -5,7 +5,7 @@ to retail-style offers and orders under Canadian, US and EU rules. It is also sp
 acquiring another airline. Of the [three models in this repository](../README.md), this is the one that covers a full
 enterprise.
 
-[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v9.pdf)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [Business case](business-case.md) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v9.1.pdf)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
@@ -19,7 +19,7 @@ The ADR pack covers all 24 decisions, with the full text of ADR-016 to ADR-024.
 | --- | --- |
 | **Problem** | Move from tickets to offers and orders, recover from disruption automatically, use data and AI lawfully, spin off loyalty and absorb an acquired carrier, under three regulatory regimes. |
 | **Approach** | One model partitioned into thirteen domain segments. Twenty-four architecture decisions (ADRs) link the design to the work packages that fund it. |
-| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a EUR 123m investment case for EUR 104m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. |
+| **Outcome** | A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a [business case](business-case.md) built from stated assumptions, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. |
 
 ## Selected views
 

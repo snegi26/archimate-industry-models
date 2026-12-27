@@ -5,7 +5,7 @@ an unsecured personal loan from application to funded, an instant payment from i
 from a partner's request to the customer's review. Fraud control and cyber security run across all three.
 Finance, HR and vendor management are modelled from the need down to the product, the vendor and the exit plan.
 
-[Showcase page](https://snegi26.github.io/archimate-industry-models/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [View images](dist/views)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/bank/) · [Model file (Open Exchange XML)](dist/larkwater-bank-archimate.xml) · [Business case](dist/business-case.md) · [View images](dist/views)
 
 > Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.
 

@@ -1,4 +1,5 @@
 """Settings for the Valmere Defence Force model, a fictional and unclassified defence example."""
+from .business_case import CASE
 
 IDENTIFIER = "id-valmere-defence-model"  # never change it once the model is published
 NAME = "Valmere Defence Force: ArchiMate 3.2 model"
@@ -21,6 +22,9 @@ PINNED_PROPS = [
     "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns",
     "Rationale", "Implications", "Work packages", "NAF v4.1 viewpoint", "DoDAF 2.02 model",
     "Risk overlay (W172)", "ATT&CK technique", "Likelihood", "Impact", "Main weakness", "Residual risk", "CSF 2.0 function",
+    "Investment range (CAD m)", "Annual benefit range (CAD m)", "Annual running cost (CAD m)",
+    "Net present value (CAD m)", "Net present value range (CAD m)", "Payback", "Build period",
+    "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
 ]
 
 PAGE = {
@@ -36,13 +40,15 @@ PAGE = {
                         "years to field."),
         ("The approach", "Each site keeps its own data and syncs later. Every record carries a label, so one guard can "
                          "release the right part to partners. Capability arrives in four increments."),
+        ("The business case", f"{CASE.headline()}. Safer, faster relief is not given a price, so the return alone "
+                              "does not decide it."),
         ("Read it as a defence architect", "Each view names its closest NAF v4.1 viewpoint and DoDAF 2.02 model. "
                                            "Constraints cite public Canadian, US and NATO standards."),
     ],
     "note": "Valmere, its force and its partners are fictional. Labels, dates and figures are samples. Everything is unclassified.",
     "footer": "Fictional, unclassified sample content built from public sources. Not affiliated with or endorsed by any "
               "government, NATO or The Open Group. ArchiMate and TOGAF are standards of The Open Group.",
-    "currency": "CAD m",  # must match the investment property names
+    "case": CASE.page_data(),
     "chain": [("drv_ops", "leads to"), ("g_picture", "measured by"), ("o_fresh", "needs"), ("cap_vis", "delivered by"),
               ("ac_picture", "runs on"), ("n_nat", "")],
     "related": [

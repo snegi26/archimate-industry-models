@@ -3054,10 +3054,43 @@
       <documentation xml:lang="en">Origination platform, digital journey and agreements.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">6.0</value>
+          <value xml:lang="en">7.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">6.6 to 9.5</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">2.5</value>
+          <value xml:lang="en">4.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">3.0 to 5.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">10.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-4.7 to 17.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">4.3 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 12 people × 12 months × CAD 14,000 a month = CAD 2.02m; Partner team: 9 people × 12 months × CAD 32,000 a month = CAD 3.46m; Origination platform during the build: CAD 900,000; Contingency: 15% × CAD 6.372m of build cost = CAD 0.96m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 4 people × 12 months × CAD 14,000 a month = CAD 0.67m; Origination platform: CAD 700,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">No more re-keying: 180,000 loan applications a year × 40% re-keyed × 0.75 hours each × 80% (60% to 90%) removed × CAD 52 an hour = CAD 2.25m [staff time]; Fewer applicants drop out: 75,000 loans funded a year × 3% (1.5% to 4%) more × CAD 900 margin over the life of a loan = CAD 2.02m [margin]; No paper agreements: 75,000 loans funded a year × CAD 4 each = CAD 0.30m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Customers who come back for a second product.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve</value>
@@ -3069,10 +3102,43 @@
       <documentation xml:lang="en">Decision engine, model inventory and evidence store.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">7.5</value>
+          <value xml:lang="en">7.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">6.8 to 9.8</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.6</value>
+          <value xml:lang="en">3.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">1.7 to 4.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-10.4 to 9.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">6.2 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 12 people × 12 months × CAD 14,000 a month = CAD 2.02m; Partner team: 9 people × 12 months × CAD 32,000 a month = CAD 3.46m; Decision engine during the build: CAD 700,000; Independent model validation: CAD 400,000; Contingency: 15% × CAD 6.572m of build cost = CAD 0.99m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 3 people × 12 months × CAD 14,000 a month = CAD 0.50m; Decision engine and evidence store: CAD 700,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Lower credit losses: 75,000 loans funded a year × CAD 18,000 each × 2.4% lost × 4% (2% to 6%) less = CAD 1.30m [cash]; Fewer manual reviews: 180,000 loan applications a year × 45% reviewed by hand × 0.6 hours each × 50% (30% to 60%) removed × CAD 62 an hour = CAD 1.51m [staff time]; Quicker model audits: 4 people × 50% (30% to 60%) of their time × CAD 130,000 a year each = CAD 0.26m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Being able to show that E-23 is met from May 2027.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve first: needed for E-23</value>
@@ -3084,13 +3150,46 @@
       <documentation xml:lang="en">New ledger, cloud platform and recovery region.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">14.0</value>
+          <value xml:lang="en">20.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">18.4 to 26.5</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">4.4</value>
+          <value xml:lang="en">4.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">2.9 to 5.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">-7.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-25.5 to 1.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q3 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 20 people × 18 months × CAD 14,000 a month = CAD 5.04m; Partner team: 14 people × 18 months × CAD 32,000 a month = CAD 8.06m; Ledger and cloud platform during the build: 1.5 years × CAD 1.6m a year = CAD 2.40m; Parallel running and reconciliation: CAD 1.5m; Contingency: 20% × CAD 17m of build cost = CAD 3.40m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; Ledger and cloud platform: CAD 1.1m</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Less mainframe capacity: CAD 11m a year × 25% (15% to 30%) released = CAD 2.75m [cash]; Cheaper product changes: 40 people × 25% (15% to 35%) of their time × CAD 150,000 a year each = CAD 1.50m [staff time]; Interest from one day earlier: 75,000 loans funded a year × CAD 18,000 each × 8.5% a year × 0.002739726027 of a year = CAD 0.31m [margin]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">WP4 and WP5 depend on it, and moving existing loans off the core is a later decision.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">Approve in stages</value>
+          <value xml:lang="en">Approve in stages, as a foundation for WP4 and WP5</value>
         </property>
       </properties>
     </element>
@@ -3099,10 +3198,43 @@
       <documentation xml:lang="en">Payment hub and connection to the Real-Time Rail.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">4.5</value>
+          <value xml:lang="en">3.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">3.3 to 4.8</value>
         </property>
         <property propertyDefinitionRef="propid-8">
           <value xml:lang="en">1.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">1.2 to 2.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">0.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-3.5 to 6.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">4.7 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2028 Q2 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 8 people × 9 months × CAD 14,000 a month = CAD 1.01m; Partner team: 6 people × 9 months × CAD 32,000 a month = CAD 1.73m; Connection and certification: CAD 500,000; Contingency: 15% × CAD 3.236m of build cost = CAD 0.49m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Payment hub licence: CAD 300,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Borrowers who need the money today: 75,000 loans funded a year × 2% (1% to 3%) more × CAD 900 margin over the life of a loan = CAD 1.35m [margin]; Fewer wires and drafts: 75,000 loans funded a year × 40% paid that way × CAD 14 each = CAD 0.42m [cash]; Fewer calls about payouts: 30,000 calls a year × 60% (40% to 70%) avoided × CAD 9 each = CAD 0.16m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Reuse of the payment hub by later products.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve after WP3 design</value>
@@ -3226,10 +3358,43 @@
       <documentation xml:lang="en">Rail gateway, balance store and liquidity manager.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">8.0</value>
+          <value xml:lang="en">10.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">9.4 to 13.6</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.1</value>
+          <value xml:lang="en">3.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">2.3 to 5.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">-0.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-14.4 to 7.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">7.3 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q4 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 14 people × 15 months × CAD 14,000 a month = CAD 2.94m; Partner team: 10 people × 15 months × CAD 32,000 a month = CAD 4.80m; Rail connection, testing and certification: CAD 1m; Contingency: 20% × CAD 8.74m of build cost = CAD 1.75m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; Rail gateway and balance store: CAD 850,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Fees on instant business payments: 2.4m (1.4m to 3.2m) payments a year × CAD 0.9 each after costs = CAD 2.16m [margin]; Customers who stay: 2.2m customers × 0.3% (0.15% to 0.4%) kept × CAD 110 margin a year each = CAD 0.73m [margin]; Fewer transfers on costlier rails: 12m transfers a year × 12% (8% to 15%) moved × CAD 0.35 each = CAD 0.50m [cash]; Less overnight reconciliation: 12 people × 40% (25% to 50%) of their time × CAD 100,000 a year each = CAD 0.48m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Deposits that would move to a bank that already offers instant payments.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve after WP6 goes live</value>
@@ -3241,10 +3406,43 @@
       <documentation xml:lang="en">Fraud engine, customer controls, case manager and reporting.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">9.0</value>
+          <value xml:lang="en">10.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">9.2 to 13.3</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">5.2</value>
+          <value xml:lang="en">6.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">3.8 to 8.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">2.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">11.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-9.5 to 24.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">4.6 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 16 people × 12 months × CAD 14,000 a month = CAD 2.69m; Partner team: 12 people × 12 months × CAD 32,000 a month = CAD 4.61m; Fraud engine during the build: CAD 1m; Data feeds and rule tuning: CAD 600,000; Contingency: 15% × CAD 8.896m of build cost = CAD 1.33m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; Fraud engine and data services: CAD 1.2m</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Lower fraud losses: CAD 16m a year × 30% (20% to 40%) less = CAD 4.80m [cash]; Fewer false alerts: 60 analysts × 20% (10% to 25%) of their time × CAD 105,000 a year each = CAD 1.26m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">The target of 40% lower fraud losses is the favourable case, not the expected one.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve first: needed before instant payouts</value>
@@ -3390,13 +3588,46 @@
       <documentation xml:lang="en">Gateway, partner directory, shared data store and sharing dashboard.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">6.5</value>
+          <value xml:lang="en">8.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">7.2 to 10.4</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">1.8</value>
+          <value xml:lang="en">1.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">1.1 to 2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">-5.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-13.5 to -0.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q4 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 10 people × 15 months × CAD 14,000 a month = CAD 2.10m; Partner team: 8 people × 15 months × CAD 32,000 a month = CAD 3.84m; API gateway and security testing: CAD 700,000; Contingency: 20% × CAD 6.64m of build cost = CAD 1.33m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 4 people × 12 months × CAD 14,000 a month = CAD 0.67m; API gateway and partner directory: CAD 600,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Fewer accounts taken over after password sharing: 900 cases a year × 60% (40% to 80%) avoided × CAD 1,500 each = CAD 0.81m [risk]; Less load from screen scraping: CAD 500,000 (CAD 300,000 to CAD 600,000) a year [cash]; App users who stay: 2.2m customers × 8% use such apps × 1% (0.5% to 1.5%) kept × CAD 320 margin a year each = CAD 0.56m [margin]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Income from later paid services. Data sharing is expected to become a legal duty.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">Approve in stages, after WP8 identity work</value>
+          <value xml:lang="en">Approve in stages, after WP8 identity work (regulation, not return)</value>
         </property>
       </properties>
     </element>
@@ -3405,10 +3636,43 @@
       <documentation xml:lang="en">Customer identity, privileged access, monitoring, recovery vault and key inventory.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">10.0</value>
+          <value xml:lang="en">12.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">10.8 to 15.6</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">2.6</value>
+          <value xml:lang="en">2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">1.6 to 3.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">2.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">-11.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-24.9 to -5.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 20 people × 12 months × CAD 14,000 a month = CAD 3.36m; Partner team: 12 people × 12 months × CAD 32,000 a month = CAD 4.61m; Security tools during the build: CAD 1.2m; Recovery vault: CAD 800,000; Contingency: 20% × CAD 9.968m of build cost = CAD 1.99m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 6 people × 12 months × CAD 14,000 a month = CAD 1.01m; Security tools and vault: CAD 1.2m</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">A major incident avoided: 7% chance a year × CAD 25m an incident × 45% (30% to 60%) less loss = CAD 0.79m [risk]; Smaller incidents contained: 10 a year × CAD 150,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Fewer password resets: 2.2m customers × 0.12 calls a year each × 40% (25% to 50%) avoided × CAD 9 a call = CAD 0.95m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">Trust, and an incident worse than the one assumed. The chance and size of a major incident are the weakest inputs in this model.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve first: open banking depends on it</value>
@@ -3512,10 +3776,43 @@
       <documentation xml:lang="en">Core HR, payroll, integration hub and workforce identity.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">5.0</value>
+          <value xml:lang="en">7.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">6.4 to 9.2</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">1.4</value>
+          <value xml:lang="en">3.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">2.7 to 3.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">1.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">2.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-6.5 to 5.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">6.2 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 9 people × 12 months × CAD 14,000 a month = CAD 1.51m; Partner team: 8 people × 12 months × CAD 32,000 a month = CAD 3.07m; HR subscription during the build: CAD 900,000; Training: 5,500 employees × CAD 120 each = CAD 0.66m; Contingency: 15% × CAD 6.144m of build cost = CAD 0.92m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 3 people × 12 months × CAD 14,000 a month = CAD 0.50m; HR and identity subscriptions: CAD 1.1m</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Old HR and payroll systems switched off: CAD 1.9m a year [cash]; Less HR administration: 45 people × 15% (10% to 20%) of their time × CAD 100,000 a year each = CAD 0.68m [staff time]; Access follows staff changes: 2,200 staff changes a year × 6 hours each × 70% (50% to 85%) removed × CAD 60 an hour = CAD 0.55m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">The security value of closing leaver access within an hour.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve first: staff access depends on it</value>
@@ -3527,10 +3824,43 @@
       <documentation xml:lang="en">New ERP, accounting hub, extension platform and vendor register.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">9.0</value>
+          <value xml:lang="en">18.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-28">
+          <value xml:lang="en">16.7 to 24.2</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">2.3</value>
+          <value xml:lang="en">6.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-29">
+          <value xml:lang="en">5.2 to 8.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-30">
+          <value xml:lang="en">2.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-31">
+          <value xml:lang="en">3.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-32">
+          <value xml:lang="en">-16.2 to 13.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-33">
+          <value xml:lang="en">6.4 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">2027 Q3 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">Own team: 16 people × 18 months × CAD 14,000 a month = CAD 4.03m; Partner team: 14 people × 18 months × CAD 32,000 a month = CAD 8.06m; ERP subscription during the build: 1.5 years × CAD 1.6m a year = CAD 2.40m; Extended maintenance on the old system: CAD 700,000; Training: CAD 300,000; Contingency: 20% × CAD 15.5m of build cost = CAD 3.10m</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; ERP subscription: CAD 1.8m</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">Old finance system switched off: CAD 3.2m a year [cash]; Quicker close and less reconciliation: 110 people × 18% (10% to 25%) of their time × CAD 110,000 a year each = CAD 2.18m [staff time]; Better buying: CAD 260m spend a year × 0.6% (0.3% to 0.8%) saved = CAD 1.56m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">The risk of running finance on software without support.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve in stages, with extended maintenance budgeted</value>
@@ -6051,6 +6381,39 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-27" type="string">
       <name xml:lang="en">System of record</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-28" type="string">
+      <name xml:lang="en">Investment range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-29" type="string">
+      <name xml:lang="en">Annual benefit range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-30" type="string">
+      <name xml:lang="en">Annual running cost (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-31" type="string">
+      <name xml:lang="en">Net present value (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-32" type="string">
+      <name xml:lang="en">Net present value range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-33" type="string">
+      <name xml:lang="en">Payback</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-34" type="string">
+      <name xml:lang="en">Build period</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-35" type="string">
+      <name xml:lang="en">Cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-36" type="string">
+      <name xml:lang="en">Running cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-37" type="string">
+      <name xml:lang="en">Benefit basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-38" type="string">
+      <name xml:lang="en">Not counted</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>

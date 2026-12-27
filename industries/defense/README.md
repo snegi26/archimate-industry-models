@@ -8,7 +8,7 @@ field water, power and medical cold storage. Last come ERP and HR, modelled with
 > Valmere, its force and its partners are fictional. Everything here is unclassified and built from public sources.
 > Labels, dates and figures are samples.
 
-[Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) · [Diagrams](dist/views)
+[Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) · [Business case](dist/business-case.md) · [Diagrams](dist/views)
 
 325 elements · 641 relationships · 19 views · 11 segments · 13 decisions · 5 work packages · 5 plateaus, from the 2027
 baseline to the fourth increment in 2031

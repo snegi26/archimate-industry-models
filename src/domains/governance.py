@@ -6,6 +6,8 @@ Elements: key -> (ArchiMate type, name, documentation).
 Relationships carry their exchange-format ID explicitly, so entries can be added,
 moved between domains or deleted without renumbering anything.
 """
+from business_case import CASE
+
 from ._base import R
 
 LABEL = 'Enterprise architecture & transformation'
@@ -139,14 +141,6 @@ ELEMENTS = {
 }
 
 PROPERTIES = {
-    'wp1': {'Investment (EUR m)': '6.5', 'Expected annual benefit (EUR m)': '9.0', 'Recommendation': 'Fund now'},
-    'wp2': {'Investment (EUR m)': '12.0', 'Expected annual benefit (EUR m)': '7.5', 'Recommendation': 'Fund now'},
-    'wp3': {'Investment (EUR m)': '4.0', 'Expected annual benefit (EUR m)': '5.5', 'Recommendation': 'Fund now'},
-    'wp4': {'Investment (EUR m)': '3.0', 'Expected annual benefit (EUR m)': '4.0', 'Recommendation': 'Fund after order rollout'},
-    'wp5': {'Investment (EUR m)': '8.0', 'Expected annual benefit (EUR m)': '6.0', 'Recommendation': 'Fund in two phases'},
-    'wp6': {'Investment (EUR m)': '3.5', 'Expected annual benefit (EUR m)': '2.0', 'Recommendation': 'Fund now (regulatory)'},
-    'wp7': {'Investment (EUR m)': '5.0', 'Expected annual benefit (EUR m)': '4.5', 'Recommendation': 'Fund in 2027-2028 wave'},
-    'wp8': {'Investment (EUR m)': '14.0', 'Expected annual benefit (EUR m)': '18.5', 'Recommendation': 'Fund now (high ROI + regulatory)'},
     'adr_001': {'Status': 'Proposed (target 2029)', 'Domain': 'Retailing (IATA OOSD)', 'Owner': 'Commercial Director & Enterprise Architect', 'Review': 'Q4 2027, before PSS contract renewal', 'Selected option': 'Decoupled product catalogue + stock keeper', 'Work packages': 'WP2, WP7', 'v6 impact': 'Amended: Tamarack products join the product catalogue after their cohort migrates; until then they are sold through interline (ADR-019).'},
     'adr_002': {'Status': 'Superseded by ADR-018 (v6)', 'Domain': 'Migration', 'Owner': 'Enterprise Architect & Programme Director', 'Review': 'Quarterly, at every plateau gate', 'Selected option': 'Runtime system-of-record register + event-driven shadow sync', 'Work packages': 'WP2, WP4', 'v6 impact': 'Superseded: Superseded by ADR-018, which adds the carrier dimension to the system-of-record register and the cohort migration.'},
     'adr_003': {'Status': 'Proposed (2027-2028 wave)', 'Domain': 'Alliance & interline', 'Owner': 'Commercial Director & Alliance Lead', 'Review': 'Q2 2027', 'Selected option': 'Peer-to-peer SRSIA API + legacy interline translator', 'Work packages': 'WP7', 'v6 impact': 'Amended: SRSIA interline becomes the Day 1 commercial link to Tamarack (ADR-019).'},
@@ -162,23 +156,21 @@ PROPERTIES = {
     'adr_013': {'Status': 'Approved (2026)', 'Domain': 'Regulatory compliance', 'Owner': 'VP Operations Control & General Counsel', 'Review': 'Semi-annual', 'Selected option': 'Immutable root-cause ledger + externalised rules + ESG telemetry', 'Work packages': 'WP3, WP8', 'v6 impact': 'Amended: Tamarack flights feed the disruption evidence ledger from Day 1, as a separate carrier until the operations merge.'},
     'adr_014': {'Status': 'Proposed (2027)', 'Domain': 'Network & operations', 'Owner': 'VP Network Planning & VP Flight Ops', 'Review': 'Q2 2027', 'Selected option': 'AI schedule optimiser + human-in-the-loop ML tail assignment', 'Work packages': 'WP8', 'v6 impact': 'Amended: The optimiser includes the Tamarack fleet once the operations merge into one certificate.'},
     'adr_015': {'Status': 'Proposed (2027)', 'Domain': 'Revenue management', 'Owner': 'VP Revenue Management', 'Review': 'Q2 2027', 'Selected option': 'Bounded continuous O&D pricing + RBD fallback', 'Work packages': 'WP1, WP8', 'v6 impact': 'No change: Tamarack routes get continuous pricing only after their cohort migrates.'},
-    'wp9': {'Investment (EUR m)': '9.0', 'Expected annual benefit (EUR m)': '4.0', 'Recommendation': 'Fund now (deal-critical)'},
-    'wp10': {'Investment (EUR m)': '24.0', 'Expected annual benefit (EUR m)': '31.0', 'Recommendation': 'Fund at signing (synergy case)'},
     'adr_016': {'Status': 'Proposed (decision at signing, 2027)', 'Domain': 'Loyalty separation', 'Owner': 'Chief Commercial Officer & Enterprise Architect', 'Review': 'At each TSA milestone', 'Selected option': 'API-first logical separation + TSA + tenant move', 'Work packages': 'WP9', 'v6 impact': 'New in v6'},
     'adr_017': {'Status': 'Proposed (2027)', 'Domain': 'Data & privacy', 'Owner': 'DPO & Chief Data Officer', 'Review': 'Annual, and on any new data use', 'Selected option': 'Data sharing agreement + consent + data clean room', 'Work packages': 'WP9, WP5', 'v6 impact': 'New in v6'},
     'adr_018': {'Status': 'Proposed (supersedes ADR-002)', 'Domain': 'Migration', 'Owner': 'Enterprise Architect & Integration Director', 'Review': 'Monthly from close until PSS retirement', 'Selected option': 'Coexist behind the control plane + cohort migration', 'Work packages': 'WP10, WP2', 'v6 impact': 'New in v6'},
     'adr_019': {'Status': 'Proposed (2027)', 'Domain': 'Corporate development', 'Owner': 'General Counsel & Enterprise Architect', 'Review': 'Before close, then at Day 1', 'Selected option': 'Clean room before close + SRSIA interline and event bridge on Day 1', 'Work packages': 'WP10', 'v6 impact': 'New in v6'},
     'adr_020': {'Status': 'Proposed (2027)', 'Domain': 'Cybersecurity', 'Owner': 'CISO', 'Review': 'Quarterly until both estates are onboarded', 'Selected option': 'Segmented interconnect + cross-tenant identity + SIEM first', 'Work packages': 'WP9, WP10, WP6', 'v6 impact': 'New in v6'},
     'ac_ea': {'Building block': 'ABB'},
-    'wp11': {'Investment (EUR m)': '12.0', 'Expected annual benefit (EUR m)': '5.0', 'Recommendation': 'Fund now (risk reduction case; benefit is expected loss avoided)'},
     'adr_021': {'Status': 'Proposed (2027)', 'Domain': 'Cybersecurity', 'Owner': 'CISO', 'Review': 'Quarterly, and after every major incident or rehearsal', 'Selected option': 'Zones and conduits + brokered vendor access + immutable recovery', 'Work packages': 'WP11, WP6'},
     'rq_sorworker': {'Priority': 'Must', 'Source': 'Information security policy; ADR-023'},
     'rq_cleancore': {'Priority': 'Should', 'Source': 'Architecture principle: standard patterns; ADR-024'},
-    'wp12': {'Investment (EUR m)': '22.0', 'Expected annual benefit (EUR m)': '7.0', 'Recommendation': 'Fund in 2027 (legacy end of support)'},
     'adr_022': {'Status': 'Proposed (2027)', 'Domain': 'Enterprise applications', 'Owner': 'CFO & Chief people officer', 'Review': 'At each SAP contract renewal', 'Selected option': 'One SAP suite (S/4HANA + SuccessFactors)', 'Work packages': 'WP12'},
     'adr_023': {'Status': 'Proposed (2027)', 'Domain': 'Identity & data', 'Owner': 'Chief people officer & CISO', 'Review': 'Annually', 'Selected option': 'SuccessFactors as worker system of record', 'Work packages': 'WP12, WP11'},
     'adr_024': {'Status': 'Proposed (2027)', 'Domain': 'Enterprise applications', 'Owner': 'Enterprise architect', 'Review': 'Every release upgrade', 'Selected option': 'Standard core + side-by-side extensions', 'Work packages': 'WP12'},
 }
+# Work-package figures and recommendations come from business_case.py.
+PROPERTIES.update(CASE.properties())
 
 RELATIONSHIPS = [
     R('id-rel-266', 'pl_base', 'Triggering', 'pl_tr'),

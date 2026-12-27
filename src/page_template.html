@@ -99,6 +99,7 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
 footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.case tbody small{color:var(--mute)}.case td{font-variant-numeric:tabular-nums}.case tr.wp td{border-bottom:0}.case .why td{padding-top:0}.case summary{cursor:pointer;color:var(--acc);padding:4px 0}.basis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 28px;padding:6px 0 10px}.basis ul{margin:4px 0;padding-left:18px}.basis p{margin:4px 0}.casenote{color:var(--mute);font-size:14px}
 @media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars div{grid-template-columns:110px minmax(0,1fr) 34px}}
@@ -113,7 +114,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
     <div>
       <h1>An airline, modelled end to end in ArchiMate 3.2</h1>
       <p>SkyArc Airways is a fictional Class 1 North American and transatlantic network carrier moving from tickets to retail-style offers and orders, under Canadian, US and EU rules. It is spinning off its loyalty programme and acquiring another airline. Its architecture is traced from boardroom drivers to the aircraft on the stand, view by view, along the TOGAF ADM.</p>
-      <div class="hbtns"><button id="copyxml" type="button">Copy model XML</button><a href="skyarc-airways-archimate.xml" target="_blank" rel="noopener">Open model file</a><a href="skyarc-adr-pack-v9.pdf" target="_blank" rel="noopener">ADR pack v8 (PDF)</a></div>
+      <div class="hbtns"><button id="copyxml" type="button">Copy model XML</button><a href="skyarc-airways-archimate.xml" target="_blank" rel="noopener">Open model file</a><a href="skyarc-adr-pack-v9.1.pdf" target="_blank" rel="noopener">ADR pack v9.1 (PDF)</a></div>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -129,7 +130,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
         <div><small>The problem</small><p>A network airline must move from tickets and PNRs to retail-style offers and orders, recover from disruption automatically, use data and AI lawfully, spin off its loyalty business and absorb an acquired carrier, all under Canadian, US and EU rules.</p></div>
         <div><small>The approach</small><p>One ArchiMate 3.2 model, partitioned into thirteen domain segments and built as code. Every view answers a TOGAF ADM phase, and twenty-four binding decisions (ADRs) tie the design to the work packages that fund it.</p></div>
         <div><small>Three views to open first</small><p><a href="#outcome-vs">Outcome value stream</a>: what the airline commits to and how.<br><a href="#data-platform">Data &amp; analytics platform</a>: from source to certified metric and model.<br><a href="#acquisition">Acquisition</a>: Day 1 to one order platform.</p></div>
-        <div><small>The outcome</small><p>A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, and an investment case of EUR 123m for EUR 104m a year in sample benefits, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. The model validates against the Open Group schema.</p></div>
+        <div><small>The outcome</small><p>A traceable path from boardroom drivers to cloud services, a five-plateau roadmap with a derived gap matrix, a business case built from stated assumptions, and a cyber risk register traced from threats to controls across IT, OT and aircraft systems. The model validates against the Open Group schema.</p><p>[[CASE_HEADLINE]].</p></div>
       </div>
       <p class="snote">SkyArc Airways, ArcPoints and Tamarack Air are fictional. Figures are sample values.</p>
       <p class="snote">Same method, other industries: <a href="https://snegi26.github.io/archimate-industry-models/bank/">Larkwater Bank</a> · <a href="https://snegi26.github.io/archimate-industry-models/defense/">Valmere Defence Force</a> · <a href="https://snegi26.github.io/archimate-industry-models/compare/">Compare all three</a></p>
@@ -189,7 +190,7 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
   <section class="band">
     <div class="wrap">
       <h2>What changed in version 7</h2>
-      <p>A full ArchiMate and TOGAF review led to version 7. The content is partitioned into thirteen domain segments, modelled on how a Class 1 network carrier organises its business units, and each segment is a separate source module and a folder in the model file. Figures stay in EUR as the group reporting currency, and every identifier from version 6 is kept, so earlier exports still line up.</p>
+      <p>A full ArchiMate and TOGAF review led to version 7. The content is partitioned into thirteen domain segments, modelled on how a Class 1 network carrier organises its business units, and each segment is a separate source module and a folder in the model file. Every identifier from version 6 is kept, so earlier exports still line up.</p>
       <div class="scroll"><table class="stack"><thead><tr><th style="width:26%">Domain segment</th><th>What it holds</th><th style="width:10%">Elements</th><th style="width:12%">Relationships</th></tr></thead><tbody id="segtab"></tbody></table></div>
       <h3 style="margin-top:26px">Gap analysis between plateaus</h3>
       <p>Derived from what each plateau contains: kept, added and retired building blocks for every transition, and the gaps that the target plateau closes.</p>
@@ -234,9 +235,8 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
   <section>
     <div class="wrap">
-      <h2>Investment recommendation for the programmes</h2>
-      <p>Each work package, including the two corporate development packages added in version 6, carries its investment, expected annual benefit and recommendation as model properties, so the executive view and the architecture can't drift apart. Figures are sample values.</p>
-            <div class="scroll"><table class="stack"><thead><tr><th>Work package</th><th>Investment (EUR m)</th><th>Annual benefit (EUR m)</th><th>Payback</th><th>Recommendation</th></tr></thead><tbody id="invtab"></tbody></table></div>
+      <h2>Business case for the programmes</h2>
+      <div id="case"></div>
     </div>
   </section>
 
@@ -639,12 +639,8 @@ $('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'
 $('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
 renderAdr();
 
-/* ---------- investment ---------- */
-const WPS = Object.entries(E).filter(([k, e]) => e.p['Recommendation']);
-$('invtab').innerHTML = WPS.map(([k, e]) => { const i = +e.p['Investment (EUR m)'], b = +e.p['Expected annual benefit (EUR m)'];
-  return `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${i.toFixed(1)}</td><td>${b.toFixed(1)}</td><td>${(i / b).toFixed(1)} years</td><td>${esc(e.p['Recommendation'])}</td></tr>`; }).join('')
-  + `<tr><td><b>Programme total</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p['Investment (EUR m)'], 0).toFixed(1)}</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p['Expected annual benefit (EUR m)'], 0).toFixed(1)}</b></td><td></td><td></td></tr>`;
-$('invtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+/*CASE_JS*/
+renderCase(/*CASE_JSON*/, $('case'));
 
 /* ---------- counts ---------- */
 const count = (arr, f) => arr.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});
@@ -675,9 +671,9 @@ const V6 = [
 $('v6tab').innerHTML = V6.map(([t, v, ls]) => `<tr><td><b>${esc(t)}</b><br><a href="#${v}">Open the ${esc(V.find(x => x.key === v).tab.replace(' (v6)', ''))} view</a></td><td>${ls.map(([l, ks]) => `<div class="v6l"><span>${l}</span><span>${ks.map(chip).join(', ')}</span></div>`).join('')}</td></tr>`).join('');
 $('v6tab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); else if (ev.target.closest('a')) setTimeout(() => document.querySelector('.viewer').scrollIntoView(), 0); });
 const v6c = count(ADR.map(([, e]) => e), e => (e.p['v6 impact'] || '').split(':')[0]);
-const inv = ks => ks.reduce((t, k) => t + +E[k].p['Investment (EUR m)'], 0);
+const inv = ks => ks.reduce((t, k) => t + +E[k].p['Investment (CAD m)'], 0);
 $('v6sum').innerHTML = [[v6c['New in v6'], 'new decisions'], [v6c['Amended'], 'amended'], [v6c['Superseded'], 'superseded'], [v6c['No change'], 'unchanged'],
-  ['EUR ' + inv(['wp9', 'wp10']).toFixed(0) + 'm', 'added investment (sample)'], [2, 'new views']]
+  ['CAD ' + inv(['wp9', 'wp10']).toFixed(0) + 'm', 'added investment (sample)'], [2, 'new views']]
   .map(([n, l]) => `<div><b>${n}</b><small>${l}</small></div>`).join('');
 
 

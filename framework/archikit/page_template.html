@@ -100,6 +100,7 @@ ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
 footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.case tbody small{color:var(--mute)}.case td{font-variant-numeric:tabular-nums}.case tr.wp td{border-bottom:0}.case .why td{padding-top:0}.case summary{cursor:pointer;color:var(--acc);padding:4px 0}.basis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 28px;padding:6px 0 10px}.basis ul{margin:4px 0;padding-left:18px}.basis p{margin:4px 0}.casenote{color:var(--mute);font-size:14px}
 @media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}header .wrap{grid-template-columns:minmax(0,1fr)}.vhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars div{grid-template-columns:110px minmax(0,1fr) 34px}}
@@ -186,9 +187,8 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
   <section class="band">
     <div class="wrap">
-      <h2>Investment by work package</h2>
-      <p>Investment and expected benefit are properties of each work package. All figures are sample values.</p>
-      <div class="scroll"><table class="stack"><thead id="invhead"></thead><tbody id="invtab"></tbody></table></div>
+      <h2>Business case by work package</h2>
+      <div id="case"></div>
     </div>
   </section>
 
@@ -562,14 +562,8 @@ $('adrf').addEventListener('click', ev => { const b = ev.target.closest('button'
 $('adrtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
 renderAdr();
 
-/* ---------- investment ---------- */
-const INV = `Investment (${PG.currency})`, BEN = `Expected annual benefit (${PG.currency})`;
-$('invhead').innerHTML = `<tr><th>Work package</th><th>${esc(INV)}</th><th>${esc(BEN)}</th><th>Payback</th><th>Recommendation</th></tr>`;
-const WPS = Object.entries(E).filter(([k, e]) => e.p['Recommendation']);
-$('invtab').innerHTML = WPS.map(([k, e]) => { const i = +e.p[INV], b = +e.p[BEN];
-  return `<tr><td><button type="button" class="chip" data-k="${k}">${esc(e.n)}</button></td><td>${i.toFixed(1)}</td><td>${b.toFixed(1)}</td><td>${b ? (i / b).toFixed(1) + ' years' : 'Enabler'}</td><td>${esc(e.p['Recommendation'])}</td></tr>`; }).join('')
-  + `<tr><td><b>Programme total</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[INV], 0).toFixed(1)}</b></td><td><b>${WPS.reduce((t, [, e]) => t + +e.p[BEN], 0).toFixed(1)}</b></td><td></td><td></td></tr>`;
-$('invtab').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) openEl(b.dataset.k); });
+/*CASE_JS*/
+renderCase(PG.case, $('case'));
 
 /* ---------- counts ---------- */
 const count = (arr, f) => arr.reduce((m, x) => (m[f(x)] = (m[f(x)] || 0) + 1, m), {});

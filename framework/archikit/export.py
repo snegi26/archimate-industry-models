@@ -205,7 +205,8 @@ def build_xml(project, rel_ids):
                 etree.SubElement(d_it, f"{{{NS}}}item").set("identifierRef", f"id-view-{v['key']}")
 
     pdefs = etree.SubElement(model, f"{{{NS}}}propertyDefinitions")
-    for pname in prop_names:
+    used = {name for props in project.properties.values() for name in props} | set(view_props)
+    for pname in (name for name in prop_names if name in used):  # retired names keep their number but are not written
         pd = etree.SubElement(pdefs, f"{{{NS}}}propertyDefinition")
         pd.set("identifier", prop_ids[pname])
         pd.set("type", "string")
