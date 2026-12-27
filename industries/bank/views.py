@@ -28,7 +28,7 @@ def bian_lane(triples, x):
 
 
 def plateau(key, x, w, components):
-    return box(key, x, 30, w, 600, [
+    return box(key, x, 30, w, 735, [
         box(c, x + 15 + (i % 2) * 165, 70 + (i // 2) * 69, 155, 62) for i, c in enumerate(components)])
 
 
@@ -67,8 +67,8 @@ VIEWS = [
         phases=["B"], segment="strategy", stakeholders="Board; investment committee",
         concerns="Where to invest first",
         blurb="The deeper the colour, the bigger the gap between current and target maturity. Origination, decisioning, "
-              "fulfilment, model risk, evidence, fraud, data sharing and most of cyber security need the most work.",
-        height=660,
+              "fulfilment, model risk, evidence, fraud, data sharing, most of cyber security, finance, people and vendors need the most work.",
+        height=820,
         nodes=[
             box("cap_lend", 20, 20, 1160, 140, row(["cap_orig", "cap_decide", "cap_agree", "cap_fulfil"], 60, w=200, h=75, x0=20, x1=1180)),
             box("cap_trust", 20, 180, 1160, 140,
@@ -78,6 +78,7 @@ VIEWS = [
             box("cap_open", 20, 500, 400, 140, row(["cap_share", "cap_partner"], 540, w=170, h=75, x0=20, x1=420)),
             box("cap_secure", 440, 500, 740, 140,
                 row(["cap_access", "cap_crypto", "cap_detect", "cap_respond"], 540, w=160, h=75, x0=440, x1=1180)),
+            box("cap_run", 20, 660, 1160, 140, row(["cap_r2r", "cap_p2p", "cap_h2r", "cap_vendor"], 700, w=200, h=75, x0=20, x1=1180)),
         ],
     ),
     make_view(
@@ -193,19 +194,21 @@ VIEWS = [
         viewpoint="Implementation and migration viewpoint", std="Layered",
         adm="Phases E and F: Opportunities, Solutions and Migration Planning", phases=["E/F"], segment="governance",
         stakeholders="Investment committee; programme director", concerns="What is delivered when, and which gap it closes",
-        blurb="Credit decisions, fraud decisions and the security base come first. The new ledger, instant payments and "
-              "open banking follow, because each of them depends on that base.",
-        height=1010, hide={"Flow", "Serving", "Realization"},
-        nodes=[plateau("pl_base", 20, 350, ["ac_branch", "ac_core"]),
+        blurb="Credit and fraud decisions, staff access and the security base come first. The new ledger, instant "
+              "payments, open banking and the finance core follow.",
+        height=1250, hide={"Flow", "Serving", "Realization"},
+        nodes=[plateau("pl_base", 20, 350, ["ac_branch", "ac_core", "ac_oldfin", "ac_oldhr"]),
                plateau("pl_t1", 425, 350, ["ac_core", "ac_los", "ac_docs", "ac_decide", "ac_registry", "ac_audit", "ac_fraud",
-                                          "ac_case", "ac_ciam", "ac_siem"]),
+                                          "ac_case", "ac_ciam", "ac_siem", "ac_oldfin", "ac_wd", "ac_iga"]),
                plateau("pl_tgt", 830, 350, ["ac_core", "ac_los", "ac_docs", "ac_decide", "ac_registry", "ac_audit",
                                             "ac_fraud", "ac_case", "ac_ciam", "ac_siem", "ac_ledger", "ac_payhub", "ac_bal", "ac_rtrgw",
-                                            "ac_apigw", "ac_datasvc"])]
-        + columns(["gap_rekey", "gap_dec"], 665, 170, 60, 10, 425) + columns(["gap_fraud", "gap_trust"], 735, 170, 60, 10, 425)
-        + columns(["gap_ledger", "gap_pay"], 665, 170, 60, 10, 830) + columns(["gap_hours", "gap_share"], 735, 170, 60, 10, 830)
-        + columns(["wp1", "wp2"], 850, 170, 65, 10, 425) + columns(["wp6", "wp8"], 925, 170, 65, 10, 425)
-        + columns(["wp3", "wp4"], 850, 170, 65, 10, 830) + columns(["wp5", "wp7"], 925, 170, 65, 10, 830),
+                                            "ac_apigw", "ac_datasvc", "ac_s4", "ac_wd", "ac_acct", "ac_iga"])]
+        + columns(["gap_rekey", "gap_dec"], 800, 170, 60, 10, 425) + columns(["gap_fraud", "gap_trust"], 870, 170, 60, 10, 425)
+        + columns(["gap_ledger", "gap_pay"], 800, 170, 60, 10, 830) + columns(["gap_hours", "gap_share"], 870, 170, 60, 10, 830)
+        + [box("gap_leaver", 425, 940, 350, 40), box("gap_fin", 830, 940, 350, 40)]
+        + columns(["wp1", "wp2"], 1040, 170, 65, 10, 425) + columns(["wp6", "wp8"], 1115, 170, 65, 10, 425)
+        + columns(["wp3", "wp4"], 1040, 170, 65, 10, 830) + columns(["wp5", "wp7"], 1115, 170, 65, 10, 830)
+        + [box("wp9", 425, 1190, 350, 40), box("wp10", 830, 1190, 350, 40)],
     ),
     make_view(
         "payments-motivation", "Motivation: payments", "Why Larkwater is changing payments and fraud control",
@@ -502,5 +505,108 @@ VIEWS = [
         + columns(["adr_010", "adr_012", "adr_011", "adr_013", "adr_014", "adr_015"], 145, 165, 115, 27, 35)
         + columns(["ac_apigw", "as_init", "ac_ciam", "ts_iam", "ac_siem", "ac_cryptoinv"], 315, 165, 60, 27, 35)
         + [box("wp7", 35, 425, 357, 50), box("wp8", 419, 425, 741, 50)],
+    ),
+    make_view(
+        "enterprise-motivation", "Motivation: finance and people", "Why Larkwater is replacing its finance and HR systems",
+        viewpoint="Motivation viewpoint", std="Motivation", adm="Preliminary and Phase A: Architecture Vision",
+        phases=["P/A", "RM"], segment="strategy", stakeholders="CFO; chief people officer; OSFI",
+        concerns="Why these systems change and what the bank must keep in its own hands",
+        blurb="Support for the finance system is running out, staff access is managed by hand, and no vendor exit has been "
+              "tested. Two principles keep the answer independent of any vendor.",
+        height=760,
+        nodes=columns(["stk_cfo", "stk_people", "stk_osfi"], 20, 330, 55, 60, 45)
+        + columns(["drv_erp", "drv_staff", "drv_vendor"], 125, 330, 60, 60, 45)
+        + columns(["as_close", "as_leaver", "as_exit"], 235, 330, 60, 60, 45)
+        + columns(["g_books", "g_people", "g_vendor"], 345, 330, 60, 60, 45)
+        + columns(["o_close", "o_leaver", "o_exit"], 455, 330, 60, 60, 45)
+        + columns(["rq_journal", "rq_leaver", "rq_exit"], 565, 330, 60, 60, 45)
+        + [box("p_clean", 45, 675, 330, 60), box("p_need", 825, 675, 330, 60)],
+    ),
+    make_view(
+        "building-blocks", "Need to vendor", "From need to generic application, product, vendor and hosting",
+        viewpoint="Building block viewpoint", std="Layered", adm="Phases C, D and E: building blocks and solution choice",
+        phases=["C", "D", "E/F"], segment="enterprise", stakeholders="Chief architect; CFO; vendor manager",
+        concerns="What the bank needs, what it chose, and what changes if the vendor changes",
+        blurb="The upper rows name no vendor. The product, contract and hosting below them can be replaced, and the needs "
+              "above stay the same.",
+        height=800, hide={"Flow", "Access"},
+        nodes=columns(["cap_r2r", "cap_p2p", None, "cap_h2r"], 20, 200, 60, 110, 35)
+        + columns(["sd_finacct", "sd_procure"], 125, 200, 60, 110, 35)
+        + columns(["sd_empcontract"], 125, 200, 60, 0, 810) + [box("sd_emppay", 1025, 125, 145, 60)]
+        + [box("ac_erp", 35, 240, 510, 60), box("ac_extplat", 590, 240, 175, 60), box("ac_corehr", 810, 240, 360, 60)]
+        + [box("ac_s4", 35, 365, 510, 60), box("ac_btp", 590, 365, 175, 60), box("ac_wd", 810, 365, 360, 60)]
+        + [box("ct_sap", 35, 500, 200, 60), box("br_vendor", 505, 500, 200, 60), box("ct_wd", 970, 500, 200, 60)]
+        + [box("ba_sap", 35, 660, 200, 60), box("ba_workday", 970, 660, 200, 60)]
+        + [box("z_vendor", 325, 620, 555, 140, [box("n_sap", 345, 670, 230, 65), box("n_wd", 630, 670, 230, 65)])],
+    ),
+    make_view(
+        "worker-journey", "Staff change (layered)", "Layered view: a staff change sets access, pay and cost",
+        viewpoint="Layered viewpoint", std="Layered", adm="Phases B, C and D", phases=["B", "C", "D"],
+        segment="enterprise", stakeholders="Chief people officer; CISO; CFO",
+        concerns="How one record drives access, pay and cost",
+        blurb="HR records a change once. Access, payroll and the general ledger follow from that record, so a leaver loses "
+              "access without anyone sending an email.",
+        height=680, hide={"Flow"},
+        nodes=columns(["be_change", "be_accessdone", "bs_worker", "ba_worker"], 20, 255, 60, 30, 45)
+        + [box("bp_worker", 30, 130, 1140, 120,
+               columns(["bp_record", "bp_setaccess", "bp_paystaff", "bp_postcost"], 170, 255, 60, 30, 45))]
+        + columns(["as_worker", "as_access", "as_payroll", "as_gl"], 305, 255, 60, 30, 45)
+        + columns(["ac_corehr", "ac_iga", None, "ac_erp"], 420, 255, 60, 30, 45)
+        + columns(["do_worker", "rq_leaver", "rq_worker", "do_journal"], 550, 255, 60, 30, 45),
+    ),
+    make_view(
+        "enterprise-integration", "Finance and HR data flows", "Application cooperation for finance and HR",
+        viewpoint="Application cooperation viewpoint", std="Layered", adm="Phase C: Information Systems Architecture",
+        phases=["C"], segment="enterprise", stakeholders="Solution architects; CFO; chief people officer",
+        concerns="Which system owns each record and how it reaches the others",
+        blurb="HR owns the worker record and finance owns cost centers and journals. Vendor products exchange data only "
+              "through the bank's hub. Loans and payments reach the ledger through the accounting hub.",
+        height=560, hide={"Serving"},
+        nodes=columns(["do_worker", "do_costc", "do_journal"], 30, 200, 65, 110, 35)
+        + columns(["ac_corehr", "ac_int", "ac_erp"], 170, 200, 65, 110, 35)
+        + columns([None, "ac_iga", "ac_acct"], 310, 200, 65, 110, 35)
+        + columns([None, "ac_pam", "ac_ledger", "ac_core"], 450, 200, 65, 110, 35)
+        + [box("ac_payhub", 35, 450, 200, 65)],
+    ),
+    make_view(
+        "vendor-risk", "Vendor risk", "Vendor risk: from guideline to requirement to control",
+        viewpoint="Compliance viewpoint", std="Layered", adm="Phase G: Implementation Governance, with Requirements Management",
+        phases=["G/H", "RM"], segment="enterprise", stakeholders="Vendor manager; chief risk officer; OSFI",
+        concerns="What the contracts must contain and how the bank would leave",
+        blurb="OSFI's vendor guideline leads to four requirements. The two contracts meet three of them. The exit plan stays "
+              "in the bank's own register, because a contract alone does not prove that an exit works.",
+        height=590, hide={"Flow"},
+        nodes=[box("stk_osfi", 35, 20, 1120, 50), box("c_b10", 35, 115, 1120, 55)]
+        + columns(["rq_where", "rq_check", "rq_tell", "rq_exit"], 220, 250, 65, 40, 35)
+        + [box("ct_sap", 35, 350, 395, 60), box("ct_wd", 470, 350, 395, 60), box("ac_vendorreg", 905, 350, 250, 60)]
+        + [box("ba_sap", 35, 480, 170, 60), box("br_vendor", 365, 480, 170, 60), box("ba_workday", 695, 480, 170, 60),
+           box("do_vendor", 905, 480, 250, 60)],
+    ),
+    make_view(
+        "enterprise-bian", "BIAN: finance and people", "Finance, people and vendors: capabilities, BIAN service domains and components",
+        viewpoint="Reference model mapping", std="Layered", adm="Phases B and C: Business and Application Architecture",
+        phases=["B", "C"], segment="enterprise", stakeholders="Enterprise and solution architects",
+        concerns="Whether service boundaries follow the industry reference model",
+        blurb="BIAN covers the bank's internal functions too, so finance, buying and staff use the same vocabulary as "
+              "lending and payments.",
+        height=325, hide={"Flow", "Access"},
+        nodes=bian_lane([
+            ("cap_r2r", "sd_finacct", "ac_erp"), ("cap_p2p", "sd_procure", "ac_erp"),
+            ("cap_vendor", "sd_supplier", "ac_vendorreg")], 25)
+        + bian_lane([("cap_h2r", "sd_empcontract", "ac_corehr"), ("cap_h2r", "sd_emppay", "ac_corehr")], 625),
+    ),
+    make_view(
+        "enterprise-decisions", "Finance and HR decisions", "Architecture decisions for finance, people and vendors",
+        viewpoint="Decision register viewpoint", std="Layered", adm="Phase G: Implementation Governance",
+        phases=["G/H"], segment="governance", stakeholders="Architecture board; CFO; chief people officer; vendor manager",
+        concerns="Which decisions are binding, why, and who pays for them",
+        blurb="Choosing two vendors means more integration to own, so the bank keeps the hub, the records and the exit plan "
+              "in its own hands.",
+        height=570, hide={"Flow", "Serving", "Realization", "Specialization"},
+        nodes=columns(["rq_worker", "p_need", "p_clean", "c_b10"], 20, 250, 60, 40, 35)
+        + columns(["adr_017", "adr_016", "adr_018", "adr_019"], 140, 250, 85, 40, 35)
+        + columns(["ac_corehr", "ac_s4", "ac_extplat", "ac_int"], 285, 250, 60, 40, 35)
+        + columns([None, "ac_wd", "rq_ext", "ac_vendorreg"], 375, 250, 60, 40, 35)
+        + [box("wp9", 35, 490, 540, 50), box("wp10", 615, 490, 540, 50)],
     ),
 ]

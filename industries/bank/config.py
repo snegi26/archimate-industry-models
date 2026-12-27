@@ -6,11 +6,12 @@ FILENAME = "larkwater-bank-archimate.xml"
 DOCUMENTATION = (
     "A fictional Canadian bank. The model follows three value streams from driver to technology: application to "
     "funded loan, instruction to confirmed payment, and request to shared data. Fraud control and cyber security run "
-    "across all three. Service boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample "
+    "across all three. "
+    "Finance, HR and vendor management are modelled from need to product, vendor and exit. Service boundaries follow BIAN service domains, and views are mapped to TOGAF ADM phases. Financial figures are sample "
     "values in CAD."
 )
 
-SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "fraud", "openbanking", "security", "technology", "governance"]
+SEGMENTS = ["strategy", "customer", "lending", "risk", "payments", "fraud", "openbanking", "security", "enterprise", "technology", "governance"]
 
 # Property names in this list keep their exchange-file IDs between versions. Append only.
 PINNED_PROPS = [
@@ -18,11 +19,13 @@ PINNED_PROPS = [
     "Investment (CAD m)", "Expected annual benefit (CAD m)", "Recommendation",
     "Status", "Domain", "Owner", "Review", "Selected option", "Priority", "Source", "Building block",
     "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns", "BIAN evidence",
+    "Service level", "Data location", "Audit", "Exit", "System of record",
 ]
 
 PAGE = {
     "title": "Larkwater Bank in ArchiMate",
-    "description": "An ArchiMate 3.2 model of a fictional Canadian bank: lending, payments, fraud, open banking and security.",
+    "description": "An ArchiMate 3.2 model of a fictional Canadian bank: lending, payments, fraud, open banking, security, "
+                   "finance and HR.",
     "heading": "A bank that lends, pays and shares data safely, in ArchiMate 3.2",
     "lede": (
         "Larkwater Bank is a fictional Canadian bank. It wants to fund loans the same day, offer instant "
@@ -32,7 +35,7 @@ PAGE = {
         ("The problem", "The core posts overnight, but instant payments run all day and cannot be reversed."),
         ("The approach", "Three value streams, traced from driver to cloud region. Services follow BIAN service domains."),
         ("The tension", "Openness against control: each new way in needs a fast check that the bank can prove."),
-        ("The outcome", "Eight work packages and three plateaus, CAD 65.5m for CAD 25.1m a year in sample benefits."),
+        ("The outcome", "Ten work packages and three plateaus, CAD 79.5m for CAD 28.8m a year in sample benefits."),
     ],
     "note": "Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.",
     "footer": (
@@ -68,6 +71,16 @@ PAGE = {
         ("Quebec Law 25, section 12.1, explained", "https://secureprivacy.ai/blog/quebec-law-25-automated-decision-making"),
         ("Draft Consumer-Driven Banking Regulations, summary by DLA Piper",
          "https://www.dlapiper.com/en-ie/insights/publications/2026/08/preparing-for-open-banking-key-takeaways-from-canadas-draft-consumer-driven-banking-regulations"),
+        ("OSFI: third-party risk management guideline (B-10)",
+         "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/third-party-risk-management-guideline"),
+        ("SAP: maintenance dates for SAP ERP 6.0 and S/4HANA",
+         "https://support.sap.com/en/release-upgrade-maintenance/maintenance-information/maintenance-strategy/s4hana-business-suite7.html"),
+        ("SAP: S/4HANA Cloud editions and SAP Cloud ERP", "https://www.sap.com/products/erp/s4hana.html"),
+        ("SAP: extensions that keep the core clean",
+         "https://learning.sap.com/courses/sap-enterprise-architects/exploring-how-to-make-extensions-clean-core-compliant_d285a299-b152-452f-9cb4-ed3f6e382b10"),
+        ("SAP: S/4HANA integration with Workday, configuration guide (2021)",
+         "https://api.sap.com/odata/1.0/catalog.svc/Files('d7ba8c53b60745a9a310a78361acff41')/$value"),
+        ("Workday: payroll for Canada", "https://workday.com/en-us/products/payroll/canada.html"),
         ("Consumer-Driven Banking Act explained, DLA Piper",
          "https://www.dlapiper.com/en-us/insights/publications/2026/04/the-new-consumer-driven-banking-act-explained"),
         ("Bank of Canada: FAPI 2.0 chosen for consumer-driven banking",

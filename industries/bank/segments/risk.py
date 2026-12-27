@@ -142,6 +142,24 @@ ELEMENTS = {
         "Tell OSFI first, then the Bank of Canada and customers where their rules apply."),
     "rq_agile": ("Requirement", "Replace encryption without redesign",
         "Applications ask for protection by purpose, not by algorithm."),
+    "c_b10": ("Constraint", "OSFI B-10 third-party risk",
+        "Guideline B-10, in effect since 1 May 2024: manage vendor risk through its whole life, with contract "
+        "terms, monitoring, concentration checks and exit plans in proportion to the risk."),
+    "rq_journal": ("Requirement", "Post every product to one ledger",
+        "Each product event becomes a balanced journal that can be traced back to its source."),
+    "rq_leaver": ("Requirement", "End access when a person leaves",
+        "The worker record drives access. Nobody has to send an email."),
+    "rq_worker": ("Requirement", "Keep one worker record", "HR owns the record, and every other system receives it."),
+    "rq_exit": ("Requirement", "Keep an exit plan that works",
+        "Triggers, steps, notice period and a tested data export for each critical vendor."),
+    "rq_where": ("Requirement", "Know and agree where records are held",
+        "Sample policy: customer and staff records stay in Canada unless the bank agrees otherwise in "
+        "writing."),
+    "rq_check": ("Requirement", "Let the bank and OSFI check the vendor",
+        "Access to audit reports and the right to appoint an auditor."),
+    "rq_tell": ("Requirement", "Hear about vendor incidents promptly",
+        "Soon enough for the bank to meet its own 24-hour report to OSFI."),
+    "rq_ext": ("Requirement", "Keep extensions outside the core", "Use released interfaces and a separate platform."),
 }
 
 PROPERTIES = {
@@ -314,6 +332,38 @@ PROPERTIES = {
         "Priority": "Should",
         "Source": "OSFI letter, December 2026",
     },
+    "rq_journal": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_leaver": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-13",
+    },
+    "rq_worker": {
+        "Priority": "Must",
+        "Source": "Programme (sample)",
+    },
+    "rq_exit": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-10, section 2.3.5",
+    },
+    "rq_where": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-10, Annex 2, and bank policy (sample)",
+    },
+    "rq_check": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-10, section 2.3.3",
+    },
+    "rq_tell": {
+        "Priority": "Must",
+        "Source": "OSFI Guideline B-10, section 2.4.2 and Annex 2",
+    },
+    "rq_ext": {
+        "Priority": "Should",
+        "Source": "Programme (sample)",
+    },
 }
 
 # Each relationship sits in the segment of its source element.
@@ -388,4 +438,11 @@ RELATIONSHIPS = [
     R("id-rel-920", "rq_token", "Realization", "o_scrape"),
     R("id-rel-921", "rq_detect", "Realization", "o_detect"),
     R("id-rel-922", "rq_agile", "Realization", "o_crypto"),
+    R("id-rel-1104", "c_b10", "Influence", "rq_exit", influence="+"),
+    R("id-rel-1105", "c_b10", "Influence", "rq_where", influence="+"),
+    R("id-rel-1106", "c_b10", "Influence", "rq_check", influence="+"),
+    R("id-rel-1107", "c_b10", "Influence", "rq_tell", influence="+"),
+    R("id-rel-1108", "rq_journal", "Realization", "o_close"),
+    R("id-rel-1109", "rq_leaver", "Realization", "o_leaver"),
+    R("id-rel-1110", "rq_exit", "Realization", "o_exit"),
 ]
