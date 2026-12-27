@@ -5,13 +5,13 @@ to retail-style offers and orders under Canadian, US and EU rules. It is also sp
 acquiring another airline. Of the [three models in this repository](../README.md), this is the one that covers a full
 enterprise.
 
-[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v6.pdf)
+[Showcase page](https://snegi26.github.io/archimate-industry-models/) · [Model file (Open Exchange XML)](skyarc-airways-archimate.xml) · [View images](../docs/views) · [ADR pack (PDF)](../docs/skyarc-adr-pack-v8.pdf)
 
 > SkyArc Airways, ArcPoints and Tamarack Air are fictional. All figures are sample values.
 
 595 elements · 1,385 relationships · 28 views · 12 segments · 21 decisions · 11 work packages · 11 architecture contracts · 5 plateaus
 
-The ADR pack covers ADR-001 to ADR-020. ADR-021, on cyber and OT security, is in the model and on the showcase page.
+The ADR pack covers all 21 decisions, with the full text of ADR-016 to ADR-021.
 
 ## The case in two minutes
 
