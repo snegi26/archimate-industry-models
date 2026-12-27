@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three industries compared</title>
+<meta name="description" content="How three fictional ArchiMate models, an airline, a bank and a defence force, handle the same TOGAF phases, patterns and decisions.">
+<meta name="claude:search" content="A side-by-side comparison of three fictional ArchiMate 3.2 models: an airline, a bank and a defence force. Tables line up one thread from driver to delivery, the TOGAF ADM phases, shared architecture patterns and the decisions each made, with links into the diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#a3abc2);--pale:light-dark(#eef2ff,#131a2e);--rule:light-dark(#d5dbec,#26304a);--cobalt:#1240e0;--acc:light-dark(#1240e0,#7d9bff);--line:light-dark(#3b3f4a,#b7bfd6);
+--str:light-dark(#f5deaa,#4d3f1f);--bus:light-dark(#ffffb5,#46461c);--app:light-dark(#b5ffff,#1a4447);--tec:light-dark(#c9e7b7,#25402a);--mot:light-dark(#ccccff,#302f5c);--imp:light-dark(#ffe0e0,#4d2a2e);--mig:light-dark(#e0ffe0,#1f3d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--cobalt);color:#fff;padding-block:32px 28px}
+header p{color:#dbe3ff;margin:12px 0 0;font-size:18px}
+header div div{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+header a{color:#fff;border:1px solid #9fb3ff;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none;min-height:44px}
+header :focus-visible{outline-color:#fff}
+nav{background:var(--pale);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;padding:10px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:44px}
+nav a:hover{background:var(--bg)}
+section{padding-block:40px}
+section:nth-child(even){background:var(--pale)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;margin-top:20px}
+th,td{text-align:start;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid var(--rule);font-weight:400}
+thead th{border-top:0;border-bottom:2px solid var(--ink);padding-block:0 10px;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif}
+thead small{display:block;font:400 14px/1.4 Inter,sans-serif;color:var(--mute)}
+thead th:first-child{font:400 14px/1.4 Inter,sans-serif;color:var(--mute);vertical-align:bottom}
+th:first-child{width:25%}
+tbody th b{font:600 17px/1.25 "Space Grotesk",Inter,sans-serif}
+tbody th p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+td p{margin:0 0 8px}
+td ul{list-style:none;margin:0;padding:0}
+td li+li{margin-top:6px}
+.thread th:first-child{width:17%}
+.thread td,.thread tbody th{padding-block:9px}
+.thread td .chip{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.thread .chips{flex-direction:column}
+.chip{color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:14px;line-height:1.35;text-decoration:none}
+.chip:hover{border-color:var(--acc);text-decoration:underline}
+.L-Motivation{background:var(--mot)}.L-Strategy{background:var(--str)}.L-Business{background:var(--bus)}.L-Application{background:var(--app)}.L-Technology,.L-Physical{background:var(--tec)}.L-Implementation{background:var(--imp)}.L-Migration{background:var(--mig)}
+.figs{font-size:14px;color:var(--mute)}.figs b{color:var(--ink);font-size:16px}
+.none{color:var(--mute);font-style:italic}
+summary{cursor:pointer;color:var(--acc);padding-block:8px;font-size:14px}
+.decisions li b{display:block;font-weight:600}
+.decisions li{font-size:14px}.decisions li+li{margin-top:16px}
+.decisions small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.st{border:1px solid currentColor;border-radius:10px;padding:1px 8px;margin-inline-end:4px}
+.st.approved{color:light-dark(#22693f,#86d6a3)}.st.proposed{color:light-dark(#835500,#e8b866)}
+.scale td{font-variant-numeric:tabular-nums}.scale td,.scale tbody th{padding-block:9px}
+.ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin:20px 0 0}
+.ends ul{padding-inline-start:18px;margin:12px 0 0}.ends li{margin-top:8px}
+.key{font-size:14px;color:var(--mute);margin-top:16px;max-width:none}
+.key span{color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-inline-end:4px;display:inline-block;margin-top:4px}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:760px){
+table,tbody,tr,th,td{display:block}
+thead{display:none}
+tr{border-top:2px solid var(--ink);padding-block:14px}
+table.thread th:first-child,tbody th:first-child{width:auto}
+th,td{border:0;padding:0}
+.thread td,.thread tbody th,.scale td,.scale tbody th{padding-block:0}
+td{margin-top:14px}
+td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.thread td,.scale td{margin-top:8px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>One method, three industries</h1>
+  <p>An airline, a bank and a defence force, each modelled in ArchiMate 3.2 along the TOGAF ADM. This page lines them up to show what the method repeats, and what each industry changes.</p>
+  <div>[[MODELS]]</div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap"><a href="#thread">One thread</a><a href="#phases">Phases</a><a href="#patterns">Patterns</a><a href="#decisions">Decisions</a><a href="#scale">Scale</a><a href="#conclusions">Conclusions</a></div></nav>
+<main>
+<section id="thread"><div class="wrap">
+  <h2>One fix in each industry, from driver to delivery</h2>
+  <p>Each starts with a step that takes too long today. Read down a column to follow the fix. After the first box, every box is related in its model to one above it. Select a box to open it in its diagram.</p>
+  [[THREAD]]
+  <p class="key">Colours show the ArchiMate layer: <span class="L-Motivation">Motivation</span> <span class="L-Strategy">Strategy</span> <span class="L-Business">Business</span> <span class="L-Application">Application</span> <span class="L-Technology">Technology</span> <span class="L-Implementation">Implementation</span> <span class="L-Migration">Migration</span></p>
+</div></section>
+<section id="phases"><div class="wrap">
+  <h2>What each TOGAF phase produced</h2>
+  <p>Views are listed under every phase they name in their own properties, so one view can appear more than once.</p>
+  [[PHASES]]
+</div></section>
+<section id="patterns"><div class="wrap">
+  <h2>Patterns that recur in all three</h2>
+  <p>The problem is shared. The elements that solve it belong to each industry.</p>
+  [[PATTERNS]]
+</div></section>
+<section id="decisions"><div class="wrap">
+  <h2>The same questions, decided differently</h2>
+  <p>Every decision in the three registers, grouped by the question it answers. The chosen option comes first.</p>
+  [[DECISIONS]]
+</div></section>
+<section id="scale"><div class="wrap">
+  <h2>How large each model is</h2>
+  <p>The airline is a full enterprise model. The others follow a few threads in depth.</p>
+  [[SCALE]]
+</div></section>
+<section id="conclusions"><div class="wrap">
+  <h2>What the comparison shows</h2>
+  <div class="ends">[[CONCLUSIONS]]</div>
+</div></section>
+</main>
+<footer><div class="wrap">All three organisations are fictional and all figures are sample values. Names, counts, statuses and links on this page are generated from the published model files. ArchiMate and TOGAF are standards of The Open Group. This project is not affiliated with or endorsed by The Open Group.</div></footer>
+</body>
+</html>

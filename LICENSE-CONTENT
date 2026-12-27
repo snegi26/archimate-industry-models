@@ -16,7 +16,7 @@ This covers:
 You may share and adapt the content for any purpose, provided you give
 appropriate credit, link to the licence, and indicate if changes were made.
 
-The code in src/, tools/ and framework/, and the Python modules in industries/,
+The code in src/, tools/, framework/ and compare/, and the Python modules in industries/,
 are licensed under the MIT License; see LICENSE.
 
 Notices
