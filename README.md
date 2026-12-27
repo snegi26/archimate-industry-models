@@ -55,6 +55,8 @@ applied to a new industry. Each one is a thin first slice, not a full enterprise
 
 - [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank, from loan application to funded loan,
   with services mapped to BIAN service domains.
+- [Valmere Defence Force](industries/defense/README.md): a fictional, unclassified defence force, from mission need to
+  fielded capability, with views mapped to NAF v4.1 and DoDAF 2.02.
 
 ## Domain segments
 
