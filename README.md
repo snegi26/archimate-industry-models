@@ -10,11 +10,11 @@ of the TOGAF ADM.
 | **The change** | From tickets to offers and orders, with a loyalty spin-off and an acquisition | Same-day loans, instant payments and open banking | A relief supply picture that works offline and is shared in part with partner nations |
 | **Scope** | Full enterprise | Lending, payments, fraud, open banking and cyber security | Supply, unit readiness, coalition sharing, cyber defence and OT security |
 | **Industry references** | IATA NDC, ONE Order and ONE Record; EASA Part-IS | BIAN, OSFI guidelines, FAPI 2.0, Real-Time Rail | NAF v4.1, DoDAF 2.02, ITSP.10.033, NIST SP 800-82 |
-| **Elements** | 595 | 384 | 271 |
-| **Relationships** | 1,385 | 677 | 521 |
-| **Views** | 28 | 31 | 15 |
-| **Decisions (ADRs)** | 21 | 15 | 9 |
-| **Work packages** | 11 | 8 | 4 |
+| **Elements** | 630 | 384 | 271 |
+| **Relationships** | 1,479 | 677 | 521 |
+| **Views** | 29 | 31 | 15 |
+| **Decisions (ADRs)** | 24 | 15 | 9 |
+| **Work packages** | 12 | 8 | 4 |
 | **Explore** | [Interactive page](https://snegi26.github.io/archimate-industry-models/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/bank/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) |
 | **Model file** | [Open Exchange XML](model/skyarc-airways-archimate.xml) | [Open Exchange XML](industries/bank/dist/larkwater-bank-archimate.xml) | [Open Exchange XML](industries/defense/dist/valmere-defence-archimate.xml) |
 

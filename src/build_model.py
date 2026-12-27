@@ -23,7 +23,7 @@ DOCUMENTATION = (
     "A fictional Class 1 North American and transatlantic network airline modelled across every ArchiMate layer: motivation, "
     "strategy, business, application, technology, physical and implementation & migration. "
     "Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. "
-    "Content is partitioned into twelve domain segments (see the organizations folders). "
+    "Content is partitioned into thirteen domain segments (see the organizations folders). "
     "Financial figures are in EUR, the group reporting currency."
 )
 VIEW_HIDE = {"roadmap": {"Serving", "Flow", "Access", "Aggregation"}, "technology": {"Flow"}}
@@ -34,6 +34,7 @@ PINNED_PROPS = [
     "Rationale", "Implications", "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns",
     "Priority", "Source", "Building block",
     "MITRE ATT&CK", "Likelihood", "Impact", "Inherent risk", "Residual risk", "NIST CSF 2.0 function",
+    "Service level", "Data location", "Audit rights", "Exit terms",
 ]
 
 

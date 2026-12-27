@@ -137,6 +137,10 @@ ELEMENTS = {
     'cap_csf_rs': ('Capability', 'Respond', 'Incident management, analysis, reporting to authorities and mitigation.'),
     'cap_csf_rc': ('Capability', 'Recover', 'Restoring the day of operation and communicating during recovery.'),
     'cap_otsec': ('Capability', 'OT & aircraft systems security', 'Security of baggage, hangar and airport OT, aircraft networks, software loads and electronic flight bags.'),
+    'cap_corp': ('Capability', 'Corporate services', 'Back-office capabilities every business unit relies on; no vendor named at this level.'),
+    'cap_r2r': ('Capability', 'Record to report', 'General ledger, financial close, consolidation and statutory reporting.'),
+    'cap_p2p': ('Capability', 'Procure to pay', 'Buying fuel, parts, airport and ground services, and paying suppliers.'),
+    'cap_h2r': ('Capability', 'Hire to retire', 'Recruit, onboard, move, pay and exit staff and crew, with one worker record.'),
 }
 
 PROPERTIES = {
@@ -187,6 +191,10 @@ PROPERTIES = {
     'cap_csf_rc': {'Maturity (current)': '1', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
     'cap_otsec': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
     'p_assume': {'Rationale': 'Prevention alone fails against ransomware and supplier compromise; recovery time decides the impact on passengers.', 'Implications': 'Every tier-1 service has a tested cyber recovery plan, segmented admin tiers and immutable backups; designs show how an intruder is contained.'},
+    'cap_corp': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
+    'cap_r2r': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
+    'cap_p2p': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
+    'cap_h2r': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
 }
 
 RELATIONSHIPS = [
@@ -403,6 +411,10 @@ RELATIONSHIPS = [
     R('id-rel-1210', 'cap_csf_de', 'Aggregation', 'cap_sec'),
     R('id-rel-1211', 'cap_enable', 'Aggregation', 'cap_cyber'),
     R('id-rel-1291', 'stk_ciso', 'Association', 'ba_ciso'),
+    R('id-rel-1398', 'cap_corp', 'Composition', 'cap_r2r'),
+    R('id-rel-1399', 'cap_corp', 'Composition', 'cap_p2p'),
+    R('id-rel-1400', 'cap_corp', 'Composition', 'cap_h2r'),
+    R('id-rel-1424', 'ba_airline', 'Association', 'ct_sap', name='party to'),
 ]
 
 # Outcome value stream stages, used by the outcome value stream view.

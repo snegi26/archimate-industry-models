@@ -4,7 +4,7 @@ Run on 27 December 2026 against the published version of each model.
 
 | Model | Schema | Elements | Relationships checked | Views checked | Problems |
 | --- | --- | --- | --- | --- | --- |
-| [SkyArc Airways](../model/skyarc-airways-archimate.xml) | Valid | 595 | 1,385 | 28 | 0 |
+| [SkyArc Airways](../model/skyarc-airways-archimate.xml) | Valid | 630 | 1,479 | 29 | 0 |
 | [Larkwater Bank](../industries/bank/dist/larkwater-bank-archimate.xml) | Valid | 384 | 677 | 31 | 0 |
 | [Valmere Defence Force](../industries/defense/dist/valmere-defence-archimate.xml) | Valid | 271 | 521 | 15 | 0 |
 
