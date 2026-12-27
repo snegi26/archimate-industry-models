@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="id-skyarc-airways-model" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd">
   <name xml:lang="en">SkyArc Airways: ArchiMate 3.2 enterprise model</name>
-  <documentation xml:lang="en">A fictional Class 1 North American and transatlantic network airline modelled across every ArchiMate layer: motivation, strategy, business, application, technology, physical and implementation &amp; migration. Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. Content is partitioned into thirteen domain segments (see the organizations folders). Financial figures are in EUR, the group reporting currency.</documentation>
+  <documentation xml:lang="en">A fictional Class 1 North American and transatlantic network airline modelled across every ArchiMate layer: motivation, strategy, business, application, technology, physical and implementation &amp; migration. Built to show ArchiMate in the airline domain, aligned to the TOGAF ADM phases. Content is partitioned into thirteen domain segments (see the organizations folders). Financial figures are sample values in CAD, built from the assumptions in src/business_case.py.</documentation>
   <elements>
     <element identifier="id-stk_pax" xsi:type="Stakeholder">
       <name xml:lang="en">Passengers</name>
@@ -757,8 +757,8 @@
       <documentation xml:lang="en">Points sold to partners and to the airline at contracted prices.</documentation>
     </element>
     <element identifier="id-o_syn" xsi:type="Outcome">
-      <name xml:lang="en">EUR 31m synergies by 2029</name>
-      <documentation xml:lang="en">Sample figure: network, procurement and IT synergies from the Tamarack acquisition.</documentation>
+      <name xml:lang="en">CAD 23m synergies by 2029</name>
+      <documentation xml:lang="en">Yearly rate reached at the end of 2029, on the way to CAD 28m at full run. Sample figure: network, procurement and IT synergies from the Tamarack acquisition.</documentation>
     </element>
     <element identifier="id-o_onepss" xsi:type="Outcome">
       <name xml:lang="en">One order platform in 24 months</name>
@@ -3988,11 +3988,44 @@
       <name xml:lang="en">NDC API &amp; offer engine</name>
       <documentation xml:lang="en">Launch NDC and dynamic offers.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">6.5</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">10.4</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">9.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">9.4 to 13.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">14.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">7.8 to 18.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">2.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">53.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">4.6 to 77.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">2.7 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 18 people × 12 months × CAD 14,000 a month = CAD 3.02m; Partner team: 10 people × 12 months × CAD 32,000 a month = CAD 3.84m; Offer engine licence during the build: CAD 1.2m; Agency and partner onboarding: 40 partners × CAD 25,000 each = CAD 1.00m; Contingency: 15% × CAD 9.064m of build cost = CAD 1.36m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; Offer engine licence: CAD 1.6m; Cloud: CAD 400,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Extras sold in personalised offers: 12m passengers × CAD 40 of extras each × 4% (2% to 5%) more sold × 50% margin = CAD 9.60m [margin]; Lower distribution fees: 5m bookings a year × 8% (5% to 10%) moved to direct or NDC × CAD 12 saved each = CAD 4.80m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The outcome of 15% more ancillary revenue also needs product and pricing work outside this package, so only part of it is claimed here.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund now</value>
@@ -4003,14 +4036,47 @@
       <name xml:lang="en">Order management rollout</name>
       <documentation xml:lang="en">Master every new booking as an order.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">12.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">30.6</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">7.5</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">27.5 to 39.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">10.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">6.3 to 13.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">3.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">0.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-36.1 to 20.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">7.3 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q3 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 30 people × 18 months × CAD 14,000 a month = CAD 7.56m; Partner team: 22 people × 18 months × CAD 32,000 a month = CAD 12.67m; Order platform subscription during the build: 1.5 years × CAD 2.5m a year = CAD 3.75m; Data migration and parallel running: CAD 1.5m; Contingency: 20% × CAD 25.48m of build cost = CAD 5.10m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 8 people × 12 months × CAD 14,000 a month = CAD 1.34m; Order platform subscription: CAD 2.5m</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Fewer service contacts: 5m bookings a year × 0.6 contacts per booking × 15% (8% to 20%) avoided × CAD 11 a contact = CAD 4.95m [cash]; Less ticket and EMD reconciliation: 90 people × 35% (25% to 45%) of their time × CAD 105,000 a year each = CAD 3.31m [staff time]; Less revenue leakage: CAD 4,200m revenue a year × 0.1% lost in settlement × 50% (30% to 60%) recovered = CAD 2.10m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">WP4 and WP7 cannot start without it, and that value is shown in those packages.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
-          <value xml:lang="en">Fund now</value>
+          <value xml:lang="en">Fund now (WP4 and WP7 depend on it)</value>
         </property>
       </properties>
     </element>
@@ -4018,11 +4084,44 @@
       <name xml:lang="en">Disruption automation</name>
       <documentation xml:lang="en">Event-driven re-booking and notification.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">4.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">6.8</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">5.5</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">6.1 to 8.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">9.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">6.4 to 13.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">1.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">41.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">13.9 to 62.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">2.5 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 14 people × 12 months × CAD 14,000 a month = CAD 2.35m; Partner team: 8 people × 12 months × CAD 32,000 a month = CAD 3.07m; Rules engine and messaging licence during the build: CAD 500,000; Contingency: 15% × CAD 5.924m of build cost = CAD 0.89m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 4 people × 12 months × CAD 14,000 a month = CAD 0.67m; Rules engine and messaging: CAD 700,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Fewer hotel, meal and compensation costs: 360,000 disrupted passengers a year × 10% (6% to 14%) re-booked in time to avoid them × CAD 160 each = CAD 5.76m [cash]; Less manual re-booking: 360,000 disrupted passengers a year × 0.33 hours each × 70% (50% to 90%) automated × CAD 50 an hour = CAD 4.16m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Goodwill and repeat bookings from passengers who are treated well.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund now</value>
@@ -4033,11 +4132,44 @@
       <name xml:lang="en">Legacy ticketing decommission</name>
       <documentation xml:lang="en">Retire PNR and ticket processing.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">7.0</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">4.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">6.3 to 9.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">5.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4.6 to 6.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">0.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">22.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">12.7 to 26.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">1.9 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2028 Q3 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 12 people × 6 months × CAD 14,000 a month = CAD 1.01m; Partner team: 10 people × 6 months × CAD 32,000 a month = CAD 1.92m; Ticket and booking archive: CAD 1.2m; Early contract exit fee: CAD 2m; Contingency: 15% × CAD 6.128m of build cost = CAD 0.92m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Archive storage and access: CAD 150,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Ticketing fees to the booking-system host end: 12m passengers × CAD 0.45 a passenger × 80% (60% to 90%) of the fee removed = CAD 4.32m [cash]; Fewer legacy interfaces to support: 8 people × CAD 168,000 a year each = CAD 1.34m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Lower risk from retiring old code.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund after order rollout</value>
@@ -4117,11 +4249,44 @@
       <name xml:lang="en">Data &amp; AI platform foundations</name>
       <documentation xml:lang="en">Lakehouse, semantic layer, ML platform and the first AI use cases.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">8.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">16.0</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">6.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">14.4 to 20.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">12.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">7.9 to 18.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">4.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">23.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-18.2 to 56.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">4.6 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2028 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 16 people × 18 months × CAD 14,000 a month = CAD 4.03m; Partner team: 12 people × 18 months × CAD 32,000 a month = CAD 6.91m; Data and AI platform during the build: 1.5 years × CAD 2m a year = CAD 3.00m; Contingency: 15% × CAD 13.94m of build cost = CAD 2.09m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 8 people × 12 months × CAD 14,000 a month = CAD 1.34m; Data and AI platform: CAD 3.2m; Language model use: CAD 400,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Better demand forecasts: CAD 4,200m revenue a year × 40% on routes without continuous pricing × 0.3% (0.15% to 0.4%) more revenue × 75% kept as margin = CAD 3.78m [margin]; Enquiries resolved by the AI agent: 5m bookings a year × 0.6 contacts per booking × 85% left after WP2 × 25% (15% to 40%) resolved × CAD 11 a contact = CAD 7.01m [cash]; Old data warehouse switched off: CAD 1.8m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The target of 40% of enquiries resolved by the agent is the favourable case, not the expected one.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund in two phases</value>
@@ -4240,14 +4405,47 @@
       <name xml:lang="en">Regulatory, cyber &amp; AI compliance (Part-IS, AI Act, OOSD)</name>
       <documentation xml:lang="en">Implement EASA Part-IS/NIS2 ISMS, EU AI Act transparency/register, PCI-DSS v4.0.1, OOSD settlement and ReFuelEU reporting.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.5</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">6.6</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">2.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">6.0 to 8.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">1.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">1.1 to 2.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">0.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">-2.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-10.0 to 1.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2027 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 10 people × 12 months × CAD 14,000 a month = CAD 1.68m; Partner team: 8 people × 12 months × CAD 32,000 a month = CAD 3.07m; Compliance tooling during the build: CAD 600,000; External assessments: CAD 400,000; Contingency: 15% × CAD 5.752m of build cost = CAD 0.86m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Compliance tooling: CAD 600,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Penalties and forced fixes avoided: 10% chance a year × CAD 15m a case × 60% (40% to 70%) less likely = CAD 0.90m [risk]; Less manual audit evidence: 6 people × 50% (30% to 60%) of their time × CAD 130,000 a year each = CAD 0.39m [staff time]; Smaller card-data audit: CAD 500,000 (CAD 300,000 to CAD 600,000) [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The right to operate. Most of this work is required by law, so the return does not decide it.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
-          <value xml:lang="en">Fund now (regulatory)</value>
+          <value xml:lang="en">Fund now (required by regulation, not by return)</value>
         </property>
       </properties>
     </element>
@@ -4263,11 +4461,44 @@
       <name xml:lang="en">Interline O&amp;O, ONE Record cargo &amp; FinOps FOCUS v1.5</name>
       <documentation xml:lang="en">Decouple Product Catalog &amp; Stock Keeper from PSS, launch SRSIA interlining, deploy ONE Record cargo and implement FOCUS v1.5 AI unit-cost governance.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">5.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">8.2</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">4.5</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">7.4 to 10.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">6.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">3.6 to 8.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">1.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">11.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-6.3 to 22.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">3.7 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2028 Q4 to 2029 Q3</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 12 people × 12 months × CAD 14,000 a month = CAD 2.02m; Partner team: 10 people × 12 months × CAD 32,000 a month = CAD 3.84m; Partner and cargo platform licences during the build: CAD 1m; Contingency: 20% × CAD 6.856m of build cost = CAD 1.37m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 4 people × 12 months × CAD 14,000 a month = CAD 0.67m; Partner and cargo platform licences: CAD 1.1m</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">More interline sales: CAD 4,200m revenue a year × 8% from interline × 2% (1% to 3%) more sold × 40% margin = CAD 2.69m [margin]; Cargo paperwork removed: 400,000 air waybills a year × CAD 2.5 (CAD 1.5 to CAD 3) saved each = CAD 1.00m [staff time]; Less cloud waste: CAD 28m cloud spend a year × 10% (6% to 12%) saved = CAD 2.80m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Freedom to change booking-system vendor once product and stock are held outside it.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund in 2027-2028 wave</value>
@@ -4282,14 +4513,47 @@
       <name xml:lang="en">Class 1 NA compliance &amp; AI network/RM modernization</name>
       <documentation xml:lang="en">Deploy Canadian cloud landing zone, CCSPA/APPR evidentiary controls, AI schedule/tail OTP optimization, and continuous O&amp;D pricing.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">14.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">33.3</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">18.5</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">30.0 to 43.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">17.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">8.7 to 25.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">5.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">23.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-39.9 to 66.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">5.8 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 26 people × 24 months × CAD 14,000 a month = CAD 8.74m; Partner team: 18 people × 24 months × CAD 32,000 a month = CAD 13.82m; Optimiser and pricing licences during the build: 2 years × CAD 1.5m a year = CAD 3.00m; Canadian cloud landing zone: CAD 2.2m; Contingency: 20% × CAD 27.76m of build cost = CAD 5.55m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 9 people × 12 months × CAD 14,000 a month = CAD 1.51m; Optimiser and pricing licences: CAD 3m; Canadian cloud region: CAD 900,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Continuous pricing: CAD 4,200m revenue a year × 50% on routes in scope × 0.6% (0.3% to 0.9%) more revenue × 85% kept as margin = CAD 10.71m [margin]; Fewer delay minutes: 110,000 flights a year × 0.6 (0.3 to 0.8) minutes saved each × CAD 90 a minute = CAD 5.94m [cash]; Fewer unfounded passenger claims paid: 30,000 claims a year × 6% (3% to 8%) rejected with evidence × CAD 450 each = CAD 0.81m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The Canadian compliance part is required whatever the pricing gain turns out to be.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
-          <value xml:lang="en">Fund now (high ROI + regulatory)</value>
+          <value xml:lang="en">Fund now (part is regulatory)</value>
         </property>
       </properties>
     </element>
@@ -4714,11 +4978,44 @@
       <name xml:lang="en">Loyalty carve-out &amp; TSA exit</name>
       <documentation xml:lang="en">Separate member data, identity and environments; stand up the ArcPoints tenant; exit every TSA service.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">9.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">15.9</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">4.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">14.3 to 20.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">5.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">4.4 to 5.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">0.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">7.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-3.7 to 11.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">5.8 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q2 to 2028 Q3</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 14 people × 18 months × CAD 14,000 a month = CAD 3.53m; Partner team: 12 people × 18 months × CAD 32,000 a month = CAD 6.91m; ArcPoints tenant and environments: CAD 1.8m; Legal, privacy and member notices: CAD 1m; Contingency: 20% × CAD 13.24m of build cost = CAD 2.65m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Partner API and clean room: CAD 500,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">SkyArc stops paying for the loyalty platform: CAD 2.2m [cash]; Loyalty support team no longer needed: 10 people × CAD 168,000 a year each = CAD 1.68m [staff time]; Share of extra points sold to partners: CAD 90m points sales a year × 6% (3% to 9%) more sold × 35% margin × 60% kept by SkyArc = CAD 1.13m [margin]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Proceeds from the spin-off, and the fees ArcPoints pays during the transition.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund now (deal-critical)</value>
@@ -4729,11 +5026,44 @@
       <name xml:lang="en">Tamarack integration: Day 1 to one order platform</name>
       <documentation xml:lang="en">Day 1 interline and event bridge, cohort migration into SkyArc orders, Tamarack PSS retirement.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">24.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">58.9</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">31.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">53.0 to 76.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">28.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">19.1 to 35.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">2.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">85.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">6.9 to 131.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">3.8 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q3 to 2029 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 40 people × 24 months × CAD 14,000 a month = CAD 13.44m; Partner team: 30 people × 24 months × CAD 32,000 a month = CAD 23.04m; Day 1 links and secure network: CAD 2m; Tamarack booking-system exit fee: CAD 5m; Training: 2,400 people × CAD 1,500 each = CAD 3.60m; Contingency: 25% × CAD 47.08m of build cost = CAD 11.77m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 6 people × 12 months × CAD 14,000 a month = CAD 1.01m; Extra capacity on SkyArc platforms: CAD 1.5m</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">New connecting passengers: 2.5m Tamarack passengers × 3% (2% to 4%) new connections × CAD 220 each × 35% margin = CAD 5.78m [margin]; Joint buying: CAD 310m Tamarack spend open to joint contracts × 3% (1.5% to 4%) saved = CAD 9.30m [cash]; Tamarack systems retired: CAD 9.5m a year × 85% (70% to 95%) removed = CAD 8.07m [cash]; Duplicate back-office roles: 60 roles × 80% (60% to 100%) combined × CAD 110,000 a year each = CAD 5.28m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The purchase price, fleet changes and pay harmonisation.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund at signing (synergy case)</value>
@@ -4967,14 +5297,47 @@
       <name xml:lang="en">Cyber &amp; OT resilience programme</name>
       <documentation xml:lang="en">IT/OT zones and conduits, PAM and phishing-resistant MFA, XDR and OT monitoring, immutable backups and rehearsed cyber recovery.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">12.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">23.0</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">5.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">20.7 to 30.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">5.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">3.0 to 6.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">3.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">-14.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-38.0 to -3.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q1 to 2028 Q4</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 20 people × 24 months × CAD 14,000 a month = CAD 6.72m; Partner team: 10 people × 24 months × CAD 32,000 a month = CAD 7.68m; Security tools during the build: 2 years × CAD 900,000 a year = CAD 1.80m; Separate networks for baggage, gates and hangars: 3 sites × CAD 1m each = CAD 3.00m; Contingency: 20% × CAD 19.2m of build cost = CAD 3.84m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 8 people × 12 months × CAD 14,000 a month = CAD 1.34m; Security tools: CAD 1.6m; Recovery rehearsals: CAD 400,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">A major outage avoided: 10% chance a year × CAD 80m an outage × 50% (30% to 65%) less loss = CAD 4.00m [risk]; Smaller incidents contained: 6 a year × CAD 250,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Lower cyber insurance premium: CAD 4m a year × 10% (5% to 15%) less = CAD 0.40m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">Safety, and an outage worse than the one assumed. The chance and size of a major outage are the weakest inputs in this model.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
-          <value xml:lang="en">Fund now (risk reduction case; benefit is expected loss avoided)</value>
+          <value xml:lang="en">Fund now to reduce risk, not for the return</value>
         </property>
       </properties>
     </element>
@@ -5022,11 +5385,44 @@
       <name xml:lang="en">ERP &amp; HR on SAP (S/4HANA and SuccessFactors)</name>
       <documentation xml:lang="en">Move finance, procurement and core HR to SAP cloud services, integrate them and retire the legacy packages.</documentation>
       <properties>
-        <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">22.0</value>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">54.4</value>
         </property>
-        <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">7.0</value>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">48.9 to 70.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">18.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">14.4 to 21.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">7.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">1.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">-47.8 to 23.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-45">
+          <value xml:lang="en">7.4 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-46">
+          <value xml:lang="en">2027 Q3 to 2029 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-47">
+          <value xml:lang="en">Own team: 35 people × 24 months × CAD 14,000 a month = CAD 11.76m; Partner team: 30 people × 24 months × CAD 32,000 a month = CAD 23.04m; SAP subscription during the build: 2 years × CAD 3.5m a year = CAD 7.00m; Training: 14,000 employees × CAD 250 each = CAD 3.50m; Contingency: 20% × CAD 45.3m of build cost = CAD 9.06m</value>
+        </property>
+        <property propertyDefinitionRef="propid-48">
+          <value xml:lang="en">Support team: 10 people × 12 months × CAD 14,000 a month = CAD 1.68m; SAP subscription: CAD 5.5m</value>
+        </property>
+        <property propertyDefinitionRef="propid-49">
+          <value xml:lang="en">Old finance and HR systems switched off: CAD 9m a year [cash]; Less manual finance and HR work: 320 people × 12% (8% to 16%) of their time × CAD 105,000 a year each = CAD 4.03m [staff time]; Better buying: CAD 900m spend a year × 0.6% (0.3% to 0.8%) saved = CAD 5.40m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-50">
+          <value xml:lang="en">The risk of running finance on software without support.</value>
         </property>
         <property propertyDefinitionRef="propid-10">
           <value xml:lang="en">Fund in 2027 (legacy end of support)</value>
@@ -9383,12 +9779,6 @@
     <propertyDefinition identifier="propid-7" type="string">
       <name xml:lang="en">Retention</name>
     </propertyDefinition>
-    <propertyDefinition identifier="propid-8" type="string">
-      <name xml:lang="en">Investment (EUR m)</name>
-    </propertyDefinition>
-    <propertyDefinition identifier="propid-9" type="string">
-      <name xml:lang="en">Expected annual benefit (EUR m)</name>
-    </propertyDefinition>
     <propertyDefinition identifier="propid-10" type="string">
       <name xml:lang="en">Recommendation</name>
     </propertyDefinition>
@@ -9472,6 +9862,45 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-37" type="string">
       <name xml:lang="en">Exit terms</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-38" type="string">
+      <name xml:lang="en">Investment (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-39" type="string">
+      <name xml:lang="en">Investment range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-40" type="string">
+      <name xml:lang="en">Expected annual benefit (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-41" type="string">
+      <name xml:lang="en">Annual benefit range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-42" type="string">
+      <name xml:lang="en">Annual running cost (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-43" type="string">
+      <name xml:lang="en">Net present value (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-44" type="string">
+      <name xml:lang="en">Net present value range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-45" type="string">
+      <name xml:lang="en">Payback</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-46" type="string">
+      <name xml:lang="en">Build period</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-47" type="string">
+      <name xml:lang="en">Cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-48" type="string">
+      <name xml:lang="en">Running cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-49" type="string">
+      <name xml:lang="en">Benefit basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-50" type="string">
+      <name xml:lang="en">Not counted</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>

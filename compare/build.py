@@ -225,7 +225,7 @@ def scale_table(models):
 
     def money(m, name):
         currency, amount = m.total(name)
-        return f"{currency} {amount:.1f}m"
+        return f"{'minus ' if amount < 0 else ''}{currency} {abs(amount):.1f}m"
 
     rows = [
         ("Elements", lambda m: f"{len(m.elements):,}"),
@@ -234,6 +234,8 @@ def scale_table(models):
         ("Decisions", lambda m: f"{len(m.decisions())} ({statuses(m)})"),
         ("Sample investment", lambda m: money(m, "Investment")),
         ("Sample benefit a year", lambda m: money(m, "Expected annual benefit")),
+        ("Sample running cost a year", lambda m: money(m, "Annual running cost")),
+        ("Sample net present value, ten years", lambda m: money(m, "Net present value")),
     ]
     return table("scale", "Measure", [(f"<b>{label}</b>", {k: value(m) for k, m in models.items()})
                                       for label, value in rows], models)

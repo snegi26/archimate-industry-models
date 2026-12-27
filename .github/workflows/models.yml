@@ -41,6 +41,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Test the business case arithmetic
+        run: python -m unittest discover framework/tests
+
       - name: Rebuild every model
         id: rebuild
         run: python tools/rebuild.py

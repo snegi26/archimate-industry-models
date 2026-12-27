@@ -17,12 +17,16 @@ of the TOGAF ADM.
 | **Work packages** | 12 | 10 | 5 |
 | **Explore** | [Interactive page](https://snegi26.github.io/archimate-industry-models/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/bank/) | [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) |
 | **Model file** | [Open Exchange XML](model/skyarc-airways-archimate.xml) | [Open Exchange XML](industries/bank/dist/larkwater-bank-archimate.xml) | [Open Exchange XML](industries/defense/dist/valmere-defence-archimate.xml) |
+| **Business case** | [Report](model/business-case.md) | [Report](industries/bank/dist/business-case.md) | [Report](industries/defense/dist/business-case.md) |
 
 [**Three industries compared**](https://snegi26.github.io/archimate-industry-models/compare/) lines up the models by TOGAF phase, architecture
 pattern, finance and HR vendor choice, and decision.
 
 All three pass the Open Group exchange-format schema and the ArchiMate 3.2 relationship rules
 ([validation results](docs/validation.md)).
+
+Every investment figure is in Canadian dollars and built from stated assumptions, with a range, a net present value and a
+break-even point ([method](framework/BUSINESS-CASE.md)).
 
 > All three organisations are fictional, and all figures are sample values.
 
@@ -75,6 +79,7 @@ schema and the ArchiMate relationship rules, and fails if the committed files do
 | `framework/` | Shared exporter, checks, page builder and a starter for new industries |
 | `industries/bank/`, `industries/defense/` | Bank and defence: settings, segments, views and built output (`dist/`) |
 | `compare/` | Builds the page that compares the models; `content.py` holds the patterns, vendor trade-off and questions |
+| `src/business_case.py`, `industries/*/business_case.py` | The assumptions behind every investment figure |
 | `src/adr_pack.py` | Airline: builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
 | `tools/rebuild.py` | Rebuilds every model and page in one step |

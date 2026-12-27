@@ -8,6 +8,8 @@ moved between segments or deleted without renumbering anything.
 """
 from archikit import R
 
+from ..business_case import CASE
+
 LABEL = 'Architecture & transformation'
 DESCRIPTION = 'Decisions, plateaus and work packages for each increment.'
 
@@ -54,20 +56,17 @@ PROPERTIES = {
     'adr_003': {'Status': 'Proposed', 'Domain': 'Coalition sharing', 'Owner': 'Security authority', 'Review': 'Before increment 2', 'Selected option': 'Guarded one-way release', 'Work packages': 'wp2'},
     'adr_004': {'Status': 'Proposed', 'Domain': 'Capability delivery', 'Owner': 'Capability sponsor', 'Review': 'At each authorization', 'Selected option': 'Small increments, each authorized on its own', 'Work packages': 'wp1, wp2, wp3, wp4, wp5'},
     'adr_005': {'Status': 'Proposed', 'Domain': 'Security', 'Owner': 'Security authority', 'Review': 'When either catalogue is updated', 'Selected option': 'ITSP.10.033 with a NIST mapping', 'Work packages': 'wp1, wp2'},
-    'wp1': {'Investment (CAD m)': '9.0', 'Expected annual benefit (CAD m)': '3.0', 'Recommendation': 'Approve'},
-    'wp2': {'Investment (CAD m)': '6.0', 'Expected annual benefit (CAD m)': '1.5', 'Recommendation': 'Approve after the first field trial'},
     'adr_006': {'Status': 'Proposed', 'Domain': 'Force readiness', 'Owner': 'Readiness lead', 'Review': 'After three months of overrides', 'Selected option': 'Calculated rating with commander override', 'Work packages': 'wp3'},
     'adr_007': {'Status': 'Proposed', 'Domain': 'Security', 'Owner': 'Security authority', 'Review': 'Before any request to share ratings', 'Selected option': 'National network only', 'Work packages': 'wp3'},
-    'wp3': {'Investment (CAD m)': '5.0', 'Expected annual benefit (CAD m)': '2.0', 'Recommendation': 'Approve once increment 1 is in use'},
     'adr_008': {'Status': 'Proposed', 'Domain': 'Cyber defence', 'Owner': 'Security authority', 'Review': 'After each response exercise', 'Selected option': 'Isolate sync and identity, keep local work', 'Work packages': 'wp4'},
     'adr_009': {'Status': 'Proposed', 'Domain': 'OT security', 'Owner': 'Field engineering lead', 'Review': 'When a new utility is added', 'Selected option': 'One-way gateway plus manual control', 'Work packages': 'wp4'},
-    'wp4': {'Investment (CAD m)': '7.0', 'Expected annual benefit (CAD m)': '0.0', 'Recommendation': 'Approve with WP1'},
     'adr_010': {'Status': 'Proposed', 'Domain': 'Corporate systems', 'Owner': 'Corporate services lead', 'Review': 'Before the competition opens', 'Selected option': 'Generic requirements, open to suites and single products', 'Work packages': 'wp5'},
     'adr_011': {'Status': 'Proposed', 'Domain': 'Corporate systems', 'Owner': 'Corporate services lead', 'Review': 'After the first year in use', 'Selected option': 'Core HR as system of record', 'Work packages': 'wp5'},
     'adr_012': {'Status': 'Proposed', 'Domain': 'Corporate systems', 'Owner': 'Enterprise architect', 'Review': 'At each product upgrade', 'Selected option': 'Extension layer outside the products', 'Work packages': 'wp5'},
     'adr_013': {'Status': 'Proposed', 'Domain': 'Deployed technology', 'Owner': 'Enterprise architect', 'Review': 'Before any deployed use of a vendor system', 'Selected option': 'Local data for relief, vendors for corporate work', 'Work packages': 'wp5'},
-    'wp5': {'Investment (CAD m)': '18.0', 'Expected annual benefit (CAD m)': '3.5', 'Recommendation': 'Approve the competition first, then the contract'},
 }
+# Work-package figures and recommendations come from business_case.py.
+PROPERTIES.update(CASE.properties())
 
 RELATIONSHIPS = [
     R('id-rel-601', 'ba_da', 'Association', 'bo_reg'),

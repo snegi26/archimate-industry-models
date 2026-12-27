@@ -235,6 +235,7 @@ CONCLUSIONS = [
         "All three models are fictional and come from the same author and framework, so some likeness is by design.",
         "The bank and defence models cover selected threads, so an empty cell means not modelled, not unnecessary.",
         "Product names are examples, not advice. Check hosting, terms and prices with the vendor.",
-        "Costs and benefits are sample values. Compare how they are recorded, not the amounts.",
+        "Costs and benefits come from one method, but every input is invented. A higher return in one model says nothing about "
+        "its industry.",
     ]),
 ]

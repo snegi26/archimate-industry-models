@@ -6,6 +6,8 @@ Elements: key -> (ArchiMate type, name, documentation).
 Relationships carry their exchange-format ID explicitly, so entries can be added,
 moved between domains or deleted without renumbering anything.
 """
+from business_case import CASE, SYNERGIES_2029
+
 from ._base import R
 
 LABEL = 'Enterprise strategy'
@@ -105,7 +107,7 @@ ELEMENTS = {
     'as_acqest': ('Assessment', 'Tamarack runs a different PSS and ops stack', "A second PSS vendor, its own DCS, crew and maintenance systems, hosted outside SkyArc's cloud."),
     'g_synergy': ('Goal', 'Realise acquisition synergies', "Combine networks, fleets and systems without hurting either airline's customers."),
     'g_loyrev': ('Goal', "Grow arm's-length loyalty revenue", 'Points sold to partners and to the airline at contracted prices.'),
-    'o_syn': ('Outcome', 'EUR 31m synergies by 2029', 'Sample figure: network, procurement and IT synergies from the Tamarack acquisition.'),
+    'o_syn': ('Outcome', f'CAD {SYNERGIES_2029 / 1e6:.0f}m synergies by 2029', f'Yearly rate reached at the end of 2029, on the way to CAD {CASE.packages["wp10"].annual_benefit() / 1e6:.0f}m at full run. Sample figure: network, procurement and IT synergies from the Tamarack acquisition.'),
     'o_onepss': ('Outcome', 'One order platform in 24 months', 'Tamarack customers on SkyArc orders; Tamarack PSS retired.'),
     'o_tsaexit': ('Outcome', 'Loyalty TSA exited within 18 months', 'ArcPoints runs every loyalty service itself; SkyArc stops providing them.'),
     'cap_mna': ('Capability', 'M&A integration & separation', 'Plan and run carve-outs and integrations: clean teams, Day 1 plans, TSAs and synergy tracking.'),

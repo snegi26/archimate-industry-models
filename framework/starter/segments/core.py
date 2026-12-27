@@ -1,6 +1,8 @@
 """Core segment: one thread from driver to technology."""
 from archikit import R
 
+from ..business_case import CASE
+
 LABEL = "Core"
 DESCRIPTION = "One thread from driver to technology."
 
@@ -20,8 +22,9 @@ ELEMENTS = {
 PROPERTIES = {
     "cap_service": {"Maturity (current)": "2", "Maturity (target)": "4", "Investment focus": "Transform"},
     "rq_digital": {"Priority": "Must", "Source": "Sample"},
-    "wp_1": {"Investment (CAD m)": "1.0", "Expected annual benefit (CAD m)": "0.5", "Recommendation": "Approve"},
 }
+# Work-package figures and recommendations come from business_case.py.
+PROPERTIES.update(CASE.properties())
 
 # A relationship belongs to the segment of its source element. IDs are explicit so they stay stable.
 RELATIONSHIPS = [

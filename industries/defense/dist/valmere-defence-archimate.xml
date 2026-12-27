@@ -2329,10 +2329,43 @@
       <documentation xml:lang="en">Field app, sync, labelling and the national picture.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">9.0</value>
+          <value xml:lang="en">14.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">12.9 to 18.7</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.0</value>
+          <value xml:lang="en">3.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">2.2 to 4.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">1.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">-1.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">-16.7 to 5.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">8.2 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2027 Q1 to 2028 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">Own team: 14 people × 18 months × CAD 14,000 a month = CAD 3.53m; Partner team: 10 people × 18 months × CAD 32,000 a month = CAD 5.76m; Edge nodes: 40 nodes × CAD 35,000 each = CAD 1.40m; Security assessment: CAD 800,000; Training: 600 people × CAD 800 each = CAD 0.48m; Contingency: 20% × CAD 11.97m of build cost = CAD 2.39m</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">Support team: 4 people × 12 months × CAD 14,000 a month = CAD 0.67m; Hosting, spares and satellite links: CAD 600,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Fewer emergency charter flights: 60 flights a year × 20% (10% to 25%) avoided × CAD 85,000 each = CAD 1.02m [cash]; Less stock wasted or bought twice: CAD 22m relief stock a year × 6% (3% to 8%) saved = CAD 1.32m [cash]; Less reporting by hand: 180 reporters × 200 hours a year each × 70% (50% to 80%) removed × CAD 58 an hour = CAD 1.46m [staff time]</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Aid that arrives sooner.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve</value>
@@ -2344,13 +2377,46 @@
       <documentation xml:lang="en">Release rules, guard, gateway and partner onboarding.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">6.0</value>
+          <value xml:lang="en">8.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">7.3 to 10.5</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">1.5</value>
+          <value xml:lang="en">1.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">0.8 to 1.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">0.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">-5.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">-10.2 to -1.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2028 Q3 to 2029 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">Own team: 9 people × 12 months × CAD 14,000 a month = CAD 1.51m; Partner team: 7 people × 12 months × CAD 32,000 a month = CAD 2.69m; Guard: 2 units × CAD 600,000 each = CAD 1.20m; Security assessment: CAD 600,000; Partner onboarding: 6 partners × CAD 80,000 each = CAD 0.48m; Contingency: 25% × CAD 6.48m of build cost = CAD 1.62m</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Guard maintenance and gateway: CAD 350,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">No more retyping: 1,400 reports a year × 3.9 hours each × 90% (80% to 95%) removed × CAD 70 an hour = CAD 0.34m [staff time]; Fewer duplicate deliveries with partners: CAD 18m joint supply a year × 5% (3% to 8%) saved = CAD 0.90m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Partners who can act on the same picture. That is the reason for this package.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">Approve after the first field trial</value>
+          <value xml:lang="en">Approve after the first field trial, for the coalition effect and not for savings</value>
         </property>
       </properties>
     </element>
@@ -2423,10 +2489,43 @@
       <documentation xml:lang="en">Feeds, rating rules, readiness service and training for commanders.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">5.0</value>
+          <value xml:lang="en">4.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">4.1 to 5.9</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">2.0</value>
+          <value xml:lang="en">1.7</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">1.0 to 2.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">0.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">0.5</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">-4.1 to 3.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">5.7 years</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2029 Q3 to 2030 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">Own team: 8 people × 12 months × CAD 14,000 a month = CAD 1.34m; Partner team: 5 people × 12 months × CAD 32,000 a month = CAD 1.92m; Data feeds from source systems: 4 feeds × CAD 100,000 each = CAD 0.40m; Training for commanders: 200 people × CAD 1,500 each = CAD 0.30m; Contingency: 15% × CAD 3.964m of build cost = CAD 0.59m</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">Support team: 2 people × 12 months × CAD 14,000 a month = CAD 0.34m; Hosting: CAD 150,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Monthly reports no longer compiled: 45 units × 48 reports a year each × 9 hours each × 80% (60% to 90%) removed × CAD 62 an hour = CAD 0.96m [staff time]; Repairs aimed at the worst gaps: CAD 30m upkeep a year × 2.5% (1% to 4%) saved = CAD 0.75m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Knowing earlier that a unit cannot go.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
           <value xml:lang="en">Approve once increment 1 is in use</value>
@@ -2490,13 +2589,46 @@
       <documentation xml:lang="en">Edge sensors, response playbooks, signing, OT zones and exercises. Needed before the first site is authorized.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">7.0</value>
+          <value xml:lang="en">9.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">8.7 to 12.5</value>
         </property>
         <property propertyDefinitionRef="propid-8">
           <value xml:lang="en">0.0</value>
         </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">0.0 to 0.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">1.1</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">-15.8</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">-20.5 to -14.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2027 Q1 to 2028 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">Own team: 10 people × 18 months × CAD 14,000 a month = CAD 2.52m; Partner team: 7 people × 18 months × CAD 32,000 a month = CAD 4.03m; Sensors and one-way gateways: 40 sets × CAD 28,000 each = CAD 1.12m; Exercises: 6 exercises × CAD 60,000 each = CAD 0.36m; Contingency: 20% × CAD 8.032m of build cost = CAD 1.61m</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">Support team: 5 people × 12 months × CAD 14,000 a month = CAD 0.84m; Monitoring tools: CAD 300,000</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">None</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Safe water, power and medicine, and relief that goes on through an attack. A price on these would be a guess, so none is given.</value>
+        </property>
         <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">Approve with WP1</value>
+          <value xml:lang="en">Approve with WP1, which cannot be authorized without it</value>
         </property>
       </properties>
     </element>
@@ -2609,13 +2741,46 @@
       <documentation xml:lang="en">Competition, contracts, data cleaning, integrations and extension layer.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-7">
-          <value xml:lang="en">18.0</value>
+          <value xml:lang="en">34.6</value>
+        </property>
+        <property propertyDefinitionRef="propid-34">
+          <value xml:lang="en">31.1 to 44.9</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">3.5</value>
+          <value xml:lang="en">9.3</value>
+        </property>
+        <property propertyDefinitionRef="propid-35">
+          <value xml:lang="en">7.7 to 11.0</value>
+        </property>
+        <property propertyDefinitionRef="propid-36">
+          <value xml:lang="en">3.4</value>
+        </property>
+        <property propertyDefinitionRef="propid-37">
+          <value xml:lang="en">-12.9</value>
+        </property>
+        <property propertyDefinitionRef="propid-38">
+          <value xml:lang="en">-31.9 to -4.2</value>
+        </property>
+        <property propertyDefinitionRef="propid-39">
+          <value xml:lang="en">Not within the window</value>
+        </property>
+        <property propertyDefinitionRef="propid-40">
+          <value xml:lang="en">2029 Q3 to 2031 Q2</value>
+        </property>
+        <property propertyDefinitionRef="propid-41">
+          <value xml:lang="en">Own team: 22 people × 24 months × CAD 14,000 a month = CAD 7.39m; Partner team: 20 people × 24 months × CAD 32,000 a month = CAD 15.36m; Subscriptions during the build: 1 year × CAD 2.2m a year = CAD 2.20m; Data cleaning: CAD 1.5m; Training: 6,000 people × CAD 200 each = CAD 1.20m; Contingency: 25% × CAD 27.65m of build cost = CAD 6.91m</value>
+        </property>
+        <property propertyDefinitionRef="propid-42">
+          <value xml:lang="en">Support team: 7 people × 12 months × CAD 14,000 a month = CAD 1.18m; ERP and HR subscriptions: CAD 2.2m</value>
+        </property>
+        <property propertyDefinitionRef="propid-43">
+          <value xml:lang="en">Old finance and personnel systems switched off: CAD 5.2m a year [cash]; Less manual administration: 210 people × 12% (8% to 16%) of their time × CAD 100,000 a year each = CAD 2.52m [staff time]; Better buying: CAD 160m spend a year × 1% (0.5% to 1.5%) saved = CAD 1.60m [cash]</value>
+        </property>
+        <property propertyDefinitionRef="propid-44">
+          <value xml:lang="en">Benefits after 2036. The package ends in 2031, so the window holds only about five years of use.</value>
         </property>
         <property propertyDefinitionRef="propid-9">
-          <value xml:lang="en">Approve the competition first, then the contract</value>
+          <value xml:lang="en">Approve the competition first, then the contract, because old systems must be replaced</value>
         </property>
       </properties>
     </element>
@@ -4586,6 +4751,39 @@
     </propertyDefinition>
     <propertyDefinition identifier="propid-33" type="string">
       <name xml:lang="en">CSF 2.0 function</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-34" type="string">
+      <name xml:lang="en">Investment range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-35" type="string">
+      <name xml:lang="en">Annual benefit range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-36" type="string">
+      <name xml:lang="en">Annual running cost (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-37" type="string">
+      <name xml:lang="en">Net present value (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-38" type="string">
+      <name xml:lang="en">Net present value range (CAD m)</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-39" type="string">
+      <name xml:lang="en">Payback</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-40" type="string">
+      <name xml:lang="en">Build period</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-41" type="string">
+      <name xml:lang="en">Cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-42" type="string">
+      <name xml:lang="en">Running cost basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-43" type="string">
+      <name xml:lang="en">Benefit basis</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-44" type="string">
+      <name xml:lang="en">Not counted</name>
     </propertyDefinition>
   </propertyDefinitions>
   <views>

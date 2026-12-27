@@ -28,6 +28,8 @@ def check(project):
     for key, (etype, _name, _doc) in project.elements.items():
         if etype not in LAYER:
             errors.append(f"{key}: unknown element type {etype}")
+    errors += [f"business case: {k} is not a work package" for k in project.case.packages
+               if project.elements.get(k, (None,))[0] != "WorkPackage"]
     for key in project.properties:
         if key not in project.elements:
             errors.append(f"properties for unknown element {key}")

@@ -1,4 +1,5 @@
 """Settings for the Larkwater Bank model."""
+from .business_case import CASE
 
 IDENTIFIER = "id-larkwater-bank-model"
 NAME = "Larkwater Bank: ArchiMate 3.2 model"
@@ -20,6 +21,9 @@ PINNED_PROPS = [
     "Status", "Domain", "Owner", "Review", "Selected option", "Priority", "Source", "Building block",
     "Purpose (custom viewpoint)", "TOGAF ADM phase", "Stakeholders", "Concerns", "BIAN evidence",
     "Service level", "Data location", "Audit", "Exit", "System of record",
+    "Investment range (CAD m)", "Annual benefit range (CAD m)", "Annual running cost (CAD m)",
+    "Net present value (CAD m)", "Net present value range (CAD m)", "Payback", "Build period",
+    "Cost basis", "Running cost basis", "Benefit basis", "Not counted",
 ]
 
 PAGE = {
@@ -35,14 +39,14 @@ PAGE = {
         ("The problem", "The core posts overnight, but instant payments run all day and cannot be reversed."),
         ("The approach", "Three value streams, traced from driver to cloud region. Services follow BIAN service domains."),
         ("The tension", "Openness against control: each new way in needs a fast check that the bank can prove."),
-        ("The outcome", "Ten work packages and three plateaus, CAD 79.5m for CAD 28.8m a year in sample benefits."),
+        ("The outcome", f"Ten work packages and three plateaus. {CASE.headline()}."),
     ],
     "note": "Larkwater Bank is fictional. Figures, targets and retention periods are sample values, not legal advice.",
     "footer": (
         "Fictional sample content. ArchiMate and TOGAF are standards of The Open Group. BIAN is the Banking Industry "
         "Architecture Network. This project is not affiliated with or endorsed by either."
     ),
-    "currency": "CAD m",
+    "case": CASE.page_data(),
     "chain": [
         ("drv_core", "shows as"), ("as_batch", "shapes"), ("g_fast", "realised by"), ("o_sameday", "needs"),
         ("rq_instant", "met by"), ("ac_payhub", "served by"), ("ts_run", "from"), ("n_k8s", "in"), ("n_region_a", ""),

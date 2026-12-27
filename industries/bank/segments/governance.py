@@ -1,6 +1,8 @@
 """Architecture and change segment of the Larkwater Bank model."""
 from archikit import R
 
+from ..business_case import CASE
+
 LABEL = "Architecture and change"
 DESCRIPTION = "Decisions, work packages, plateaus and gaps."
 
@@ -130,26 +132,6 @@ PROPERTIES = {
         "Review": "When rail participation changes",
         "Selected option": "Instant rail with fallback",
     },
-    "wp1": {
-        "Investment (CAD m)": "6.0",
-        "Expected annual benefit (CAD m)": "2.5",
-        "Recommendation": "Approve",
-    },
-    "wp2": {
-        "Investment (CAD m)": "7.5",
-        "Expected annual benefit (CAD m)": "3.6",
-        "Recommendation": "Approve first: needed for E-23",
-    },
-    "wp3": {
-        "Investment (CAD m)": "14.0",
-        "Expected annual benefit (CAD m)": "4.4",
-        "Recommendation": "Approve in stages",
-    },
-    "wp4": {
-        "Investment (CAD m)": "4.5",
-        "Expected annual benefit (CAD m)": "1.9",
-        "Recommendation": "Approve after WP3 design",
-    },
     "adr_006": {
         "Status": "Proposed",
         "Domain": "Payments",
@@ -177,16 +159,6 @@ PROPERTIES = {
         "Owner": "Head of fraud",
         "Review": "When the rail rules change",
         "Selected option": "Warn and let the payer decide",
-    },
-    "wp5": {
-        "Investment (CAD m)": "8.0",
-        "Expected annual benefit (CAD m)": "3.1",
-        "Recommendation": "Approve after WP6 goes live",
-    },
-    "wp6": {
-        "Investment (CAD m)": "9.0",
-        "Expected annual benefit (CAD m)": "5.2",
-        "Recommendation": "Approve first: needed before instant payouts",
     },
     "adr_010": {
         "Status": "Approved",
@@ -230,16 +202,6 @@ PROPERTIES = {
         "Review": "Yearly",
         "Selected option": "Inventory first",
     },
-    "wp7": {
-        "Investment (CAD m)": "6.5",
-        "Expected annual benefit (CAD m)": "1.8",
-        "Recommendation": "Approve in stages, after WP8 identity work",
-    },
-    "wp8": {
-        "Investment (CAD m)": "10.0",
-        "Expected annual benefit (CAD m)": "2.6",
-        "Recommendation": "Approve first: open banking depends on it",
-    },
     "adr_016": {
         "Status": "Proposed",
         "Domain": "Enterprise systems",
@@ -268,17 +230,9 @@ PROPERTIES = {
         "Review": "Yearly, after the exit rehearsal",
         "Selected option": "Bank-owned hub and exit plan",
     },
-    "wp9": {
-        "Investment (CAD m)": "5.0",
-        "Expected annual benefit (CAD m)": "1.4",
-        "Recommendation": "Approve first: staff access depends on it",
-    },
-    "wp10": {
-        "Investment (CAD m)": "9.0",
-        "Expected annual benefit (CAD m)": "2.3",
-        "Recommendation": "Approve in stages, with extended maintenance budgeted",
-    },
 }
+# Work-package figures and recommendations come from business_case.py.
+PROPERTIES.update(CASE.properties())
 
 # Each relationship sits in the segment of its source element.
 RELATIONSHIPS = [
