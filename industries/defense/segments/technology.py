@@ -93,4 +93,8 @@ RELATIONSHIPS = [
     R('id-rel-546', 'ts_nat', 'Serving', 'ac_ready'),
     R('id-rel-547', 'ss_k8s', 'Assignment', 'art_ready'),
     R('id-rel-548', 'art_ready', 'Realization', 'ac_ready'),
+    R('id-rel-549', 'ts_local', 'Serving', 'ac_sense'),
+    R('id-rel-550', 'ts_local', 'Serving', 'ac_util'),
+    R('id-rel-551', 'ts_nat', 'Serving', 'ac_orch'),
+    R('id-rel-552', 'n_edge', 'Association', 'n_diode'),
 ]

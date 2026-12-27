@@ -71,6 +71,8 @@ ELEMENTS = {
     'cap_people': ('Capability', 'Personnel readiness', 'Fill posts with people who are fit and available.'),
     'cap_equip': ('Capability', 'Equipment availability', 'Keep vehicles and equipment serviceable.'),
     'cap_train': ('Capability', 'Unit training', 'Train teams for the tasks they may be given.'),
+    'cap_cyber': ('Capability', 'Cyber defence', 'Find an attack, contain it and keep the mission going.'),
+    'cap_ot': ('Capability', 'OT security', 'Protect the controllers that run water, power and cold storage.'),
 }
 
 PROPERTIES = {
@@ -93,6 +95,8 @@ PROPERTIES = {
     'cap_equip': {'Maturity (current)': '2', 'Maturity (target)': '3', 'Investment focus': 'Improve'},
     'cap_train': {'Maturity (current)': '3', 'Maturity (target)': '3', 'Investment focus': 'Sustain'},
     'p_judge': {'Rationale': 'Data misses things a commander can see.', 'Implications': 'Overrides are allowed, recorded and reviewed.'},
+    'cap_cyber': {'Maturity (current)': '1', 'Maturity (target)': '4', 'Investment focus': 'Transform'},
+    'cap_ot': {'Maturity (current)': '1', 'Maturity (target)': '3', 'Investment focus': 'Transform'},
 }
 
 RELATIONSHIPS = [
@@ -175,4 +179,8 @@ RELATIONSHIPS = [
     R('id-rel-078', 'cap_equip', 'Serving', 'cap_assess'),
     R('id-rel-079', 'cap_train', 'Serving', 'cap_assess'),
     R('id-rel-081', 'p_open', 'Realization', 'g_field'),
+    R('id-rel-082', 'cap_prot', 'Composition', 'cap_cyber'),
+    R('id-rel-083', 'cap_prot', 'Composition', 'cap_ot'),
+    R('id-rel-084', 'drv_threat', 'Association', 'g_resil'),
+    R('id-rel-085', 'drv_threat', 'Association', 'ba_attacker'),
 ]
