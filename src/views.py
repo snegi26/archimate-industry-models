@@ -486,22 +486,30 @@ view(
 
 # 8. Roadmap ------------------------------------------------------------------
 view(
-    "roadmap", "Migration roadmap 2026 to 2029", "Implementation and migration viewpoint",
+    "roadmap", "Migration roadmap 2026 to 2030", "Implementation and migration viewpoint",
     "Phases E, F and G: Opportunities and Solutions, Migration Planning, Implementation Governance",
-    "Four plateaus show what the estate looks like at each stage, the gaps between baseline and "
+    "Five plateaus show what the estate looks like at each stage, the gaps between baseline and "
     "target, and the work packages and deliverables that close them. The programme trace view links "
     "the same work packages back to the courses of action, outcomes and goals.",
     720,
-    [box("pl_base", 20, 20, 275, 300, [box("ac_pss", 32, 60, 251, 60), box("do_pnr", 32, 140, 120, 60), box("do_ticket", 163, 140, 120, 60)]),
-     box("pl_tr", 315, 20, 275, 300, [box("ac_apigw", 327, 60, 120, 60), box("ac_offer", 458, 60, 120, 60), box("ac_order", 327, 140, 120, 60), box("ac_pss", 458, 140, 120, 60)]),
-     box("pl_tgt", 610, 20, 275, 300, [box("ac_apigw", 622, 60, 120, 60), box("ac_offer", 753, 60, 120, 60), box("ac_order", 622, 140, 120, 60), box("ac_disr", 753, 140, 120, 60)]),
-     box("pl_eco", 905, 20, 275, 300, [box("ac_prodcat", 917, 55, 120, 55), box("ac_stock", 1048, 55, 120, 55), box("ac_onerec", 917, 120, 120, 55), box("ac_finops", 1048, 120, 120, 55),
-                                       box("ac_schedopt", 917, 185, 120, 55), box("ac_tail", 1048, 185, 120, 55), box("ac_contprice", 917, 250, 251, 55)])]
-    + [box("gap_ret", 230, 345, 200, 55), box("gap_dis", 770, 345, 200, 55)]
-    + row(["dl1", "dl2", "dl3", "dl4", "dl5", "dl6", "dl7", "dl8"], 425, w=115, h=115, gap=10, x0=180, x1=1180)
+    [box("pl_base", 20, 20, 220, 300, row(["ac_pss"], 67, w=196, h=60, x0=20, x1=240)
+         + row(["do_pnr", "do_ticket"], 147, w=95, h=60, gap=6, x0=20, x1=240)
+         + row(["ac_legacyerp"], 227, w=196, h=60, x0=20, x1=240)),
+     box("pl_tr", 255, 20, 220, 300, row(["ac_apigw", "ac_offer"], 67, w=95, h=60, gap=6, x0=255, x1=475)
+         + row(["ac_order", "ac_pss"], 147, w=95, h=60, gap=6, x0=255, x1=475)),
+     box("pl_tgt", 490, 20, 220, 300, row(["ac_apigw", "ac_offer"], 67, w=95, h=60, gap=6, x0=490, x1=710)
+         + row(["ac_order", "ac_disr"], 147, w=95, h=60, gap=6, x0=490, x1=710)),
+     box("pl_eco", 725, 20, 220, 300, row(["ac_prodcat", "ac_stock"], 67, w=95, h=55, gap=6, x0=725, x1=945)
+         + row(["ac_onerec", "ac_finops"], 128, w=95, h=55, gap=6, x0=725, x1=945)
+         + row(["ac_schedopt", "ac_tail"], 189, w=95, h=55, gap=6, x0=725, x1=945)
+         + row(["ac_contprice", "ac_sf"], 250, w=95, h=55, gap=6, x0=725, x1=945)),
+     box("pl_core", 960, 20, 220, 300, row(["ac_s4"], 67, w=196, h=60, x0=960, x1=1180)
+         + row(["ac_sf", "ac_btp"], 147, w=95, h=60, gap=6, x0=960, x1=1180))]
+    + [box("gap_ret", 130, 345, 200, 55), box("gap_dis", 500, 345, 200, 55), box("gap_erp", 870, 345, 200, 55)]
+    + row(["dl1", "dl2", "dl3", "dl4", "dl5", "dl6", "dl7", "dl8", "dl12"], 425, w=104, h=115, gap=7, x0=180, x1=1180)
     + [box("ie_fund", 20, 600, 130, 60),
        box("wp_prog", 180, 555, 1000, 140,
-           row(["wp1", "wp2", "wp3", "wp4", "wp5", "wp6", "wp7", "wp8"], 605, w=115, h=75, gap=10, x0=180, x1=1180))]
+           row(["wp1", "wp2", "wp3", "wp4", "wp5", "wp6", "wp7", "wp8", "wp12"], 605, w=104, h=75, gap=7, x0=180, x1=1180))]
 )
 
 # 7h. Cyber security (v8) --------------------------------------------------------
@@ -598,7 +606,7 @@ view(
     "and work packages they changed.",
     520,
     row(["ba_arb", "br_ea", "bp_review", "bp_change", "bp_govarch"], 20, w=200, h=60, gap=30)
-    + [box("bo_crlog", 20, 110, 560, 120, row(["cr_001", "cr_002", "cr_003"], 150, w=170, h=65, gap=12, x0=20, x1=580))]
+    + [box("bo_crlog", 20, 110, 560, 120, row(["cr_001", "cr_002", "cr_003", "cr_006"], 150, w=130, h=70, gap=8, x0=20, x1=580))]
     + row(_cr_adrs[:5], 110, w=110, h=55, gap=8, x0=600, x1=1180)
     + row(_cr_adrs[5:], 175, w=110, h=55, gap=8, x0=600, x1=1180)
     + row([f"ctr_wp{i}" for i in range(1, 11)], 290, w=108, h=90, gap=7)

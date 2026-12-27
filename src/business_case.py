@@ -23,6 +23,8 @@ FACTS = [
     "Tamarack Air carries 2.5 million passengers a year.",
     "Continuous pricing (WP8) and better forecasts (WP5) are counted on different routes, so no revenue counts twice.",
     "WP5 counts only the contacts left after WP2 has removed 15%.",
+    "Building is spread over 2027 to 2030, so that no year costs much more than 2% of revenue. Dates set by law, by the "
+    "two deals or by the booking-system contract do not move.",
     "Each package is costed in full from 2027. Money spent in 2026 is not shown.",
 ]
 
@@ -105,7 +107,7 @@ PACKAGES = {
         not_counted="The right to operate. Most of this work is required by law, so the return does not decide it.",
         recommendation="Fund now (required by regulation, not by return)"),
     "wp7": WorkPackage(
-        start="2028-Q4", months=12, staff=12, partners=10,
+        start="2029-Q1", months=12, staff=12, partners=10,
         costs=(cost("Partner and cargo platform licences during the build", cad(1e6)),),
         contingency=0.20, support=4,
         running=(cost("Partner and cargo platform licences", cad(1.1e6)),),
@@ -115,10 +117,10 @@ PACKAGES = {
             benefit("staff time", "Cargo paperwork removed", n(400_000, "air waybills a year"), cad((1.5, 2.5, 3), "saved each")),
             benefit("cash", "Less cloud waste", cad(28e6, "cloud spend a year"), pct((0.06, 0.10, 0.12), "saved"))),
         not_counted="Freedom to change booking-system vendor once product and stock are held outside it.",
-        recommendation="Fund in 2027-2028 wave"),
+        recommendation="Fund in the 2029 wave"),
     "wp8": WorkPackage(
-        start="2027-Q1", months=24, staff=26, partners=18,
-        costs=(cost("Optimiser and pricing licences during the build", n(2, "years"), cad(1.5e6, "a year")),
+        start="2027-Q1", months=36, staff=17, partners=12,
+        costs=(cost("Optimiser and pricing licences from 2028", n(2, "years"), cad(1.5e6, "a year")),
                cost("Canadian cloud landing zone", cad(2.2e6))),
         contingency=0.20, support=9,
         running=(cost("Optimiser and pricing licences", cad(3e6)), cost("Canadian cloud region", cad(900_000))),
@@ -128,8 +130,9 @@ PACKAGES = {
             benefit("cash", "Fewer delay minutes", n(110_000, "flights a year"), n((0.3, 0.6, 0.8), "minutes saved each"),
                     cad(90, "a minute")),
             benefit("cash", "Fewer unfounded passenger claims paid", n(30_000, "claims a year"),
-                    pct((0.03, 0.06, 0.08), "rejected with evidence"), cad(450, "each"))),
-        not_counted="The Canadian compliance part is required whatever the pricing gain turns out to be.",
+                    pct((0.03, 0.06, 0.08), "rejected with evidence"), cad(450, "each"), after=12)),
+        not_counted="The Canadian compliance part comes first, in 2027, and is required whatever the pricing gain "
+                    "turns out to be. Pricing and the optimisers follow in 2028 and 2029.",
         recommendation="Fund now (part is regulatory)"),
     "wp9": WorkPackage(
         start="2027-Q2", months=18, staff=14, partners=12,
@@ -175,8 +178,9 @@ PACKAGES = {
                     "weakest inputs in this model.",
         recommendation="Fund now to reduce risk, not for the return"),
     "wp12": WorkPackage(
-        start="2027-Q3", months=24, staff=35, partners=30,
+        start="2029-Q1", months=24, staff=35, partners=30,
         costs=(cost("SAP subscription during the build", n(2, "years"), cad(3.5e6, "a year")),
+               cost("Extended maintenance on the old systems from mid-2029", n(1.5, "years"), cad(1.2e6, "a year")),
                cost("Training", n(8_000, "employees"), cad(250, "each"))),
         contingency=0.20, support=10,
         running=(cost("SAP subscription", cad(5.5e6)),),
@@ -186,7 +190,7 @@ PACKAGES = {
                     cad(105_000, "a year each")),
             benefit("cash", "Better buying", cad(900e6, "spend a year"), pct((0.003, 0.006, 0.008), "saved"))),
         not_counted="The risk of running finance on software without support.",
-        recommendation="Fund in 2027 (legacy end of support)"),
+        recommendation="Fund for a 2029 start, HR first, because the old systems lose support (not for the return)"),
 }
 
 CASE = BusinessCase("SkyArc Airways", FACTS, PACKAGES,
