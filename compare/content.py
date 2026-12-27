@@ -10,9 +10,9 @@ SITE = "https://snegi26.github.io/archimate-industry-models/"
 # key -> (short name, what it is, exchange file under docs/, page address)
 MODELS = {
     "airline": ("SkyArc Airways", "Airline, full enterprise model", "skyarc-airways-archimate.xml", SITE),
-    "bank": ("Larkwater Bank", "Bank, lending, payments and security", "bank/larkwater-bank-archimate.xml", SITE + "bank/"),
-    "defense": ("Valmere Defence Force", "Defence, supply, readiness and security", "defense/valmere-defence-archimate.xml",
-                SITE + "defense/"),
+    "bank": ("Larkwater Bank", "Bank, lending, payments, security, finance and HR", "bank/larkwater-bank-archimate.xml", SITE + "bank/"),
+    "defense": ("Valmere Defence Force", "Defence, supply, readiness, security, finance and HR",
+                "defense/valmere-defence-archimate.xml", SITE + "defense/"),
 }
 
 # One comparable thread per model. Each element must be related, in the model, to one that comes before it.
@@ -138,6 +138,49 @@ PATTERNS = [
      }),
 ]
 
+# The finance and HR vendor choice, in the same shape as PATTERNS: (aspect, note, {model: (text, [element keys])})
+VENDORS = [
+    ("The need", "Capabilities come first and name no vendor.", {
+        "airline": ("The same three capabilities.", ["cap_r2r", "cap_p2p", "cap_h2r"]),
+        "bank": ("The same three capabilities.", ["cap_r2r", "cap_p2p", "cap_h2r"]),
+        "defense": ("The same three capabilities.", ["cap_r2r", "cap_p2p", "cap_h2r"]),
+    }),
+    ("The choice", "All three are still proposals.", {
+        "airline": ("One suite from one vendor.", ["ac_s4", "ac_sf"]),
+        "bank": ("One product for finance and one for HR, from two vendors.", ["ac_s4", "ac_wd"]),
+        "defense": ("No product yet. Suites and single products compete on the same terms.", ["sb_erp", "sb_hr"]),
+    }),
+    ("What it gains", "The reason to choose it.", {
+        "airline": ("One agreement covers both services, and there is less to integrate.", ["ba_sap", "ct_sap"]),
+        "bank": ("Each product is chosen for its own job, under its own contract.", ["ct_sap", "ct_wd"]),
+        "defense": ("The needs stay the same whichever vendor wins.", ["abb_erp", "abb_hr"]),
+    }),
+    ("What it costs", "The part that is easy to leave out.", {
+        "airline": ("Finance and HR both depend on one vendor, and one renewal covers both.", ["ct_sap", "ac_btp"]),
+        "bank": ("The bank has more integration to own, and two vendors to oversee.", ["ac_int", "ac_vendorreg"]),
+        "defense": ("The choice takes longer, and the products arrive in the last increment.", ["wp5", "pl_4"]),
+    }),
+    ("Where worker data sits", "In each model the vendor runs the HR service, outside the organisation's own boundary.", {
+        "airline": ("In the vendor's Canadian data centres, with transfer terms for staff in the EU.",
+                    ["n_sap_sf", "ct_sap"]),
+        "bank": ("Policy says Canada. The HR contract still marks the location as to confirm.",
+                 ["n_wd", "rq_where", "ct_wd"]),
+        "defense": ("Only in approved national regions, including backups and support access.", ["n_hr", "rq_home"]),
+    }),
+    ("What makes it possible to leave", "Every option needs a way out before the contract is signed.", {
+        "airline": ("The products stay unmodified, and the contract includes a data export and an exit period.",
+                    ["rq_cleancore", "ct_sap"]),
+        "bank": ("The bank owns the integrations and rehearses each key exit every year.", ["ac_int", "rq_exit"]),
+        "defense": ("Special rules sit in the force's own layer, and a full export is tested every year.",
+                    ["ac_ext", "rq_exit"]),
+    }),
+    ("When it fits", "Our reading, not a rule from the models.", {
+        "airline": ("Fewer contracts and less integration matter more than choosing each product.", []),
+        "bank": ("The team is strong enough to run the integrations itself.", []),
+        "defense": ("Purchasing must be open to competition, or the purchase is years away.", []),
+    }),
+]
+
 # (question, what the comparison shows, {model: [decision keys]}). Each decision belongs to one question. Decisions
 # added to a model later appear in their own group on the page until they are placed here.
 QUESTIONS = [
@@ -158,12 +201,19 @@ QUESTIONS = [
       "defense": ["adr_006"]}),
     ("What still works when something fails?",
      "The same question gets three answers: another region, another payment rail, or a server on site.",
-     {"airline": ["adr_007"], "bank": ["adr_005", "adr_007"], "defense": ["adr_001"]}),
+     {"airline": ["adr_007"], "bank": ["adr_005", "adr_007"], "defense": ["adr_001", "adr_013"]}),
     ("How do we contain an attack and satisfy the regulators?",
      "All three plan for attacks that get in. The airline and the force fence off machinery, and the bank checks "
      "identity on every call and joins its security and fraud signals.",
      {"airline": ["adr_011", "adr_012", "adr_020", "adr_021"], "bank": ["adr_013", "adr_014", "adr_015"],
       "defense": ["adr_005", "adr_008", "adr_009"]}),
+    ("How do we buy what every business needs?",
+     "The airline takes one suite, the bank takes two vendors, and the force lets vendors compete. All three keep the "
+     "products standard and put their own rules outside them.",
+     {"airline": ["adr_022", "adr_024"], "bank": ["adr_016", "adr_018", "adr_019"], "defense": ["adr_010", "adr_012"]}),
+    ("Who owns the worker record?",
+     "All three give the same answer, whatever the vendor: HR changes the record once, and access follows.",
+     {"airline": ["adr_023"], "bank": ["adr_017"], "defense": ["adr_011"]}),
     ("What is specific to the business?",
      "Some decisions do not transfer, and the method does not pretend they do.",
      {"airline": ["adr_005", "adr_008", "adr_010", "adr_015"], "bank": [], "defense": []}),
@@ -178,11 +228,13 @@ CONCLUSIONS = [
     ("What changed by industry", [
         "The reference model: IATA standards, BIAN service domains, or NATO and DoD viewpoints.",
         "The main tension: revenue against disruption, speed against proof, sharing against secrecy.",
+        "The vendor choice for finance and HR: one suite, two vendors, or an open competition.",
         "Who signs: a business owner, a risk officer, or a security authority.",
     ]),
     ("What this does not prove", [
         "All three models are fictional and come from the same author and framework, so some likeness is by design.",
         "The bank and defence models cover selected threads, so an empty cell means not modelled, not unnecessary.",
+        "Product names are examples, not advice. Check hosting, terms and prices with the vendor.",
         "Costs and benefits are sample values. Compare how they are recorded, not the amounts.",
     ]),
 ]

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "framework")]
 
 from archikit.export import LAYER  # noqa: E402
-from content import CONCLUSIONS, MODELS, PATTERNS, PHASES, QUESTIONS, THREAD  # noqa: E402
+from content import CONCLUSIONS, MODELS, PATTERNS, PHASES, QUESTIONS, THREAD, VENDORS  # noqa: E402
 
 NS = {"a": "http://www.opengroup.org/xsd/archimate/3.0/"}
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
@@ -106,7 +106,7 @@ def read_model(key):
 def check(models):
     """Return the errors that would make the page say something its models do not."""
     errors = []
-    used = [(k, key) for _t, _p, cells in PATTERNS for k, (_text, keys) in cells.items() for key in keys]
+    used = [(k, key) for _t, _p, cells in PATTERNS + VENDORS for k, (_text, keys) in cells.items() for key in keys]
     used += [(k, key) for _q, _n, cells in QUESTIONS for k, keys in cells.items() for key in keys]
     used += [(k, key) for _s, cells in THREAD for k, keys in cells.items() for key in keys]
     errors += [f"{models[k].label} has no element {key}" for k, key in used if key not in models[k].elements]
@@ -178,11 +178,14 @@ def phase_table(models):
     return table("phases", "ADM phase", rows, models)
 
 
-def pattern_table(models):
-    rows = [(heading(title, problem),
-             {k: f"<p>{escape(cells[k][0])}</p>{chips(m, cells[k][1])}" for k, m in models.items()})
-            for title, problem, cells in PATTERNS]
-    return table("patterns", "Pattern", rows, models)
+def explained_table(name, first, entries, models):
+    """Rows of (title, note, {model: (text, element keys)}), the shape of PATTERNS and VENDORS."""
+    def cell(model, text, keys):
+        return f"<p>{escape(text)}</p>" + (chips(model, keys) if keys else "")
+
+    rows = [(heading(title, note), {k: cell(m, *cells[k]) for k, m in models.items()})
+            for title, note, cells in entries]
+    return table(name, first, rows, models)
 
 
 def status(text):
@@ -249,7 +252,8 @@ def main():
         return 1
     parts = {
         "MODELS": "".join(f'<a href="{m.url}">{escape(m.label)}</a>' for m in models.values()),
-        "THREAD": thread_table(models), "PHASES": phase_table(models), "PATTERNS": pattern_table(models),
+        "THREAD": thread_table(models), "PHASES": phase_table(models), "PATTERNS": explained_table("patterns", "Pattern", PATTERNS, models),
+        "VENDORS": explained_table("vendors", "Aspect", VENDORS, models),
         "DECISIONS": decision_table(models), "SCALE": scale_table(models), "CONCLUSIONS": conclusions(),
     }
     page = Path(__file__).with_name("page_template.html").read_text(encoding="utf-8")

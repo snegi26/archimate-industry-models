@@ -19,7 +19,7 @@ of the TOGAF ADM.
 | **Model file** | [Open Exchange XML](model/skyarc-airways-archimate.xml) | [Open Exchange XML](industries/bank/dist/larkwater-bank-archimate.xml) | [Open Exchange XML](industries/defense/dist/valmere-defence-archimate.xml) |
 
 [**Three industries compared**](https://snegi26.github.io/archimate-industry-models/compare/) lines up the models by TOGAF phase, architecture
-pattern and decision.
+pattern, finance and HR vendor choice, and decision.
 
 All three pass the Open Group exchange-format schema and the ArchiMate 3.2 relationship rules
 ([validation results](docs/validation.md)).
@@ -74,7 +74,7 @@ schema and the ArchiMate relationship rules, and fails if the committed files do
 | `src/build_model.py` | Airline: settings and the call to the shared exporter |
 | `framework/` | Shared exporter, checks, page builder and a starter for new industries |
 | `industries/bank/`, `industries/defense/` | Bank and defence: settings, segments, views and built output (`dist/`) |
-| `compare/` | Builds the page that compares the models; `content.py` holds the patterns and questions |
+| `compare/` | Builds the page that compares the models; `content.py` holds the patterns, vendor trade-off and questions |
 | `src/adr_pack.py` | Airline: builds the ADR pack from the model |
 | `tools/validate.py` | Schema, relationship-rule and diagram checks |
 | `tools/rebuild.py` | Rebuilds every model and page in one step |
