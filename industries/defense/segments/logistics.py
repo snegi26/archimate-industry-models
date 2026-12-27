@@ -86,4 +86,5 @@ RELATIONSHIPS = [
     R('id-rel-240', 'ac_field', 'Realization', 'rq_offline'),
     R('id-rel-241', 'ac_picture', 'Realization', 'rq_age'),
     R('id-rel-242', 'ac_picture', 'Flow', 'ac_ready', name='supplies held'),
+    R('id-rel-243', 'ac_nls', 'Flow', 'sb_erp', name='goods received and stock value'),
 ]

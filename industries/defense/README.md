@@ -3,15 +3,15 @@
 A small, fictional defence organisation modelled in ArchiMate 3.2 with the shared [framework](../../framework/README.md).
 It starts with one mission need, a relief supply picture that works without a link and can be shared in part with
 partner nations. It then adds unit readiness, cyber defence, and security for the operational technology (OT) that runs
-field water, power and medical cold storage.
+field water, power and medical cold storage. Last come ERP and HR, modelled without naming a product.
 
 > Valmere, its force and its partners are fictional. Everything here is unclassified and built from public sources.
 > Labels, dates and figures are samples.
 
 [Model file](dist/valmere-defence-archimate.xml) · [Interactive page](https://snegi26.github.io/archimate-industry-models/defense/) · [Diagrams](dist/views)
 
-271 elements · 521 relationships · 15 views · 10 segments · 9 decisions · 4 work packages · 4 plateaus, from the 2027
-baseline to the third increment in 2030
+325 elements · 641 relationships · 19 views · 11 segments · 13 decisions · 5 work packages · 5 plateaus, from the 2027
+baseline to the fourth increment in 2031
 
 ## Views
 
@@ -32,9 +32,27 @@ conformance to either framework.
 | Incident response | B, C | L4 Logical Activities | OV-5b |
 | OT zones | D | P2 Resource Structure | SV-1 |
 | OT safety | A, B | L4 Logical Activities | OV-5b |
+| ERP & HR building blocks | B, C, E | P1 Resource Types | None |
+| Worker record | B, C | L4 Logical Activities | OV-5b |
+| Vendor risks | A, C, G | L8 Logical Constraints | None |
+| Vendor boundary | C, D | P2 Resource Structure | SV-1 |
 | Deployment | D | P2 Resource Structure | SV-1 |
 | Roadmap | E, F | Cr Capability Roadmap | PV-2 |
 | Decisions | G | None | None |
+
+## How vendors are modelled
+
+Each layer is a separate element, so a change of vendor replaces the product, contract, hosting and integrations and
+leaves the capabilities as they are.
+
+| Layer | In this model |
+| --- | --- |
+| Capability | Record to report, procure to pay, hire to retire |
+| Architecture building block | ERP (generic), Core HR (generic) |
+| Solution building block | The existing finance and personnel systems, and the two products to be competed; each specializes a generic block |
+| Vendor and contract | One vendor and one contract for each product, none chosen yet |
+| Hosting | A tenant run by each vendor, outside the force's boundary |
+| Integration | Named flows: worker changes, posts and availability, pay costs, goods received, repair costs |
 
 ## How risk is modelled
 
@@ -68,6 +86,8 @@ Each risk also has a sample likelihood, impact and residual risk. The mapping wa
 | [NIST SP 800-160 Vol. 2](https://csrc.nist.gov/publications/detail/sp/800-160/vol-2-rev-1/final) | Rev. 1, December 2021. Cyber resilience. |
 | [NIST SP 800-82](https://csrc.nist.gov/pubs/sp/800/82/r3/final) | Rev. 3, September 2023. A Rev. 4 draft was open for comment until 30 November 2026. |
 | [ISA/IEC 62443](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) | Part 3-2 covers zones, conduits and risk assessment. Only the public summary was read. |
+| [Directive on Service and Digital](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601) | Requirement 4.3.24: storage in Canada must be evaluated as a principal option for Protected B, Protected C and classified data. Some federal guidance still cites its old number, 4.4.3.14. The model goes further and requires national storage. |
+| [ITSM.50.104](https://www.cyber.gc.ca/en/guidance/recommended-cyber-security-contract-clauses-cloud-services-itsm50104) | October 2024. Recommended contract clauses for cloud services. The exit requirement is this model's own. |
 | [MITRE ATT&CK](https://attack.mitre.org/resources/versions/) | Version 20.2, October 2026. Technique numbers on the threat events. |
 
 The CMMC and CPCSC rules are changing and SP 800-82 is being revised, so recheck them before reusing this model.

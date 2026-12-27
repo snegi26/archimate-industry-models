@@ -6,11 +6,12 @@ FILENAME = "valmere-defence-archimate.xml"
 DOCUMENTATION = (
     "A fictional, unclassified defence architecture: a small force supplies its units in a disaster "
     "relief operation, works without a link and shares part of its supply picture with partner nations. It also "
-    "covers unit readiness, cyber defence and the security of field water, power and cold storage. Valmere is not a real country. Labels, dates and figures are samples, and only public "
+    "covers unit readiness, cyber defence, the security of field water, power and cold storage, and vendor-neutral ERP and "
+    "HR. Valmere is not a real country. Labels, dates and figures are samples, and only public "
     "standards are cited."
 )
 
-SEGMENTS = ["strategy", "delivery", "logistics", "readiness", "coalition", "security", "cyber", "ot", "technology", "governance"]
+SEGMENTS = ["strategy", "delivery", "logistics", "readiness", "coalition", "security", "cyber", "ot", "corporate", "technology", "governance"]
 
 # Property names in this list keep their exchange-file IDs between versions. Append only.
 PINNED_PROPS = [
@@ -25,7 +26,7 @@ PINNED_PROPS = [
 PAGE = {
     "title": "Valmere Defence Force in ArchiMate",
     "description": "An interactive ArchiMate 3.2 model of a fictional, unclassified defence organisation: "
-                   "relief supplies, unit readiness, sharing with partners, cyber defence and OT security.",
+                   "relief supplies, unit readiness, sharing with partners, cyber defence, OT security, and ERP and HR.",
     "heading": "From mission need to fielded capability",
     "lede": "The Valmere Defence Force is a small, fictional force that supplies its units in disaster relief. It "
             "starts with one need, a supply picture that works without a link and can be shared with partners. The same "
@@ -34,7 +35,7 @@ PAGE = {
         ("The problem", "Supply status is 36 hours old, partner sharing is retyped by hand, and a new system takes five "
                         "years to field."),
         ("The approach", "Each site keeps its own data and syncs later. Every record carries a label, so one guard can "
-                         "release the right part to partners. Capability arrives in three increments."),
+                         "release the right part to partners. Capability arrives in four increments."),
         ("Read it as a defence architect", "Each view names its closest NAF v4.1 viewpoint and DoDAF 2.02 model. "
                                            "Constraints cite public Canadian, US and NATO standards."),
     ],
@@ -62,6 +63,8 @@ PAGE = {
         ("NIST SP 800-160 Vol. 2 Rev. 1, cyber resilience", "https://csrc.nist.gov/publications/detail/sp/800-160/vol-2-rev-1/final"),
         ("NIST SP 800-82 Rev. 3, OT security; Rev. 4 is a public draft", "https://csrc.nist.gov/pubs/sp/800/82/r3/final"),
         ("ISA/IEC 62443 series, zones and conduits", "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"),
+        ("Directive on Service and Digital, 4.3.24, on data residency", "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32601"),
+        ("ITSM.50.104, recommended cloud contract clauses (October 2024)", "https://www.cyber.gc.ca/en/guidance/recommended-cyber-security-contract-clauses-cloud-services-itsm50104"),
         ("MITRE ATT&CK v20.2", "https://attack.mitre.org/resources/versions/"),
         ("Risk and security in ArchiMate: a review of The Open Group's W172", "https://link.springer.com/article/10.1007/s10270-024-01149-1"),
         ("STANAG 4774 and 4778 in coalition networks (Isode white paper)", "https://www.isode.com/whitepaper/data-centric-security-and-federated-mission-networking/"),

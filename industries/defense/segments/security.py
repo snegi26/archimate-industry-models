@@ -98,4 +98,5 @@ RELATIONSHIPS = [
     R('id-rel-446', 'ac_audit', 'Realization', 'rq_integrity'),
     R('id-rel-447', 'ac_iam', 'Realization', 'rq_revoke'),
     R('id-rel-448', 'ac_audit', 'Flow', 'ac_orch', name='confirmed alerts'),
+    R('id-rel-449', 'ac_iam', 'Realization', 'as_acct'),
 ]
