@@ -9,6 +9,9 @@ Diagrams: 26 views checked
 512 elements, 1187 relationships, 0 problems
 ```
 
+The schema, relationship rules, diagram direction and coverage are now checked on every pull request, for all
+models in this repository. Viewpoints are still checked by hand.
+
 ## What is checked
 
 | Check | Source of the rules |
@@ -24,6 +27,6 @@ The schema imports the W3C `xml.xsd` for `xml:lang`. To validate offline, place 
 
 ## Reproduce
 
-    pip install lxml
+    pip install -r requirements.txt
     python tools/validate.py model/skyarc-airways-archimate.xml --xsd path/to/xsd --rules path/to/relationships.xml
     cd src && python build_model.py --xsd path/to/xsd
