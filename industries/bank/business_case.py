@@ -117,7 +117,7 @@ PACKAGES = {
         contingency=0.20, support=6,
         running=(cost("Security tools and vault", cad(1.2e6)),),
         benefits=(
-            benefit("risk", "A major incident avoided", pct(0.06, "chance a year"), cad(90e6, "an incident"),
+            benefit("risk", "A major incident avoided", pct(0.07, "chance a year"), cad(25e6, "an incident"),
                     pct((0.3, 0.45, 0.6), "less loss")),
             benefit("risk", "Smaller incidents contained", n(10, "a year"), cad(150_000, "each"),
                     pct((0.3, 0.5, 0.6), "less loss")),

@@ -3642,22 +3642,22 @@
           <value xml:lang="en">10.8 to 15.6</value>
         </property>
         <property propertyDefinitionRef="propid-8">
-          <value xml:lang="en">4.1</value>
+          <value xml:lang="en">2.5</value>
         </property>
         <property propertyDefinitionRef="propid-29">
-          <value xml:lang="en">2.7 to 5.3</value>
+          <value xml:lang="en">1.6 to 3.1</value>
         </property>
         <property propertyDefinitionRef="propid-30">
           <value xml:lang="en">2.2</value>
         </property>
         <property propertyDefinitionRef="propid-31">
-          <value xml:lang="en">-2.0</value>
+          <value xml:lang="en">-11.3</value>
         </property>
         <property propertyDefinitionRef="propid-32">
-          <value xml:lang="en">-19.1 to 7.3</value>
+          <value xml:lang="en">-24.9 to -5.1</value>
         </property>
         <property propertyDefinitionRef="propid-33">
-          <value xml:lang="en">8.7 years</value>
+          <value xml:lang="en">Not within the window</value>
         </property>
         <property propertyDefinitionRef="propid-34">
           <value xml:lang="en">2027 Q1 to 2027 Q4</value>
@@ -3669,7 +3669,7 @@
           <value xml:lang="en">Support team: 6 people × 12 months × CAD 14,000 a month = CAD 1.01m; Security tools and vault: CAD 1.2m</value>
         </property>
         <property propertyDefinitionRef="propid-37">
-          <value xml:lang="en">A major incident avoided: 6% chance a year × CAD 90m an incident × 45% (30% to 60%) less loss = CAD 2.43m [risk]; Smaller incidents contained: 10 a year × CAD 150,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Fewer password resets: 2.2m customers × 0.12 calls a year each × 40% (25% to 50%) avoided × CAD 9 a call = CAD 0.95m [cash]</value>
+          <value xml:lang="en">A major incident avoided: 7% chance a year × CAD 25m an incident × 45% (30% to 60%) less loss = CAD 0.79m [risk]; Smaller incidents contained: 10 a year × CAD 150,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Fewer password resets: 2.2m customers × 0.12 calls a year each × 40% (25% to 50%) avoided × CAD 9 a call = CAD 0.95m [cash]</value>
         </property>
         <property propertyDefinitionRef="propid-38">
           <value xml:lang="en">Trust, and an incident worse than the one assumed. The chance and size of a major incident are the weakest inputs in this model.</value>

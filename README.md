@@ -26,7 +26,8 @@ All three pass the Open Group exchange-format schema and the ArchiMate 3.2 relat
 ([validation results](docs/validation.md)).
 
 Every investment figure is in Canadian dollars and built from stated assumptions, with a range, a net present value and a
-break-even point ([method](framework/BUSINESS-CASE.md)).
+break-even point ([method](framework/BUSINESS-CASE.md), [comparison with published
+benchmarks](framework/BENCHMARKS.md), [sources](framework/SOURCES.md)).
 
 > All three organisations are fictional, and all figures are sample values.
 

@@ -17,7 +17,7 @@ DISRUPTED = n(360_000, "disrupted passengers a year")
 
 FACTS = [
     "12 million passengers and 5 million bookings a year, on 90 aircraft and 110,000 flights.",
-    "CAD 4.2bn revenue a year, and 14,000 employees.",
+    "CAD 4.2bn revenue a year, and 8,000 employees.",
     "3% of passengers are disrupted, which is 360,000 a year.",
     "Customers make 0.6 service contacts per booking, at CAD 11 each.",
     "Tamarack Air carries 2.5 million passengers a year.",
@@ -166,7 +166,7 @@ PACKAGES = {
         contingency=0.20, support=8,
         running=(cost("Security tools", cad(1.6e6)), cost("Recovery rehearsals", cad(400_000))),
         benefits=(
-            benefit("risk", "A major outage avoided", pct(0.10, "chance a year"), cad(80e6, "an outage"),
+            benefit("risk", "A major outage avoided", pct(0.10, "chance a year"), cad(35e6, "an outage"),
                     pct((0.3, 0.5, 0.65), "less loss")),
             benefit("risk", "Smaller incidents contained", n(6, "a year"), cad(250_000, "each"),
                     pct((0.3, 0.5, 0.6), "less loss")),
@@ -177,7 +177,7 @@ PACKAGES = {
     "wp12": WorkPackage(
         start="2027-Q3", months=24, staff=35, partners=30,
         costs=(cost("SAP subscription during the build", n(2, "years"), cad(3.5e6, "a year")),
-               cost("Training", n(14_000, "employees"), cad(250, "each"))),
+               cost("Training", n(8_000, "employees"), cad(250, "each"))),
         contingency=0.20, support=10,
         running=(cost("SAP subscription", cad(5.5e6)),),
         benefits=(

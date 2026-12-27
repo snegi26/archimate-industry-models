@@ -5304,19 +5304,19 @@
           <value xml:lang="en">20.7 to 30.0</value>
         </property>
         <property propertyDefinitionRef="propid-40">
-          <value xml:lang="en">5.2</value>
+          <value xml:lang="en">2.9</value>
         </property>
         <property propertyDefinitionRef="propid-41">
-          <value xml:lang="en">3.0 to 6.7</value>
+          <value xml:lang="en">1.7 to 3.8</value>
         </property>
         <property propertyDefinitionRef="propid-42">
           <value xml:lang="en">3.3</value>
         </property>
         <property propertyDefinitionRef="propid-43">
-          <value xml:lang="en">-14.8</value>
+          <value xml:lang="en">-25.6</value>
         </property>
         <property propertyDefinitionRef="propid-44">
-          <value xml:lang="en">-38.0 to -3.4</value>
+          <value xml:lang="en">-44.0 to -17.5</value>
         </property>
         <property propertyDefinitionRef="propid-45">
           <value xml:lang="en">Not within the window</value>
@@ -5331,7 +5331,7 @@
           <value xml:lang="en">Support team: 8 people × 12 months × CAD 14,000 a month = CAD 1.34m; Security tools: CAD 1.6m; Recovery rehearsals: CAD 400,000</value>
         </property>
         <property propertyDefinitionRef="propid-49">
-          <value xml:lang="en">A major outage avoided: 10% chance a year × CAD 80m an outage × 50% (30% to 65%) less loss = CAD 4.00m [risk]; Smaller incidents contained: 6 a year × CAD 250,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Lower cyber insurance premium: CAD 4m a year × 10% (5% to 15%) less = CAD 0.40m [cash]</value>
+          <value xml:lang="en">A major outage avoided: 10% chance a year × CAD 35m an outage × 50% (30% to 65%) less loss = CAD 1.75m [risk]; Smaller incidents contained: 6 a year × CAD 250,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]; Lower cyber insurance premium: CAD 4m a year × 10% (5% to 15%) less = CAD 0.40m [cash]</value>
         </property>
         <property propertyDefinitionRef="propid-50">
           <value xml:lang="en">Safety, and an outage worse than the one assumed. The chance and size of a major outage are the weakest inputs in this model.</value>
@@ -5386,10 +5386,10 @@
       <documentation xml:lang="en">Move finance, procurement and core HR to SAP cloud services, integrate them and retire the legacy packages.</documentation>
       <properties>
         <property propertyDefinitionRef="propid-38">
-          <value xml:lang="en">54.4</value>
+          <value xml:lang="en">52.6</value>
         </property>
         <property propertyDefinitionRef="propid-39">
-          <value xml:lang="en">48.9 to 70.7</value>
+          <value xml:lang="en">47.3 to 68.3</value>
         </property>
         <property propertyDefinitionRef="propid-40">
           <value xml:lang="en">18.4</value>
@@ -5401,19 +5401,19 @@
           <value xml:lang="en">7.2</value>
         </property>
         <property propertyDefinitionRef="propid-43">
-          <value xml:lang="en">1.5</value>
+          <value xml:lang="en">3.1</value>
         </property>
         <property propertyDefinitionRef="propid-44">
-          <value xml:lang="en">-47.8 to 23.9</value>
+          <value xml:lang="en">-45.7 to 25.3</value>
         </property>
         <property propertyDefinitionRef="propid-45">
-          <value xml:lang="en">7.4 years</value>
+          <value xml:lang="en">7.3 years</value>
         </property>
         <property propertyDefinitionRef="propid-46">
           <value xml:lang="en">2027 Q3 to 2029 Q2</value>
         </property>
         <property propertyDefinitionRef="propid-47">
-          <value xml:lang="en">Own team: 35 people × 24 months × CAD 14,000 a month = CAD 11.76m; Partner team: 30 people × 24 months × CAD 32,000 a month = CAD 23.04m; SAP subscription during the build: 2 years × CAD 3.5m a year = CAD 7.00m; Training: 14,000 employees × CAD 250 each = CAD 3.50m; Contingency: 20% × CAD 45.3m of build cost = CAD 9.06m</value>
+          <value xml:lang="en">Own team: 35 people × 24 months × CAD 14,000 a month = CAD 11.76m; Partner team: 30 people × 24 months × CAD 32,000 a month = CAD 23.04m; SAP subscription during the build: 2 years × CAD 3.5m a year = CAD 7.00m; Training: 8,000 employees × CAD 250 each = CAD 2.00m; Contingency: 20% × CAD 43.8m of build cost = CAD 8.76m</value>
         </property>
         <property propertyDefinitionRef="propid-48">
           <value xml:lang="en">Support team: 10 people × 12 months × CAD 14,000 a month = CAD 1.68m; SAP subscription: CAD 5.5m</value>

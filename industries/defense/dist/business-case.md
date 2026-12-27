@@ -22,6 +22,8 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
 
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 94.0m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
+
 ### What the benefits are made of
 
 | Kind | CAD m a year | What it means |

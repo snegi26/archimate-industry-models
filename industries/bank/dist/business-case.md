@@ -3,7 +3,7 @@
 
 > Fictional sample figures. Every input below is an assumption made for this model, not data from a real organisation.
 
-CAD 105.4m to build, CAD 40.2m a year in benefits at full run and CAD 16.5m a year to operate. Net present value over ten years is CAD 18.1m, within a range of minus CAD 123.3m to CAD 93.0m.
+CAD 105.4m to build, CAD 38.6m a year in benefits at full run and CAD 16.5m a year to operate. Net present value over ten years is CAD 8.8m, within a range of minus CAD 129.1m to CAD 80.6m.
 
 Net present value covers 2027 to 2036 at a 7% real discount rate, after running costs and ramp-up. [How it works](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BUSINESS-CASE.md).
 
@@ -20,12 +20,14 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 | WP5 Instant payments for customers | 2027 Q4 to 2028 Q4 | 10.5 (9.4 to 13.6) | 3.9 (2.3 to 5.1) | 1.7 | -0.1 (-14.4 to 7.6) | -1.3 | 7.3 years | 100% |
 | WP6 Fraud prevention and response | 2027 Q1 to 2027 Q4 | 10.2 (9.2 to 13.3) | 6.1 (3.8 to 8.0) | 2.0 | 11.7 (-9.5 to 24.8) | 8.7 | 4.6 years | 66% |
 | WP7 Open banking | 2027 Q4 to 2028 Q4 | 8.0 (7.2 to 10.4) | 1.9 (1.1 to 2.5) | 1.3 | -5.1 (-13.5 to -0.6) | -5.3 | Not within the window | 157% |
-| WP8 Cyber security | 2027 Q1 to 2027 Q4 | 12.0 (10.8 to 15.6) | 4.1 (2.7 to 5.3) | 2.2 | -2.0 (-19.1 to 7.3) | -3.3 | 8.7 years | 109% |
+| WP8 Cyber security | 2027 Q1 to 2027 Q4 | 12.0 (10.8 to 15.6) | 2.5 (1.6 to 3.1) | 2.2 | -11.3 (-24.9 to -5.1) | -11.3 | Not within the window | 180% |
 | WP9 People and access | 2027 Q1 to 2027 Q4 | 7.1 (6.4 to 9.2) | 3.1 (2.7 to 3.5) | 1.6 | 2.0 (-6.5 to 5.7) | 0.9 | 6.2 years | 89% |
 | WP10 Finance core | 2027 Q3 to 2028 Q4 | 18.6 (16.7 to 24.2) | 6.9 (5.2 to 8.3) | 2.6 | 3.8 (-16.2 to 13.6) | 1.2 | 6.4 years | 89% |
-| **All packages** |  | 105.4 (94.8 to 136.9) | 40.2 (26.6 to 50.6) | 16.5 | 18.1 (-123.3 to 93.0) | 3.1 | 7.0 years | 92% |
+| **All packages** |  | 105.4 (94.8 to 136.9) | 38.6 (25.5 to 48.4) | 16.5 | 8.8 (-129.1 to 80.6) | -4.9 | 7.4 years | 96% |
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
+
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 150.8m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
 
 ### What the benefits are made of
 
@@ -34,7 +36,7 @@ The range for all packages assumes that every package meets its cautious or its 
 | Cash | 18.2 | Spending that stops or falls. |
 | Margin | 7.1 | Extra margin, not extra revenue. |
 | Staff time | 10.8 | Hours released. They become cash only if the work or the posts are removed. |
-| Risk | 4.0 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
+| Risk | 2.3 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
 
 ## Facts used in more than one package
 
@@ -232,9 +234,9 @@ Running cost a year: **CAD 2.21m**
 - Support team: 6 people × 12 months × CAD 14,000 a month = CAD 1.01m
 - Security tools and vault: CAD 1.2m
 
-Benefit a year at full run: **CAD 4.13m**
+Benefit a year at full run: **CAD 2.49m**
 
-- A major incident avoided: 6% chance a year × CAD 90m an incident × 45% (30% to 60%) less loss = CAD 2.43m [risk]
+- A major incident avoided: 7% chance a year × CAD 25m an incident × 45% (30% to 60%) less loss = CAD 0.79m [risk]
 - Smaller incidents contained: 10 a year × CAD 150,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]
 - Fewer password resets: 2.2m customers × 0.12 calls a year each × 40% (25% to 50%) avoided × CAD 9 a call = CAD 0.95m [cash]
 

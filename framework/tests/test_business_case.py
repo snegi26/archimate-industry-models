@@ -56,6 +56,10 @@ class BusinessCaseTest(unittest.TestCase):
         share = c.break_even("wp1")
         self.assertAlmostEqual(present_value([g * share - s for g, s in zip(gains, spend)], 0.07), 0, places=4)
 
+    def test_stress_test_raises_the_build_cost_and_cuts_the_benefits(self):
+        by_hand = -1.45e6 / 1.07 ** 0.5 + sum((600_000 * 0.44 - 100_000) / 1.07 ** (year + 0.5) for year in range(1, 10))
+        self.assertAlmostEqual(case(package()).stress_npv(), by_hand, delta=0.05e6)  # totals add up rounded rows
+
     def test_total_equals_the_rows_shown(self):
         c = case(package(contingency=0.04), package(contingency=0.04))
         self.assertAlmostEqual(c.investment(), 2 * 1.0e6)

@@ -3,7 +3,7 @@
 
 > Fictional sample figures. Every input below is an assumption made for this model, not data from a real organisation.
 
-CAD 271.1m to build, CAD 135.8m a year in benefits at full run and CAD 34.9m a year to operate. Net present value over ten years is CAD 254.1m, within a range of minus CAD 161.9m to CAD 495.7m.
+CAD 269.3m to build, CAD 133.5m a year in benefits at full run and CAD 34.9m a year to operate. Net present value over ten years is CAD 244.9m, within a range of minus CAD 165.8m to CAD 483.0m.
 
 Net present value covers 2027 to 2036 at a 7% real discount rate, after running costs and ramp-up. [How it works](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BUSINESS-CASE.md).
 
@@ -23,11 +23,13 @@ CAD millions, in 2027 prices. Ranges run from the lowest to the highest figure.
 | WP8 Class 1 NA compliance & AI network/RM modernization | 2027 Q1 to 2028 Q4 | 33.3 (30.0 to 43.3) | 17.5 (8.7 to 25.1) | 5.4 | 23.7 (-39.9 to 66.4) | 16.0 | 5.8 years | 72% |
 | WP9 Loyalty carve-out & TSA exit | 2027 Q2 to 2028 Q3 | 15.9 (14.3 to 20.7) | 5.0 (4.4 to 5.6) | 0.8 | 7.0 (-3.7 to 11.8) | 4.2 | 5.8 years | 74% |
 | WP10 Tamarack integration: Day 1 to one order platform | 2027 Q3 to 2029 Q2 | 58.9 (53.0 to 76.5) | 28.4 (19.1 to 35.7) | 2.5 | 85.5 (6.9 to 131.7) | 67.9 | 3.8 years | 43% |
-| WP11 Cyber & OT resilience programme | 2027 Q1 to 2028 Q4 | 23.0 (20.7 to 30.0) | 5.2 (3.0 to 6.7) | 3.3 | -14.8 (-38.0 to -3.4) | -15.4 | Not within the window | 160% |
-| WP12 ERP & HR on SAP (S/4HANA and SuccessFactors) | 2027 Q3 to 2029 Q2 | 54.4 (48.9 to 70.7) | 18.4 (14.4 to 21.6) | 7.2 | 1.5 (-47.8 to 23.9) | -4.5 | 7.4 years | 98% |
-| **All packages** |  | 271.1 (244.0 to 352.8) | 135.8 (87.3 to 174.5) | 34.9 | 254.1 (-161.9 to 495.7) | 187.9 | 5.2 years | 63% |
+| WP11 Cyber & OT resilience programme | 2027 Q1 to 2028 Q4 | 23.0 (20.7 to 30.0) | 2.9 (1.7 to 3.8) | 3.3 | -25.6 (-44.0 to -17.5) | -24.6 | Not within the window | 283% |
+| WP12 ERP & HR on SAP (S/4HANA and SuccessFactors) | 2027 Q3 to 2029 Q2 | 52.6 (47.3 to 68.3) | 18.4 (14.4 to 21.6) | 7.2 | 3.1 (-45.7 to 25.3) | -2.9 | 7.3 years | 96% |
+| **All packages** |  | 269.3 (242.4 to 350.4) | 133.5 (86.0 to 171.6) | 34.9 | 244.9 (-165.8 to 483.0) | 180.3 | 5.2 years | 64% |
 
 The range for all packages assumes that every package meets its cautious or its favourable case at the same time, so the real spread should be narrower.
+
+Stress test: large IT projects have on average run 45% over budget and delivered 56% less benefit than planned. If every package did the same, the net present value would be minus CAD 250.1m. [Benchmarks and sources](https://github.com/snegi26/archimate-industry-models/blob/main/framework/BENCHMARKS.md).
 
 ### What the benefits are made of
 
@@ -36,12 +38,12 @@ The range for all packages assumes that every package meets its cautious or its 
 | Cash | 75.2 | Spending that stops or falls. |
 | Margin | 33.7 | Extra margin, not extra revenue. |
 | Staff time | 21.2 | Hours released. They become cash only if the work or the posts are removed. |
-| Risk | 5.7 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
+| Risk | 3.4 | Expected loss avoided: how likely, times how much, times the reduction. It does not show up as savings. |
 
 ## Facts used in more than one package
 
 - 12 million passengers and 5 million bookings a year, on 90 aircraft and 110,000 flights.
-- CAD 4.2bn revenue a year, and 14,000 employees.
+- CAD 4.2bn revenue a year, and 8,000 employees.
 - 3% of passengers are disrupted, which is 360,000 a year.
 - Customers make 0.6 service contacts per booking, at CAD 11 each.
 - Tamarack Air carries 2.5 million passengers a year.
@@ -315,9 +317,9 @@ Running cost a year: **CAD 3.34m**
 - Security tools: CAD 1.6m
 - Recovery rehearsals: CAD 400,000
 
-Benefit a year at full run: **CAD 5.15m**
+Benefit a year at full run: **CAD 2.90m**
 
-- A major outage avoided: 10% chance a year × CAD 80m an outage × 50% (30% to 65%) less loss = CAD 4.00m [risk]
+- A major outage avoided: 10% chance a year × CAD 35m an outage × 50% (30% to 65%) less loss = CAD 1.75m [risk]
 - Smaller incidents contained: 6 a year × CAD 250,000 each × 50% (30% to 60%) less loss = CAD 0.75m [risk]
 - Lower cyber insurance premium: CAD 4m a year × 10% (5% to 15%) less = CAD 0.40m [cash]
 
@@ -327,13 +329,13 @@ Not counted: Safety, and an outage worse than the one assumed. The chance and si
 
 **Fund in 2027 (legacy end of support).** Build period: 2027 Q3 to 2029 Q2.
 
-Investment: **CAD 54.36m**
+Investment: **CAD 52.56m**
 
 - Own team: 35 people × 24 months × CAD 14,000 a month = CAD 11.76m
 - Partner team: 30 people × 24 months × CAD 32,000 a month = CAD 23.04m
 - SAP subscription during the build: 2 years × CAD 3.5m a year = CAD 7.00m
-- Training: 14,000 employees × CAD 250 each = CAD 3.50m
-- Contingency: 20% × CAD 45.3m of build cost = CAD 9.06m
+- Training: 8,000 employees × CAD 250 each = CAD 2.00m
+- Contingency: 20% × CAD 43.8m of build cost = CAD 8.76m
 
 Running cost a year: **CAD 7.18m**
 

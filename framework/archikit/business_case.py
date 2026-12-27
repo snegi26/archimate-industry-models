@@ -13,6 +13,7 @@ DISCOUNT_RATE, HIGHER_RATE = 0.07, 0.10
 STAFF_MONTH, PARTNER_MONTH = 14_000, 32_000  # CAD, sample cost of one person for one month
 COST_RANGE = (1.30, 1.00, 0.90)              # cautious, expected, favourable
 START_DELAY = (2, 0, 0)                      # quarters by which benefits arrive late
+STRESS_COST, STRESS_BENEFIT = 1.45, 0.44        # average large IT project, see framework/BENCHMARKS.md
 RAMP = (0.5, 0.8)                            # share of a benefit reached in its first and second year
 CAUTIOUS, EXPECTED, FAVOURABLE = range(3)
 QUARTERS = YEARS * 4
@@ -227,6 +228,14 @@ class BusinessCase:
             return present_value([gain - spend for gain, spend in p.flows(case)], rate)
         return value(self.packages[key]) if key else self._total(value)
 
+    def stress_npv(self):
+        """Net present value if every build overran and every benefit fell short like the average large IT project."""
+        def value(p):
+            live = p.first + p.build
+            return present_value([gain * STRESS_BENEFIT - spend * (STRESS_COST if q < live else 1)
+                                  for q, (gain, spend) in enumerate(p.flows())], DISCOUNT_RATE)
+        return self._total(value)
+
     def flows(self):
         """Expected flows of all packages together."""
         each = [p.flows() for p in self.packages.values()]
@@ -292,7 +301,7 @@ class BusinessCase:
             "kinds": KINDS,
         }
 
-    def markdown(self, names, method_link):
+    def markdown(self, names, method_link, benchmarks_link):
         """The full report. `names` maps a work-package key to its label."""
         out = [MARKDOWN_NOTE, f"# {self.name}: business case", "",
                "> Fictional sample figures. Every input below is an assumption made for this model, not data from a real "
@@ -314,7 +323,10 @@ class BusinessCase:
                 f"{millions(self.npv(FAVOURABLE, key=key))}) | {millions(self.npv(rate=HIGHER_RATE, key=key))} "
                 f"| {self.payback(key)} | {'No benefit is priced' if share is None else f'{share:.0%}'} |")
         out += ["", "The range for all packages assumes that every package meets its cautious or its favourable case at "
-                "the same time, so the real spread should be narrower.", "", "### What the benefits are made of", "",
+                "the same time, so the real spread should be narrower.", "",
+                f"Stress test: large IT projects have on average run {STRESS_COST - 1:.0%} over budget and delivered "
+                f"{1 - STRESS_BENEFIT:.0%} less benefit than planned. If every package did the same, the net present value "
+                f"would be {signed(self.stress_npv())}. [Benchmarks and sources]({benchmarks_link}).", "", "### What the benefits are made of", "",
                 "| Kind | CAD m a year | What it means |", "| --- | --- | --- |"]
         for kind, meaning in KINDS.items():
             total = sum(b.at(EXPECTED) for p in self.packages.values() for b in p.benefits if b.kind == kind)
