@@ -10,8 +10,8 @@ SITE = "https://snegi26.github.io/skyarc-archimate-airline/"
 # key -> (short name, what it is, exchange file under docs/, page address)
 MODELS = {
     "airline": ("SkyArc Airways", "Airline, full enterprise model", "skyarc-airways-archimate.xml", SITE),
-    "bank": ("Larkwater Bank", "Bank, first slice", "bank/larkwater-bank-archimate.xml", SITE + "bank/"),
-    "defense": ("Valmere Defence Force", "Defence, first slice", "defense/valmere-defence-archimate.xml",
+    "bank": ("Larkwater Bank", "Bank, lending, payments and security", "bank/larkwater-bank-archimate.xml", SITE + "bank/"),
+    "defense": ("Valmere Defence Force", "Defence, supply, readiness and security", "defense/valmere-defence-archimate.xml",
                 SITE + "defense/"),
 }
 
@@ -98,10 +98,28 @@ PATTERNS = [
      "Another organisation needs part of the data, and only that part.", {
          "airline": ("A sharing agreement, a partner API and a clean room separate the airline from its loyalty company.",
                      ["ct_dsa", "ai_loyapi", "ac_cleanroom"]),
-         "bank": ("Consent is recorded and expires, ahead of draft open banking rules.",
-                  ["rq_consent", "ac_party", "c_cdb"]),
+         "bank": ("Partners read a copy through one gateway, and only what the customer agreed to.",
+                  ["rq_consent", "ac_apigw", "ac_datasvc"]),
          "defense": ("One guard checks each label and removes what may not leave the national network.",
                      ["ct_share", "ac_guard", "ac_gateway"]),
+     }),
+    ("Being inside earns no trust",
+     "An attacker who gets in should not find every door open.", {
+         "airline": ("Every identity is verified, and vendor access is brokered, recorded and limited in time.",
+                     ["co_ident", "cm_mfa", "cm_pam", "ac_pam"]),
+         "bank": ("Every call proves who is calling, whatever zone it comes from.",
+                  ["z_service", "as_authz", "ac_pam"]),
+         "defense": ("Each request is checked against its label and clearance, not its network.",
+                     ["rq_access", "ac_pdp", "ac_iam"]),
+     }),
+    ("Threats traced to controls",
+     "Security work is easy to list and hard to justify, so controls are tied to the threats they answer.", {
+         "airline": ("Malware reaching hub machinery leads to a rated risk, an objective and monitoring.",
+                     ["te_ot", "rk_ot", "co_otsafe", "cm_otmon", "ac_otmon"]),
+         "bank": ("Misused staff access leads to access granted per task, then approved and recorded.",
+                  ["th_admin", "rq_priv", "ac_pam"]),
+         "defense": ("Malware crossing from the site network leads to a one-way gateway.",
+                     ["te_bridge", "rk_bridge", "rq_zone", "n_diode"]),
      }),
     ("A planned way to keep working",
      "Something will fail, so the fallback is designed and given a target.", {
@@ -125,23 +143,27 @@ PATTERNS = [
 QUESTIONS = [
     ("How do we replace what we have without stopping?",
      "All three reject a single cutover. They differ in what moves in stages: bookings, new loans, or field capability.",
-     {"airline": ["adr_001", "adr_002", "adr_018"], "bank": ["adr_004"], "defense": ["adr_004"]}),
+     {"airline": ["adr_001", "adr_002", "adr_018"], "bank": ["adr_004", "adr_006"], "defense": ["adr_004"]}),
     ("What may cross to another organisation?",
-     "The airline splits a company in two and joins another. The force works with partners that change by operation, "
-     "so protection travels with the data.",
-     {"airline": ["adr_016", "adr_017", "adr_019"], "bank": [], "defense": ["adr_002", "adr_003"]}),
+     "The airline separates one company and joins another, the bank opens customer data to partners, and the force "
+     "shares with allies that change by operation. Each limits what crosses and how.",
+     {"airline": ["adr_016", "adr_017", "adr_019"], "bank": ["adr_010", "adr_012"], "defense": ["adr_002", "adr_003", "adr_007"]}),
     ("Where do we draw interfaces and service boundaries?",
      "The airline and the bank both start from a public industry standard.",
-     {"airline": ["adr_003", "adr_004", "adr_006"], "bank": ["adr_001"], "defense": []}),
+     {"airline": ["adr_003", "adr_004", "adr_006"], "bank": ["adr_001", "adr_011"], "defense": []}),
     ("How do we stay accountable for automated decisions?",
-     "The bank separates policy from model. The airline limits what an agent may do. Both keep the evidence.",
-     {"airline": ["adr_009", "adr_013", "adr_014"], "bank": ["adr_002", "adr_003"], "defense": []}),
+     "The airline limits what an agent may do, the bank separates policy from model, and the force lets a commander "
+     "overrule a rating with a reason.",
+     {"airline": ["adr_009", "adr_013", "adr_014"], "bank": ["adr_002", "adr_003", "adr_008", "adr_009"],
+      "defense": ["adr_006"]}),
     ("What still works when something fails?",
      "The same question gets three answers: another region, another payment rail, or a server on site.",
-     {"airline": ["adr_007"], "bank": ["adr_005"], "defense": ["adr_001"]}),
-    ("How do we satisfy several security regimes once?",
-     "One security baseline covers several regulators, and country-specific duties are tracked apart.",
-     {"airline": ["adr_011", "adr_012", "adr_020"], "bank": [], "defense": ["adr_005"]}),
+     {"airline": ["adr_007"], "bank": ["adr_005", "adr_007"], "defense": ["adr_001"]}),
+    ("How do we contain an attack and satisfy the regulators?",
+     "All three plan for attacks that get in. The airline and the force fence off machinery, and the bank checks "
+     "identity on every call and joins its security and fraud signals.",
+     {"airline": ["adr_011", "adr_012", "adr_020", "adr_021"], "bank": ["adr_013", "adr_014", "adr_015"],
+      "defense": ["adr_005", "adr_008", "adr_009"]}),
     ("What is specific to the business?",
      "Some decisions do not transfer, and the method does not pretend they do.",
      {"airline": ["adr_005", "adr_008", "adr_010", "adr_015"], "bank": [], "defense": []}),
@@ -160,7 +182,7 @@ CONCLUSIONS = [
     ]),
     ("What this does not prove", [
         "All three models are fictional and come from the same author and framework, so some likeness is by design.",
-        "The bank and defence models are first slices, so an empty cell means not modelled, not unnecessary.",
+        "The bank and defence models cover selected threads, so an empty cell means not modelled, not unnecessary.",
         "Costs and benefits are sample values. Compare how they are recorded, not the amounts.",
     ]),
 ]

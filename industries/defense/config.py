@@ -47,6 +47,7 @@ PAGE = {
     "related": [
         ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
         ("Larkwater Bank", "https://snegi26.github.io/skyarc-archimate-airline/bank/"),
+        ("Compare all three", "https://snegi26.github.io/skyarc-archimate-airline/compare/"),
     ],
     "sources": [
         ("NATO Architecture Framework v4.1 (March 2026)", "https://www.nato.int/content/dam/nato/webready/documents/publications-and-reports/NATO-Architecture-Framework-v4-1-en.pdf"),

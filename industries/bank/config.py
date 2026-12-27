@@ -47,6 +47,7 @@ PAGE = {
     "related": [
         ("SkyArc Airways", "https://snegi26.github.io/skyarc-archimate-airline/"),
         ("Valmere Defence Force", "https://snegi26.github.io/skyarc-archimate-airline/defense/"),
+        ("Compare all three", "https://snegi26.github.io/skyarc-archimate-airline/compare/"),
     ],
     "sources": [
         ("BIAN Service Landscape 14.0 release notes (February 2026)",

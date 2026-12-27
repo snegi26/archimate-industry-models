@@ -62,7 +62,7 @@ zones-and-conduits and assume-breach recovery decision, and WP11 funds it. Ratin
 ## Other industries
 
 The exporter, checks and page builder live in [`framework`](framework/README.md), so the same method can be
-applied to a new industry. Each one is a thin first slice, not a full enterprise model.
+applied to a new industry. Each one covers selected threads, not the full enterprise.
 
 - [Larkwater Bank](industries/bank/README.md): a fictional Canadian bank covering lending, payments,
   fraud, open banking and security, with services mapped to BIAN service domains. [Interactive page](https://snegi26.github.io/skyarc-archimate-airline/bank/)
